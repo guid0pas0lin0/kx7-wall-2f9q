@@ -2830,6 +2830,26 @@
         }
       }
 
+      // Suggerimento adattivo: testo diverso per touch, mouse o dispositivi ibridi
+      (function setupAdaptiveHint() {
+        const mqCoarse = window.matchMedia ? window.matchMedia("(pointer: coarse)") : null;
+        const mqFine = window.matchMedia ? window.matchMedia("(pointer: fine)") : null;
+        const coarse = Boolean(mqCoarse && mqCoarse.matches);
+        const fine = Boolean(mqFine && mqFine.matches);
+        let text;
+        if (coarse && !fine) {
+          text = "Scorri o lancia • Pizzica con 2 dita per lo zoom • Tocca una scheda";
+        } else if (fine && !coarse) {
+          text = "Trascina o scorri • +/− o Ctrl+rotella per lo zoom • Clicca una scheda (o frecce + Invio)";
+        } else {
+          text = "Trascina, scorri o pizzica per esplorare • +/− per lo zoom • Tocca una scheda";
+        }
+        gestureHint.textContent = text;
+      })();
+
+      // Il suggerimento scompare da solo dopo qualche secondo anche senza interazioni
+      setTimeout(function () { dismissHint(); }, 8000);
+
       let lastHudZoomStr = "";
       let lastReticleOpacity = "";
       function syncZoomHudPill() {
@@ -3497,6 +3517,86 @@
         const isDefault = Math.abs(state.userZoom - ZOOM_DEFAULT) < 0.05;
         setUserZoomAnimated(isDefault ? QUICK_ZOOM_MACRO : ZOOM_DEFAULT);
         soundEngine.clack(0.7, false);
+      }
+
+      // Navigazione da tastiera sul muro: frecce spostano il focus di una tessera, Invio/Spazio apre
+      function getFocusedState() {
+        if (state.mode === "TAP_CENTER") {
+          const slot = getSlotAt(state.focusCol, state.focusRow);
+          return {
+            col: state.focusCol,
+            row: state.focusRow,
+            subIndex: slot.layout === "B" ? (state.focusSub === 1 ? 1 : 0) : -1
+          };
+        }
+        return resolveNearestSnap(state.camX, state.camY);
+      }
+
+      function moveFocusByKey(dx, dy) {
+        if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+        const cur = getFocusedState();
+        let col = cur.col;
+        let row = cur.row;
+        let sub = cur.subIndex;
+        const curSlot = getSlotAt(col, row);
+
+        // Nel Layout B le due sub-card sono due fermate verticali distinte
+        if (dy > 0 && curSlot.layout === "B" && sub === 0) {
+          sub = 1;
+        } else if (dy < 0 && curSlot.layout === "B" && sub === 1) {
+          sub = 0;
+        } else {
+          col += dx;
+          row += dy;
+          const nextSlot = getSlotAt(col, row);
+          if (nextSlot.layout === "B") {
+            if (dx !== 0) sub = sub === 1 ? 1 : 0;
+            else sub = dy > 0 ? 0 : 1;
+          } else {
+            sub = -1;
+          }
+        }
+
+        const slot = getSlotAt(col, row);
+        let targetY = row * STEP_Y;
+        if (slot.layout === "B") {
+          if (sub !== 0 && sub !== 1) sub = 0;
+          targetY += getSubOffsetY(sub);
+        } else {
+          sub = -1;
+        }
+
+        state.focusCol = col;
+        state.focusRow = row;
+        state.focusSub = sub;
+        state.snapX = col * STEP_X;
+        state.snapY = targetY;
+        state.vx = 0;
+        state.vy = 0;
+        state.mode = "TAP_CENTER";
+        needsRedraw = true;
+        safeVibrate(4);
+        soundEngine.tick(0.45);
+      }
+
+      function openFocusedCard() {
+        if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+        const f = getFocusedState();
+        const slot = getSlotAt(f.col, f.row);
+        const sub = slot.layout === "B" ? (f.subIndex === 1 ? 1 : 0) : -1;
+        const product = slot.layout === "B" ? (sub === 1 ? slot.secondary : slot.primary) : slot.primary;
+        const targetY = f.row * STEP_Y + (slot.layout === "B" ? getSubOffsetY(sub) : 0);
+
+        state.focusCol = f.col;
+        state.focusRow = f.row;
+        state.focusSub = sub;
+        state.snapX = f.col * STEP_X;
+        state.snapY = targetY;
+        state.vx = 0;
+        state.vy = 0;
+        state.mode = "TAP_CENTER";
+        soundEngine.tick(0.45);
+        openProductSheet(product);
       }
 
       function handleTapOnCanvas(clientX, clientY) {
@@ -4637,6 +4737,7 @@
         currentProduct = p;
         couponApplied = false;
         state.sheetOpen = true;
+        dismissHint();
         safeVibrate(10);
 
         productSheet.classList.toggle("is-rare", Boolean(p.isRare));
@@ -4925,7 +5026,27 @@
           const el = e.target;
           const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable === true);
           if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
-          if (e.key === "+" || e.key === "=") {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            moveFocusByKey(-1, 0);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            moveFocusByKey(1, 0);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            moveFocusByKey(0, -1);
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            moveFocusByKey(0, 1);
+          } else if (e.key === "Enter" || e.key === " ") {
+            const active = document.activeElement;
+            const onControl = active && active !== document.body && active !== canvas &&
+              (active.tagName === "BUTTON" || active.tagName === "A" || active.getAttribute("role") === "button");
+            if (!onControl) {
+              e.preventDefault();
+              openFocusedCard();
+            }
+          } else if (e.key === "+" || e.key === "=") {
             e.preventDefault();
             zoomByStep(1);
           } else if (e.key === "-" || e.key === "_") {
