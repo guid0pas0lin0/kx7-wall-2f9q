@@ -152,6 +152,44 @@
       border-color: rgba(143, 228, 186, 0.65);
     }
 
+    .motion-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #1E222B;
+      border: 1px solid #353C4B;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .motion-pill:hover {
+      background: #262B36;
+    }
+
+    .motion-pill:active {
+      transform: scale(0.97);
+    }
+
+    .motion-pill:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .motion-pill.is-paused {
+      color: #F0B47A;
+      border-color: rgba(217, 138, 60, 0.55);
+      background: #2A2119;
+    }
+
     .theme-sep {
       flex-shrink: 0;
       width: 1px;
@@ -455,11 +493,77 @@
       margin-bottom: 10px;
     }
 
+    .list-search-sticky {
+      position: sticky;
+      top: calc(102px + env(safe-area-inset-top));
+      z-index: 4;
+      background: rgba(17, 18, 21, 0.97);
+      padding: 6px 0 8px;
+      margin: 0 -2px;
+      padding-left: 2px;
+      padding-right: 2px;
+      border-radius: 0 0 14px 14px;
+    }
+
     .list-search-box {
       position: relative;
       display: flex;
       align-items: center;
       margin-bottom: 6px;
+    }
+
+    .list-search-sticky .list-search-box {
+      margin-bottom: 0;
+    }
+
+    .list-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
+
+    .list-control {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .list-control-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-left: 2px;
+    }
+
+    .list-select {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 26px 8px 10px;
+      border-radius: 10px;
+      background-color: #181A1F;
+      border: 1px solid #2C313D;
+      color: #E7EBF3;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 650;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #8A92A3 50%), linear-gradient(135deg, #8A92A3 50%, transparent 50%);
+      background-position: calc(100% - 14px) 16px, calc(100% - 9px) 16px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      text-overflow: ellipsis;
+    }
+
+    .list-select:focus-visible {
+      border-color: #8FE4BA;
+      outline: 2px solid rgba(143, 228, 186, 0.3);
+      outline-offset: 1px;
     }
 
     .list-search-icon {
@@ -991,6 +1095,66 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.24);
       margin: 0 auto;
+    }
+
+    .sheet-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sheet-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #232732;
+      border: 1px solid #353C4B;
+      color: #D6DCE8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sheet-nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    .sheet-nav-btn:focus-visible,
+    .sheet-wall-btn:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .sheet-wall-btn {
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #1B1F28;
+      border: 1px solid #353C4B;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.16s ease;
+    }
+
+    .sheet-wall-btn:hover {
+      background: #222733;
+    }
+
+    .sheet-wall-btn:active {
+      transform: scale(0.985);
     }
 
     .sheet-close-btn {
@@ -1691,6 +1855,7 @@
         <span class="status-dot" aria-hidden="true">●</span>
         <span id="statusPillText">60/60 attivi</span>
       </button>
+      <button id="motionToggleBtn" class="motion-pill" type="button" aria-pressed="true" title="Metti in pausa lo scorrimento automatico">⏸ Pausa auto</button>
       <span class="theme-sep" aria-hidden="true"></span>
       <span id="themePillsHost" style="display:contents"></span>
     </div>
@@ -1711,10 +1876,28 @@
     <div class="list-view-inner">
       <h2 class="list-title">Tutti i prodotti</h2>
       <p class="list-sub">Prodotti reali da Amazon.it: cerca, filtra per categoria e apri la scheda con prezzo e link.</p>
-      <div class="list-search-box" role="search">
-        <span class="list-search-icon" aria-hidden="true">⌕</span>
-        <input id="productSearchInput" class="list-search-input" type="search" placeholder="Cerca per nome, categoria, caratteristica…" aria-label="Cerca prodotti" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
-        <button id="productSearchClear" class="list-search-clear" type="button" aria-label="Cancella ricerca" hidden>✕</button>
+      <div id="listSearchSticky" class="list-search-sticky">
+        <div class="list-search-box" role="search">
+          <span class="list-search-icon" aria-hidden="true">⌕</span>
+          <input id="productSearchInput" class="list-search-input" type="search" placeholder="Cerca per nome, categoria, caratteristica…" aria-label="Cerca prodotti" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+          <button id="productSearchClear" class="list-search-clear" type="button" aria-label="Cancella ricerca" hidden>✕</button>
+        </div>
+      </div>
+      <div class="list-controls">
+        <label class="list-control">
+          <span class="list-control-label">Tema</span>
+          <select id="productThemeFilter" class="list-select" aria-label="Filtra per tema"></select>
+        </label>
+        <label class="list-control">
+          <span class="list-control-label">Ordina</span>
+          <select id="productSortSelect" class="list-select" aria-label="Ordina prodotti">
+            <option value="default">Consigliati</option>
+            <option value="priceAsc">Prezzo: più basso</option>
+            <option value="discountDesc">Sconto: maggiore</option>
+            <option value="ratingDesc">Valutazione: più alta</option>
+            <option value="reviewsDesc">Recensioni: più numerose</option>
+          </select>
+        </label>
       </div>
       <div id="categoryChips" class="category-chips" role="group" aria-label="Filtra per categoria"></div>
       <p id="productSearchStatus" class="list-search-status" role="status" aria-live="polite"></p>
@@ -1729,7 +1912,10 @@
   <aside id="productSheet" class="product-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
     <div id="sheetHeaderDrag" class="sheet-header-drag">
       <div class="sheet-grab-row">
-        <div style="width:31px"></div>
+        <div class="sheet-nav-group">
+          <button id="sheetPrevBtn" class="sheet-nav-btn" type="button" aria-label="Prodotto precedente" title="Prodotto precedente">‹</button>
+          <button id="sheetNextBtn" class="sheet-nav-btn" type="button" aria-label="Prodotto successivo" title="Prodotto successivo">›</button>
+        </div>
         <div class="sheet-grab-bar"></div>
         <button id="sheetCloseBtn" class="sheet-close-btn" type="button" aria-label="Chiudi">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
@@ -1835,6 +2021,7 @@
     </div>
 
     <div class="sheet-footer">
+      <button id="sheetShowOnWallBtn" class="sheet-wall-btn" type="button">◎ Vedi sul muro</button>
       <button id="ctaAmazonBtn" class="cta-amazon-btn" type="button">
         <span id="ctaAmazonLabel">Vedi offerta su Amazon ↗</span>
       </button>
@@ -6223,6 +6410,7 @@
         listViewOpen: false,
         autoResumeAt: performance.now() + 1200,
         autoScrollRamp: 0,
+        autoScrollEnabled: true,
         lastTime: performance.now()
       };
 
@@ -6658,9 +6846,11 @@
             if (absNetY > 8 && absNetY > absNetX * 1.6) {
               state.railAxis = "y";
               state.railRefX = x;
+              safeVibrate(4); // micro-conferma: binario verticale agganciato
             } else if (absNetX > 8 && absNetX > absNetY * 1.6) {
               state.railAxis = "x";
               state.railRefY = y;
+              safeVibrate(4); // micro-conferma: binario orizzontale agganciato
             } else if (Math.hypot(absNetX, absNetY) > 26) {
               state.railAxis = "free";
             }
@@ -7249,6 +7439,7 @@
         // Scorrimento automatico continuo: quando il muro è fermo e nessuno sta interagendo
         // riparte da solo lungo il binario verticale con una rampa morbida, proponendo sempre i 60 prodotti del catalogo.
         if (!prefersReducedMotion &&
+            state.autoScrollEnabled &&
             state.mode === "IDLE" &&
             !state.sheetOpen &&
             !state.listViewOpen &&
@@ -7355,6 +7546,41 @@
           drawInfiniteWall(halfW, halfH, lodMid, lodNear, lodFocus);
         }
 
+        // Indicatore discreto del "binario" attivo (tacche ambra ai bordi)
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawRailIndicator();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // Tacche laterali (verticale) o orizzontali che segnalano il binario agganciato
+      function drawRailIndicator() {
+        const axis = state.railAxis;
+        if (axis !== "y" && axis !== "x") return;
+        if (state.mode !== "DRAG" && state.mode !== "WALL_COAST") return;
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        ctx.strokeStyle = "#F4B46A";
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        if (axis === "y") {
+          const cy = viewH * 0.5;
+          ctx.moveTo(9, cy - 16);
+          ctx.lineTo(9, cy + 16);
+          ctx.moveTo(viewW - 9, cy - 16);
+          ctx.lineTo(viewW - 9, cy + 16);
+        } else {
+          const cx = viewW * 0.5;
+          const ty = Math.min(viewH - 40, 118);
+          ctx.moveTo(cx - 16, ty);
+          ctx.lineTo(cx + 16, ty);
+          ctx.moveTo(cx - 16, viewH - 14);
+          ctx.lineTo(cx + 16, viewH - 14);
+        }
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -8045,6 +8271,9 @@
       const productSheet = document.getElementById("productSheet");
       const sheetHeaderDrag = document.getElementById("sheetHeaderDrag");
       const sheetCloseBtn = document.getElementById("sheetCloseBtn");
+      const sheetPrevBtn = document.getElementById("sheetPrevBtn");
+      const sheetNextBtn = document.getElementById("sheetNextBtn");
+      const sheetShowOnWallBtn = document.getElementById("sheetShowOnWallBtn");
       const sheetBody = document.getElementById("sheetBody");
 
       const sheetCatBadge = document.getElementById("sheetCatBadge");
@@ -8105,6 +8334,8 @@
       const productSearchClear = document.getElementById("productSearchClear");
       const productSearchStatus = document.getElementById("productSearchStatus");
       const productSearchEmpty = document.getElementById("productSearchEmpty");
+      const productThemeFilter = document.getElementById("productThemeFilter");
+      const productSortSelect = document.getElementById("productSortSelect");
       const categoryGroups = [];
       const categoryChipButtons = [];
       let activeCategory = null;
@@ -8112,11 +8343,42 @@
 
       const statusPillBtn = document.getElementById("statusPillBtn");
       const statusPillText = document.getElementById("statusPillText");
+      const motionToggleBtn = document.getElementById("motionToggleBtn");
       const catalogInfoBox = document.getElementById("catalogInfoBox");
       const themePillsHost = document.getElementById("themePillsHost");
       const firstVisitToast = document.getElementById("firstVisitToast");
       const themePillButtons = [];
       let activeThemeKey = "all";
+      const AUTO_SCROLL_PREF_KEY = "kinetic_reel_auto_scroll_v1";
+
+      function updateMotionToggleUI() {
+        if (!motionToggleBtn) return;
+        const on = state.autoScrollEnabled;
+        motionToggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        motionToggleBtn.classList.toggle("is-paused", !on);
+        motionToggleBtn.textContent = on ? "⏸ Pausa auto" : "▶ Riprendi auto";
+        motionToggleBtn.title = on ? "Metti in pausa lo scorrimento automatico" : "Riprendi lo scorrimento automatico";
+      }
+
+      function initMotionToggle() {
+        try {
+          const saved = localStorage.getItem(AUTO_SCROLL_PREF_KEY);
+          if (saved === "0") state.autoScrollEnabled = false;
+          else if (saved === "1") state.autoScrollEnabled = true;
+        } catch (_) {}
+        updateMotionToggleUI();
+        if (!motionToggleBtn) return;
+        motionToggleBtn.addEventListener("click", function () {
+          state.autoScrollEnabled = !state.autoScrollEnabled;
+          try { localStorage.setItem(AUTO_SCROLL_PREF_KEY, state.autoScrollEnabled ? "1" : "0"); } catch (_) {}
+          if (state.autoScrollEnabled) {
+            state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 300);
+          }
+          updateMotionToggleUI();
+          safeVibrate(6);
+          soundEngine.tick(0.5);
+        });
+      }
 
       function updateStatusPill() {
         if (!statusPillText) return;
@@ -8131,7 +8393,7 @@
       }
 
       // Cambio "muro tematico": ricostruisce slot e matrice 16x16 con il sottoinsieme scelto
-      function applyTheme(themeKey) {
+      function applyTheme(themeKey, fromHistory) {
         const theme = WALL_THEMES.filter(function (t) { return t.key === themeKey; })[0] || WALL_THEMES[0];
         const list = getThemeProducts(theme);
         if (!list.length) return;
@@ -8161,6 +8423,10 @@
           themePillButtons[i].setAttribute("aria-pressed", isActive ? "true" : "false");
         }
         updateStatusPill();
+        // Tema condivisibile nell'URL (es. #tema=coffee): aggiorna l'hash senza creare voci inutili
+        if (fromHistory !== true) {
+          replaceHashForCurrentState();
+        }
       }
 
       function buildThemeBar() {
@@ -8274,18 +8540,26 @@
         const query = String(rawQuery || "").trim();
         const tokens = normalizeSearchText(query).split(/\s+/).filter(Boolean);
         const hasTokens = tokens.length > 0;
-        // Quando parte una ricerca, i gruppi con risultati si aprono da soli
+        const themeKey = productThemeFilter ? productThemeFilter.value : "all";
+        const themeDef = WALL_THEMES.filter(function (t) { return t.key === themeKey; })[0];
+        const themeFilter = (themeDef && themeDef.key !== "all" && themeDef.filter) ? themeDef.filter : null;
+
+        function itemMatches(item) {
+          if (themeFilter && !themeFilter(item.product)) return false;
+          for (let t = 0; t < tokens.length; t++) {
+            if (item.text.indexOf(tokens[t]) === -1) return false;
+          }
+          return true;
+        }
+
+        // Quando parte una ricerca (o si sceglie un tema), i gruppi con risultati si aprono da soli
         if (hasTokens && !searchHadTokens) {
           for (let g = 0; g < categoryGroups.length; g++) {
             const grp = categoryGroups[g];
             if (activeCategory && grp.category !== activeCategory) continue;
             let any = false;
             for (let i = 0; i < grp.items.length && !any; i++) {
-              let ok = true;
-              for (let t = 0; t < tokens.length; t++) {
-                if (grp.items[i].text.indexOf(tokens[t]) === -1) { ok = false; break; }
-              }
-              if (ok) any = true;
+              if (itemMatches(grp.items[i])) any = true;
             }
             if (any) setGroupExpanded(grp, true);
           }
@@ -8302,10 +8576,7 @@
           let groupMatches = 0;
           for (let i = 0; i < grp.items.length; i++) {
             const item = grp.items[i];
-            let match = true;
-            for (let t = 0; t < tokens.length; t++) {
-              if (item.text.indexOf(tokens[t]) === -1) { match = false; break; }
-            }
+            const match = itemMatches(item);
             item.li.hidden = !match;
             if (match) groupMatches++;
           }
@@ -8313,16 +8584,41 @@
           visibleCount += groupMatches;
         }
 
+        const activeThemeName = (themeDef && themeDef.key !== "all") ? (" · tema " + themeDef.label) : "";
         if (!hasTokens) {
           productSearchStatus.textContent = activeCategory
-            ? (visibleCount + (visibleCount === 1 ? " prodotto" : " prodotti") + " in " + activeCategory)
-            : (visibleCount + " prodotti disponibili");
-          productSearchEmpty.hidden = true;
+            ? (visibleCount + (visibleCount === 1 ? " prodotto" : " prodotti") + " in " + activeCategory + activeThemeName)
+            : (visibleCount + " prodotti disponibili" + activeThemeName);
+          productSearchEmpty.hidden = visibleCount !== 0;
         } else {
-          productSearchStatus.textContent = visibleCount + (visibleCount === 1 ? " risultato" : " risultati") + " per \"" + query + "\"" + (activeCategory ? " in " + activeCategory : "");
+          productSearchStatus.textContent = visibleCount + (visibleCount === 1 ? " risultato" : " risultati") + " per \"" + query + "\"" + (activeCategory ? " in " + activeCategory : "") + activeThemeName;
           productSearchEmpty.hidden = visibleCount !== 0;
         }
         productSearchClear.hidden = query.length === 0;
+      }
+
+      function sortProductRows() {
+        const key = productSortSelect ? productSortSelect.value : "default";
+        function metric(p) {
+          if (key === "discountDesc") return (p.oldPrice && p.oldPrice > p.price) ? (p.oldPrice - p.price) / p.oldPrice : -1;
+          if (key === "ratingDesc") return parseFloat(p.rating) || 0;
+          if (key === "reviewsDesc") return parseInt(String(p.reviews).replace(/\./g, ""), 10) || 0;
+          return 0;
+        }
+        for (let g = 0; g < categoryGroups.length; g++) {
+          const grp = categoryGroups[g];
+          const sorted = grp.items.slice().sort(function (a, b) {
+            if (key === "default") return a.order - b.order;
+            if (key === "priceAsc") {
+              const d = a.product.price - b.product.price;
+              return Math.abs(d) > 1e-9 ? d : a.order - b.order;
+            }
+            const d = metric(b.product) - metric(a.product);
+            return Math.abs(d) > 1e-9 ? d : a.order - b.order;
+          });
+          grp.items = sorted;
+          for (let i = 0; i < sorted.length; i++) grp.bodyUl.appendChild(sorted[i].li);
+        }
       }
 
       let currentProduct = null;
@@ -8688,6 +8984,8 @@
             ul.appendChild(li);
             group.items.push({
               li: li,
+              product: p,
+              order: group.items.length,
               text: normalizeSearchText([
                 p.shortTitle,
                 p.fullTitle,
@@ -8711,8 +9009,37 @@
         });
 
         productGroupsEl.appendChild(groupsFrag);
+
+        // Opzioni filtro Tema (stessi muri tematici del muro, combinabili con categoria e ricerca)
+        if (productThemeFilter) {
+          productThemeFilter.innerHTML = "";
+          for (let i = 0; i < WALL_THEMES.length; i++) {
+            const th = WALL_THEMES[i];
+            const list = getThemeProducts(th);
+            if (!list.length) continue;
+            const opt = document.createElement("option");
+            opt.value = th.key;
+            opt.textContent = formatThemeLabel(th, list.length);
+            productThemeFilter.appendChild(opt);
+          }
+          productThemeFilter.value = "all";
+        }
+
         syncCategoryChips();
+        sortProductRows();
         applyProductFilter(productSearchInput ? productSearchInput.value : "");
+      }
+
+      if (productSortSelect) {
+        productSortSelect.addEventListener("change", function () {
+          sortProductRows();
+          applyProductFilter(productSearchInput ? productSearchInput.value : "");
+        });
+      }
+      if (productThemeFilter) {
+        productThemeFilter.addEventListener("change", function () {
+          applyProductFilter(productSearchInput ? productSearchInput.value : "");
+        });
       }
 
       if (productSearchInput) {
@@ -8914,9 +9241,12 @@
         sheetBackdrop.classList.add("is-open");
         productSheet.classList.add("is-open");
 
-        // Deep link: salva nell'URL il prodotto aperto (tasto Indietro = chiude la scheda)
-        if (!fromHistory && location.hash !== "#" + p.id) {
-          try { history.pushState({ wallProduct: p.id }, "", "#" + p.id); } catch (_) {}
+        // Deep link: salva nell'URL prodotto + tema attivo (tasto Indietro = chiude la scheda)
+        if (!fromHistory) {
+          const targetHash = composeHash(p.id, activeThemeKey);
+          if (location.hash !== targetHash) {
+            try { history.pushState({ wallProduct: p.id }, "", targetHash); } catch (_) {}
+          }
         }
 
         // Sposta il focus dentro la dialog appena aperta
@@ -8934,9 +9264,13 @@
         productSheet.style.transform = "";
         sheetBackdrop.classList.remove("is-open");
         productSheet.classList.remove("is-open");
-        // Chiudendo dalla UI si rimuove l'hash senza aggiungere voci alla cronologia
-        if (fromHistory !== true && productFromHash()) {
-          try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+        // Chiudendo dalla UI si torna all'hash del solo tema (o nessun hash) senza nuove voci
+        if (fromHistory !== true) {
+          const targetHash = composeHash(null, activeThemeKey);
+          const targetUrl = targetHash || (location.pathname + location.search);
+          try {
+            if ((location.hash || "") !== targetHash) history.replaceState(null, "", targetUrl);
+          } catch (_) {}
         }
         // Ripristina il focus sull'elemento precedente all'apertura
         if (lastFocusedBeforeSheet && typeof lastFocusedBeforeSheet.focus === "function") {
@@ -8946,21 +9280,97 @@
         safeVibrate(6);
       }
 
+      /* Continuità nella scheda: prodotto precedente / successivo e "Vedi sul muro" */
+      function getProductIndex(p) {
+        for (let i = 0; i < PRODUCTS.length; i++) {
+          if (PRODUCTS[i] === p) return i;
+        }
+        return -1;
+      }
+
+      function navigateProductSheet(step) {
+        if (!currentProduct) return;
+        const idx = getProductIndex(currentProduct);
+        if (idx === -1) return;
+        const next = PRODUCTS[(idx + step + PRODUCTS.length) % PRODUCTS.length];
+        if (!next) return;
+        // Se il tema attivo non contiene il prossimo prodotto, torna a "Tutti"
+        if (activeThemeKey !== "all" && findProductSnap(next) === null) {
+          applyTheme("all");
+        }
+        focusCameraOnProduct(next, true);
+        openProductSheet(next);
+        safeVibrate(6);
+        soundEngine.tick(0.45);
+      }
+
+      function showCurrentProductOnWall() {
+        if (!currentProduct) return;
+        const p = currentProduct;
+        closeProductSheet(false);
+        if (state.listViewOpen) setListViewOpen(false);
+        if (findProductSnap(p) === null) applyTheme("all");
+        focusCameraOnProduct(p, true);
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 3500);
+        dismissHint();
+        safeVibrate(8);
+        soundEngine.tick(0.45);
+        needsRedraw = true;
+      }
+
+      if (sheetPrevBtn) sheetPrevBtn.addEventListener("click", function () { navigateProductSheet(-1); });
+      if (sheetNextBtn) sheetNextBtn.addEventListener("click", function () { navigateProductSheet(1); });
+      if (sheetShowOnWallBtn) sheetShowOnWallBtn.addEventListener("click", showCurrentProductOnWall);
+
       /* =========================================================================
-         10b. DEEP LINK (#pN), CRONOLOGIA (tasto Indietro) E MEMORIA POSIZIONE MURO
+         10b. DEEP LINK (#pN, #tema=..., combinati), CRONOLOGIA E MEMORIA POSIZIONE MURO
          ========================================================================= */
       const WALL_POS_STORAGE_KEY = "kinetic_reel_wall_pos_v1";
 
-      function productFromHash() {
+      // Hash condivisibile: "#p2", "#tema=coffee" oppure "#p2&tema=coffee"
+      function composeHash(productId, themeKey) {
+        const parts = [];
+        if (productId) parts.push(productId);
+        if (themeKey && themeKey !== "all") parts.push("tema=" + encodeURIComponent(themeKey));
+        return parts.length ? "#" + parts.join("&") : "";
+      }
+
+      function parseHashState() {
         let raw = "";
         try {
           raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
         } catch (_) {
           raw = (location.hash || "").replace(/^#/, "");
         }
-        if (!raw) return null;
-        raw = raw.replace(/^p=/, "");
-        return Object.prototype.hasOwnProperty.call(PROD_BY_ID, raw) ? PROD_BY_ID[raw] : null;
+        const stateObj = { productId: null, themeKey: "all" };
+        if (!raw) return stateObj;
+        const parts = raw.split("&");
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i].trim();
+          if (!part) continue;
+          if (part.indexOf("tema=") === 0) {
+            const tk = part.slice(5);
+            if (WALL_THEMES.some(function (t) { return t.key === tk; })) stateObj.themeKey = tk;
+          } else {
+            const id = part.replace(/^p=/, "");
+            if (Object.prototype.hasOwnProperty.call(PROD_BY_ID, id)) stateObj.productId = id;
+          }
+        }
+        return stateObj;
+      }
+
+      function productFromHash() {
+        const hs = parseHashState();
+        return hs.productId ? PROD_BY_ID[hs.productId] : null;
+      }
+
+      function replaceHashForCurrentState() {
+        const productId = (state.sheetOpen && currentProduct) ? currentProduct.id : null;
+        const targetHash = composeHash(productId, activeThemeKey);
+        const targetUrl = targetHash || (location.pathname + location.search);
+        try {
+          if ((location.hash || "") !== targetHash) history.replaceState(null, "", targetUrl);
+        } catch (_) {}
       }
 
       function findProductSnap(p) {
@@ -9040,10 +9450,20 @@
       }
 
       function applyInitialRoute() {
-        const deepProduct = productFromHash();
+        const hs = parseHashState();
+        if (hs.themeKey && hs.themeKey !== "all") {
+          applyTheme(hs.themeKey, true);
+        }
+        const deepProduct = hs.productId ? PROD_BY_ID[hs.productId] : null;
         if (deepProduct) {
+          if (findProductSnap(deepProduct) === null) applyTheme("all", true);
           focusCameraOnProduct(deepProduct, false);
           openProductSheet(deepProduct, true);
+          return;
+        }
+        if (hs.themeKey && hs.themeKey !== "all") {
+          // Link a un muro tematico: si parte dall'inizio del tema, non dall'ultima posizione
+          needsRedraw = true;
           return;
         }
         const saved = loadWallPosition();
@@ -9062,9 +9482,14 @@
       }
 
       window.addEventListener("popstate", function () {
-        const p = productFromHash();
+        const hs = parseHashState();
+        if (hs.themeKey !== activeThemeKey) {
+          applyTheme(hs.themeKey, true);
+        }
+        const p = hs.productId ? PROD_BY_ID[hs.productId] : null;
         if (p) {
           if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+          if (findProductSnap(p) === null) applyTheme("all", true);
           focusCameraOnProduct(p, true);
           if (!state.sheetOpen || !currentProduct || currentProduct.id !== p.id) {
             openProductSheet(p, true);
@@ -9148,6 +9573,15 @@
         }
         if (e.key === "Escape") {
           closeProductSheet(false);
+          return;
+        }
+        // Frecce sinistra/destra nella scheda: prodotto precedente / successivo
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          const activeNow = document.activeElement;
+          if (sheetTabs && sheetTabs.contains(activeNow)) return; // le tab gestiscono le frecce
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          e.preventDefault();
+          navigateProductSheet(e.key === "ArrowLeft" ? -1 : 1);
           return;
         }
         // Focus trap: il Tab resta ciclicamente dentro la bottom-sheet
@@ -9302,6 +9736,7 @@
          ========================================================================= */
       ensureCanvasDimensions();
       buildThemeBar();
+      initMotionToggle();
       buildProductList();
       applyInitialRoute();
       drawFrame();
