@@ -1950,10 +1950,7 @@
       ];
 
       // Matrice 16x16 mescolata anti-ripetizione per wrapping infinito 2D
-      // + Shift accumulati per colonna/riga per consolidare gli spostamenti interi della Slot Machine
       const MATRIX_SIZE = 16;
-      const colSlotShifts = new Array(MATRIX_SIZE).fill(0);
-      const rowSlotShifts = new Array(MATRIX_SIZE).fill(0);
 
       const WALL_MATRIX = (function () {
         const N = MATRIX_SIZE;
@@ -1975,14 +1972,29 @@
         return ((n % MATRIX_SIZE) + MATRIX_SIZE) % MATRIX_SIZE;
       }
 
+      // Mappa corrente del muro (toro 16x16): cella fisica -> indice BENTO_SLOTS.
+      // Ogni consolidamento dei rulli la aggiorna come permutazione esatta, così i lanci
+      // verticali e orizzontali restano visivamente continui in qualsiasi ordine.
+      const wallCell = WALL_MATRIX.map(function (row) { return row.slice(); });
+
       function getSlotAt(col, row) {
-        const cMod = mod16(col);
-        const effRow = row - colSlotShifts[cMod];
-        const rMod = mod16(effRow);
-        const effCol = col - rowSlotShifts[rMod];
-        const finalC = mod16(effCol);
-        const finalR = mod16(row - colSlotShifts[finalC]);
-        return BENTO_SLOTS[WALL_MATRIX[finalR][finalC]];
+        return BENTO_SLOTS[wallCell[mod16(row)][mod16(col)]];
+      }
+
+      // Consolidamento verticale: il contenuto della colonna si sposta di -shift righe
+      // (nuova riga r = vecchia riga r + shift).
+      function shiftWallColumn(colRes, shift) {
+        const next = new Array(MATRIX_SIZE);
+        for (let r = 0; r < MATRIX_SIZE; r++) next[r] = wallCell[mod16(r + shift)][colRes];
+        for (let r = 0; r < MATRIX_SIZE; r++) wallCell[r][colRes] = next[r];
+      }
+
+      // Consolidamento orizzontale: il contenuto della riga si sposta di -shift colonne
+      // (nuova colonna c = vecchia colonna c + shift).
+      function shiftWallRow(rowRes, shift) {
+        const next = new Array(MATRIX_SIZE);
+        for (let c = 0; c < MATRIX_SIZE; c++) next[c] = wallCell[rowRes][mod16(c + shift)];
+        for (let c = 0; c < MATRIX_SIZE; c++) wallCell[rowRes][c] = next[c];
       }
 
       /* =========================================================================
@@ -2858,19 +2870,19 @@
         state.reels.forEach(function (reel) {
           const rPos = useCurrentPos ? reel.pos : reel.targetPos;
           const rCell = Math.round(rPos / step);
-          const deltaCells = rCell - centerCell;
+          const shift = rCell - centerCell;
 
           if (state.slotAxis === "y") {
             const colMod = mod16(state.anchorCol + reel.offset);
             if (!appliedCols.has(colMod)) {
               appliedCols.add(colMod);
-              colSlotShifts[colMod] -= deltaCells;
+              shiftWallColumn(colMod, shift);
             }
           } else {
             const rowMod = mod16(state.anchorRow + reel.offset);
             if (!appliedRows.has(rowMod)) {
               appliedRows.add(rowMod);
-              rowSlotShifts[rowMod] -= deltaCells;
+              shiftWallRow(rowMod, shift);
             }
           }
         });
