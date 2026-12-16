@@ -1,0 +1,4703 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>KINETIC REEL • Scelte Amazon Anti-Fuffa</title>
+  <style>
+    :root {
+      --bg-anthracite: #111215;
+      --card-surface-1: #181A1F;
+      --card-surface-2: #1D2026;
+      --card-surface-3: #232730;
+      --border-subtle: #2C313D;
+      --stage-light: #EAE7E1;
+      --stage-dark: #262A33;
+      --copper-rare: #D98A3C;
+      --sage-deal: #2E6F54;
+      --sage-text: #8FE4BA;
+      --prime-blue: #5BB4F7;
+      --star-amber: #F2B456;
+      --text-primary: #F5F6F8;
+      --text-secondary: #A7AEBD;
+      --text-muted: #707888;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #111215;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    #reelCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #111215;
+      cursor: grab;
+      touch-action: none;
+      z-index: 1;
+    }
+
+    #reelCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* HUD Superiore Flottante */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: max(10px, env(safe-area-inset-top)) 14px 14px;
+      background: linear-gradient(180deg, rgba(17, 18, 21, 0.96) 0%, rgba(17, 18, 21, 0.72) 64%, rgba(17, 18, 21, 0) 100%);
+      pointer-events: none;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      pointer-events: auto;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #F0AD63, #C97729);
+      box-shadow: 0 0 0 3px rgba(217, 138, 60, 0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-texts {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 12.5px;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 10.3px;
+      font-weight: 650;
+      color: #D9A56C;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      flex-shrink: 0;
+    }
+
+    .hud-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(25, 27, 32, 0.94);
+      border: 1px solid var(--border-subtle);
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 11.2px;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .hud-pill-btn:active {
+      transform: scale(0.94);
+    }
+
+    .hud-pill-btn.is-active {
+      color: #F6BE82;
+      border-color: rgba(217, 138, 60, 0.65);
+      background: rgba(42, 32, 22, 0.95);
+    }
+
+    .hud-pill-btn svg {
+      width: 13.5px;
+      height: 13.5px;
+      flex-shrink: 0;
+    }
+
+    /* Mirino centrale discreto */
+    .center-reticle {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.32;
+      transition: opacity 0.25s ease;
+    }
+
+    .center-reticle::before,
+    .center-reticle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .center-reticle::after {
+      inset: 13px;
+      border-radius: 50%;
+      border-color: rgba(217, 138, 60, 0.45);
+    }
+
+    /* Suggerimento discreto in basso */
+    .gesture-hint {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      pointer-events: none;
+      max-width: calc(100vw - 24px);
+      background: rgba(25, 27, 32, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 550;
+      color: #C6CCD9;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .gesture-hint.is-hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(12px);
+    }
+
+    /* =========================================================================
+       BOTTOM SHEET "ANTI-FUFFA + AMAZON PREVIEW" (CHIUSO E NASCOSTO ALL'AVVIO)
+       ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(7, 8, 11, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .product-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      max-width: 560px;
+      margin: 0 auto;
+      background: #17191F;
+      border-top: 1px solid #323846;
+      border-left: 1px solid #252A34;
+      border-right: 1px solid #252A34;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -22px 56px rgba(0, 0, 0, 0.85);
+      max-height: 91vh;
+      max-height: 91dvh;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 105%, 0);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
+    }
+
+    .product-sheet.is-open {
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .product-sheet.is-rare {
+      border-top: 1.5px solid var(--copper-rare);
+      box-shadow: 0 -22px 56px rgba(0, 0, 0, 0.86), 0 -2px 24px rgba(217, 138, 60, 0.18);
+    }
+
+    .sheet-header-drag {
+      padding: 10px 18px 10px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .sheet-grab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .sheet-grab-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      margin: 0 auto;
+    }
+
+    .sheet-close-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: #232732;
+      border: 1px solid #353C4B;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sheet-close-btn:active {
+      transform: scale(0.92);
+    }
+
+    .sheet-meta-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .meta-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3.5px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
+    }
+
+    .meta-pill-cat {
+      background: #252934;
+      color: #E7EBF3;
+    }
+
+    .meta-pill-rare {
+      background: rgba(217, 138, 60, 0.17);
+      border: 1px solid rgba(217, 138, 60, 0.55);
+      color: #F6BE80;
+    }
+
+    .meta-pill-deal {
+      background: rgba(46, 111, 84, 0.28);
+      border: 1px solid rgba(143, 228, 186, 0.35);
+      color: #9AF3C5;
+    }
+
+    .sheet-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.26;
+      color: #FFFFFF;
+      margin-bottom: 7px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .sheet-rating-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.8px;
+    }
+
+    .sr-stars {
+      font-weight: 800;
+      color: var(--star-amber);
+    }
+
+    .sr-reviews {
+      color: var(--text-secondary);
+    }
+
+    .sr-prime {
+      background: rgba(91, 180, 247, 0.13);
+      border: 1px solid rgba(91, 180, 247, 0.32);
+      color: #BCE3FF;
+      font-size: 10.8px;
+      font-weight: 750;
+      padding: 2.5px 8px;
+      border-radius: 6px;
+    }
+
+    .sr-prime b {
+      color: var(--prime-blue);
+    }
+
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      padding: 12px 18px 18px;
+    }
+
+    /* 3 Tab Interattive */
+    .sheet-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: #111318;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid #262B36;
+      margin-bottom: 12px;
+    }
+
+    .sheet-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 8px 6px;
+      border-radius: 8.5px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .sheet-tab-btn.is-active {
+      background: #242936;
+      color: #FFFFFF;
+    }
+
+    .tab-pane {
+      display: none;
+      margin-bottom: 13px;
+    }
+
+    .tab-pane.is-active {
+      display: block;
+    }
+
+    /* Tab 1: Foto Studio */
+    .studio-preview-card {
+      position: relative;
+      height: 184px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 44%, #F7F5F0 0%, #E5E1D9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .studio-preview-card.is-dark-stage {
+      background: radial-gradient(circle at 50% 44%, #353B48 0%, #222630 100%);
+    }
+
+    .studio-highlight-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(20, 23, 29, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F3BC80;
+      font-size: 11.3px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tab 2: Storico 90gg */
+    .history-box {
+      background: #12151B;
+      border: 1px solid #272D3A;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .history-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .h-kpi {
+      background: #1A1E27;
+      border: 1px solid #292F3D;
+      border-radius: 10px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .h-kpi.is-today {
+      background: rgba(46, 111, 84, 0.18);
+      border-color: rgba(143, 228, 186, 0.38);
+    }
+
+    .h-kpi-label {
+      font-size: 9.8px;
+      font-weight: 750;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .h-kpi-val {
+      font-size: 13.5px;
+      font-weight: 850;
+      color: #ECEFF5;
+    }
+
+    .h-kpi.is-today .h-kpi-val {
+      color: #9AF3C5;
+    }
+
+    #historyMiniCanvas {
+      width: 100%;
+      height: 114px;
+      display: block;
+      border-radius: 10px;
+      background: #161A22;
+    }
+
+    /* Tab 3: Scheda & Box */
+    .specs-box {
+      background: #12151B;
+      border: 1px solid #272D3A;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .spec-item {
+      background: #1A1E27;
+      border: 1px solid #282E3B;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .spec-k {
+      font-size: 9.8px;
+      font-weight: 750;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .spec-v {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ECEFF5;
+      line-height: 1.3;
+    }
+
+    .box-contents {
+      background: #191D25;
+      border: 1px dashed #373F50;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.42;
+      color: #D2D8E5;
+    }
+
+    .box-contents strong {
+      color: #F4BA7E;
+    }
+
+    /* Box Prezzo & Coupon Dinamico */
+    .price-deal-box {
+      background: #12141A;
+      border: 1px solid #2A303E;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 13px;
+    }
+
+    .pd-top-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .pd-now {
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .pd-old {
+      font-size: 13.8px;
+      color: #81899B;
+      text-decoration: line-through;
+    }
+
+    .pd-save-badge {
+      font-size: 11.3px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: rgba(46, 111, 84, 0.28);
+      border: 1px solid rgba(143, 228, 186, 0.35);
+      color: #9AF3C5;
+    }
+
+    .pd-duration-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.8px;
+      color: #9EA6B7;
+    }
+
+    .pd-promo-time {
+      font-weight: 750;
+      color: #F2B778;
+    }
+
+    .coupon-interactive {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(46, 111, 84, 0.16);
+      border: 1px solid rgba(143, 228, 186, 0.38);
+      display: none;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .coupon-interactive.is-visible {
+      display: flex;
+    }
+
+    .coupon-box-icon {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      border: 1.5px solid #7AE2AF;
+      background: rgba(46, 111, 84, 0.35);
+      color: #A7F8CE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .coupon-label-text {
+      font-size: 12.2px;
+      font-weight: 750;
+      color: #E7F9EF;
+    }
+
+    /* Verdetto Sincero */
+    .verdict-box {
+      background: #1C2029;
+      border-left: 3.5px solid #65A989;
+      border-radius: 6px 14px 14px 6px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+    }
+
+    .product-sheet.is-rare .verdict-box {
+      border-left-color: var(--copper-rare);
+    }
+
+    .block-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8F97A9;
+      margin-bottom: 4px;
+    }
+
+    .verdict-text {
+      font-size: 13.4px;
+      line-height: 1.48;
+      color: #ECEFF4;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* 3 Pro + 1 Difetto Onesto */
+    .pc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 13px;
+    }
+
+    .pc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #1B1F27;
+      border: 1px solid #282E3B;
+      font-size: 12.8px;
+      line-height: 1.38;
+      color: #E3E7F0;
+    }
+
+    .pc-item.is-defect {
+      background: rgba(217, 138, 60, 0.10);
+      border-color: rgba(217, 138, 60, 0.38);
+      color: #F5E6D6;
+    }
+
+    .pc-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 850;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pc-icon.pro {
+      background: rgba(46, 111, 84, 0.36);
+      color: #93F0C0;
+    }
+
+    .pc-icon.con {
+      background: rgba(217, 138, 60, 0.28);
+      color: #F4B779;
+    }
+
+    .pc-item.is-defect strong {
+      color: #F6BC80;
+    }
+
+    /* Ideale per chi... */
+    .ideal-box {
+      background: #13161D;
+      border: 1px solid #262C39;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #D0D6E4;
+    }
+
+    .ideal-box strong {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93DCBA;
+      margin-bottom: 3px;
+    }
+
+    /* Sticky Footer + Toast Affiliato + Disclaimer Obbligatorio */
+    .sheet-footer {
+      flex-shrink: 0;
+      background: #13161C;
+      border-top: 1px solid #282E3B;
+      padding: 11px 18px calc(13px + env(safe-area-inset-bottom));
+    }
+
+    .cta-amazon-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, #F4B46A 0%, #DF8D38 100%);
+      color: #111215;
+      font-family: inherit;
+      font-size: 14.8px;
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease;
+    }
+
+    .cta-amazon-btn:active {
+      transform: scale(0.98);
+    }
+
+    .affiliate-toast {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #1B1F28;
+      border: 1px solid rgba(217, 138, 60, 0.5);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .affiliate-toast.is-visible {
+      display: flex;
+    }
+
+    .at-title {
+      font-size: 11.2px;
+      font-weight: 750;
+      color: #F4BC82;
+    }
+
+    .at-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .at-url {
+      flex: 1;
+      min-width: 0;
+      background: #111319;
+      border: 1px solid #2B313E;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.6px;
+      color: #D2D8E6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+
+    .at-copy-btn {
+      border: 1px solid #3D4557;
+      background: #272D3A;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11.2px;
+      font-weight: 750;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .amazon-disclaimer {
+      margin-top: 8px;
+      font-size: 10.6px;
+      line-height: 1.35;
+      color: #8A92A3;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas Fullscreen Mosaico Bento + 3 Rulli Slot -->
+  <canvas id="reelCanvas"></canvas>
+
+  <!-- Mirino centrale discreto -->
+  <div id="centerReticle" class="center-reticle"></div>
+
+      <!-- Header Flottante Compatto -->
+  <header class="top-hud">
+    <div class="brand-cluster">
+      <span class="brand-dot"></span>
+      <div class="brand-texts">
+        <div class="brand-name">KINETIC REEL</div>
+        <div class="brand-sub">Scelte Amazon Anti-Fuffa</div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="zoomHudBtn" class="hud-pill-btn" type="button" title="Tocca per riportare lo zoom a 105%">
+        <span id="zoomHudText">🔍 105%</span>
+      </button>
+
+      <button id="audioHudBtn" class="hud-pill-btn" type="button" aria-pressed="false">
+        <svg id="iconAudioOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="iconAudioOn" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span id="audioHudText">Audio OFF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Suggerimento Gesti Inferiore -->
+  <div id="gestureHint" class="gesture-hint">
+    Scorri o lancia • Pizzica con 2 dita per lo zoom • Tocca una scheda
+  </div>
+
+  <!-- Backdrop & Bottom-Sheet (Partono nascosti visibility:hidden / pointer-events:none) -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+
+  <aside id="productSheet" class="product-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div id="sheetHeaderDrag" class="sheet-header-drag">
+      <div class="sheet-grab-row">
+        <div style="width:31px"></div>
+        <div class="sheet-grab-bar"></div>
+        <button id="sheetCloseBtn" class="sheet-close-btn" type="button" aria-label="Chiudi">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-meta-badges">
+        <span id="sheetCatBadge" class="meta-pill meta-pill-cat">TECH</span>
+        <span id="sheetRareOrDealBadge" class="meta-pill meta-pill-deal">Minimo 90gg</span>
+      </div>
+
+      <h2 id="sheetTitle" class="sheet-title">Titolo Prodotto</h2>
+
+      <div class="sheet-rating-row">
+        <span id="sheetStars" class="sr-stars">★ 4.8</span>
+        <span id="sheetReviews" class="sr-reviews">(4.200 voti)</span>
+        <span class="sr-prime"><b>✓</b> Spedizione Prime Domani</span>
+      </div>
+    </div>
+
+    <div id="sheetBody" class="sheet-body">
+      <!-- 3 Tab Interattive -->
+      <div class="sheet-tabs" role="tablist">
+        <button class="sheet-tab-btn is-active" data-tab="studio" type="button">Foto Studio</button>
+        <button class="sheet-tab-btn" data-tab="history" type="button">Storico 90gg</button>
+        <button class="sheet-tab-btn" data-tab="specs" type="button">Scheda &amp; Box</button>
+      </div>
+
+      <!-- Tab 1: Foto Studio -->
+      <div id="tabStudio" class="tab-pane is-active">
+        <div id="studioPreviewCard" class="studio-preview-card">
+          <canvas id="studioMiniCanvas" width="164" height="164"></canvas>
+          <div id="studioHighlightPill" class="studio-highlight-pill">✦ Highlight prodotto</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Storico 90gg -->
+      <div id="tabHistory" class="tab-pane">
+        <div class="history-box">
+          <div class="history-kpis">
+            <div class="h-kpi">
+              <div class="h-kpi-label">Massimo 90gg</div>
+              <div id="kpiMax" class="h-kpi-val">44,90€</div>
+            </div>
+            <div class="h-kpi">
+              <div class="h-kpi-label">Media 90gg</div>
+              <div id="kpiAvg" class="h-kpi-val">38,50€</div>
+            </div>
+            <div class="h-kpi is-today">
+              <div class="h-kpi-label">Prezzo Oggi</div>
+              <div id="kpiToday" class="h-kpi-val">29,90€</div>
+            </div>
+          </div>
+          <canvas id="historyMiniCanvas" width="440" height="114"></canvas>
+        </div>
+      </div>
+
+      <!-- Tab 3: Scheda & Box -->
+      <div id="tabSpecs" class="tab-pane">
+        <div class="specs-box">
+          <div id="specsGrid" class="specs-grid"></div>
+          <div id="boxContents" class="box-contents"></div>
+        </div>
+      </div>
+
+      <!-- Box Prezzo & Coupon Dinamico -->
+      <div class="price-deal-box">
+        <div class="pd-top-row">
+          <span id="pdNow" class="pd-now">29,90€</span>
+          <span id="pdOld" class="pd-old">44,90€</span>
+          <span id="pdSaveBadge" class="pd-save-badge">-33% • Risparmi 15,00€</span>
+        </div>
+        <div class="pd-duration-row">
+          <span id="pdPromoTime" class="pd-promo-time">⏳ Scade tra 8h</span>
+          <span>Venduto e spedito da Amazon</span>
+        </div>
+        <div id="couponInteractive" class="coupon-interactive">
+          <span id="couponBoxIcon" class="coupon-box-icon">✓</span>
+          <span id="couponLabelText" class="coupon-label-text">Applica Coupon Amazon -4,00€</span>
+        </div>
+      </div>
+
+      <!-- Il Verdetto Sincero -->
+      <div class="verdict-box">
+        <div class="block-kicker">Il Verdetto Sincero</div>
+        <p id="verdictText" class="verdict-text"></p>
+      </div>
+
+      <!-- 3 Punti di Forza + 1 Difetto Reale Onesto -->
+      <div id="pcList" class="pc-list"></div>
+
+      <!-- Ideale per chi... -->
+      <div class="ideal-box">
+        <strong>Ideale per chi...</strong>
+        <span id="idealText"></span>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <button id="ctaAmazonBtn" class="cta-amazon-btn" type="button">
+        <span id="ctaAmazonLabel">Guarda su Amazon.it ↗</span>
+      </button>
+
+      <div id="affiliateToast" class="affiliate-toast">
+        <div id="atTitle" class="at-title">Link affiliato Amazon.it pronto:</div>
+        <div class="at-row">
+          <div id="atUrl" class="at-url">https://www.amazon.it/dp/...</div>
+          <button id="atCopyBtn" class="at-copy-btn" type="button">Copia link</button>
+        </div>
+      </div>
+
+      <p class="amazon-disclaimer">
+        In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.
+      </p>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         1. HELPER BLINDATI ANTI-CRASH (drawRoundedRect, formatEuro, Haptic, Audio)
+         ========================================================================= */
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        if (!ctx || w <= 1 || h <= 1) return;
+        const rad = Math.max(0, Math.min(r || 0, w * 0.5, h * 0.5));
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      }
+
+      function formatEuro(num) {
+        return Number(num).toFixed(2).replace(".", ",") + "€";
+      }
+
+      function safeVibrate(pattern) {
+        try {
+          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate(pattern);
+          }
+        } catch (_) {}
+      }
+
+      function fitText(ctx, text, x, y, maxW) {
+        if (!text || maxW <= 8) return;
+        const s = String(text);
+        if (ctx.measureText(s).width <= maxW) {
+          ctx.fillText(s, x, y);
+          return;
+        }
+        let cut = s;
+        while (cut.length > 1 && ctx.measureText(cut + "…").width > maxW) {
+          cut = cut.slice(0, -1);
+        }
+        ctx.fillText(cut + "…", x, y);
+      }
+
+      function wrapTwoLines(ctx, text, x, y, maxW, lineH) {
+        if (!text || maxW <= 10) return;
+        const words = String(text).split(" ");
+        let line1 = "";
+        let idx = 0;
+        while (idx < words.length) {
+          const test = line1 ? line1 + " " + words[idx] : words[idx];
+          if (ctx.measureText(test).width <= maxW || !line1) {
+            line1 = test;
+            idx++;
+          } else {
+            break;
+          }
+        }
+        ctx.fillText(line1, x, y);
+        if (idx < words.length) {
+          fitText(ctx, words.slice(idx).join(" "), x, y + lineH, maxW);
+        }
+      }
+
+      /* Audio Meccanico Procedurale Web Audio API (OFF di default, protetto in try/catch) */
+      const soundEngine = {
+        enabled: false,
+        ctx: null,
+        lastTickAt: 0,
+        ensure: function () {
+          try {
+            if (!this.ctx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (AC) this.ctx = new AC();
+            }
+            if (this.ctx && this.ctx.state === "suspended") {
+              this.ctx.resume();
+            }
+          } catch (_) {}
+        },
+        tick: function (speedNorm) {
+          if (!this.enabled) return;
+          try {
+            this.ensure();
+            if (!this.ctx) return;
+            const nowMs = performance.now();
+            if (nowMs - this.lastTickAt < 22) return;
+            this.lastTickAt = nowMs;
+
+            const t = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const v = Math.max(0.15, Math.min(1, speedNorm || 0.4));
+
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(640 + v * 520, t);
+            osc.frequency.exponentialRampToValueAtTime(190, t + 0.024);
+
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.032 + v * 0.04, t + 0.003);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.028);
+          } catch (_) {}
+        },
+        clack: function (power, isRare) {
+          if (!this.enabled) return;
+          try {
+            this.ensure();
+            if (!this.ctx) return;
+            const t = this.ctx.currentTime;
+            const p = Math.max(0.4, Math.min(1.3, power || 0.9));
+
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(isRare ? 210 : 165, t);
+            osc.frequency.exponentialRampToValueAtTime(54, t + 0.075);
+
+            gain.gain.setValueAtTime(0.09 * p, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.085);
+
+            if (isRare) {
+              const chime = this.ctx.createOscillator();
+              const cGain = this.ctx.createGain();
+              chime.type = "triangle";
+              chime.frequency.setValueAtTime(880, t + 0.015);
+              chime.frequency.exponentialRampToValueAtTime(1320, t + 0.14);
+              cGain.gain.setValueAtTime(0.035, t + 0.015);
+              cGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+              chime.connect(cGain);
+              cGain.connect(this.ctx.destination);
+              chime.start(t + 0.015);
+              chime.stop(t + 0.17);
+            }
+          } catch (_) {}
+        }
+      };
+
+      const audioHudBtn = document.getElementById("audioHudBtn");
+      const audioHudText = document.getElementById("audioHudText");
+      const iconAudioOff = document.getElementById("iconAudioOff");
+      const iconAudioOn = document.getElementById("iconAudioOn");
+
+      audioHudBtn.addEventListener("click", function () {
+        soundEngine.enabled = !soundEngine.enabled;
+        audioHudBtn.setAttribute("aria-pressed", soundEngine.enabled ? "true" : "false");
+        audioHudBtn.classList.toggle("is-active", soundEngine.enabled);
+        audioHudText.textContent = soundEngine.enabled ? "Audio ON" : "Audio OFF";
+        iconAudioOff.style.display = soundEngine.enabled ? "none" : "block";
+        iconAudioOn.style.display = soundEngine.enabled ? "block" : "none";
+        if (soundEngine.enabled) {
+          soundEngine.ensure();
+          soundEngine.clack(0.8, false);
+        }
+        safeVibrate(8);
+      });
+
+      /* =========================================================================
+         2. CATALOGO COMPLETO DEI 20 PRODOTTI AMAZON.IT RICHIESTI (12 PUNTI STORICO)
+         ========================================================================= */
+      const PRODUCTS = [
+        {
+          id: "p1",
+          asin: "B0KR01GAN65",
+          category: "Tech",
+          isRare: false,
+          shortTitle: "Caricatore GaN 65W 3-Porte",
+          fullTitle: "VoltNano GaN III 65W — Caricatore Rapido Compatto 3-Porte (2x USB-C PD + USB-A) PPS",
+          hook: "Alimenta MacBook, smartphone e auricolari insieme in 110g",
+          quote: "«Ha sostituito tre alimentatori diversi nello zaino senza scaldare mai»",
+          price: 29.90,
+          oldPrice: 44.90,
+          coupon: 4.00,
+          promoDuration: "⏳ Scade tra 8h",
+          rating: "4.9",
+          reviews: "8.420",
+          darkStage: false,
+          icon: "gan65",
+          chips: ["65W GaN III", "2×USB-C + USB-A"],
+          history: [44.9, 44.9, 42.9, 44.9, 39.9, 41.9, 38.9, 39.9, 36.9, 34.9, 33.9, 29.9],
+          verdict: "Grande quanto una scatoletta d'auricolari ma eroga 65W reali su singola porta per un portatile o 45W + 20W caricando PC e telefono contemporaneamente.",
+          pros: [
+            "Ripartizione intelligente 45W + 20W che non disconnette a lungo i dispositivi",
+            "Spina europea bilanciata che non pende dalle prese a muro di hotel e treni",
+            "Zero ronzii elettrici notturni sul comodino anche a pieno carico"
+          ],
+          con: "Cavo USB-C da 100W (5A) non incluso nella confezione.",
+          idealFor: "Chi viaggia con un solo zaino o vuole liberare due prese sulla ciabatta della scrivania.",
+          specs: [
+            ["Potenza Max", "65W PD 3.0 / PPS"],
+            ["Porte", "2× USB-C + 1× USB-A"],
+            ["Dimensioni", "5,2 × 3,9 × 3,2 cm (112g)"],
+            ["Protezioni", "Controllo termico GaN 200/sec"]
+          ],
+          inBox: "Caricatore GaN 65W 3-Porte antracite, guida rapida profili di potenza."
+        },
+        {
+          id: "p2",
+          asin: "B0KR02ESPR18",
+          category: "Caffè",
+          isRare: true,
+          shortTitle: "Espresso Portatile 18 Bar USB-C",
+          fullTitle: "CremaNomad Pro 18 Bar — Macchina Espresso Portatile Auto-Riscaldante USB-C Capsule & Macinato",
+          hook: "Scalda l'acqua fredda ed estrae un vero espresso cremoso ovunque",
+          quote: "«Crema nocciola densa come al bar anche in auto o in vetta in montagna»",
+          price: 74.90,
+          oldPrice: 109.00,
+          coupon: 0,
+          promoDuration: "Minimo 90gg",
+          rating: "4.8",
+          reviews: "3.190",
+          darkStage: false,
+          icon: "espresso",
+          chips: ["18 Bar Reali", "Capsule + Polvere"],
+          history: [109.0, 105.0, 99.0, 104.0, 96.0, 92.0, 95.0, 89.0, 86.0, 82.0, 79.9, 74.9],
+          verdict: "Non serve portarsi il thermos bollente: versi acqua fredda, premi un tasto e in 3 minuti scalda a 92°C ed estrae a 18 bar con crema autentica.",
+          pros: [
+            "Doppio adattatore incluso per capsule compatibili Nespresso e caffè macinato fresco",
+            "Batteria da 7800mAh USB-C per 5 caffè da acqua fredda o oltre 100 da acqua calda",
+            "Entra nel portabibite dell'auto e si sciacqua sotto il rubinetto in 10 secondi"
+          ],
+          con: "Serbatoio da 70 ml tarato per vero espresso italiano, non per caffè lungo americano.",
+          idealFor: "Amanti dell'espresso serio in viaggio, camper, ufficio o trasferte all'estero.",
+          specs: [
+            ["Pressione", "Pompa 18 Bar stabilizzata"],
+            ["Batteria", "7800mAh ricarica USB-C"],
+            ["Temperatura", "Riscaldamento 92°C integrato"],
+            ["Peso", "620g • Camera Inox 316"]
+          ],
+          inBox: "Macchina 18 Bar, modulo capsule, cestello macinato con pressino, tazzina integrata, custodia rigida, cavo USB-C."
+        },
+        {
+          id: "p3",
+          asin: "B0KR03LINTPR",
+          category: "Casa",
+          isRare: false,
+          shortTitle: "Leva-Pelucchi Elettrico USB-C Pro",
+          fullTitle: "NordikFabric Pro — Rasoio Leva-Pelucchi Elettrico USB-C a 6 Lame Inox con Display LED",
+          hook: "Maglioni in lana, cappotti e divano come nuovi in 40 secondi",
+          quote: "«Ho rimesso a nuovo 5 maglioni che stavo per buttare, zero fili tirati»",
+          price: 15.90,
+          oldPrice: 24.90,
+          coupon: 0,
+          promoDuration: "⚡ Offerta Lampo -6h",
+          rating: "4.8",
+          reviews: "7.650",
+          darkStage: false,
+          icon: "lint",
+          chips: ["6 Lame Inox", "2 Testine Extra"],
+          history: [24.9, 24.9, 23.9, 22.9, 24.9, 21.9, 22.9, 19.9, 20.9, 18.9, 17.9, 15.9],
+          verdict: "Niente a che vedere con quelli a pile che si fermano appena premi: testina a 6 lame flottanti e griglia spessa a nido d'ape che rigenera i tessuti al primo passaggio.",
+          pros: [
+            "3 velocità fino a 9.000 giri con aspirazione integrata che non lascia pelucchi in giro",
+            "Spegnimento immediato di sicurezza se la ghiera metallica non è ben avvitata",
+            "2 testine di ricambio a 6 lame già incluse nella scatola"
+          ],
+          con: "Il serbatoio trasparente sui plaid grandi si riempie in fretta e va svuotato spesso.",
+          idealFor: "Chi vuole ridare vita a maglioni di lana, cashmere, felpe e cuscini del divano.",
+          specs: [
+            ["Lame", "6 lame flottanti Inox 304"],
+            ["Autonomia", "90 minuti continui USB-C"],
+            ["Display", "LED % batteria e velocità"],
+            ["Peso", "185g ergonomico"]
+          ],
+          inBox: "Rasoio leva-pelucchi Pro, 2 lame a 6 punte di ricambio, spazzolina pulizia, cavo USB-C."
+        },
+        {
+          id: "p4",
+          asin: "B0KR04MONBAR",
+          category: "Scrivania",
+          isRare: true,
+          shortTitle: "Luce Monitor Bar Asimmetrica CRI95",
+          fullTitle: "LumiDesk Pro CRI95+ — Barra LED Monitor Asimmetrica Salva-Vista Touch & Comando Wireless",
+          hook: "Zero riflessi sullo schermo e scrivania illuminata alla perfezione",
+          quote: "«Sparito il bruciore agli occhi serale e libera spazio prezioso sul tavolo»",
+          price: 39.90,
+          oldPrice: 59.90,
+          coupon: 5.00,
+          promoDuration: "Coupon -5€ attivo",
+          rating: "4.9",
+          reviews: "5.410",
+          darkStage: true,
+          icon: "lightbar",
+          chips: ["Ottica 45° CRI95", "Dial Wireless"],
+          history: [59.9, 59.9, 57.9, 54.9, 58.9, 52.9, 51.9, 49.9, 47.9, 45.9, 43.9, 39.9],
+          verdict: "L'ottica tagliata a 45° proietta luce calda o neutra solo su tastiera e fogli senza mai colpire il pannello del monitor, regolabile dal comodo puck sul piano.",
+          pros: [
+            "Indice resa cromatica CRI95+ privo di sfarfallio PWM che rilassa la vista di sera",
+            "Morsetto a contrappeso gommato stabile sia su monitor piatti sottili che curvi",
+            "Regolazione continua temperatura (2700K–6500K) e luminosità a portata di dita"
+          ],
+          con: "Se usi una webcam esterna centrale molto larga va poggiata sopra la clip.",
+          idealFor: "Chi lavora, studia, programma o gioca al PC nelle ore pomeridiane e serali.",
+          specs: [
+            ["Larghezza", "45 cm alluminio anodizzato"],
+            ["Resa Luce", "CRI Ra95+ • 2700K–6500K"],
+            ["Alimentazione", "USB-C 5V dalla porta monitor"],
+            ["Controllo", "Touch + Rotella wireless 2.4G"]
+          ],
+          inBox: "Barra LED 45cm, comando rotativo wireless (batterie incluse), cavo USB-C 1,5m."
+        },
+        {
+          id: "p5",
+          asin: "B0KR05DRVS2",
+          category: "EDC",
+          isRare: false,
+          shortTitle: "Cacciavite Elettrico 48 Bit S2",
+          fullTitle: "TorquePen S2 — Cacciavite Elettrico di Precisione in Alluminio con 48 Punte Acciaio S2 & 3 LED",
+          hook: "Smonta PC, PS5, smartphone e occhiali con precisione chirurgica",
+          quote: "«Custodia magnetica a scatto stupenda: non ho più spanato una micro-vite»",
+          price: 24.90,
+          oldPrice: 36.90,
+          coupon: 0,
+          promoDuration: "Minimo 90gg",
+          rating: "4.9",
+          reviews: "4.980",
+          darkStage: true,
+          icon: "driver",
+          chips: ["48 Punte S2 60HRC", "3 LED Senza Ombre"],
+          history: [36.9, 35.9, 36.9, 34.9, 33.9, 34.9, 31.9, 29.9, 30.9, 28.9, 26.9, 24.9],
+          verdict: "Penna in alluminio satinato con ghiera a 3 LED frontali e 48 inserti in vero acciaio temprato S2 che tengono magneticamente anche le viti più minuscole.",
+          pros: [
+            "Doppia coppia elettrica delicata + blocco manuale fino a 3 N·m per allentare viti dure",
+            "Include Torx Security per PS5/Xbox, Pentalobe Apple, Phillips micro e Tri-Wing Switch",
+            "Case in alluminio pop-up magnetizzato: anche scosso aperto non cade alcun bit"
+          ],
+          con: "Progettato per elettronica, occhiali e piccoli oggetti (non per montare mobili pesanti).",
+          idealFor: "Chi aggiorna SSD/RAM, pulisce console, cambia batterie o regola montature d'occhiali.",
+          specs: [
+            ["Materiale Bit", "48 punte Acciaio S2 (60 HRC)"],
+            ["Velocità", "200 RPM • 2 livelli di coppia"],
+            ["Ricarica", "USB-C (fino a 400 viti/carica)"],
+            ["Custodia", "Guscio unibody alluminio CNC"]
+          ],
+          inBox: "Cacciavite elettrico 3-LED, custodia magnetica alluminio, 48 punte S2, magnetizzatore/smagnetizzatore, leva apertura, cavo USB-C."
+        },
+        {
+          id: "p6",
+          asin: "B0KR06COFSCL",
+          category: "Caffè",
+          isRare: false,
+          shortTitle: "Bilancia Caffè 0.1g Timer Auto",
+          fullTitle: "BrewGram Nano 0.1g — Bilancia Caffè Digitale Espresso & Pour-Over con Auto-Timer USB-C",
+          hook: "Parte il cronometro alla prima goccia per un caffè sempre identico",
+          quote: "«Così compatta che sta comodamente sul vassoio della mia macchina espresso»",
+          price: 19.90,
+          oldPrice: 29.90,
+          coupon: 0,
+          promoDuration: "Fino a domenica",
+          rating: "4.8",
+          reviews: "3.740",
+          darkStage: false,
+          icon: "coffeeScale",
+          chips: ["0.1g → 2000g", "Timer Automatico"],
+          history: [29.9, 28.9, 29.9, 27.9, 26.9, 28.9, 25.9, 24.9, 24.9, 22.9, 21.9, 19.9],
+          verdict: "Sensore istantaneo da 0,1 grammi e display LED invisibile da spenta: trasforma la costanza di espresso, moka e V60 ed è utilissima anche per lievito e spezie.",
+          pros: [
+            "Formato 10×10 cm ultra-sottile compatibile con quasi tutte le macchine espresso domestiche",
+            "Interruttore fisico laterale ON/OFF che azzera il consumo di batteria in standby",
+            "Bip sonoro disattivabile per preparare il caffè la mattina presto in silenzio"
+          ],
+          con: "I tasti a sfioramento temono gli schizzi bollenti diretti se non monti il pad in silicone incluso.",
+          idealFor: "Appassionati di espresso, filtro V60, moka e impasti di precisione in cucina.",
+          specs: [
+            ["Precisione", "0,1 g fino a 2.000 g"],
+            ["Dimensioni", "10,5 × 10,5 × 1,8 cm"],
+            ["Batteria", "Litio 800mAh USB-C"],
+            ["Modalità", "Manuale + Auto-Timer Espresso"]
+          ],
+          inBox: "Bilancia digitale 0.1g, tappetino termico in silicone lavabile, cavo USB-C."
+        },
+        {
+          id: "p7",
+          asin: "B0KR07VMOUSE",
+          category: "Scrivania",
+          isRare: false,
+          shortTitle: "Mouse Verticale Silenzioso Multi-PC",
+          fullTitle: "ErgoLift Quiet 57° — Mouse Verticale Ergonomico Wireless Silenzioso Bluetooth + 2.4G (3 Dispositivi)",
+          hook: "Angolo naturale a 57° che scarica subito la tensione dal polso",
+          quote: "«Dopo tre giorni è sparito il fastidio all'avambraccio di fine giornata»",
+          price: 27.90,
+          oldPrice: 39.90,
+          coupon: 0,
+          promoDuration: "⏳ Scade tra 11h",
+          rating: "4.7",
+          reviews: "6.120",
+          darkStage: false,
+          icon: "verticalMouse",
+          chips: ["Angolo 57° Relax", "Click Silenziosi"],
+          history: [39.9, 39.9, 38.9, 36.9, 37.9, 35.9, 34.9, 33.9, 32.9, 31.9, 29.9, 27.9],
+          verdict: "Mantiene mano e avambraccio nella posizione naturale di una stretta di mano eliminando la torsione del tunnel carpale, con switch muti perfetti in ufficio.",
+          pros: [
+            "Collega fino a 3 computer/tablet insieme (2 Bluetooth + 1 ricevitore USB) cambiando con un tasto",
+            "Click attutiti al 95% e rotella in metallo gommato fluida e precisa",
+            "Batteria ricaricabile USB-C che dura oltre 2 mesi (usabile anche mentre carica)"
+          ],
+          con: "La forma ergonomica è studiata per mani medie/grandi e solo per utenti destrorsi.",
+          idealFor: "Chi passa 6–10 ore al giorno tra fogli di calcolo, browser, CAD o smart working.",
+          specs: [
+            ["Inclinazione", "57° postura neutra polso"],
+            ["Connessione", "BT 5.2 (×2) + Dongle 2.4GHz"],
+            ["Sensore", "Ottico 1000 / 1600 / 2400 / 4000 DPI"],
+            ["Ricarica", "USB-C frontale (70 giorni)"]
+          ],
+          inBox: "Mouse verticale ErgoLift, ricevitore nano USB 2.4G (alloggiato sotto), cavo USB-C."
+        },
+        {
+          id: "p8",
+          asin: "B0KR08GLSFRY",
+          category: "Casa",
+          isRare: true,
+          shortTitle: "Friggitrice Aria Cestello Vetro 4.5L",
+          fullTitle: "VitroCrisp 4.5L — Friggitrice ad Aria Panoramica 360° con Ciotola in Vetro Borosilicato Zero-PFAS",
+          hook: "Controlli la doratura a vista senza aprire e zero teflon sul cibo",
+          quote: "«Nessun odore chimico fin dal primo uso e il cestello in vetro esce nuovo dalla lavastoviglie»",
+          price: 79.90,
+          oldPrice: 119.00,
+          coupon: 0,
+          promoDuration: "🔥 Minimo storico",
+          rating: "4.8",
+          reviews: "2.890",
+          darkStage: false,
+          icon: "airfryer",
+          chips: ["Vetro 6.5mm 360°", "Zero Teflon/PFAS"],
+          history: [119.0, 115.0, 112.0, 109.0, 114.0, 105.0, 99.0, 102.0, 94.0, 89.0, 86.0, 79.9],
+          verdict: "Elimina per sempre i cestelli antiaderenti che si graffiano: il cibo tocca solo vetro borosilicato spesso e acciaio inox, mentre vedi in diretta quando è croccante.",
+          pros: [
+            "Zero rivestimenti PFAS/PTFE e zero odore di plastica calda in cucina",
+            "Ciotola in vetro con manici termoisolati bella anche da portare direttamente in tavola",
+            "Vano da 4,5 litri compatto fuori (26 cm) ideale per 2–4 porzioni abbondanti"
+          ],
+          con: "La ciotola in vero vetro temperato da 6,5 mm pesa sensibilmente più di un cassetto in lamiera.",
+          idealFor: "Chi cucina ogni giorno in modo sano e vuole materiali puri e lavabili in lavastoviglie.",
+          specs: [
+            ["Capienza", "4,5 Litri • Vetro Borosilicato"],
+            ["Potenza", "1450W alogena + aria 3D (60–205°C)"],
+            ["Materiali", "100% PFAS-Free (Vetro + Inox 304)"],
+            ["Ingombro", "26,5 × 26,5 × 30,5 cm"]
+          ],
+          inBox: "Unità motore touch digitale, ciotola vetro 4.5L, griglia rialzata Inox 304, tappetino sottopentola silicone."
+        },
+        {
+          id: "p9",
+          asin: "B0KR09QI2SLM",
+          category: "Tech",
+          isRare: false,
+          shortTitle: "Powerbank Qi2 Slim 10.000mAh",
+          fullTitle: "MagSlim Air 10.000mAh Qi2 15W — Powerbank Magnetico Ultra-Sottile 12mm in Alluminio Anodizzato",
+          hook: "Spesso solo 12 mm: ricarica wireless a 15W senza ingombrare in tasca",
+          quote: "«Magneti fortissimi e non sporge mai sopra le lenti della fotocamera»",
+          price: 34.90,
+          oldPrice: 49.90,
+          coupon: 5.00,
+          promoDuration: "Coupon -5€ attivo",
+          rating: "4.8",
+          reviews: "4.310",
+          darkStage: true,
+          icon: "powerbank",
+          chips: ["Qi2 15W Ufficiale", "12mm Alluminio"],
+          history: [49.9, 49.9, 47.9, 48.9, 45.9, 44.9, 46.9, 42.9, 41.9, 39.9, 37.9, 34.9],
+          verdict: "Nuovo standard Qi2 certificato a 15W (il doppio dei vecchi MagSafe 7.5W economici) racchiuso in una scocca metallica sottilissima che dissipa meglio il calore.",
+          pros: [
+            "Allineamento magnetico N52 immediato che regge saldo anche scattando foto in camminata",
+            "Porta USB-C bidirezionale da 27W per ricaricare via cavo al 55% in soli 25 minuti",
+            "Solo 178 grammi e 12,2 mm di spessore con retro soft-touch anti-graffio"
+          ],
+          con: "Come ogni batteria magnetica wireless a 15W, scalda leggermente il retro sotto uso 5G estivo.",
+          idealFor: "Giornate di viaggio, concerti e trasferte in treno senza cavi penzolanti.",
+          specs: [
+            ["Capacità", "10.000 mAh alta densità"],
+            ["Wireless", "Qi2 15W certificato MagSafe"],
+            ["Cavo USB-C", "PD 27W In/Out"],
+            ["Spessore", "10,2 × 6,6 × 1,22 cm (178g)"]
+          ],
+          inBox: "Powerbank MagSlim Qi2 10.000mAh, cavo USB-C intrecciato 25cm, anello magnetico aggiuntivo."
+        },
+        {
+          id: "p10",
+          asin: "B0KR10CBLCLP",
+          category: "Scrivania",
+          isRare: false,
+          shortTitle: "Organizer Cavi Magnetico 6 Clip",
+          fullTitle: "SnapCord Set 6 Clip — Fermacavi Magnetici a Scatto in Silicone & PC per Scrivania, Comodino e Auto",
+          hook: "I cavi non cadono mai più dietro al comodino o sotto la scrivania",
+          quote: "«Si aprono con un dito grazie al magnete e l'adesivo non lascia tracce sul legno»",
+          price: 11.90,
+          oldPrice: 16.90,
+          coupon: 0,
+          promoDuration: "✓ Prezzo Prime",
+          rating: "4.8",
+          reviews: "9.450",
+          darkStage: false,
+          icon: "cableClips",
+          chips: ["6 Clip Singole", "Adesivo No-Aloni"],
+          history: [16.9, 16.9, 15.9, 16.9, 15.5, 14.9, 15.9, 14.5, 13.9, 13.5, 12.9, 11.9],
+          verdict: "Ogni clip blocca il cavo lasciandolo scorrere fluido quando tiri il telefono e trattenendo la punta USB-C esattamente sul bordo appena lo stacchi.",
+          pros: [
+            "Chiusura magnetica a scatto: sganci il cavo del portatile in un secondo per metterlo nello zaino",
+            "Foro da 7,5 mm compatibile anche con cavi USB-C intrecciati spessi e HDMI slim",
+            "Include 3 dischetti adesivi acrilici trasparenti di riserva per riposizionarli"
+          ],
+          con: "Bisogna attendere circa 20 minuti dopo aver incollato la base prima di mettere in trazione il cavo.",
+          idealFor: "Bordo del comodino, retro scrivania e console centrale dell'auto.",
+          specs: [
+            ["Quantità", "6 clip singole indipendenti"],
+            ["Diametro Cavo", "Fino a 7,5 mm"],
+            ["Chiusura", "Cerniera + magnete Neodimio"],
+            ["Adesivo", "Acrilico rimovibile zero residui"]
+          ],
+          inBox: "6 clip fermacavi magnetiche antracite, 3 pad adesivi acrilici extra, salvietta sgrassante."
+        },
+        {
+          id: "p11",
+          asin: "B0KR11TOR650",
+          category: "EDC",
+          isRare: false,
+          shortTitle: "Torcia Portachiavi 650lm USB-C",
+          fullTitle: "LumenKey 650 — Micro Torcia EDC Portachiavi in Alluminio Aeronautico 650 Lumen USB-C IP66 & Calamita",
+          hook: "Lunga come un mignolo ma illumina a giorno un intero cortile",
+          quote: "«Pesa 19 grammi sulle chiavi di casa e la calamita in coda salva le mani al buio»",
+          price: 18.90,
+          oldPrice: 26.90,
+          coupon: 0,
+          promoDuration: "⏳ Offerta a tempo",
+          rating: "4.8",
+          reviews: "4.150",
+          darkStage: false,
+          icon: "flashlight",
+          chips: ["650 Lumen Turbo", "19g + Base Magnete"],
+          history: [26.9, 26.9, 25.9, 24.9, 25.9, 23.9, 23.9, 22.9, 21.9, 20.9, 19.9, 18.9],
+          verdict: "Sparisce nel mazzo di chiavi ma al doppio clic sprigiona un fascio largo da 650 lumen che surclassa di dieci volte il flash dello smartphone.",
+          pros: [
+            "4 livelli da modalità lucciola 2 lumen (30 ore) fino a Turbo 650 lumen istantaneo",
+            "Coda magnetica per attaccarla al cofano auto o al quadro elettrico avendo entrambe le mani libere",
+            "Clip reversibile per agganciarla alla visiera di un cappellino come lampada frontale"
+          ],
+          con: "La modalità Turbo massima da 650 lumen scala a 250 lumen dopo 90 secondi per non scaldare.",
+          idealFor: "Mazzo di chiavi quotidiano, passeggiate serali col cane, blackout e guasti in auto.",
+          specs: [
+            ["Flusso Luce", "650 Lumen max • Portata 95m"],
+            ["Scocca", "Alluminio CNC 6061 • IP66"],
+            ["Dimensioni", "6,1 × 1,5 cm (19 grammi)"],
+            ["Ricarica", "USB-C diretta (35 min piena)"]
+          ],
+          inBox: "Micro torcia LumenKey 650, anello portachiavi inox, clip reversibile cappellino, cavo USB-C."
+        },
+        {
+          id: "p12",
+          asin: "B0KR12GRINDC",
+          category: "Caffè",
+          isRare: true,
+          shortTitle: "Macinacaffè Manuale Acciaio CNC",
+          fullTitle: "BurrCraft Pro 420 — Macinacaffè Manuale in Alluminio Monoblocco con Macine Coniche Acciaio CNC 38mm",
+          hook: "Trasforma l'aroma di moka ed espresso con macinatura ultra-uniforme",
+          quote: "«Macina 18 grammi in 35 secondi senza sforzo: differenza in tazza abissale»",
+          price: 54.90,
+          oldPrice: 79.00,
+          coupon: 0,
+          promoDuration: "Minimo 90gg",
+          rating: "4.9",
+          reviews: "2.340",
+          darkStage: false,
+          icon: "grinder",
+          chips: ["Macine CNC 420", "Doppio Cuscinetto"],
+          history: [79.0, 79.0, 76.0, 74.0, 75.0, 71.0, 69.0, 68.0, 64.9, 61.9, 58.9, 54.9],
+          verdict: "Dimentica le vecchie macine in ceramica lente e irregolari: le frese in acciaio inox 420 tagliate al CNC su doppio cuscinetto tagliano il chicco netto esaltando dolcezza e crema.",
+          pros: [
+            "36 clic micrometrici precisi dall'espresso fino a Moka, Aeropress e French Press",
+            "Corpo zigrinato antiscivolo ricavato dal pieno con pomello in legno di noce naturale",
+            "Zero polvere fine amara rispetto ai macinini elettrici economici a lame"
+          ],
+          con: "Non va mai lavato sotto l'acqua corrente (si pulisce a secco in 30 secondi col pennello incluso).",
+          idealFor: "Chi compra caffè in grani e vuole il salto di qualità più netto possibile su moka ed espresso.",
+          specs: [
+            ["Macine", "Coniche 38mm Acciaio Inox 420 CNC"],
+            ["Asse", "Centrale su doppio cuscinetto sfera"],
+            ["Capienza", "Fino a 25g di caffè in grani"],
+            ["Regolazione", "Ghiera numerata a scatti metallici"]
+          ],
+          inBox: "Macinacaffè BurrCraft CNC, manovella noce/acciaio, pennello pulizia setole naturali, sacca viaggio."
+        },
+        {
+          id: "p13",
+          asin: "B0KR13CUBES4",
+          category: "Viaggio",
+          isRare: false,
+          shortTitle: "Cubi Compressione Set 4 Ripstop",
+          fullTitle: "PackLite Pro Set 4 Pezzi — Organizer Valigia & Zaino a Doppia Zip di Compressione in Nylon Ripstop",
+          hook: "Riduci del 40% il volume dei vestiti nello zaino bagaglio a mano",
+          quote: "«Cinque giorni fuori volando solo con lo zainetto gratuito sotto il sedile»",
+          price: 22.90,
+          oldPrice: 32.90,
+          coupon: 0,
+          promoDuration: "Fino a esaurimento",
+          rating: "4.8",
+          reviews: "7.890",
+          darkStage: false,
+          icon: "cubes",
+          chips: ["Doppia Zip YKK", "Nylon Ripstop 230g"],
+          history: [32.9, 31.9, 32.9, 30.9, 29.9, 31.9, 28.9, 27.9, 26.9, 25.9, 24.5, 22.9],
+          verdict: "Riempi il cubo, chiudi il coperchio e scorri la seconda cerniera perimetrale che schiaccia fuori l'aria senza bisogno di sacchetti sottovuoto che stropicciano tutto.",
+          pros: [
+            "Tessuto paracadute Ripstop idrorepellente antistrappo che pesa in totale appena 230 grammi",
+            "Cordura rinforzata lungo la zip secondaria studiata per non pizzicare mai le magliette",
+            "Disfai e rifai lo zaino in hotel in 15 secondi tenendo divisi maglie, intimo e pantaloni"
+          ],
+          con: "Se sovraccarichi troppo il cubo prima di comprimere tende a bombarsi un po' al centro.",
+          idealFor: "Viaggiatori con compagnie low-cost (zaino 40×20×25) e amanti del trolley sempre in ordine.",
+          specs: [
+            ["Set 4 Pezzi", "1 Grande, 2 Medi, 1 Slim + Sacca"],
+            ["Tessuto", "Nylon Ripstop 210D traspirante"],
+            ["Cerniere", "Doppia zip compressione fluida"],
+            ["Peso Totale", "230g l'intero kit"]
+          ],
+          inBox: "1 Cubo XL maglie/felpe, 2 Cubi M t-shirt/camicie, 1 Cubo S intimo/calze."
+        },
+        {
+          id: "p14",
+          asin: "B0KR14DUST11",
+          category: "Tech",
+          isRare: false,
+          shortTitle: "Soffiatore Elettrico 110.000 RPM",
+          fullTitle: "JetBreeze 110K Brushless — Soffiatore Aria Compressa Elettrico Ricaricabile USB-C Tascabile",
+          hook: "Spazza via la polvere da tastiere, ventole PC e auto: addio bombolette",
+          quote: "«Getto impressionante per quanto è piccolo, ripaga 4 bombolette spray in un mese»",
+          price: 31.90,
+          oldPrice: 46.90,
+          coupon: 4.00,
+          promoDuration: "Coupon -4€ attivo",
+          rating: "4.7",
+          reviews: "4.620",
+          darkStage: true,
+          icon: "blower",
+          chips: ["110.000 RPM", "Zero Condensa"],
+          history: [46.9, 45.9, 46.9, 44.9, 42.9, 43.9, 40.9, 39.9, 38.9, 36.9, 34.9, 31.9],
+          verdict: "Turbina brushless metallica tascabile che soffia aria secca fino a 48 m/s senza mai congelarsi o sputare liquido propellente sulle schede elettroniche.",
+          pros: [
+            "Rotella continua della potenza da brezza delicata per obiettivi foto a getto massimo per radiatori PC",
+            "Ottimo anche per pulire macinacaffè, bocchette dell'auto, filtri aspirapolvere e gonfiare materassini",
+            "Batteria da 6000mAh USB-C con ricarica rapida in 2 ore"
+          ],
+          con: "Alla spinta massima da 110.000 giri produce un fischio acuto simile a un piccolo phon potente.",
+          idealFor: "Pulizia regolare di tastiere meccaniche, case PC, PS5, attrezzatura fotografica e interni auto.",
+          specs: [
+            ["Motore", "Brushless 110.000 giri/min"],
+            ["Velocità Aria", "Fino a 48 m/s regolabile"],
+            ["Batteria", "6000mAh USB-C (fino a 45 min)"],
+            ["Accessori", "4 bocchette magnetiche + spazzole"]
+          ],
+          inBox: "Soffiatore JetBreeze 110K, 3 ugelli magnetici concentratori/gonfiaggio, 2 spazzole antistatiche, cavo USB-C."
+        },
+        {
+          id: "p15",
+          asin: "B0KR15THERMO",
+          category: "Casa",
+          isRare: false,
+          shortTitle: "Termometro Cucina Istantaneo IP67",
+          fullTitle: "InstaProbe 0.5s IP67 — Termometro Cucina Digitale Istantaneo Sonda Pieghevole Magnetico Lavabile",
+          hook: "Legge la temperatura al cuore in 0,5 secondi per bistecche e fritture",
+          quote: "«Mai più pollo secco o olio bruciato, e a fine cena lo lavi sotto il rubinetto»",
+          price: 16.90,
+          oldPrice: 23.90,
+          coupon: 0,
+          promoDuration: "⏳ Scade tra 5h",
+          rating: "4.8",
+          reviews: "6.980",
+          darkStage: false,
+          icon: "thermo",
+          chips: ["Lettura 0,5s", "IP67 + Calamita"],
+          history: [23.9, 23.9, 22.9, 23.9, 21.9, 22.5, 20.9, 20.9, 19.9, 18.9, 18.5, 16.9],
+          verdict: "Apri la sonda in acciaio e si accende all'istante mostrando il grado esatto in mezzo secondo; finito di cucinare lo sciacqui con la spugna e lo attacchi al frigo.",
+          pros: [
+            "Punta assottigliata da 1,7 mm che non lascia fori visibili né fa uscire i succhi dalla carne",
+            "Schermo retroilluminato grande che ruota automaticamente di 180° anche per i mancini",
+            "Impermeabile IP67 certificato e retro magnetico sempre pronto a portata di mano"
+          ],
+          con: "Va usato per misurazioni istantanee manuali (non va chiuso dentro il forno caldo durante la cottura).",
+          idealFor: "Grigliate, tagliate al sangue perfetto, olio di frittura a 175°C, lievitati e temperaggio cioccolato.",
+          specs: [
+            ["Tempo Risposta", "0,5 – 0,8 secondi (±0,3°C)"],
+            ["Range", "Da -50°C a +300°C"],
+            ["Protezione", "Impermeabile IP67 lavabile"],
+            ["Sonda", "Acciaio Inox 304 alimentare"]
+          ],
+          inBox: "Termometro pieghevole InstaProbe IP67, batteria AAA già inserita, guida temperature di cottura."
+        },
+        {
+          id: "p16",
+          asin: "B0KR16TRVGAN",
+          category: "Viaggio",
+          isRare: false,
+          shortTitle: "Adattatore Viaggio GaN 45W 2×USB-C",
+          fullTitle: "WorldPlug GaN 45W — Adattatore Universale da Viaggio 180 Paesi (USA/UK/AUS/JP/EU) con 2×USB-C PD + 2×USB-A",
+          hook: "Prese per tutto il mondo + caricatore rapido GaN 45W in un solo cubo",
+          quote: "«Usato tra Londra, Tokyo e New York caricando iPad, due telefoni e fotocamera insieme»",
+          price: 26.90,
+          oldPrice: 37.90,
+          coupon: 0,
+          promoDuration: "Minimo 90gg",
+          rating: "4.8",
+          reviews: "5.120",
+          darkStage: false,
+          icon: "adapter",
+          chips: ["180+ Paesi", "GaN 45W + Fusibile"],
+          history: [37.9, 36.9, 37.9, 35.9, 34.9, 35.9, 33.9, 32.9, 31.9, 29.9, 28.9, 26.9],
+          verdict: "Scorrimenti fluidi bloccabili per USA, Regno Unito, Giappone e Australia con dentro un vero alimentatore GaN da 45W che carica anche un MacBook Air senza portarsi altri blocchi.",
+          pros: [
+            "Alimenta 5 dispositivi insieme: 1 presa AC universale frontale + 2 USB-C PD + 2 USB-A",
+            "Doppio fusibile ceramico da 10A autoripristinante/di scorta alloggiato direttamente nella scocca",
+            "Meccanismo di sicurezza che impedisce l'uscita di due spine contemporaneamente"
+          ],
+          con: "Come ogni adattatore da viaggio compatto non converte il voltaggio 110V→230V per vecchi phon non dual-voltage.",
+          idealFor: "Viaggi intercontinentali, Regno Unito, Stati Uniti e Giappone con un unico accessorio nello zaino.",
+          specs: [
+            ["Compatibilità", "USA, UK, EU, AUS, JP (180+ Paesi)"],
+            ["Uscita USB-C", "GaN 45W Power Delivery 3.0"],
+            ["Carico Presa AC", "Max 2500W a 250V (10A)"],
+            ["Dimensioni", "7,1 × 5,3 × 5,1 cm (155g)"]
+          ],
+          inBox: "Adattatore universale GaN 45W, fusibile 10A di ricambio integrato, custodia rigida zip da viaggio."
+        },
+        {
+          id: "p17",
+          asin: "B0KR17DSKMAT",
+          category: "Scrivania",
+          isRare: false,
+          shortTitle: "Tappetino Scrivania Doppio 80×40",
+          fullTitle: "DeskFelt & Vegan Leather 80×40 cm — Tappetino Scrivania Impermeabile Doppio Lato (Antracite / Sughero)",
+          hook: "Ordina subito la postazione, protegge il tavolo e fa scorrere il mouse",
+          quote: "«Spessore morbido sotto i gomiti e basta un panno umido se cade una goccia di caffè»",
+          price: 18.90,
+          oldPrice: null,
+          coupon: 0,
+          promoDuration: "Prezzo onesto stabile",
+          rating: "4.7",
+          reviews: "8.240",
+          darkStage: true,
+          icon: "deskmat",
+          chips: ["80 × 40 cm", "Pelle Vegana + Sughero"],
+          history: [18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9],
+          verdict: "Un prodotto senza finti sconti gonfiati che vale ogni centesimo: superficie opaca finissima per i sensori ottici dei mouse moderni e lato inferiore in sughero naturale caldo.",
+          pros: [
+            "Misura 80×40 cm generosa che ospita tastiera, mouse, tazza e taccuino attutendo i rumori",
+            "Trattamento idrorepellente opaco antiriflesso facilissimo da pulire in 5 secondi",
+            "Bordi tagliati al laser e cuciti piatti che non graffiano i polsi durante la scrittura"
+          ],
+          con: "Arrivando arrotolato nel tubo ci mette una nottata steso sul tavolo per appiattirsi del tutto agli angoli.",
+          idealFor: "Chi vuole dare ordine visivo e comfort tattile immediato alla scrivania sotto i 20€.",
+          specs: [
+            ["Dimensioni", "80 × 40 cm • Spessore 2,5 mm"],
+            ["Lato A", "Pelle PU vegana opaca micro-testurizzata"],
+            ["Lato B", "Sughero naturale portoghese antiscivolo"],
+            ["Manutenzione", "Impermeabile • Lavabile con panno"]
+          ],
+          inBox: "Tappetino reversibile 80×40 cm, fascetta in pelle vegana con bottone per trasporto."
+        },
+        {
+          id: "p18",
+          asin: "B0KR18BOXCUT",
+          category: "EDC",
+          isRare: false,
+          shortTitle: "Apripacchi Ceramica Micro-EDC",
+          fullTitle: "SlicePill Micro — Tagliacarte & Apripacchi Magnetico con Lama Sicura in Ceramica Zirconio Auto-Retrattile",
+          hook: "Apre qualsiasi pacco Amazon senza mai tagliare dita o contenuto",
+          quote: "«Sta attaccato al frigo vicino all'ingresso: comodissimo ogni volta che suona il corriere»",
+          price: 12.90,
+          oldPrice: 17.90,
+          coupon: 0,
+          promoDuration: "✓ Offerta Prime",
+          rating: "4.8",
+          reviews: "5.340",
+          darkStage: false,
+          icon: "boxcutter",
+          chips: ["Ceramica Sicura", "Magnete Frigo"],
+          history: [17.9, 17.9, 16.9, 17.5, 16.9, 15.9, 16.5, 15.5, 14.9, 14.5, 13.9, 12.9],
+          verdict: "La micro-punta in ossido di zirconio sporge di soli 4 mm con angolo smussato: incide nastro telato e cartone come il burro ma è amica dei polpastrelli e non danneggia la merce dentro.",
+          pros: [
+            "Molla auto-retrattile: appena togli il pollice la lama rientra da sola in totale sicurezza",
+            "Calamita integrata per tenerlo sempre pronto sulla porta blindata, sul frigo o sulla scaffalatura",
+            "La ceramica non arrugginisce mai, non si incolla di adesivo e dura 10 volte l'acciaio"
+          ],
+          con: "Essendo sporgente solo 4 mm per sicurezza, non serve per tagliare lastre di polistirolo spesso.",
+          idealFor: "Ingresso di casa, ufficio e mazzo di chiavi per aprire pacchi, blister rigidi e buste in un lampo.",
+          specs: [
+            ["Lama", "Ceramica Ossido di Zirconio (4 mm)"],
+            ["Meccanismo", "Slitta a molla auto-retrattile"],
+            ["Fissaggio", "Magnete N52 + foro portachiavi"],
+            ["Dimensioni", "6,0 × 2,2 × 1,0 cm (18g)"]
+          ],
+          inBox: "Confezione da 2 Apripacchi magnetici SlicePill (1 Antracite + 1 Salvia)."
+        },
+        {
+          id: "p19",
+          asin: "B0KR19FROTHR",
+          category: "Caffè",
+          isRare: false,
+          shortTitle: "Montalatte Induzione Inox Caldo/Freddo",
+          fullTitle: "BaristaFoam Inox Pro — Montalatte Elettrico ad Induzione con Bricco Acciaio Inox Lavabile in Lavastoviglie",
+          hook: "Crema di latte densa da cappuccino o fredda in 70s, bricco in lavastoviglie",
+          quote: "«Finalmente il bricco si stacca dalla base elettrica e non si brucia mai il latte sul fondo»",
+          price: 42.90,
+          oldPrice: 59.90,
+          coupon: 0,
+          promoDuration: "⏳ Scade stasera",
+          rating: "4.8",
+          reviews: "3.920",
+          darkStage: false,
+          icon: "frother",
+          chips: ["Induzione Inox", "Bricco Lavastoviglie"],
+          history: [59.9, 58.9, 59.9, 56.9, 54.9, 55.9, 52.9, 51.9, 49.9, 47.9, 45.9, 42.9],
+          verdict: "A differenza dei montalatte economici monoblocco che si bruciano sul fondo e non puoi lavare bene, qui la caraffa in puro acciaio Inox 304 si solleva dalla base ad induzione e va dritta in lavastoviglie.",
+          pros: [
+            "4 programmi dedicati: micro-schiuma vellutata cappuccino, schiuma fredda estiva, latte caldo e cioccolata densa",
+            "Ottimo risultato cremoso anche con bevande vegetali di avena e soia versione Barista",
+            "Beccuccio sagomato da vero bricco barista per versare comodamente senza sgocciolare"
+          ],
+          con: "Per la schiuma montata la capienza massima è 160 ml (due cappuccini), mentre per scaldare arriva a 350 ml.",
+          idealFor: "Amanti di cappuccino cremoso, iced coffee estivo e cioccolata calda fatta con pezzi di cioccolato vero.",
+          specs: [
+            ["Sistema", "Riscaldamento magnetico a induzione"],
+            ["Caraffa", "Acciaio Inox 304 estraibile (lavastoviglie)"],
+            ["Capacità", "160 ml schiuma / 350 ml latte caldo"],
+            ["Programmi", "4 modalità + spegnimento automatico"]
+          ],
+          inBox: "Base induzione 500W, caraffa Inox 304 con beccuccio, dischetto magnetico schiuma + dischetto cioccolata."
+        },
+        {
+          id: "p20",
+          asin: "B0KR20DYNLUG",
+          category: "Viaggio",
+          isRare: false,
+          shortTitle: "Bilancia Bagaglio Senza Batterie",
+          fullTitle: "KineticWeigh 50kg — Bilancia Pesa-Valigie Digitale Ecologica a Dinamo (Zero Pile Scariche in Aeroporto)",
+          hook: "Scuoti o premi 3 volte la leva e funziona sempre: mai più pile scariche",
+          quote: "«Geniale: la lasci in valigia un anno, dai tre pompate in hotel prima del ritorno ed è pronta»",
+          price: 14.90,
+          oldPrice: null,
+          coupon: 0,
+          promoDuration: "Prezzo onesto stabile",
+          rating: "4.8",
+          reviews: "6.410",
+          darkStage: true,
+          icon: "luggageScale",
+          chips: ["Dinamo Zero Pile", "Fino a 50 kg (±50g)"],
+          history: [14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9],
+          verdict: "Risolve il difetto numero uno di tutte le bilance da bagaglio: trovare la pila a bottone CR2032 morta la sera prima del volo di ritorno. Tre pressioni sul tasto dinamo e pesa fino a 50 kg.",
+          pros: [
+            "Micro-generatore cinetico eterno: zero batterie a bottone da comprare e permesso anche in stiva/cabina",
+            "Blocco automatico del peso sul display LCD con avviso sonoro appena la valigia è stabile",
+            "Cinghia in nylon intrecciato con gancio metallico robusto che non riga la maniglia del trolley"
+          ],
+          con: "Con valigie oltre i 23 kg conviene sollevarla afferrando l'impugnatura con entrambe le mani.",
+          idealFor: "Chiunque voli almeno una volta l'anno e voglia evitare 55€ di supplemento per 1 kg di souvenir di troppo.",
+          specs: [
+            ["Alimentazione", "Dinamo cinetica (Zero batterie)"],
+            ["Portata Max", "50 kg / 110 lb (divisione 50g)"],
+            ["Funzioni", "Auto-Hold peso, Tara, °C/kg/lb"],
+            ["Peso", "95 grammi • Compatta da tasca"]
+          ],
+          inBox: "Bilancia bagaglio a dinamo KineticWeigh 50kg con cinghia aggancio rapido in acciaio."
+        }
+      ];
+
+      const PROD_BY_ID = {};
+      for (let i = 0; i < PRODUCTS.length; i++) {
+        PROD_BY_ID[PRODUCTS[i].id] = PRODUCTS[i];
+      }
+
+      /* =========================================================================
+         3. I 17 SLOT BENTO NON OMOGENEI (5 LAYOUT A-E, 3 SLOT B DOPPI = 20 PRODOTTI)
+         ========================================================================= */
+      const BENTO_SLOTS = [
+        { slotId: 0,  layout: "A", primary: PROD_BY_ID.p1 },
+        { slotId: 1,  layout: "C", primary: PROD_BY_ID.p2 },
+        { slotId: 2,  layout: "B", primary: PROD_BY_ID.p10, secondary: PROD_BY_ID.p18 },
+        { slotId: 3,  layout: "D", primary: PROD_BY_ID.p3 },
+        { slotId: 4,  layout: "E", primary: PROD_BY_ID.p4 },
+        { slotId: 5,  layout: "E", primary: PROD_BY_ID.p5 },
+        { slotId: 6,  layout: "A", primary: PROD_BY_ID.p6 },
+        { slotId: 7,  layout: "B", primary: PROD_BY_ID.p11, secondary: PROD_BY_ID.p15 },
+        { slotId: 8,  layout: "C", primary: PROD_BY_ID.p8 },
+        { slotId: 9,  layout: "E", primary: PROD_BY_ID.p9 },
+        { slotId: 10, layout: "D", primary: PROD_BY_ID.p7 },
+        { slotId: 11, layout: "C", primary: PROD_BY_ID.p12 },
+        { slotId: 12, layout: "B", primary: PROD_BY_ID.p13, secondary: PROD_BY_ID.p16 },
+        { slotId: 13, layout: "E", primary: PROD_BY_ID.p14 },
+        { slotId: 14, layout: "E", primary: PROD_BY_ID.p17 },
+        { slotId: 15, layout: "D", primary: PROD_BY_ID.p19 },
+        { slotId: 16, layout: "E", primary: PROD_BY_ID.p20 }
+      ];
+
+      // Matrice 16x16 mescolata anti-ripetizione per wrapping infinito 2D
+      // + Shift accumulati per colonna/riga per consolidare gli spostamenti interi della Slot Machine
+      const MATRIX_SIZE = 16;
+      const colSlotShifts = new Array(MATRIX_SIZE).fill(0);
+      const rowSlotShifts = new Array(MATRIX_SIZE).fill(0);
+
+      const WALL_MATRIX = (function () {
+        const N = MATRIX_SIZE;
+        const m = [];
+        for (let r = 0; r < N; r++) {
+          const row = [];
+          for (let c = 0; c < N; c++) {
+            let idx = (c * 5 + r * 11 + ((r & 1) * 3)) % BENTO_SLOTS.length;
+            if (c > 0 && idx === row[c - 1]) idx = (idx + 1) % BENTO_SLOTS.length;
+            if (r > 0 && idx === m[r - 1][c]) idx = (idx + 2) % BENTO_SLOTS.length;
+            row.push(idx);
+          }
+          m.push(row);
+        }
+        return m;
+      })();
+
+      function mod16(n) {
+        return ((n % MATRIX_SIZE) + MATRIX_SIZE) % MATRIX_SIZE;
+      }
+
+      function getSlotAt(col, row) {
+        const cMod = mod16(col);
+        const effRow = row - colSlotShifts[cMod];
+        const rMod = mod16(effRow);
+        const effCol = col - rowSlotShifts[rMod];
+        const finalC = mod16(effCol);
+        const finalR = mod16(row - colSlotShifts[finalC]);
+        return BENTO_SLOTS[WALL_MATRIX[finalR][finalC]];
+      }
+
+      /* =========================================================================
+         4. ILLUSTRAZIONI STUDIO SU CANVAS PER TUTTI I 20 PRODOTTI
+         ========================================================================= */
+      function drawProductStudioArt(ctx, iconId, cx, cy, size, darkStage) {
+        if (!ctx || size <= 4) return;
+        ctx.save();
+        ctx.translate(cx, cy);
+        const s = size / 100;
+        ctx.scale(s, s);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // Luce studio radiale + ombra di contatto morbida
+        const glow = ctx.createRadialGradient(0, -8, 4, 0, 0, 46);
+        if (darkStage) {
+          glow.addColorStop(0, "rgba(255, 255, 255, 0.16)");
+          glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+        } else {
+          glow.addColorStop(0, "rgba(255, 255, 255, 0.88)");
+          glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+        }
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, -2, 46, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = darkStage ? "rgba(0, 0, 0, 0.36)" : "rgba(18, 21, 28, 0.16)";
+        ctx.beginPath();
+        ctx.ellipse(0, 35, 30, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const copper = "#D98A3C";
+        const sage = "#2E6F54";
+        const dark = "#1B1E26";
+        const steel = "#949DAE";
+
+        switch (iconId) {
+          case "gan65": {
+            ctx.fillStyle = steel;
+            drawRoundedRect(ctx, -11, -35, 5, 13, 2.2);
+            ctx.fill();
+            drawRoundedRect(ctx, 6, -35, 5, 13, 2.2);
+            ctx.fill();
+            const g = ctx.createLinearGradient(-23, -22, 23, 29);
+            g.addColorStop(0, "#373D4B");
+            g.addColorStop(1, "#1C2028");
+            ctx.fillStyle = g;
+            drawRoundedRect(ctx, -23, -22, 46, 52, 11);
+            ctx.fill();
+            ctx.fillStyle = "#D5DBE6";
+            drawRoundedRect(ctx, -16, -16, 32, 40, 8);
+            ctx.fill();
+            ctx.fillStyle = dark;
+            drawRoundedRect(ctx, -7, -10, 14, 5, 2.5);
+            ctx.fill();
+            drawRoundedRect(ctx, -7, -1, 14, 5, 2.5);
+            ctx.fill();
+            drawRoundedRect(ctx, -9, 9, 18, 6.5, 2);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            ctx.fillRect(-6, 11, 12, 2.2);
+            break;
+          }
+          case "espresso": {
+            const bg = ctx.createLinearGradient(-16, -30, 16, 28);
+            bg.addColorStop(0, "#3C4250");
+            bg.addColorStop(1, "#181B22");
+            ctx.fillStyle = bg;
+            drawRoundedRect(ctx, -16, -31, 32, 45, 10);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            ctx.fillRect(-16, -7, 32, 4.5);
+            ctx.fillStyle = "#91F0C1";
+            ctx.beginPath();
+            ctx.arc(0, -17, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(80, 90, 108, 0.22)";
+            drawRoundedRect(ctx, -15, 12, 30, 20, 6);
+            ctx.fill();
+            ctx.fillStyle = "#3B1E10";
+            drawRoundedRect(ctx, -13, 20, 26, 10, 4);
+            ctx.fill();
+            ctx.fillStyle = "#CA8B4E";
+            ctx.fillRect(-13, 17.5, 26, 3.5);
+            break;
+          }
+          case "lint": {
+            ctx.fillStyle = "#DFE3EC";
+            drawRoundedRect(ctx, -12, -4, 28, 36, 12);
+            ctx.fill();
+            ctx.fillStyle = "rgba(85, 95, 115, 0.24)";
+            drawRoundedRect(ctx, -10, 10, 24, 19, 8);
+            ctx.fill();
+            ctx.fillStyle = "#2A2F3A";
+            ctx.beginPath();
+            ctx.arc(-6, -12, 22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#CFD5E2";
+            ctx.beginPath();
+            ctx.arc(-6, -12, 17, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#4A5264";
+            for (let a = 0; a < 6; a++) {
+              const ang = (a * Math.PI) / 3;
+              ctx.beginPath();
+              ctx.arc(-6 + Math.cos(ang) * 8, -12 + Math.sin(ang) * 8, 1.9, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.fillStyle = "#161920";
+            drawRoundedRect(ctx, 10, -18, 13, 18, 5);
+            ctx.fill();
+            ctx.fillStyle = "#91F0C1";
+            ctx.font = "800 6.5px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("100", 16.5, -7);
+            break;
+          }
+          case "lightbar": {
+            const cone = ctx.createLinearGradient(0, -15, 0, 30);
+            cone.addColorStop(0, "rgba(246, 198, 122, 0.55)");
+            cone.addColorStop(1, "rgba(246, 198, 122, 0)");
+            ctx.fillStyle = cone;
+            ctx.beginPath();
+            ctx.moveTo(-34, -15);
+            ctx.lineTo(34, -15);
+            ctx.lineTo(44, 30);
+            ctx.lineTo(-44, 30);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = "#434B5C";
+            drawRoundedRect(ctx, -29, -13, 58, 34, 4);
+            ctx.fill();
+            ctx.fillStyle = "#161920";
+            drawRoundedRect(ctx, -26, -10, 52, 28, 2);
+            ctx.fill();
+            ctx.fillStyle = "#5C6579";
+            drawRoundedRect(ctx, -7, -27, 14, 14, 4);
+            ctx.fill();
+            ctx.fillStyle = "#E1E5EE";
+            drawRoundedRect(ctx, -39, -22, 78, 7.5, 3.8);
+            ctx.fill();
+            ctx.fillStyle = "#F8D59B";
+            ctx.fillRect(-33, -15.5, 66, 2.2);
+            ctx.fillStyle = "#181B22";
+            ctx.beginPath();
+            ctx.ellipse(22, 24, 10, 6.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = copper;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            break;
+          }
+          case "driver": {
+            ctx.fillStyle = "#171A22";
+            drawRoundedRect(ctx, -32, -26, 40, 55, 7);
+            ctx.fill();
+            ctx.strokeStyle = "#485062";
+            ctx.lineWidth = 1.2;
+            drawRoundedRect(ctx, -32, -26, 40, 55, 7);
+            ctx.stroke();
+            ctx.fillStyle = "#BAC2D0";
+            for (let r = -19; r <= 19; r += 7.5) {
+              for (let c = -26; c <= -1; c += 7.5) {
+                ctx.fillRect(c, r, 3.6, 4.8);
+              }
+            }
+            const pg = ctx.createLinearGradient(14, -22, 26, 28);
+            pg.addColorStop(0, "#E2E7F0");
+            pg.addColorStop(1, "#949DAE");
+            ctx.fillStyle = pg;
+            drawRoundedRect(ctx, 14, -18, 12, 47, 5);
+            ctx.fill();
+            ctx.fillStyle = "#222732";
+            drawRoundedRect(ctx, 17, -9, 6, 14, 3);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            ctx.fillRect(18.5, -31, 3, 13);
+            break;
+          }
+          case "coffeeScale": {
+            ctx.fillStyle = "#1B1E26";
+            drawRoundedRect(ctx, -29, -18, 58, 46, 8);
+            ctx.fill();
+            ctx.fillStyle = "#2B303D";
+            drawRoundedRect(ctx, -24, -13, 48, 27, 5);
+            ctx.fill();
+            ctx.fillStyle = "#F5F3EE";
+            ctx.beginPath();
+            ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#7D4722";
+            ctx.beginPath();
+            ctx.arc(0, 0, 7.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#8FF0C0";
+            ctx.font = "700 7px monospace";
+            ctx.textAlign = "left";
+            ctx.fillText("0:28", -22, 23);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.textAlign = "right";
+            ctx.fillText("36.2g", 22, 23);
+            break;
+          }
+          case "verticalMouse": {
+            const mg = ctx.createLinearGradient(-22, -26, 22, 28);
+            mg.addColorStop(0, "#3D4454");
+            mg.addColorStop(1, "#1C2029");
+            ctx.fillStyle = mg;
+            ctx.beginPath();
+            ctx.moveTo(-24, 26);
+            ctx.quadraticCurveTo(-26, -12, -4, -27);
+            ctx.quadraticCurveTo(18, -28, 25, 16);
+            ctx.quadraticCurveTo(26, 29, 4, 29);
+            ctx.lineTo(-20, 29);
+            ctx.closePath();
+            ctx.fill();
+            // Poggia-pollice + rotella metallica inclinata
+            ctx.fillStyle = "#2A303D";
+            ctx.beginPath();
+            ctx.ellipse(-8, 8, 11, 16, -0.35, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            ctx.save();
+            ctx.translate(10, -10);
+            ctx.rotate(0.45);
+            drawRoundedRect(ctx, -3, -7, 6, 14, 3);
+            ctx.fill();
+            ctx.restore();
+            break;
+          }
+          case "airfryer": {
+            ctx.fillStyle = "#232832";
+            drawRoundedRect(ctx, -22, -31, 44, 24, 10);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            ctx.fillRect(-22, -10, 44, 3);
+            ctx.fillStyle = "#F5C27F";
+            ctx.font = "800 6.5px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("200°C", 0, -18);
+            ctx.fillStyle = "rgba(175, 205, 228, 0.38)";
+            drawRoundedRect(ctx, -24, -6, 48, 34, 8);
+            ctx.fill();
+            ctx.fillStyle = "#DA8A38";
+            drawRoundedRect(ctx, -18, 9, 36, 14, 5);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(75, 90, 112, 0.55)";
+            ctx.lineWidth = 1.8;
+            drawRoundedRect(ctx, -24, -6, 48, 34, 8);
+            ctx.stroke();
+            break;
+          }
+          case "powerbank": {
+            ctx.fillStyle = "#181B22";
+            drawRoundedRect(ctx, -21, -32, 42, 62, 9);
+            ctx.fill();
+            const ag = ctx.createLinearGradient(-19, -10, 19, 28);
+            ag.addColorStop(0, "#E3E7F0");
+            ag.addColorStop(1, "#A6B0C2");
+            ctx.fillStyle = ag;
+            drawRoundedRect(ctx, -19, -10, 38, 39, 7);
+            ctx.fill();
+            ctx.strokeStyle = "#626B7D";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.arc(0, 7, 10, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, 20);
+            ctx.lineTo(0, 25);
+            ctx.stroke();
+            break;
+          }
+          case "cableClips": {
+            ctx.fillStyle = "#BA946C";
+            drawRoundedRect(ctx, -38, -6, 76, 14, 3);
+            ctx.fill();
+            const xs = [-22, 0, 22];
+            const cols = [copper, "#4E90D8", "#4CA87A"];
+            for (let i = 0; i < 3; i++) {
+              const x0 = xs[i];
+              ctx.strokeStyle = "#323846";
+              ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.moveTo(x0, -24);
+              ctx.lineTo(x0, 29);
+              ctx.stroke();
+              ctx.fillStyle = "#1D212A";
+              drawRoundedRect(ctx, x0 - 7.5, -13, 15, 13, 4.5);
+              ctx.fill();
+              ctx.fillStyle = cols[i];
+              drawRoundedRect(ctx, x0 - 4.5, -25, 9, 10, 2.5);
+              ctx.fill();
+            }
+            break;
+          }
+          case "flashlight": {
+            // Fascio luminoso conico + micro torcia zigrinata + anello chiavi
+            const beam = ctx.createLinearGradient(12, -8, 44, -22);
+            beam.addColorStop(0, "rgba(255, 230, 145, 0.85)");
+            beam.addColorStop(1, "rgba(255, 230, 145, 0)");
+            ctx.fillStyle = beam;
+            ctx.beginPath();
+            ctx.moveTo(14, -10);
+            ctx.lineTo(44, -29);
+            ctx.lineTo(44, 4);
+            ctx.lineTo(14, 2);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.save();
+            ctx.rotate(-0.18);
+            ctx.strokeStyle = "#8C95A6";
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.arc(-31, 0, 8, 0, Math.PI * 2);
+            ctx.stroke();
+            const fg = ctx.createLinearGradient(-24, -9, 18, 9);
+            fg.addColorStop(0, "#3D4454");
+            fg.addColorStop(1, "#1D212A");
+            ctx.fillStyle = fg;
+            drawRoundedRect(ctx, -24, -9, 41, 18, 5);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            ctx.fillRect(6, -9, 4, 18);
+            ctx.fillStyle = "#9AF5C6";
+            ctx.beginPath();
+            ctx.arc(-4, 0, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            break;
+          }
+          case "grinder": {
+            // Manovella superiore con pomello in noce + cilindro zigrinato CNC
+            ctx.strokeStyle = "#7D8698";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, -24);
+            ctx.lineTo(26, -30);
+            ctx.lineTo(26, -21);
+            ctx.stroke();
+            ctx.fillStyle = "#6E462A";
+            ctx.beginPath();
+            ctx.arc(26, -18, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            const gg = ctx.createLinearGradient(-15, -24, 15, 31);
+            gg.addColorStop(0, "#414858");
+            gg.addColorStop(0.5, "#262B36");
+            gg.addColorStop(1, "#191C24");
+            ctx.fillStyle = gg;
+            drawRoundedRect(ctx, -15, -24, 30, 56, 6);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            ctx.fillRect(-15, 7, 30, 3);
+            ctx.strokeStyle = "rgba(255,255,255,0.09)";
+            ctx.lineWidth = 1;
+            for (let y = -16; y <= 2; y += 4.5) {
+              ctx.beginPath();
+              ctx.moveTo(-13, y);
+              ctx.lineTo(13, y);
+              ctx.stroke();
+            }
+            break;
+          }
+          case "cubes": {
+            ctx.fillStyle = "#364659";
+            drawRoundedRect(ctx, -31, -24, 38, 28, 6);
+            ctx.fill();
+            ctx.fillStyle = sage;
+            drawRoundedRect(ctx, 2, -20, 28, 24, 6);
+            ctx.fill();
+            ctx.fillStyle = "#262B36";
+            drawRoundedRect(ctx, -25, -3, 52, 32, 7);
+            ctx.fill();
+            ctx.fillStyle = "#485164";
+            drawRoundedRect(ctx, -19, 3, 40, 14, 4);
+            ctx.fill();
+            ctx.strokeStyle = copper;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-23, 22);
+            ctx.lineTo(25, 22);
+            ctx.stroke();
+            break;
+          }
+          case "blower": {
+            ctx.fillStyle = "#191D25";
+            drawRoundedRect(ctx, -12, -8, 17, 37, 7);
+            ctx.fill();
+            const hg = ctx.createLinearGradient(-24, -26, 20, -6);
+            hg.addColorStop(0, "#E0E5EE");
+            hg.addColorStop(1, "#929CAE");
+            ctx.fillStyle = hg;
+            drawRoundedRect(ctx, -24, -26, 40, 20, 9);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            ctx.fillRect(15, -22, 4, 12);
+            ctx.fillStyle = "#191D25";
+            ctx.beginPath();
+            ctx.moveTo(19, -22);
+            ctx.lineTo(31, -18.5);
+            ctx.lineTo(31, -13.5);
+            ctx.lineTo(19, -10);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "#62B6F7";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(34, -16);
+            ctx.lineTo(44, -16);
+            ctx.moveTo(34, -20);
+            ctx.lineTo(42, -24);
+            ctx.moveTo(34, -12);
+            ctx.lineTo(42, -8);
+            ctx.stroke();
+            break;
+          }
+          case "thermo": {
+            ctx.strokeStyle = "#97A0B2";
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(8, -4);
+            ctx.lineTo(36, -24);
+            ctx.stroke();
+            ctx.save();
+            ctx.rotate(-0.18);
+            ctx.fillStyle = "#252A35";
+            drawRoundedRect(ctx, -36, -9, 50, 22, 10);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            drawRoundedRect(ctx, -34, -7, 8, 18, 4);
+            ctx.fill();
+            ctx.fillStyle = "#11141A";
+            drawRoundedRect(ctx, -22, -5, 25, 14, 3.5);
+            ctx.fill();
+            ctx.fillStyle = "#9AF3C5";
+            ctx.font = "800 7.5px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("55.8°", -9.5, 4.5);
+            ctx.restore();
+            break;
+          }
+          case "adapter": {
+            // Pin UK/USA estraibili + blocco cubo universale GaN 45W
+            ctx.fillStyle = steel;
+            drawRoundedRect(ctx, -15, -35, 5, 11, 1.5);
+            ctx.fill();
+            drawRoundedRect(ctx, 10, -35, 5, 11, 1.5);
+            ctx.fill();
+            ctx.fillStyle = "#242934";
+            drawRoundedRect(ctx, -25, -24, 50, 52, 10);
+            ctx.fill();
+            // Cursori laterali paesi
+            ctx.fillStyle = copper;
+            drawRoundedRect(ctx, -29, -14, 5, 10, 2);
+            ctx.fill();
+            drawRoundedRect(ctx, -29, 0, 5, 10, 2);
+            ctx.fill();
+            // Fori presa universale + 2 porte USB-C
+            ctx.fillStyle = "#13161D";
+            drawRoundedRect(ctx, -13, -15, 9, 5, 2);
+            ctx.fill();
+            drawRoundedRect(ctx, 4, -15, 9, 5, 2);
+            ctx.fill();
+            drawRoundedRect(ctx, -3, -5, 6, 8, 2);
+            ctx.fill();
+            ctx.fillStyle = "#62B6F7";
+            drawRoundedRect(ctx, -14, 14, 11, 4, 2);
+            ctx.fill();
+            drawRoundedRect(ctx, 3, 14, 11, 4, 2);
+            ctx.fill();
+            break;
+          }
+          case "deskmat": {
+            // Tappetino doppio lato antracite con angolo ripiegato in sughero caldo
+            ctx.fillStyle = "#171A21";
+            drawRoundedRect(ctx, -39, -21, 78, 44, 6);
+            ctx.fill();
+            ctx.strokeStyle = "#485164";
+            ctx.lineWidth = 1.2;
+            drawRoundedRect(ctx, -39, -21, 78, 44, 6);
+            ctx.stroke();
+            // Angolo piegato che mostra il lato sughero
+            ctx.fillStyle = "#C99A64";
+            ctx.beginPath();
+            ctx.moveTo(15, 23);
+            ctx.lineTo(39, -1);
+            ctx.lineTo(39, 23);
+            ctx.closePath();
+            ctx.fill();
+            // Mini sagoma tastiera + mouse sopra
+            ctx.fillStyle = "#CFD5E2";
+            drawRoundedRect(ctx, -30, -9, 36, 17, 3);
+            ctx.fill();
+            drawRoundedRect(ctx, 12, -6, 9, 13, 4.5);
+            ctx.fill();
+            break;
+          }
+          case "boxcutter": {
+            // Scatola pacco + pillola micro-apripacchi con punta ceramica bianca
+            ctx.fillStyle = "#D4AE7E";
+            drawRoundedRect(ctx, -34, 2, 42, 26, 4);
+            ctx.fill();
+            ctx.fillStyle = "#B58D5D";
+            ctx.fillRect(-34, 12, 42, 5);
+
+            ctx.save();
+            ctx.translate(6, -6);
+            ctx.rotate(-0.48);
+            // Punta ceramica bianca 4mm
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath();
+            ctx.moveTo(-27, -3);
+            ctx.lineTo(-34, 0);
+            ctx.lineTo(-27, 4);
+            ctx.closePath();
+            ctx.fill();
+            // Corpo pillola magnetica salvia/antracite
+            ctx.fillStyle = "#262B36";
+            drawRoundedRect(ctx, -27, -10, 52, 20, 10);
+            ctx.fill();
+            ctx.fillStyle = copper;
+            drawRoundedRect(ctx, -12, -5, 16, 10, 5);
+            ctx.fill();
+            ctx.restore();
+            break;
+          }
+          case "frother": {
+            // Base induzione + caraffa Inox satinata con cupola di schiuma latte bianca
+            ctx.fillStyle = "#20242E";
+            drawRoundedRect(ctx, -22, 21, 44, 9, 4);
+            ctx.fill();
+            const ig = ctx.createLinearGradient(-19, -16, 19, 21);
+            ig.addColorStop(0, "#E7ECF4");
+            ig.addColorStop(0.5, "#B7C0CF");
+            ig.addColorStop(1, "#D6DCE8");
+            ctx.fillStyle = ig;
+            drawRoundedRect(ctx, -18, -15, 36, 37, 6);
+            ctx.fill();
+            // Manico laterale nero
+            ctx.strokeStyle = "#222732";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(18, -9);
+            ctx.quadraticCurveTo(30, -9, 30, 3);
+            ctx.quadraticCurveTo(30, 14, 18, 14);
+            ctx.stroke();
+            // Nuvola di crema latte soffice sopra
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath();
+            ctx.arc(-8, -16, 8, 0, Math.PI * 2);
+            ctx.arc(0, -19, 9.5, 0, Math.PI * 2);
+            ctx.arc(9, -16, 7.5, 0, Math.PI * 2);
+            ctx.fill();
+            break;
+          }
+          case "luggageScale": {
+            // Maniglia a T ergonomica + display LCD peso + cinghia e gancio inox
+            ctx.strokeStyle = "#7D8698";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, 6);
+            ctx.lineTo(0, 22);
+            ctx.stroke();
+            ctx.strokeStyle = "#D8DFEC";
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.arc(0, 27, 5.5, -0.5, Math.PI + 0.8);
+            ctx.stroke();
+
+            ctx.fillStyle = "#E1E6F0";
+            drawRoundedRect(ctx, -34, -15, 68, 21, 10.5);
+            ctx.fill();
+            // Pulsante leva dinamo laterale
+            ctx.fillStyle = copper;
+            drawRoundedRect(ctx, 22, -21, 11, 7, 3);
+            ctx.fill();
+            ctx.fillStyle = "#151820";
+            drawRoundedRect(ctx, -16, -11, 32, 13, 4);
+            ctx.fill();
+            ctx.fillStyle = "#9AF3C5";
+            ctx.font = "800 7.5px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("19.4kg", 0, -2);
+            break;
+          }
+        }
+
+        ctx.restore();
+      }
+
+      /* =========================================================================
+         5. CANVAS FULLSCREEN RESIZE IN OGNI FRAME (GARANZIA ANTI-0x0 IFRAME)
+         ========================================================================= */
+      const canvas = document.getElementById("reelCanvas");
+      const ctx = canvas.getContext("2d");
+      const zoomHudBtn = document.getElementById("zoomHudBtn");
+      const zoomHudText = document.getElementById("zoomHudText");
+      const centerReticle = document.getElementById("centerReticle");
+      const gestureHint = document.getElementById("gestureHint");
+
+      const ZOOM_DEFAULT = 1.05;
+      const ZOOM_MIN = 0.36;
+      const ZOOM_MAX = 1.60;
+      const ZOOM_RUBBER_MIN = 0.31;
+      const ZOOM_RUBBER_MAX = 1.72;
+
+      let viewW = 390;
+      let viewH = 844;
+      let dpr = 1;
+      let CARD_W = 256;
+      let CARD_H = 352;
+      let GAP = 15;
+      let STEP_X = CARD_W + GAP;
+      let STEP_Y = CARD_H + GAP;
+
+      function ensureCanvasDimensions() {
+        const realW = Math.max(260, Math.round(window.innerWidth || document.documentElement.clientWidth || 390));
+        const realH = Math.max(320, Math.round(window.innerHeight || document.documentElement.clientHeight || 844));
+        const nextDpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+        const targetPxW = Math.round(realW * nextDpr);
+        const targetPxH = Math.round(realH * nextDpr);
+
+        if (canvas.width !== targetPxW || canvas.height !== targetPxH || viewW !== realW || viewH !== realH) {
+          viewW = realW;
+          viewH = realH;
+          dpr = nextDpr;
+          canvas.width = targetPxW;
+          canvas.height = targetPxH;
+
+          const compact = Math.min(viewW, viewH) < 430;
+          CARD_W = compact ? 252 : 276;
+          CARD_H = compact ? 348 : 374;
+          GAP = compact ? 14 : 18;
+          STEP_X = CARD_W + GAP;
+          STEP_Y = CARD_H + GAP;
+        }
+      }
+
+      ensureCanvasDimensions();
+
+      // Ripartizione asimmetrica elegante per il Layout B (53% / 47%)
+      function getLayoutBMetrics() {
+        const subGap = 10;
+        const avail = CARD_H - subGap;
+        const h0 = Math.round(avail * 0.525);
+        const h1 = avail - h0;
+        const off0 = -CARD_H * 0.5 + h0 * 0.5;
+        const off1 = CARD_H * 0.5 - h1 * 0.5;
+        return {
+          subGap: subGap,
+          heights: [h0, h1],
+          offsets: [off0, off1],
+          splitLocalY: -CARD_H * 0.5 + h0 + subGap * 0.5
+        };
+      }
+
+      function getSubOffsetY(subIdx) {
+        const m = getLayoutBMetrics();
+        return subIdx === 0 ? m.offsets[0] : m.offsets[1];
+      }
+
+      function resolveNearestSnap(wx, wy) {
+        const col = Math.round(wx / STEP_X);
+        const row = Math.round(wy / STEP_Y);
+        const slot = getSlotAt(col, row);
+
+        let targetX = col * STEP_X;
+        let targetY = row * STEP_Y;
+        let subIndex = -1;
+        let product = slot.primary;
+
+        if (slot.layout === "B") {
+          const m = getLayoutBMetrics();
+          const localY = wy - row * STEP_Y;
+          subIndex = localY <= m.splitLocalY ? 0 : 1;
+          targetY = row * STEP_Y + m.offsets[subIndex];
+          product = subIndex === 0 ? slot.primary : slot.secondary;
+        }
+
+        return { col, row, subIndex, targetX, targetY, slot, product };
+      }
+
+      function applyRubberZoom(rawZ) {
+        if (rawZ < ZOOM_MIN) {
+          const over = ZOOM_MIN - rawZ;
+          return Math.max(ZOOM_RUBBER_MIN, ZOOM_MIN - (1 - Math.exp(-over * 7.5)) * (ZOOM_MIN - ZOOM_RUBBER_MIN));
+        }
+        if (rawZ > ZOOM_MAX) {
+          const over = rawZ - ZOOM_MAX;
+          return Math.min(ZOOM_RUBBER_MAX, ZOOM_MAX + (1 - Math.exp(-over * 4.5)) * (ZOOM_RUBBER_MAX - ZOOM_MAX));
+        }
+        return rawZ;
+      }
+
+      function clampUserZoom(z) {
+        return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
+      }
+
+      const initSnap = resolveNearestSnap(0, 0);
+
+      const state = {
+        mode: "IDLE", // IDLE | DRAG | PINCH | WALL_COAST | TAP_CENTER | SLOT_RUN | CATCH_SNAP
+        isDragging: false,
+        hasMoved: false,
+
+        camX: initSnap.targetX,
+        camY: initSnap.targetY,
+        vx: 0,
+        vy: 0,
+
+        snapX: initSnap.targetX,
+        snapY: initSnap.targetY,
+        focusCol: initSnap.col,
+        focusRow: initSnap.row,
+        focusSub: initSnap.subIndex,
+
+        userZoom: ZOOM_DEFAULT,
+        zoom: ZOOM_DEFAULT,
+        zoomVel: 0,
+        zoomSpring: false,
+        smoothSpeed: 0,
+
+        isPinching: false,
+        hadMultiTouch: false,
+        pinchPrevDist: 0,
+        pinchRawZoom: ZOOM_DEFAULT,
+        pinchPrevMidX: 0,
+        pinchPrevMidY: 0,
+
+        slotAxis: "y",
+        anchorCol: 0,
+        anchorRow: 0,
+        reels: new Map(),
+
+        lastTickCol: 0,
+        lastTickRow: 0,
+
+        pointerDown: false,
+        pointerId: null,
+        downX: 0,
+        downY: 0,
+        downAt: 0,
+        prevX: 0,
+        prevY: 0,
+        lastMoveAt: 0,
+        dragDist: 0,
+        netDx: 0,
+        netDy: 0,
+        caughtInFlight: false,
+        samples: [],
+
+        pendingOpenProduct: null,
+        hintDismissed: false,
+        sheetOpen: false,
+        lastTime: performance.now()
+      };
+
+      function dismissHint() {
+        if (!state.hintDismissed) {
+          state.hintDismissed = true;
+          setTimeout(function () {
+            gestureHint.classList.add("is-hidden");
+          }, 1600);
+        }
+      }
+
+      let lastHudZoomStr = "";
+      function syncZoomHudPill() {
+        const z = state.zoom;
+        const pct = Math.round(z * 100);
+        const isCustom = Math.abs(state.userZoom - ZOOM_DEFAULT) > 0.045 || state.isPinching;
+        let txt = "🔍 " + pct + "%";
+        if (isCustom) {
+          if (z < 0.65) txt = "🔍 " + pct + "% Mosaico ↺";
+          else if (z > 1.24) txt = "🔍 " + pct + "% Macro ↺";
+          else txt = "🔍 " + pct + "% ↺";
+        }
+        if (txt !== lastHudZoomStr) {
+          lastHudZoomStr = txt;
+          zoomHudText.textContent = txt;
+        }
+        zoomHudBtn.classList.toggle("is-active", isCustom);
+      }
+
+      zoomHudBtn.addEventListener("click", function () {
+        if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+        safeVibrate(10);
+        soundEngine.clack(0.75, false);
+
+        state.userZoom = ZOOM_DEFAULT;
+        state.pinchRawZoom = ZOOM_DEFAULT;
+        state.zoomSpring = true;
+        state.vx = 0;
+        state.vy = 0;
+
+        const near = resolveNearestSnap(state.camX, state.camY);
+        state.focusCol = near.col;
+        state.focusRow = near.row;
+        state.focusSub = near.subIndex;
+        state.mode = "IDLE";
+      });
+
+      function setSnapTarget(snap) {
+        state.snapX = snap.targetX;
+        state.snapY = snap.targetY;
+        state.focusCol = snap.col;
+        state.focusRow = snap.row;
+        state.focusSub = snap.subIndex;
+      }
+
+      function updatePassiveFocusFromCam() {
+        const near = resolveNearestSnap(state.camX, state.camY);
+        state.focusCol = near.col;
+        state.focusRow = near.row;
+        state.focusSub = near.subIndex;
+      }
+
+      function applyFocalZoom(nextZ, focalX, focalY, prevFocalX, prevFocalY) {
+        const oldZ = Math.max(0.25, state.zoom);
+        const px = prevFocalX !== undefined ? prevFocalX : focalX;
+        const py = prevFocalY !== undefined ? prevFocalY : focalY;
+
+        const worldX = state.camX + (px - viewW * 0.5) / oldZ;
+        const worldY = state.camY + (py - viewH * 0.5) / oldZ;
+
+        state.zoom = nextZ;
+        state.camX = worldX - (focalX - viewW * 0.5) / nextZ;
+        state.camY = worldY - (focalY - viewH * 0.5) / nextZ;
+        updatePassiveFocusFromCam();
+      }
+
+      // Freno al volo attivo SOLO se la Slot Machine sta correndo o il muro viaggia veloce > 500 px/s
+      function isMovingFastForCatch() {
+        if (state.mode === "SLOT_RUN") return true;
+        if (state.mode === "WALL_COAST") {
+          const screenSpeed = Math.hypot(state.vx, state.vy) * Math.max(0.36, state.zoom);
+          return screenSpeed > 500;
+        }
+        return false;
+      }
+
+      /* =========================================================================
+         6. SLOT MACHINE A 3 RULLI SFALSATI (100% / 70%), CONSOLIDAMENTO MATRICE & CATCH
+         ========================================================================= */
+      function springOutBack(t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        const c1 = 0.86;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+
+      // Consolida gli spostamenti interi dei singoli rulli nella matrice 2D azzerando ogni offset residuo
+      function consolidateSlotReelsToWall(useCurrentPos) {
+        if (state.reels.size === 0) return;
+        const cReel = state.reels.get(0);
+        if (!cReel) {
+          state.reels.clear();
+          return;
+        }
+
+        const step = state.slotAxis === "y" ? STEP_Y : STEP_X;
+        const cPos = useCurrentPos ? cReel.pos : cReel.targetPos;
+        const centerCell = Math.round(cPos / step);
+
+        const appliedCols = new Set();
+        const appliedRows = new Set();
+
+        state.reels.forEach(function (reel) {
+          const rPos = useCurrentPos ? reel.pos : reel.targetPos;
+          const rCell = Math.round(rPos / step);
+          const deltaCells = rCell - centerCell;
+
+          if (state.slotAxis === "y") {
+            const colMod = mod16(state.anchorCol + reel.offset);
+            if (!appliedCols.has(colMod)) {
+              appliedCols.add(colMod);
+              colSlotShifts[colMod] -= deltaCells;
+            }
+          } else {
+            const rowMod = mod16(state.anchorRow + reel.offset);
+            if (!appliedRows.has(rowMod)) {
+              appliedRows.add(rowMod);
+              rowSlotShifts[rowMod] -= deltaCells;
+            }
+          }
+        });
+
+        if (state.slotAxis === "y") {
+          state.camX = state.anchorCol * STEP_X;
+          state.camY = cPos;
+        } else {
+          state.camX = cPos;
+          if (!useCurrentPos) {
+            const winSlot = getSlotAt(state.focusCol, state.anchorRow);
+            const subOff = winSlot.layout === "B" ? getSubOffsetY(0) : 0;
+            state.camY = state.anchorRow * STEP_Y + subOff;
+          }
+        }
+
+        state.reels.clear();
+        state.vx = 0;
+        state.vy = 0;
+        updatePassiveFocusFromCam();
+      }
+
+      function launchSlotMachine(axis, worldVelocity) {
+        if (state.reels.size > 0) consolidateSlotReelsToWall(true);
+
+        state.mode = "SLOT_RUN";
+        state.isDragging = false;
+        state.slotAxis = axis;
+        state.pendingOpenProduct = null;
+        state.reels.clear();
+
+        // Al termine del lancio Slot Machine lo zoom tornerà fluidamente a Math.max(userZoom, 1.05)
+        if (state.userZoom < 1.05) {
+          state.userZoom = 1.05;
+          state.pinchRawZoom = 1.05;
+        }
+
+        state.anchorCol = Math.round(state.camX / STEP_X);
+        state.anchorRow = Math.round(state.camY / STEP_Y);
+
+        const step = axis === "y" ? STEP_Y : STEP_X;
+        const origin = axis === "y" ? state.camY : state.camX;
+        const dir = worldVelocity >= 0 ? 1 : -1;
+        const mag = Math.min(Math.abs(worldVelocity), 5600);
+
+        const centerSpan = Math.max(6, Math.round((mag * 0.62) / step));
+        const sideSpanA = Math.max(4, Math.round(centerSpan * 0.70));
+        const sideSpanB = Math.max(4, Math.round(centerSpan * 0.70));
+
+        const baseIdx = Math.round(origin / step);
+        const now = performance.now();
+        const centerDur = Math.min(1820, Math.max(1050, 740 + mag * 0.21));
+
+        const offsetsOrder = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7];
+        for (let i = 0; i < offsetsOrder.length; i++) {
+          const off = offsetsOrder[i];
+          let span = Math.max(2, Math.round(centerSpan * 0.42));
+          let dur = centerDur - 340;
+
+          if (off === 0) {
+            span = centerSpan;
+            dur = centerDur;
+          } else if (off === -1) {
+            span = sideSpanA;
+            dur = centerDur - 255;
+          } else if (off === 1) {
+            span = sideSpanB;
+            dur = centerDur - 130;
+          }
+
+          const destIdx = baseIdx + dir * span;
+          let targetPos = destIdx * step;
+
+          if (off === 0) {
+            if (axis === "y") {
+              const winSlot = getSlotAt(state.anchorCol, destIdx);
+              if (winSlot.layout === "B") {
+                const pickSub = dir > 0 ? 0 : 1;
+                targetPos = destIdx * STEP_Y + getSubOffsetY(pickSub);
+                state.focusCol = state.anchorCol;
+                state.focusRow = destIdx;
+                state.focusSub = pickSub;
+              } else {
+                state.focusCol = state.anchorCol;
+                state.focusRow = destIdx;
+                state.focusSub = -1;
+              }
+            } else {
+              const winSlot = getSlotAt(destIdx, state.anchorRow);
+              state.focusCol = destIdx;
+              state.focusRow = state.anchorRow;
+              state.focusSub = winSlot.layout === "B" ? 0 : -1;
+            }
+          }
+
+          state.reels.set(off, {
+            offset: off,
+            startPos: origin,
+            pos: origin,
+            targetPos: targetPos,
+            startTime: now,
+            duration: dur,
+            clacked: false
+          });
+        }
+      }
+
+      function catchInFlightStop() {
+        safeVibrate(12);
+        state.pendingOpenProduct = null;
+
+        if (state.mode === "SLOT_RUN") {
+          consolidateSlotReelsToWall(true);
+        }
+
+        const snap = resolveNearestSnap(state.camX, state.camY);
+        setSnapTarget(snap);
+        state.vx *= 0.14;
+        state.vy *= 0.14;
+        state.mode = "CATCH_SNAP";
+        soundEngine.clack(1.15, snap.product.isRare);
+      }
+
+      /* =========================================================================
+         7. INPUT GESTUALE: DRAG 1:1 PURO, INERZIA MURO 2D LIBERA & FLICK SELETTIVO
+         ========================================================================= */
+      function pushSample(x, y) {
+        const now = performance.now();
+        state.samples.push({ x: x, y: y, t: now });
+        // Finestra mobile rigorosa degli ultimi 90ms
+        while (state.samples.length > 0 && now - state.samples[0].t > 90) {
+          state.samples.shift();
+        }
+      }
+
+      // Restituisce velocità di rilascio in pixel schermo al secondo (screen px/s)
+      function estimateReleaseScreenVelocity() {
+        const now = performance.now();
+        // Se il dito è rimasto fermo per oltre 100ms prima del rilascio -> velocità 0 esatta
+        if (now - state.lastMoveAt > 100) {
+          return { vx: 0, vy: 0 };
+        }
+        const s = state.samples;
+        if (s.length < 2) return { vx: 0, vy: 0 };
+
+        let i = 0;
+        while (i < s.length - 2 && now - s[i].t > 90) {
+          i++;
+        }
+        const first = s[i];
+        const last = s[s.length - 1];
+        const dt = (last.t - first.t) / 1000;
+        if (dt <= 0.004) return { vx: 0, vy: 0 };
+
+        return {
+          vx: -(last.x - first.x) / dt,
+          vy: -(last.y - first.y) / dt
+        };
+      }
+
+      function beginOneFinger(x, y) {
+        if (soundEngine.enabled) soundEngine.ensure();
+        const now = performance.now();
+
+        state.downX = x;
+        state.downY = y;
+        state.downAt = now;
+        state.prevX = x;
+        state.prevY = y;
+        state.lastMoveAt = now;
+        state.dragDist = 0;
+        state.netDx = 0;
+        state.netDy = 0;
+        state.hasMoved = false;
+        state.samples = [];
+        pushSample(x, y);
+
+        if (isMovingFastForCatch()) {
+          state.caughtInFlight = true;
+          state.isDragging = false;
+          catchInFlightStop();
+        } else {
+          // Interrompe istantaneamente qualsiasi inerzia o centratura precedente: presa 1:1 pura
+          if (state.reels.size > 0) consolidateSlotReelsToWall(true);
+          state.caughtInFlight = false;
+          state.pendingOpenProduct = null;
+          state.isDragging = true;
+          state.mode = "DRAG";
+          state.vx = 0;
+          state.vy = 0;
+          state.smoothSpeed = 0;
+        }
+        dismissHint();
+      }
+
+      function moveOneFinger(x, y) {
+        const dx = x - state.prevX;
+        const dy = y - state.prevY;
+        state.prevX = x;
+        state.prevY = y;
+        state.lastMoveAt = performance.now();
+        state.dragDist += Math.hypot(dx, dy);
+        state.netDx = x - state.downX;
+        state.netDy = y - state.downY;
+        pushSample(x, y);
+
+        // Soglia booleana di soli 7px per distinguere Tap da Drag senza salti di coordinate
+        if (!state.hasMoved && (Math.hypot(state.netDx, state.netDy) >= 7 || state.dragDist >= 7)) {
+          state.hasMoved = true;
+          if (state.caughtInFlight) {
+            // Se dopo il freno al volo l'utente continua a trascinare, passa subito in DRAG 1:1 fluido
+            state.caughtInFlight = false;
+            state.isDragging = true;
+            state.mode = "DRAG";
+            state.vx = 0;
+            state.vy = 0;
+          }
+        }
+
+        // Rapporto esatto 1:1 fin dal primo sub-pixel senza alcuna forza elastica o variazione di zoom
+        if (state.mode === "DRAG" && state.isDragging) {
+          const currentZoom = Math.max(0.31, state.zoom);
+          state.camX -= dx / currentZoom;
+          state.camY -= dy / currentZoom;
+          updatePassiveFocusFromCam();
+        }
+      }
+
+      function stopFreeOnWall() {
+        state.isDragging = false;
+        state.vx = 0;
+        state.vy = 0;
+        state.smoothSpeed = 0;
+        updatePassiveFocusFromCam();
+        state.mode = "IDLE";
+      }
+
+      function endOneFinger(clientX, clientY, suppressFlick) {
+        state.isDragging = false;
+
+        if (suppressFlick) {
+          stopFreeOnWall();
+          return;
+        }
+
+        // Se questo tocco ha appena frenato al volo i rulli/muro veloce, non aprire per errore la scheda
+        if (state.caughtInFlight && !state.hasMoved) {
+          state.caughtInFlight = false;
+          return;
+        }
+        state.caughtInFlight = false;
+
+        // Tap pulito (< 7px): apri la scheda prodotto toccata
+        if (!state.hasMoved) {
+          handleTapOnCanvas(clientX, clientY);
+          return;
+        }
+
+        const gestureDurationMs = performance.now() - state.downAt;
+        const netDistancePx = Math.hypot(clientX - state.downX, clientY - state.downY);
+        const relScreen = estimateReleaseScreenVelocity();
+        const screenSpeed = Math.hypot(relScreen.vx, relScreen.vy);
+
+        // Se l'utente ha tenuto fermo il dito > 100ms o la velocità è minima: fermo immobile dove lasciato
+        if (screenSpeed < 24) {
+          stopFreeOnWall();
+          return;
+        }
+
+        const currentZoom = Math.max(0.35, state.zoom);
+        const worldVx = relScreen.vx / currentZoom;
+        const worldVy = relScreen.vy / currentZoom;
+
+        // ATTIVAZIONE SELETTIVA SLOT MACHINE:
+        // SOLO se velocità rilascio >= 1200 px/s, durata swipe < 260ms, distanza > 50px e angolo entro ±18°
+        if (screenSpeed >= 1200 && gestureDurationMs < 260 && netDistancePx > 50) {
+          const degVert = (Math.atan2(Math.abs(relScreen.vx), Math.abs(relScreen.vy)) * 180) / Math.PI;
+          const degHorz = (Math.atan2(Math.abs(relScreen.vy), Math.abs(relScreen.vx)) * 180) / Math.PI;
+
+          if (degVert <= 18) {
+            launchSlotMachine("y", worldVy);
+            return;
+          }
+          if (degHorz <= 18) {
+            launchSlotMachine("x", worldVx);
+            return;
+          }
+        }
+
+        // Altrimenti: INERZIA MURO 2D LIBERA (zero auto-assestamento o snap magnetico forzato)
+        state.mode = "WALL_COAST";
+        state.vx = Math.max(-5500, Math.min(5500, worldVx));
+        state.vy = Math.max(-5500, Math.min(5500, worldVy));
+      }
+
+      /* Multi-touch nativo mobile (Pinch 2 dita + Pan simultaneo + transizione pulita 2->1 dito) */
+      function measureTwoTouches(t0, t1) {
+        return {
+          dist: Math.max(12, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY)),
+          midX: (t0.clientX + t1.clientX) * 0.5,
+          midY: (t0.clientY + t1.clientY) * 0.5
+        };
+      }
+
+      canvas.addEventListener("touchstart", function (e) {
+        if (state.sheetOpen) return;
+        if (e.cancelable) e.preventDefault();
+        if (soundEngine.enabled) soundEngine.ensure();
+
+        if (e.touches.length >= 2) {
+          if (state.mode === "SLOT_RUN") {
+            consolidateSlotReelsToWall(true);
+          }
+
+          const m = measureTwoTouches(e.touches[0], e.touches[1]);
+          state.isPinching = true;
+          state.isDragging = false;
+          state.hadMultiTouch = true;
+          state.pointerDown = false;
+          state.pendingOpenProduct = null;
+          state.vx = 0;
+          state.vy = 0;
+          state.mode = "PINCH";
+
+          state.pinchPrevDist = m.dist;
+          state.pinchPrevMidX = m.midX;
+          state.pinchPrevMidY = m.midY;
+          state.pinchRawZoom = state.zoom;
+          state.zoomSpring = false;
+          dismissHint();
+        } else if (e.touches.length === 1) {
+          state.hadMultiTouch = false;
+          state.isPinching = false;
+          state.pointerDown = true;
+          beginOneFinger(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      canvas.addEventListener("touchmove", function (e) {
+        if (state.sheetOpen) return;
+        if (e.cancelable) e.preventDefault();
+
+        if (e.touches.length >= 2) {
+          const m = measureTwoTouches(e.touches[0], e.touches[1]);
+          if (!state.isPinching) {
+            state.isPinching = true;
+            state.isDragging = false;
+            state.hadMultiTouch = true;
+            state.mode = "PINCH";
+            state.pinchPrevDist = m.dist;
+            state.pinchPrevMidX = m.midX;
+            state.pinchPrevMidY = m.midY;
+            state.pinchRawZoom = state.zoom;
+            return;
+          }
+
+          const ratio = m.dist / Math.max(12, state.pinchPrevDist);
+          state.pinchPrevDist = m.dist;
+          state.pinchRawZoom = Math.max(0.24, Math.min(2.15, state.pinchRawZoom * ratio));
+
+          const elasticZ = applyRubberZoom(state.pinchRawZoom);
+          state.userZoom = clampUserZoom(state.pinchRawZoom);
+
+          applyFocalZoom(elasticZ, m.midX, m.midY, state.pinchPrevMidX, state.pinchPrevMidY);
+          state.pinchPrevMidX = m.midX;
+          state.pinchPrevMidY = m.midY;
+        } else if (e.touches.length === 1 && !state.isPinching && !state.hadMultiTouch) {
+          moveOneFinger(e.touches[0].clientX, e.touches[0].clientY);
+        } else if (e.touches.length === 1 && state.hadMultiTouch) {
+          // Pan 1:1 fluido col dito rimasto dopo il pinch, senza salti né lancio involontario
+          const t = e.touches[0];
+          const dx = t.clientX - state.prevX;
+          const dy = t.clientY - state.prevY;
+          state.prevX = t.clientX;
+          state.prevY = t.clientY;
+          state.lastMoveAt = performance.now();
+          const z = Math.max(0.31, state.zoom);
+          state.camX -= dx / z;
+          state.camY -= dy / z;
+          state.samples = [];
+          updatePassiveFocusFromCam();
+        }
+      }, { passive: false });
+
+      function onTouchFinish(e) {
+        if (state.sheetOpen) return;
+        if (e.cancelable) e.preventDefault();
+
+        if (state.isPinching && e.touches.length < 2) {
+          state.isPinching = false;
+          state.userZoom = clampUserZoom(state.zoom);
+          state.pinchRawZoom = state.userZoom;
+          if (state.zoom < ZOOM_MIN || state.zoom > ZOOM_MAX) {
+            state.zoomSpring = true;
+          }
+
+          if (e.touches.length === 1) {
+            // Reset esatto del riferimento sul dito rimasto per evitare qualsiasi salto di coordinate
+            const rem = e.touches[0];
+            state.prevX = rem.clientX;
+            state.prevY = rem.clientY;
+            state.downX = rem.clientX;
+            state.downY = rem.clientY;
+            state.lastMoveAt = performance.now();
+            state.samples = [];
+            state.isDragging = true;
+            state.mode = "DRAG";
+            return;
+          }
+        }
+
+        if (e.touches.length === 0) {
+          const ct = e.changedTouches && e.changedTouches[0];
+          const cx = ct ? ct.clientX : state.prevX;
+          const cy = ct ? ct.clientY : state.prevY;
+          state.pointerDown = false;
+
+          endOneFinger(cx, cy, state.hadMultiTouch);
+          state.hadMultiTouch = false;
+        }
+      }
+
+      canvas.addEventListener("touchend", onTouchFinish, { passive: false });
+      canvas.addEventListener("touchcancel", onTouchFinish, { passive: false });
+
+      /* Mouse su Desktop */
+      canvas.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || state.sheetOpen || state.pointerDown) return;
+        state.pointerDown = true;
+        state.pointerId = e.pointerId;
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        beginOneFinger(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch" || !state.pointerDown || e.pointerId !== state.pointerId) return;
+        moveOneFinger(e.clientX, e.clientY);
+      });
+
+      function onPointerFinish(e) {
+        if (e.pointerType === "touch" || !state.pointerDown || e.pointerId !== state.pointerId) return;
+        state.pointerDown = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        endOneFinger(e.clientX, e.clientY, false);
+      }
+
+      canvas.addEventListener("pointerup", onPointerFinish);
+      canvas.addEventListener("pointercancel", onPointerFinish);
+
+      /* Rotella Mouse / Pinch Trackpad Desktop (senza alcun snap forzato a fine scroll) */
+      let wheelZoomResetTimer = null;
+      canvas.addEventListener("wheel", function (e) {
+        if (state.sheetOpen) return;
+        if (e.cancelable) e.preventDefault();
+        dismissHint();
+
+        if (state.mode === "SLOT_RUN") {
+          consolidateSlotReelsToWall(true);
+        }
+
+        const isPinchGesture = e.ctrlKey || e.metaKey;
+        if (isPinchGesture) {
+          const rawNext = state.zoom * Math.exp(-e.deltaY * 0.011);
+          const elasticZ = applyRubberZoom(rawNext);
+
+          state.userZoom = clampUserZoom(rawNext);
+          state.pinchRawZoom = state.userZoom;
+          state.zoomSpring = false;
+          state.vx = 0;
+          state.vy = 0;
+          state.mode = "IDLE";
+
+          applyFocalZoom(elasticZ, e.clientX, e.clientY, e.clientX, e.clientY);
+
+          clearTimeout(wheelZoomResetTimer);
+          wheelZoomResetTimer = setTimeout(function () {
+            if (state.zoom < ZOOM_MIN || state.zoom > ZOOM_MAX) state.zoomSpring = true;
+            updatePassiveFocusFromCam();
+          }, 140);
+          return;
+        }
+
+        // Scroll libero 2D su desktop (rotella verticale o trackpad a 2 dita) senza auto-centratura
+        const z = Math.max(0.36, state.zoom);
+        state.camX += e.deltaX / z;
+        state.camY += e.deltaY / z;
+        state.vx = (e.deltaX / z) * 7.5;
+        state.vy = (e.deltaY / z) * 7.5;
+        state.mode = "WALL_COAST";
+        updatePassiveFocusFromCam();
+      }, { passive: false });
+
+      /* Tap su qualsiasi Card o Sub-Card da fermo -> Dolce centratura + Apertura Scheda */
+      function handleTapOnCanvas(clientX, clientY) {
+        const z = Math.max(0.3, state.zoom);
+        const worldX = state.camX + (clientX - viewW * 0.5) / z;
+        const worldY = state.camY + (clientY - viewH * 0.5) / z;
+
+        const col = Math.round(worldX / STEP_X);
+        const row = Math.round(worldY / STEP_Y);
+        const slot = getSlotAt(col, row);
+
+        const localX = worldX - col * STEP_X;
+        const localY = worldY - row * STEP_Y;
+
+        // Tap nello spazio vuoto tra le tessere: resta fermo senza tirare le card
+        if (Math.abs(localX) > CARD_W * 0.5 + 8 || Math.abs(localY) > CARD_H * 0.5 + 8) {
+          stopFreeOnWall();
+          return;
+        }
+
+        let subIndex = -1;
+        let targetY = row * STEP_Y;
+        let picked = slot.primary;
+
+        if (slot.layout === "B") {
+          const m = getLayoutBMetrics();
+          subIndex = localY <= m.splitLocalY ? 0 : 1;
+          targetY = row * STEP_Y + m.offsets[subIndex];
+          picked = subIndex === 0 ? slot.primary : slot.secondary;
+        }
+
+        const targetX = col * STEP_X;
+        state.snapX = targetX;
+        state.snapY = targetY;
+        state.focusCol = col;
+        state.focusRow = row;
+        state.focusSub = subIndex;
+        state.vx = 0;
+        state.vy = 0;
+        state.mode = "TAP_CENTER";
+
+        soundEngine.tick(0.45);
+        openProductSheet(picked);
+      }
+
+      /* =========================================================================
+         8. SIMULAZIONE FISICA: INERZIA MURO 2D LIBERA, SLOT 3 RULLI & SPEED-ZOOM
+         ========================================================================= */
+      function stepPhysics(now) {
+        const rawDt = (now - state.lastTime) / 1000;
+        state.lastTime = now;
+        const dt = Math.min(0.045, Math.max(0.001, rawDt || 0.016));
+
+        let slotReelSpeed = 0;
+
+        if (state.mode === "DRAG") {
+          // 1:1 puro gestito direttamente negli eventi touch/pointer: ZERO forze elastiche, ZERO oscillazioni
+          state.vx = 0;
+          state.vy = 0;
+        } else if (state.mode === "WALL_COAST") {
+          // Inerzia Muro 2D libera: attrito esponenziale morbido v *= Math.pow(0.93, dt * 60)
+          // SENZA MAI attivare snap magnetico o auto-assestamento
+          state.camX += state.vx * dt;
+          state.camY += state.vy * dt;
+
+          const decay = Math.pow(0.93, dt * 60);
+          state.vx *= decay;
+          state.vy *= decay;
+
+          updatePassiveFocusFromCam();
+
+          const remScreenSpeed = Math.hypot(state.vx, state.vy) * Math.max(0.36, state.zoom);
+          if (remScreenSpeed < 7) {
+            state.vx = 0;
+            state.vy = 0;
+            state.mode = "IDLE";
+          }
+        } else if (state.mode === "TAP_CENTER") {
+          // Dolce centratura fluida attivata SOLO quando l'utente tocca volontariamente una card per aprirla
+          const dx = state.snapX - state.camX;
+          const dy = state.snapY - state.camY;
+          const ease = 1 - Math.pow(0.0012, dt);
+          state.camX += dx * ease;
+          state.camY += dy * ease;
+
+          if (Math.hypot(dx, dy) < 0.4) {
+            state.camX = state.snapX;
+            state.camY = state.snapY;
+            state.mode = "IDLE";
+          }
+        } else if (state.mode === "CATCH_SNAP") {
+          // Micro-rimbalzo morbido attivo SOLO sul Freno al Volo (Catch-in-Flight)
+          const k = 285;
+          const d = 22;
+          const dx = state.snapX - state.camX;
+          const dy = state.snapY - state.camY;
+
+          state.vx += (dx * k - state.vx * d) * dt;
+          state.vy += (dy * k - state.vy * d) * dt;
+          state.camX += state.vx * dt;
+          state.camY += state.vy * dt;
+
+          if (Math.hypot(dx, dy) < 0.45 && Math.hypot(state.vx, state.vy) < 7) {
+            state.camX = state.snapX;
+            state.camY = state.snapY;
+            state.vx = 0;
+            state.vy = 0;
+            state.mode = "IDLE";
+          }
+        } else if (state.mode === "SLOT_RUN") {
+          let allDone = true;
+          let maxReelSpeed = 0;
+
+          // Allinea dolcemente l'asse trasversale alla colonna/riga centrale durante la corsa dei 3 rulli
+          if (state.slotAxis === "y") {
+            const tx = state.anchorCol * STEP_X;
+            state.camX += (tx - state.camX) * Math.min(1, dt * 15);
+          } else {
+            const winSlot = getSlotAt(state.focusCol, state.anchorRow);
+            const subOff = winSlot.layout === "B" ? getSubOffsetY(0) : 0;
+            const ty = state.anchorRow * STEP_Y + subOff;
+            state.camY += (ty - state.camY) * Math.min(1, dt * 15);
+          }
+
+          state.reels.forEach(function (reel) {
+            const p = Math.min(1, (now - reel.startTime) / reel.duration);
+            const prev = reel.pos;
+            reel.pos = reel.startPos + (reel.targetPos - reel.startPos) * springOutBack(p);
+
+            const rv = Math.abs(reel.pos - prev) / dt;
+            if (Math.abs(reel.offset) <= 1) maxReelSpeed = Math.max(maxReelSpeed, rv);
+
+            // Arresto sequenziale tac... tac... TAC
+            if (!reel.clacked && p >= 0.92) {
+              reel.clacked = true;
+              if (reel.offset === -1 || reel.offset === 1) {
+                soundEngine.clack(0.68, false);
+              } else if (reel.offset === 0) {
+                const winSnap = resolveNearestSnap(
+                  state.slotAxis === "y" ? state.anchorCol * STEP_X : reel.targetPos,
+                  state.slotAxis === "y" ? reel.targetPos : state.camY
+                );
+                setSnapTarget(winSnap);
+                soundEngine.clack(1.18, winSnap.product.isRare);
+                safeVibrate(winSnap.product.isRare ? [10, 24, 14] : 10);
+              }
+            }
+
+            if (p < 1) allDone = false;
+            else reel.pos = reel.targetPos;
+          });
+
+          const centerReel = state.reels.get(0);
+          if (centerReel) {
+            if (state.slotAxis === "y") state.camY = centerReel.pos;
+            else state.camX = centerReel.pos;
+          }
+
+          slotReelSpeed = maxReelSpeed;
+          if (allDone) {
+            // Consolida gli spostamenti interi delle celle nella matrice azzerando qualsiasi offset residuo
+            consolidateSlotReelsToWall(false);
+            state.mode = "IDLE";
+          }
+        }
+
+        // Tick meccanici discreti al passaggio delle tessere
+        const cCol = Math.round(state.camX / STEP_X);
+        const cRow = Math.round(state.camY / STEP_Y);
+        if (cCol !== state.lastTickCol || cRow !== state.lastTickRow) {
+          state.lastTickCol = cCol;
+          state.lastTickRow = cRow;
+          if (state.mode !== "IDLE" && state.mode !== "PINCH") {
+            const curSpd = state.mode === "SLOT_RUN" ? slotReelSpeed : Math.hypot(state.vx, state.vy);
+            soundEngine.tick(Math.min(1, Math.max(0.2, curSpd / 2600)));
+          }
+        }
+
+        // Camera Telescopica: durante il DRAG 1 dito o lo scroll lento, targetZoom resta fisso a userZoom (zero oscillazioni)
+        if (!state.isPinching) {
+          const baseZ = state.userZoom;
+
+          if (state.isDragging || state.mode === "DRAG") {
+            state.smoothSpeed = 0;
+            state.zoomSpring = false;
+            state.zoom += (baseZ - state.zoom) * Math.min(1, dt * 14);
+          } else if (state.mode === "SLOT_RUN") {
+            const follow = slotReelSpeed > state.smoothSpeed ? 11.5 : 5.8;
+            state.smoothSpeed += (slotReelSpeed - state.smoothSpeed) * Math.min(1, dt * follow);
+
+            const vNorm = Math.min(1, Math.max(0, (state.smoothSpeed - 180) / 2800));
+            const curve = 1 - Math.pow(1 - vNorm, 1.65);
+            const minFlightZ = Math.min(baseZ, 0.38);
+            const targetZ = baseZ - curve * (baseZ - minFlightZ);
+            state.zoomSpring = false;
+            const rate = targetZ < state.zoom ? 9.5 : 6.4;
+            state.zoom += (targetZ - state.zoom) * Math.min(1, dt * rate);
+          } else if (state.zoomSpring) {
+            state.smoothSpeed = 0;
+            const diff = baseZ - state.zoom;
+            state.zoomVel += (diff * 240 - state.zoomVel * 22) * dt;
+            state.zoom += state.zoomVel * dt;
+            if (Math.abs(diff) < 0.002 && Math.abs(state.zoomVel) < 0.01) {
+              state.zoom = baseZ;
+              state.zoomVel = 0;
+              state.zoomSpring = false;
+            }
+          } else {
+            state.smoothSpeed *= Math.pow(0.05, dt);
+            state.zoom += (baseZ - state.zoom) * Math.min(1, dt * 10);
+          }
+        }
+
+        syncZoomHudPill();
+        centerReticle.style.opacity = (state.zoom >= 0.86 && !state.sheetOpen && !state.isPinching) ? "0.28" : "0";
+      }
+
+      /* =========================================================================
+         9. RENDERING MOSAICO BENTO (5 LAYOUT A-E + LOD DINAMICO A 3 LIVELLI)
+            • < 0.58x: illustrazione grande, badge sconto evidente, prezzo ingrandito
+            • 0.58x - 0.86x: + titolo breve, Prime e prezzo barrato
+            • >= 0.86x: + curiosity hook, stelle + Prime, durata promo, sparkline/chip, "Tocca per aprire"
+         ========================================================================= */
+      function drawFrame() {
+        if (!ctx) return;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        ctx.fillStyle = "#111215";
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        const z = Math.max(0.28, state.zoom);
+        const lodMid = Math.max(0, Math.min(1, (z - 0.55) / 0.07));  // attivo da ~0.58x
+        const lodNear = Math.max(0, Math.min(1, (z - 0.83) / 0.07)); // attivo da ~0.86x
+        // Nessuna scala pulsante sulle card mentre l'utente scorre liberamente a mano: il feed scorre piatto e burroso
+        const freeExploring = state.isDragging || state.mode === "DRAG" || state.mode === "WALL_COAST";
+        const lodFocus = freeExploring ? 0 : Math.max(0, Math.min(1, (z - 0.94) / 0.09));
+
+        ctx.translate(viewW * 0.5, viewH * 0.5);
+        ctx.scale(z, z);
+
+        const halfW = (viewW * 0.5) / z + CARD_W;
+        const halfH = (viewH * 0.5) / z + CARD_H;
+
+        if (state.mode === "SLOT_RUN") {
+          drawSlotReels(halfW, halfH, lodMid, lodNear, lodFocus);
+        } else {
+          drawInfiniteWall(halfW, halfH, lodMid, lodNear, lodFocus);
+        }
+
+        ctx.restore();
+      }
+
+      function drawInfiniteWall(halfW, halfH, lodMid, lodNear, lodFocus) {
+        const minC = Math.floor((state.camX - halfW) / STEP_X);
+        const maxC = Math.ceil((state.camX + halfW) / STEP_X);
+        const minR = Math.floor((state.camY - halfH) / STEP_Y);
+        const maxR = Math.ceil((state.camY + halfH) / STEP_Y);
+
+        for (let r = minR; r <= maxR; r++) {
+          for (let c = minC; c <= maxC; c++) {
+            const x = c * STEP_X - state.camX;
+            const y = r * STEP_Y - state.camY;
+            const isCenter = (c === state.focusCol && r === state.focusRow);
+            drawSlotTile(x, y, getSlotAt(c, r), lodMid, lodNear, lodFocus, isCenter, false);
+          }
+        }
+      }
+
+      function drawSlotReels(halfW, halfH, lodMid, lodNear, lodFocus) {
+        if (state.slotAxis === "y") {
+          const minOff = Math.max(-7, Math.floor(-halfW / STEP_X));
+          const maxOff = Math.min(7, Math.ceil(halfW / STEP_X));
+          for (let off = minOff; off <= maxOff; off++) {
+            const col = state.anchorCol + off;
+            const reel = state.reels.get(off) || state.reels.get(off < 0 ? -7 : 7);
+            const rCamY = reel ? reel.pos : state.camY;
+            const x = col * STEP_X - state.camX;
+            const minR = Math.floor((rCamY - halfH) / STEP_Y);
+            const maxR = Math.ceil((rCamY + halfH) / STEP_Y);
+            const midRow = Math.round(rCamY / STEP_Y);
+            for (let r = minR; r <= maxR; r++) {
+              drawSlotTile(x, r * STEP_Y - rCamY, getSlotAt(col, r), lodMid, lodNear, lodFocus, off === 0 && r === midRow, Math.abs(off) > 1);
+            }
+          }
+        } else {
+          const minOff = Math.max(-7, Math.floor(-halfH / STEP_Y));
+          const maxOff = Math.min(7, Math.ceil(halfH / STEP_Y));
+          for (let off = minOff; off <= maxOff; off++) {
+            const row = state.anchorRow + off;
+            const reel = state.reels.get(off) || state.reels.get(off < 0 ? -7 : 7);
+            const rCamX = reel ? reel.pos : state.camX;
+            const y = row * STEP_Y - state.camY;
+            const minC = Math.floor((rCamX - halfW) / STEP_X);
+            const maxC = Math.ceil((rCamX + halfW) / STEP_X);
+            const midCol = Math.round(rCamX / STEP_X);
+            for (let c = minC; c <= maxC; c++) {
+              drawSlotTile(c * STEP_X - rCamX, y, getSlotAt(c, row), lodMid, lodNear, lodFocus, off === 0 && c === midCol, Math.abs(off) > 1);
+            }
+          }
+        }
+      }
+
+      function drawSlotTile(cx, cy, slot, lodMid, lodNear, lodFocus, isCenter, dimSide) {
+        switch (slot.layout) {
+          case "A": renderLayoutA(cx, cy, slot.primary, lodMid, lodNear, lodFocus, isCenter, dimSide); break;
+          case "B": renderLayoutB(cx, cy, slot, lodMid, lodNear, lodFocus, isCenter, dimSide); break;
+          case "C": renderLayoutC(cx, cy, slot.primary, lodMid, lodNear, lodFocus, isCenter, dimSide); break;
+          case "D": renderLayoutD(cx, cy, slot.primary, lodMid, lodNear, lodFocus, isCenter, dimSide); break;
+          case "E": renderLayoutE(cx, cy, slot.primary, lodMid, lodNear, lodFocus, isCenter, dimSide); break;
+        }
+      }
+
+      function getDiscountBadge(p) {
+        if (!p.oldPrice || p.oldPrice <= p.price) return null;
+        const pct = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+        return "-" + pct + "%";
+      }
+
+      function applyCardFocusTransform(isFocused, lodFocus, dimSide) {
+        if (lodFocus > 0.02) {
+          if (isFocused) {
+            const sc = 1 + lodFocus * 0.026;
+            ctx.scale(sc, sc);
+          } else {
+            const sc = 1 - lodFocus * 0.015;
+            ctx.scale(sc, sc);
+            ctx.globalAlpha = 1 - lodFocus * 0.2;
+          }
+        } else if (dimSide) {
+          ctx.globalAlpha = 0.56;
+        }
+      }
+
+      function drawTactileCardBase(x, y, w, h, r, bgHex, isRare, isFocused, lodFocus) {
+        if (state.zoom > 0.52) {
+          ctx.shadowColor = isRare ? "rgba(217, 138, 60, 0.24)" : "rgba(0, 0, 0, 0.46)";
+          ctx.shadowBlur = isFocused ? 24 : 12;
+          ctx.shadowOffsetY = isFocused ? 9 : 5;
+        }
+
+        if (isRare) {
+          const rg = ctx.createLinearGradient(x, y, x, y + h);
+          rg.addColorStop(0, "#241F1A");
+          rg.addColorStop(1, "#181716");
+          ctx.fillStyle = rg;
+        } else {
+          ctx.fillStyle = bgHex;
+        }
+        drawRoundedRect(ctx, x, y, w, h, r);
+        ctx.fill();
+
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        ctx.lineWidth = isRare ? (state.zoom < 0.58 ? 2.8 : 2.0) : (isFocused && lodFocus > 0.35 ? 1.5 : 1.1);
+        ctx.strokeStyle = isRare ? "#D98A3C" : (isFocused && lodFocus > 0.35 ? "#4C566A" : "#2B303C");
+        drawRoundedRect(ctx, x, y, w, h, r);
+        ctx.stroke();
+      }
+
+      function drawPhotoStage(x, y, w, h, r, p, forceDark, artScale) {
+        const useDark = Boolean(forceDark || p.darkStage);
+        ctx.fillStyle = useDark ? "#262A33" : "#EAE7E1";
+        drawRoundedRect(ctx, x, y, w, h, r);
+        ctx.fill();
+
+        ctx.strokeStyle = useDark ? "rgba(255, 255, 255, 0.07)" : "rgba(0, 0, 0, 0.06)";
+        ctx.lineWidth = 1;
+        drawRoundedRect(ctx, x, y, w, h, r);
+        ctx.stroke();
+
+        const artSize = Math.min(w, h) * (artScale || 0.88);
+        drawProductStudioArt(ctx, p.icon, x + w * 0.5, y + h * 0.52, artSize, useDark);
+      }
+
+      function drawStageOverlays(x, y, w, h, p, lodMid, lodNear) {
+        const disc = getDiscountBadge(p);
+        const isFar = state.zoom < 0.58;
+
+        // Alto Sinistra: Scelta Rara o Categoria
+        if (p.isRare) {
+          const rw = isFar ? 64 : 94;
+          ctx.fillStyle = "#221A12";
+          drawRoundedRect(ctx, x + 8, y + 8, rw, 21, 7);
+          ctx.fill();
+          ctx.strokeStyle = "#D98A3C";
+          ctx.lineWidth = 1.1;
+          drawRoundedRect(ctx, x + 8, y + 8, rw, 21, 7);
+          ctx.stroke();
+          ctx.fillStyle = "#F6BE82";
+          ctx.font = "800 9.3px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(isFar ? "★ RARA" : "★ SCELTA RARA", x + 8 + rw * 0.5, y + 19);
+        } else if (lodMid > 0.15) {
+          ctx.save();
+          ctx.globalAlpha *= lodMid;
+          const catTxt = p.category.toUpperCase();
+          ctx.font = "750 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          const cw = ctx.measureText(catTxt).width + 14;
+          ctx.fillStyle = "rgba(22, 25, 31, 0.86)";
+          drawRoundedRect(ctx, x + 8, y + 8, cw, 20, 6);
+          ctx.fill();
+          ctx.fillStyle = "#EFF2F7";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(catTxt, x + 15, y + 18.5);
+          ctx.restore();
+        }
+
+        // Alto Destra: Badge Sconto verde salvia (o Coupon) sempre visibile anche a < 0.58x
+        if (disc) {
+          const bw = isFar ? 58 : 48;
+          const bh = isFar ? 26 : 22;
+          const bx = x + w - 8 - bw;
+          const by = y + 8;
+          ctx.fillStyle = p.isRare ? "#D98A3C" : "#2E6F54";
+          drawRoundedRect(ctx, bx, by, bw, bh, 7);
+          ctx.fill();
+          ctx.fillStyle = p.isRare ? "#151311" : "#FFFFFF";
+          ctx.font = (isFar ? "900 13.2px" : "850 11.2px") + " -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(disc, bx + bw * 0.5, by + bh * 0.5 + 0.5);
+        }
+
+        // Basso Sinistra: Stelle + Prime Domani a Zoom Vicino (> 0.88x) o Coupon badge
+        if (lodNear > 0.12) {
+          ctx.save();
+          ctx.globalAlpha *= lodNear;
+          ctx.fillStyle = "rgba(20, 23, 30, 0.9)";
+          drawRoundedRect(ctx, x + 8, y + h - 26, 128, 19, 6);
+          ctx.fill();
+          ctx.font = "800 9.4px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#F2B456";
+          ctx.fillText("★ " + p.rating, x + 13, y + h - 16);
+          ctx.fillStyle = "#5BB4F7";
+          ctx.fillText("✓ Prime Domani", x + 46, y + h - 16);
+          ctx.restore();
+        }
+
+        if (p.coupon > 0 && lodNear > 0.12) {
+          ctx.save();
+          ctx.globalAlpha *= lodNear;
+          const cpTxt = "Coupon -" + Math.round(p.coupon) + "€";
+          ctx.font = "800 9.3px -apple-system, BlinkMacSystemFont, sans-serif";
+          const cpW = ctx.measureText(cpTxt).width + 12;
+          ctx.fillStyle = "#224D3A";
+          drawRoundedRect(ctx, x + w - 8 - cpW, y + h - 26, cpW, 19, 6);
+          ctx.fill();
+          ctx.fillStyle = "#A5F7CC";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(cpTxt, x + w - 8 - cpW * 0.5, y + h - 16);
+          ctx.restore();
+        }
+      }
+
+      function drawCardPriceFooter(x, bottomY, maxW, p, lodMid, lodNear, isFocused, lodFocus) {
+        ctx.save();
+        ctx.textBaseline = "alphabetic";
+        ctx.textAlign = "left";
+
+        const farFactor = 1 - lodMid;
+        const pricePx = Math.round(20 + farFactor * 7);
+        const priceStr = formatEuro(p.price);
+
+        ctx.font = "850 " + pricePx + "px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText(priceStr, x, bottomY);
+        const pw = ctx.measureText(priceStr).width;
+
+        // Prezzo barrato già visibile da Zoom Medio (0.58x+)
+        if (p.oldPrice && lodMid > 0.15) {
+          ctx.save();
+          ctx.globalAlpha *= lodMid;
+          const oldStr = formatEuro(p.oldPrice);
+          const ox = x + pw + 6;
+          ctx.font = "500 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#7F8798";
+          ctx.fillText(oldStr, ox, bottomY - 1);
+          const ow = ctx.measureText(oldStr).width;
+          ctx.strokeStyle = "#8C94A6";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(ox - 1, bottomY - 5);
+          ctx.lineTo(ox + ow + 1, bottomY - 5);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Durata promo + "Tocca per aprire" a Zoom Vicino (> 0.88x)
+        if (lodNear > 0.12) {
+          ctx.save();
+          ctx.globalAlpha *= lodNear;
+
+          ctx.font = "700 9.8px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = p.oldPrice ? "#F0B475" : "#9AA2B3";
+          ctx.textAlign = "left";
+          fitText(ctx, p.promoDuration, x, bottomY - 22, isFocused ? maxW * 0.56 : maxW);
+
+          if (isFocused && lodFocus > 0.45) {
+            ctx.font = "750 9.8px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = p.isRare ? "#F6BE80" : "#8FE4BA";
+            ctx.textAlign = "right";
+            ctx.fillText("Tocca per aprire", x + maxW, bottomY - 22);
+          } else if (p.oldPrice) {
+            const saveStr = "-" + formatEuro(p.oldPrice - p.price);
+            ctx.font = "750 10px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#8FE4BA";
+            ctx.textAlign = "right";
+            ctx.fillText(saveStr, x + maxW, bottomY - 2);
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      /* LAYOUT A: Vetrinata Studio */
+      function renderLayoutA(cx, cy, p, lodMid, lodNear, lodFocus, isFocused, dimSide) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        applyCardFocusTransform(isFocused, lodFocus, dimSide);
+
+        const w = CARD_W, h = CARD_H, x = -w * 0.5, y = -h * 0.5;
+        drawTactileCardBase(x, y, w, h, 20, "#181A1F", p.isRare, isFocused, lodFocus);
+
+        const stageH = Math.round(h * (0.46 + (1 - lodMid) * 0.25));
+        drawPhotoStage(x + 11, y + 11, w - 22, stageH, 14, p, false, 0.88);
+        drawStageOverlays(x + 11, y + 11, w - 22, stageH, p, lodMid, lodNear);
+
+        const padX = x + 14;
+        const innerW = w - 28;
+
+        if (lodMid > 0.05) {
+          ctx.save();
+          ctx.globalAlpha *= lodMid;
+          ctx.font = "750 14.8px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#F5F6F8";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          fitText(ctx, p.shortTitle, padX, y + stageH + 31, innerW);
+          ctx.restore();
+
+          if (lodNear > 0.08) {
+            ctx.save();
+            ctx.globalAlpha *= lodNear;
+            ctx.font = "550 11.2px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#B7BFCE";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "alphabetic";
+            wrapTwoLines(ctx, p.hook, padX, y + stageH + 49, innerW, 14.5);
+            ctx.restore();
+          }
+        }
+
+        drawCardPriceFooter(padX, y + h - 14, innerW, p, lodMid, lodNear, isFocused, lodFocus);
+        ctx.restore();
+      }
+
+      /* LAYOUT B: Doppio Stack Orizzontale Asimmetrico (2 Sub-Card Indipendenti) */
+      function renderLayoutB(cx, cy, slot, lodMid, lodNear, lodFocus, isCenterCell, dimSide) {
+        const bm = getLayoutBMetrics();
+        const pairs = [
+          { prod: slot.primary, idx: 0, offY: bm.offsets[0], subH: bm.heights[0] },
+          { prod: slot.secondary, idx: 1, offY: bm.offsets[1], subH: bm.heights[1] }
+        ];
+
+        for (let i = 0; i < 2; i++) {
+          const item = pairs[i];
+          const p = item.prod;
+          const subFocused = isCenterCell && (state.focusSub === item.idx || (state.focusSub === -1 && item.idx === 0));
+
+          ctx.save();
+          ctx.translate(cx, cy + item.offY);
+          applyCardFocusTransform(subFocused, lodFocus, dimSide);
+
+          const w = CARD_W, h = item.subH, x = -w * 0.5, y = -h * 0.5;
+          drawTactileCardBase(x, y, w, h, 18, "#1D2026", p.isRare, subFocused, lodFocus);
+
+          const thumb = Math.round(h - 20);
+          drawPhotoStage(x + 10, y + 10, thumb, thumb, 12, p, false, 0.88);
+
+          const disc = getDiscountBadge(p);
+          if (disc) {
+            ctx.fillStyle = "#2E6F54";
+            drawRoundedRect(ctx, x + 14, y + 14, 44, 19, 5);
+            ctx.fill();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "850 10px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(disc, x + 36, y + 24);
+          }
+
+          const tx = x + thumb + 16;
+          const availW = w - thumb - 26;
+
+          if (lodMid > 0.05) {
+            ctx.save();
+            ctx.globalAlpha *= lodMid;
+            ctx.textAlign = "left";
+            ctx.textBaseline = "alphabetic";
+            ctx.font = "750 12.6px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#F5F6F8";
+            fitText(ctx, p.shortTitle, tx, y + 27, availW);
+
+            // Badge Prime già visibile a livello medio (0.58x - 0.86x)
+            ctx.font = "700 9.6px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#5BB4F7";
+            ctx.fillText("✓ Prime", tx, y + 43);
+            ctx.fillStyle = "#F2B456";
+            ctx.fillText("★ " + p.rating, tx + 43, y + 43);
+            ctx.restore();
+
+            if (lodNear > 0.08) {
+              ctx.save();
+              ctx.globalAlpha *= lodNear;
+              ctx.font = "550 10.3px -apple-system, BlinkMacSystemFont, sans-serif";
+              ctx.fillStyle = "#AEB6C6";
+              ctx.textAlign = "left";
+              ctx.textBaseline = "alphabetic";
+              wrapTwoLines(ctx, p.hook, tx, y + 58, availW, 12.8);
+              ctx.restore();
+            }
+          }
+
+          const py = lodMid < 0.2 ? (y + h * 0.5 + 7) : (y + h - 12);
+          const pSize = Math.round(16 + (1 - lodMid) * 6);
+          const pStr = formatEuro(p.price);
+          ctx.font = "850 " + pSize + "px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText(pStr, tx, py);
+          const pw = ctx.measureText(pStr).width;
+
+          if (p.oldPrice && lodMid > 0.2 && !(subFocused && lodFocus > 0.5)) {
+            const ox = tx + pw + 5;
+            const oStr = formatEuro(p.oldPrice);
+            ctx.font = "500 10.2px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#7F8798";
+            ctx.fillText(oStr, ox, py - 1);
+            const ow = ctx.measureText(oStr).width;
+            ctx.strokeStyle = "#7F8798";
+            ctx.beginPath();
+            ctx.moveTo(ox, py - 4.5);
+            ctx.lineTo(ox + ow, py - 4.5);
+            ctx.stroke();
+          }
+
+          if (subFocused && lodFocus > 0.45 && lodNear > 0.3) {
+            ctx.font = "750 9.4px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#8FE4BA";
+            ctx.textAlign = "right";
+            ctx.fillText("Apri →", x + w - 10, py);
+          }
+
+          ctx.restore();
+        }
+      }
+
+      /* LAYOUT C: Hero Editoriale "Perché svolta" */
+      function renderLayoutC(cx, cy, p, lodMid, lodNear, lodFocus, isFocused, dimSide) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        applyCardFocusTransform(isFocused, lodFocus, dimSide);
+
+        const w = CARD_W, h = CARD_H, x = -w * 0.5, y = -h * 0.5;
+        drawTactileCardBase(x, y, w, h, 21, "#1D2026", p.isRare, isFocused, lodFocus);
+
+        const stageH = Math.round(h * (0.43 + (1 - lodMid) * 0.28));
+        drawPhotoStage(x + 11, y + 11, w - 22, stageH, 14, p, false, 0.9);
+        drawStageOverlays(x + 11, y + 11, w - 22, stageH, p, lodMid, lodNear);
+
+        const padX = x + 14;
+        const innerW = w - 28;
+
+        if (lodMid > 0.05) {
+          ctx.save();
+          ctx.globalAlpha *= lodMid;
+          ctx.font = "750 14.8px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          fitText(ctx, p.shortTitle, padX, y + stageH + 29, innerW);
+          ctx.restore();
+
+          if (lodNear > 0.08) {
+            ctx.save();
+            ctx.globalAlpha *= lodNear;
+            const qY = y + stageH + 38;
+            ctx.fillStyle = "#13151B";
+            drawRoundedRect(ctx, padX, qY, innerW, 44, 10);
+            ctx.fill();
+            ctx.fillStyle = p.isRare ? "#D98A3C" : "#2E6F54";
+            drawRoundedRect(ctx, padX, qY + 6, 3.2, 32, 1.6);
+            ctx.fill();
+
+            ctx.font = "600 10.6px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#E4E8F2";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "alphabetic";
+            wrapTwoLines(ctx, p.quote, padX + 10, qY + 17, innerW - 16, 14);
+            ctx.restore();
+          }
+        }
+
+        drawCardPriceFooter(padX, y + h - 14, innerW, p, lodMid, lodNear, isFocused, lodFocus);
+        ctx.restore();
+      }
+
+      /* LAYOUT D: Ribasso Verificato + Sparkline 90gg */
+      function renderLayoutD(cx, cy, p, lodMid, lodNear, lodFocus, isFocused, dimSide) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        applyCardFocusTransform(isFocused, lodFocus, dimSide);
+
+        const w = CARD_W, h = CARD_H, x = -w * 0.5, y = -h * 0.5;
+        drawTactileCardBase(x, y, w, h, 20, "#181A1F", p.isRare, isFocused, lodFocus);
+
+        if (lodMid < 0.15) {
+          const farH = Math.round(h * 0.70);
+          drawPhotoStage(x + 11, y + 11, w - 22, farH, 14, p, false, 0.88);
+          drawStageOverlays(x + 11, y + 11, w - 22, farH, p, lodMid, lodNear);
+          drawCardPriceFooter(x + 14, y + h - 14, w - 28, p, lodMid, lodNear, isFocused, lodFocus);
+          ctx.restore();
+          return;
+        }
+
+        const sq = Math.round(w * 0.45);
+        drawPhotoStage(x + 12, y + 12, sq, sq, 13, p, false, 0.88);
+
+        const bx = x + 12 + sq + 9;
+        const bw = w - 24 - sq - 9;
+        ctx.fillStyle = "#12141A";
+        drawRoundedRect(ctx, bx, y + 12, bw, sq, 13);
+        ctx.fill();
+        ctx.strokeStyle = "#282E3B";
+        ctx.lineWidth = 1;
+        drawRoundedRect(ctx, bx, y + 12, bw, sq, 13);
+        ctx.stroke();
+
+        const disc = getDiscountBadge(p);
+        if (disc) {
+          ctx.fillStyle = "#2E6F54";
+          drawRoundedRect(ctx, bx + 8, y + 20, 46, 19, 6);
+          ctx.fill();
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "850 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(disc, bx + 31, y + 30);
+        }
+
+        const pts = p.history;
+        const minV = Math.min.apply(null, pts);
+        const maxV = Math.max.apply(null, pts);
+        const span = Math.max(0.5, maxV - minV);
+        const gx0 = bx + 10;
+        const gx1 = bx + bw - 11;
+        const gyTop = y + 48;
+        const gyBot = y + 12 + sq - 22;
+
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const px = gx0 + (i / (pts.length - 1)) * (gx1 - gx0);
+          const py = gyBot - ((pts[i] - minV) / span) * (gyBot - gyTop);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = "#7FE3B2";
+        ctx.lineWidth = 2.1;
+        ctx.stroke();
+
+        const lastY = gyBot - ((pts[pts.length - 1] - minV) / span) * (gyBot - gyTop);
+        ctx.fillStyle = "#9FF6CA";
+        ctx.beginPath();
+        ctx.arc(gx1, lastY, 3.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (lodNear > 0.1) {
+          ctx.font = "700 8.8px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#8D95A7";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          fitText(ctx, "Crollo 90gg", bx + 9, y + 12 + sq - 7, bw - 14);
+        }
+
+        const padX = x + 14;
+        const innerW = w - 28;
+
+        ctx.save();
+        ctx.globalAlpha *= lodMid;
+        ctx.font = "750 14.8px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        fitText(ctx, p.shortTitle, padX, y + sq + 36, innerW);
+        ctx.restore();
+
+        if (lodNear > 0.08) {
+          ctx.save();
+          ctx.globalAlpha *= lodNear;
+          ctx.font = "750 10px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#5BB4F7";
+          ctx.fillText("✓ Prime Domani  •  ★ " + p.rating, padX, y + sq + 53);
+
+          ctx.font = "550 11px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#B8C0CF";
+          wrapTwoLines(ctx, p.hook, padX, y + sq + 70, innerW, 14);
+          ctx.restore();
+        }
+
+        drawCardPriceFooter(padX, y + h - 14, innerW, p, lodMid, lodNear, isFocused, lodFocus);
+        ctx.restore();
+      }
+
+      /* LAYOUT E: Scheda Tecnica Curata (Palco Grafite Satinato #262A33 + 2 Chip Specifiche) */
+      function renderLayoutE(cx, cy, p, lodMid, lodNear, lodFocus, isFocused, dimSide) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        applyCardFocusTransform(isFocused, lodFocus, dimSide);
+
+        const w = CARD_W, h = CARD_H, x = -w * 0.5, y = -h * 0.5;
+        drawTactileCardBase(x, y, w, h, 20, "#1D2026", p.isRare, isFocused, lodFocus);
+
+        const stageH = Math.round(h * (0.43 + (1 - lodMid) * 0.28));
+        drawPhotoStage(x + 11, y + 11, w - 22, stageH, 14, p, true, 0.88);
+        drawStageOverlays(x + 11, y + 11, w - 22, stageH, p, lodMid, lodNear);
+
+        const padX = x + 14;
+        const innerW = w - 28;
+
+        if (lodMid > 0.05) {
+          if (lodNear > 0.08 && p.chips) {
+            ctx.save();
+            ctx.globalAlpha *= lodNear;
+            const cGap = 8;
+            const cW = (innerW - cGap) * 0.5;
+            for (let i = 0; i < 2; i++) {
+              const cxChip = padX + i * (cW + cGap);
+              ctx.fillStyle = "#262B37";
+              drawRoundedRect(ctx, cxChip, y + stageH + 17, cW, 20, 6);
+              ctx.fill();
+              ctx.strokeStyle = "#373F50";
+              ctx.lineWidth = 1;
+              drawRoundedRect(ctx, cxChip, y + stageH + 17, cW, 20, 6);
+              ctx.stroke();
+
+              ctx.font = "750 9.6px -apple-system, BlinkMacSystemFont, sans-serif";
+              ctx.fillStyle = "#E1E6F2";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              fitText(ctx, p.chips[i], cxChip + cW * 0.5, y + stageH + 27.5, cW - 8);
+            }
+            ctx.restore();
+          }
+
+          const titleY = y + stageH + (lodNear > 0.15 ? 54 : 31);
+          ctx.save();
+          ctx.globalAlpha *= lodMid;
+          ctx.font = "750 14.6px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          fitText(ctx, p.shortTitle, padX, titleY, innerW);
+          ctx.restore();
+
+          if (lodNear > 0.08) {
+            ctx.save();
+            ctx.globalAlpha *= lodNear;
+            ctx.font = "550 10.9px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#B5BDCC";
+            fitText(ctx, "✦ " + p.hook, padX, y + stageH + 72, innerW);
+            ctx.restore();
+          }
+        }
+
+        drawCardPriceFooter(padX, y + h - 14, innerW, p, lodMid, lodNear, isFocused, lodFocus);
+        ctx.restore();
+      }
+
+      /* =========================================================================
+         10. BOTTOM-SHEET COMPLETO "ANTI-FUFFA + AMAZON PREVIEW" (3 TAB + COUPON LIVE)
+         ========================================================================= */
+      const sheetBackdrop = document.getElementById("sheetBackdrop");
+      const productSheet = document.getElementById("productSheet");
+      const sheetHeaderDrag = document.getElementById("sheetHeaderDrag");
+      const sheetCloseBtn = document.getElementById("sheetCloseBtn");
+      const sheetBody = document.getElementById("sheetBody");
+
+      const sheetCatBadge = document.getElementById("sheetCatBadge");
+      const sheetRareOrDealBadge = document.getElementById("sheetRareOrDealBadge");
+      const sheetTitle = document.getElementById("sheetTitle");
+      const sheetStars = document.getElementById("sheetStars");
+      const sheetReviews = document.getElementById("sheetReviews");
+
+      const tabButtons = document.querySelectorAll(".sheet-tab-btn");
+      const tabPanes = {
+        studio: document.getElementById("tabStudio"),
+        history: document.getElementById("tabHistory"),
+        specs: document.getElementById("tabSpecs")
+      };
+
+      const studioPreviewCard = document.getElementById("studioPreviewCard");
+      const studioMiniCanvas = document.getElementById("studioMiniCanvas");
+      const studioMiniCtx = studioMiniCanvas.getContext("2d");
+      const studioHighlightPill = document.getElementById("studioHighlightPill");
+
+      const kpiMax = document.getElementById("kpiMax");
+      const kpiAvg = document.getElementById("kpiAvg");
+      const kpiToday = document.getElementById("kpiToday");
+      const historyMiniCanvas = document.getElementById("historyMiniCanvas");
+      const historyMiniCtx = historyMiniCanvas.getContext("2d");
+
+      const specsGrid = document.getElementById("specsGrid");
+      const boxContents = document.getElementById("boxContents");
+
+      const pdNow = document.getElementById("pdNow");
+      const pdOld = document.getElementById("pdOld");
+      const pdSaveBadge = document.getElementById("pdSaveBadge");
+      const pdPromoTime = document.getElementById("pdPromoTime");
+      const couponInteractive = document.getElementById("couponInteractive");
+      const couponBoxIcon = document.getElementById("couponBoxIcon");
+      const couponLabelText = document.getElementById("couponLabelText");
+
+      const verdictText = document.getElementById("verdictText");
+      const pcList = document.getElementById("pcList");
+      const idealText = document.getElementById("idealText");
+
+      const ctaAmazonBtn = document.getElementById("ctaAmazonBtn");
+      const ctaAmazonLabel = document.getElementById("ctaAmazonLabel");
+      const affiliateToast = document.getElementById("affiliateToast");
+      const atTitle = document.getElementById("atTitle");
+      const atUrl = document.getElementById("atUrl");
+      const atCopyBtn = document.getElementById("atCopyBtn");
+
+      let currentProduct = null;
+      let couponApplied = false;
+
+      function activateTab(tabKey) {
+        for (let i = 0; i < tabButtons.length; i++) {
+          const b = tabButtons[i];
+          b.classList.toggle("is-active", b.getAttribute("data-tab") === tabKey);
+        }
+        tabPanes.studio.classList.toggle("is-active", tabKey === "studio");
+        tabPanes.history.classList.toggle("is-active", tabKey === "history");
+        tabPanes.specs.classList.toggle("is-active", tabKey === "specs");
+
+        if (tabKey === "history" && currentProduct) {
+          renderHistoryMiniChart(currentProduct);
+        }
+      }
+
+      for (let i = 0; i < tabButtons.length; i++) {
+        tabButtons[i].addEventListener("click", function () {
+          safeVibrate(6);
+          activateTab(this.getAttribute("data-tab"));
+        });
+      }
+
+      function getEffectivePrice(p) {
+        const c = (p.coupon > 0 && couponApplied) ? p.coupon : 0;
+        return Math.max(1, p.price - c);
+      }
+
+      function renderHistoryMiniChart(p) {
+        if (!historyMiniCtx) return;
+        const cW = Math.max(260, historyMiniCanvas.clientWidth || 420);
+        const cH = 114;
+        const hdpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+        historyMiniCanvas.width = Math.round(cW * hdpr);
+        historyMiniCanvas.height = Math.round(cH * hdpr);
+
+        const g = historyMiniCtx;
+        g.save();
+        g.scale(hdpr, hdpr);
+        g.clearRect(0, 0, cW, cH);
+
+        const pts = p.history.slice();
+        pts[pts.length - 1] = getEffectivePrice(p);
+
+        const minV = Math.min.apply(null, pts);
+        const maxV = Math.max.apply(null, pts);
+        const span = Math.max(1, maxV - minV);
+
+        const x0 = 16;
+        const x1 = cW - 18;
+        const yTop = 18;
+        const yBot = cH - 24;
+
+        g.strokeStyle = "rgba(255, 255, 255, 0.07)";
+        g.lineWidth = 1;
+        for (let l = 0; l < 3; l++) {
+          const gy = yTop + (l * 0.5) * (yBot - yTop);
+          g.beginPath();
+          g.moveTo(x0, gy);
+          g.lineTo(x1, gy);
+          g.stroke();
+        }
+
+        // Area sotto curva
+        g.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const px = x0 + (i / (pts.length - 1)) * (x1 - x0);
+          const py = yBot - ((pts[i] - minV) / span) * (yBot - yTop);
+          if (i === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.lineTo(x1, yBot);
+        g.lineTo(x0, yBot);
+        g.closePath();
+        const grad = g.createLinearGradient(0, yTop, 0, yBot);
+        grad.addColorStop(0, "rgba(143, 228, 186, 0.28)");
+        grad.addColorStop(1, "rgba(143, 228, 186, 0.02)");
+        g.fillStyle = grad;
+        g.fill();
+
+        // Curva 12 punti
+        g.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const px = x0 + (i / (pts.length - 1)) * (x1 - x0);
+          const py = yBot - ((pts[i] - minV) / span) * (yBot - yTop);
+          if (i === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.strokeStyle = "#8FE4BA";
+        g.lineWidth = 2.5;
+        g.stroke();
+
+        // Punti intermedi + punto Oggi evidenziato
+        for (let i = 0; i < pts.length; i++) {
+          const px = x0 + (i / (pts.length - 1)) * (x1 - x0);
+          const py = yBot - ((pts[i] - minV) / span) * (yBot - yTop);
+          g.fillStyle = i === pts.length - 1 ? "#A2F8CC" : "rgba(143, 228, 186, 0.55)";
+          g.beginPath();
+          g.arc(px, py, i === pts.length - 1 ? 4.4 : 2.1, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        g.fillStyle = "#868FA2";
+        g.font = "600 10px -apple-system, BlinkMacSystemFont, sans-serif";
+        g.textAlign = "left";
+        g.fillText("-90gg", x0, cH - 7);
+        g.textAlign = "center";
+        g.fillText("-45gg", (x0 + x1) * 0.5, cH - 7);
+        g.fillStyle = "#9AF3C5";
+        g.textAlign = "right";
+        g.fillText("Oggi: " + formatEuro(pts[pts.length - 1]), x1, cH - 7);
+
+        g.restore();
+      }
+
+      function updateSheetPriceAndCouponUI() {
+        if (!currentProduct) return;
+        const p = currentProduct;
+        const finalPrice = getEffectivePrice(p);
+        const finalStr = formatEuro(finalPrice);
+
+        pdNow.textContent = finalStr;
+        kpiToday.textContent = finalStr;
+
+        if (p.oldPrice && p.oldPrice > finalPrice) {
+          pdOld.textContent = formatEuro(p.oldPrice);
+          pdOld.style.display = "inline";
+          const saved = p.oldPrice - finalPrice;
+          const pct = Math.round((saved / p.oldPrice) * 100);
+          pdSaveBadge.textContent = "-" + pct + "% • Risparmi " + formatEuro(saved);
+        } else {
+          pdOld.style.display = "none";
+          pdSaveBadge.textContent = "Prezzo onesto verificato 90gg";
+        }
+
+        if (p.coupon > 0) {
+          couponInteractive.classList.add("is-visible");
+          couponBoxIcon.textContent = couponApplied ? "✓" : "";
+          couponLabelText.textContent = couponApplied
+            ? ("Coupon Amazon -" + formatEuro(p.coupon) + " applicato!")
+            : ("Applica Coupon Amazon -" + formatEuro(p.coupon));
+        } else {
+          couponInteractive.classList.remove("is-visible");
+        }
+
+        ctaAmazonLabel.textContent = "Guarda su Amazon.it • " + finalStr + " ↗";
+      }
+
+      function openProductSheet(p) {
+        if (!p) return;
+        currentProduct = p;
+        couponApplied = false;
+        state.sheetOpen = true;
+        safeVibrate(10);
+
+        productSheet.classList.toggle("is-rare", Boolean(p.isRare));
+        sheetCatBadge.textContent = p.category.toUpperCase();
+
+        if (p.isRare) {
+          sheetRareOrDealBadge.textContent = "Scelta Rara • " + p.promoDuration;
+          sheetRareOrDealBadge.className = "meta-pill meta-pill-rare";
+        } else {
+          sheetRareOrDealBadge.textContent = p.promoDuration;
+          sheetRareOrDealBadge.className = "meta-pill meta-pill-deal";
+        }
+
+        sheetTitle.textContent = p.fullTitle;
+        sheetStars.textContent = "★ " + p.rating;
+        sheetReviews.textContent = "(" + p.reviews + " recensioni)";
+
+        // Tab 1: Foto Studio HD su mini-canvas
+        studioPreviewCard.classList.toggle("is-dark-stage", Boolean(p.darkStage));
+        studioHighlightPill.textContent = "✦ " + p.hook;
+        const sdpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+        studioMiniCanvas.width = Math.round(164 * sdpr);
+        studioMiniCanvas.height = Math.round(164 * sdpr);
+        studioMiniCanvas.style.width = "164px";
+        studioMiniCanvas.style.height = "164px";
+        if (studioMiniCtx) {
+          studioMiniCtx.save();
+          studioMiniCtx.scale(sdpr, sdpr);
+          studioMiniCtx.clearRect(0, 0, 164, 164);
+          drawProductStudioArt(studioMiniCtx, p.icon, 82, 82, 136, Boolean(p.darkStage));
+          studioMiniCtx.restore();
+        }
+
+        // Tab 2: KPI Storico 90gg
+        const maxH = Math.max.apply(null, p.history);
+        let sumH = 0;
+        for (let i = 0; i < p.history.length; i++) sumH += p.history[i];
+        const avgH = sumH / p.history.length;
+        kpiMax.textContent = formatEuro(maxH);
+        kpiAvg.textContent = formatEuro(avgH);
+
+        // Tab 3: Specifiche & Contenuto Scatola
+        specsGrid.innerHTML = "";
+        for (let i = 0; i < p.specs.length; i++) {
+          const item = document.createElement("div");
+          item.className = "spec-item";
+          const k = document.createElement("div");
+          k.className = "spec-k";
+          k.textContent = p.specs[i][0];
+          const v = document.createElement("div");
+          v.className = "spec-v";
+          v.textContent = p.specs[i][1];
+          item.appendChild(k);
+          item.appendChild(v);
+          specsGrid.appendChild(item);
+        }
+        boxContents.innerHTML = "";
+        const st = document.createElement("strong");
+        st.textContent = "Cosa c'è nella scatola: ";
+        boxContents.appendChild(st);
+        boxContents.appendChild(document.createTextNode(p.inBox));
+
+        pdPromoTime.textContent = p.promoDuration;
+        updateSheetPriceAndCouponUI();
+
+        // Verdetto + 3 Pro + 1 Difetto Onesto + Ideale per chi
+        verdictText.textContent = p.verdict;
+        pcList.innerHTML = "";
+        for (let i = 0; i < p.pros.length; i++) {
+          const row = document.createElement("div");
+          row.className = "pc-item";
+          const ic = document.createElement("span");
+          ic.className = "pc-icon pro";
+          ic.textContent = "✓";
+          const sp = document.createElement("span");
+          sp.textContent = p.pros[i];
+          row.appendChild(ic);
+          row.appendChild(sp);
+          pcList.appendChild(row);
+        }
+
+        const defRow = document.createElement("div");
+        defRow.className = "pc-item is-defect";
+        const defIc = document.createElement("span");
+        defIc.className = "pc-icon con";
+        defIc.textContent = "!";
+        const defSp = document.createElement("span");
+        const defBold = document.createElement("strong");
+        defBold.textContent = "Difetto onesto: ";
+        defSp.appendChild(defBold);
+        defSp.appendChild(document.createTextNode(p.con));
+        defRow.appendChild(defIc);
+        defRow.appendChild(defSp);
+        pcList.appendChild(defRow);
+
+        idealText.textContent = p.idealFor;
+
+        affiliateToast.classList.remove("is-visible");
+        atCopyBtn.textContent = "Copia link";
+
+        activateTab("studio");
+        sheetBody.scrollTop = 0;
+        productSheet.style.transform = "";
+        sheetBackdrop.classList.add("is-open");
+        productSheet.classList.add("is-open");
+      }
+
+      function closeProductSheet() {
+        if (!state.sheetOpen) return;
+        state.sheetOpen = false;
+        productSheet.style.transform = "";
+        sheetBackdrop.classList.remove("is-open");
+        productSheet.classList.remove("is-open");
+        safeVibrate(6);
+      }
+
+      sheetCloseBtn.addEventListener("click", closeProductSheet);
+      sheetBackdrop.addEventListener("click", closeProductSheet);
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && state.sheetOpen) closeProductSheet();
+      });
+
+      /* Swipe verso il basso sull'header del bottom-sheet per chiuderlo */
+      let sheetDragStartY = 0;
+      let sheetDragOffset = 0;
+      let sheetDragging = false;
+
+      sheetHeaderDrag.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("button")) return;
+        sheetDragging = true;
+        sheetDragStartY = e.clientY;
+        sheetDragOffset = 0;
+        productSheet.style.transition = "none";
+        try { sheetHeaderDrag.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      sheetHeaderDrag.addEventListener("pointermove", function (e) {
+        if (!sheetDragging) return;
+        sheetDragOffset = Math.max(0, e.clientY - sheetDragStartY);
+        productSheet.style.transform = "translate3d(0, " + sheetDragOffset + "px, 0)";
+      });
+
+      function endSheetDrag(e) {
+        if (!sheetDragging) return;
+        sheetDragging = false;
+        try { sheetHeaderDrag.releasePointerCapture(e.pointerId); } catch (_) {}
+        productSheet.style.transition = "";
+        if (sheetDragOffset > 78) {
+          closeProductSheet();
+        } else {
+          productSheet.style.transform = "";
+        }
+      }
+
+      sheetHeaderDrag.addEventListener("pointerup", endSheetDrag);
+      sheetHeaderDrag.addEventListener("pointercancel", endSheetDrag);
+
+      /* Checkbox interattiva Coupon Extra */
+      couponInteractive.addEventListener("click", function () {
+        if (!currentProduct || currentProduct.coupon <= 0) return;
+        couponApplied = !couponApplied;
+        safeVibrate(8);
+        soundEngine.tick(0.55);
+        updateSheetPriceAndCouponUI();
+        if (tabPanes.history.classList.contains("is-active")) {
+          renderHistoryMiniChart(currentProduct);
+        }
+      });
+
+      /* CTA Amazon con Toast Affiliato sicuro in try/catch + Copia Link */
+      function buildAmazonAffiliateUrl(p) {
+        return "https://www.amazon.it/dp/" + p.asin + "?tag=kineticreel-21";
+      }
+
+      ctaAmazonBtn.addEventListener("click", function () {
+        if (!currentProduct) return;
+        const url = buildAmazonAffiliateUrl(currentProduct);
+        atUrl.textContent = url;
+        affiliateToast.classList.add("is-visible");
+        safeVibrate(10);
+
+        let opened = false;
+        try {
+          const w = window.open(url, "_blank", "noopener,noreferrer");
+          if (w) opened = true;
+        } catch (_) {}
+
+        atTitle.textContent = opened
+          ? "Aperta scheda Amazon.it • Link affiliato pronto:"
+          : "Anteprima protetta • Copia il link affiliato Amazon.it:";
+      });
+
+      atCopyBtn.addEventListener("click", function () {
+        if (!currentProduct) return;
+        const url = buildAmazonAffiliateUrl(currentProduct);
+        let ok = false;
+
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {}
+
+        if (!ok) {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url);
+              ok = true;
+            }
+          } catch (_) {}
+        }
+
+        atCopyBtn.textContent = ok ? "Copiato ✓" : "Selezionato";
+        safeVibrate(8);
+        setTimeout(function () {
+          atCopyBtn.textContent = "Copia link";
+        }, 2200);
+      });
+
+      /* =========================================================================
+         11. AVVIO IMMEDIATO & LOOP PRINCIPALE A PROVA DI IFRAME 0x0
+         ========================================================================= */
+      ensureCanvasDimensions();
+      drawFrame();
+
+      function mainLoop(now) {
+        ensureCanvasDimensions();
+        stepPhysics(now);
+        drawFrame();
+        requestAnimationFrame(mainLoop);
+      }
+
+      requestAnimationFrame(mainLoop);
+    })();
+  </script>
+</body>
+</html>
