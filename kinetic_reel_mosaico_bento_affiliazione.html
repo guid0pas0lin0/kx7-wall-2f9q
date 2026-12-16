@@ -233,7 +233,95 @@
     .list-sub {
       font-size: 11.8px;
       color: var(--text-secondary);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+    }
+
+    .list-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .list-search-icon {
+      position: absolute;
+      left: 12px;
+      color: #8A92A3;
+      font-size: 15px;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .list-search-input {
+      width: 100%;
+      padding: 11px 42px 11px 34px;
+      border-radius: 12px;
+      background: #181A1F;
+      border: 1px solid #2C313D;
+      color: #F5F6F8;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .list-search-input::placeholder {
+      color: #707888;
+    }
+
+    .list-search-input:focus {
+      border-color: #8FE4BA;
+      box-shadow: 0 0 0 2px rgba(143, 228, 186, 0.18);
+    }
+
+    .list-search-input::-webkit-search-cancel-button,
+    .list-search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      display: none;
+    }
+
+    .list-search-clear {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #262B36;
+      color: #D6DCE8;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .list-search-clear[hidden] {
+      display: none;
+    }
+
+    .list-search-clear:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .list-search-status {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 0 2px 10px;
+      min-height: 14px;
+    }
+
+    .list-empty {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding: 26px 12px;
+    }
+
+    .product-list li[hidden] {
+      display: none;
     }
 
     .product-list {
@@ -1177,8 +1265,15 @@
   <section id="listView" class="list-view" hidden aria-label="Elenco prodotti">
     <div class="list-view-inner">
       <h2 class="list-title">Tutti i prodotti</h2>
-      <p class="list-sub">20 prodotti reali da Amazon.it: seleziona un prodotto per aprire scheda, prezzo e link.</p>
+      <p class="list-sub">Prodotti reali da Amazon.it: seleziona un prodotto per aprire scheda, prezzo e link.</p>
+      <div class="list-search-box" role="search">
+        <span class="list-search-icon" aria-hidden="true">⌕</span>
+        <input id="productSearchInput" class="list-search-input" type="search" placeholder="Cerca per nome, categoria, caratteristica…" aria-label="Cerca prodotti" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+        <button id="productSearchClear" class="list-search-clear" type="button" aria-label="Cancella ricerca" hidden>✕</button>
+      </div>
+      <p id="productSearchStatus" class="list-search-status" role="status" aria-live="polite"></p>
       <ul id="productList" class="product-list"></ul>
+      <p id="productSearchEmpty" class="list-empty" hidden>Nessun prodotto trovato. Prova con un altro termine.</p>
     </div>
   </section>
 
@@ -1317,8 +1412,8 @@
       // Preferenza utente per animazioni ridotte (disattiva il drift automatico e lo zoom "aereo" dello slot)
       const PREFERS_REDUCED_MOTION = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       // Scorrimento automatico continuo del muro (px mondo al secondo)
-      const AUTO_SCROLL_VX = 7;
-      const AUTO_SCROLL_VY = 24;
+      const AUTO_SCROLL_VX = 3;
+      const AUTO_SCROLL_VY = 11;
 
       /* =========================================================================
          1. HELPER BLINDATI ANTI-CRASH (drawRoundedRect, formatEuro, Haptic, Audio)
@@ -3290,20 +3385,20 @@
         const step = axis === "y" ? STEP_Y : STEP_X;
         const origin = axis === "y" ? state.camY : state.camX;
         const dir = worldVelocity >= 0 ? 1 : -1;
-        const mag = Math.min(Math.abs(worldVelocity), 5600);
+        const mag = Math.min(Math.abs(worldVelocity), 4200);
 
-        const centerSpan = Math.max(6, Math.round((mag * 0.62) / step));
-        const sideSpanA = Math.max(4, Math.round(centerSpan * 0.70));
-        const sideSpanB = Math.max(4, Math.round(centerSpan * 0.70));
+        const centerSpan = Math.max(4, Math.round((mag * 0.48) / step));
+        const sideSpanA = Math.max(3, Math.round(centerSpan * 0.62));
+        const sideSpanB = Math.max(3, Math.round(centerSpan * 0.62));
 
         const baseIdx = Math.round(origin / step);
         const now = performance.now();
-        const centerDur = Math.min(1820, Math.max(1050, 740 + mag * 0.21));
+        const centerDur = Math.min(1650, Math.max(980, 700 + mag * 0.19));
 
         const offsetsOrder = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7];
         for (let i = 0; i < offsetsOrder.length; i++) {
           const off = offsetsOrder[i];
-          let span = Math.max(2, Math.round(centerSpan * 0.42));
+          let span = Math.max(2, Math.round(centerSpan * 0.36));
           let dur = centerDur - 340;
 
           if (off === 0) {
@@ -3515,36 +3610,39 @@
         const relScreen = estimateReleaseScreenVelocity();
         const screenSpeed = Math.hypot(relScreen.vx, relScreen.vy);
 
-        // Se l'utente ha tenuto fermo il dito > 100ms o la velocità è minima: fermo immobile dove lasciato
-        if (screenSpeed < 24) {
+        // Micro-movimenti o rilascio quasi da fermo: il muro si ferma subito dove è lasciato
+        if (screenSpeed < 38 || netDistancePx < 12) {
           stopFreeOnWall();
           return;
         }
 
         const currentZoom = Math.max(0.35, state.zoom);
-        const worldVx = relScreen.vx / currentZoom;
-        const worldVy = relScreen.vy / currentZoom;
+        // Smorzamento del rilascio: il flick conserva il 70% dell'energia, così un tocco veloce
+        // non fa "schizzare" il muro e resta facile fermarsi sul prodotto desiderato.
+        const RELEASE_DAMPING = 0.70;
+        const worldVx = (relScreen.vx / currentZoom) * RELEASE_DAMPING;
+        const worldVy = (relScreen.vy / currentZoom) * RELEASE_DAMPING;
 
         // ATTIVAZIONE SELETTIVA SLOT MACHINE:
-        // SOLO se velocità rilascio >= 1200 px/s, durata swipe < 260ms, distanza > 50px e angolo entro ±18°
-        if (screenSpeed >= 1200 && gestureDurationMs < 260 && netDistancePx > 50) {
+        // SOLO se velocità rilascio >= 1700 px/s, durata swipe < 240ms, distanza > 70px e angolo entro ±15°
+        if (screenSpeed >= 1700 && gestureDurationMs < 240 && netDistancePx > 70) {
           const degVert = (Math.atan2(Math.abs(relScreen.vx), Math.abs(relScreen.vy)) * 180) / Math.PI;
           const degHorz = (Math.atan2(Math.abs(relScreen.vy), Math.abs(relScreen.vx)) * 180) / Math.PI;
 
-          if (degVert <= 18) {
-            launchSlotMachine("y", worldVy);
+          if (degVert <= 15) {
+            launchSlotMachine("y", worldVy / RELEASE_DAMPING);
             return;
           }
-          if (degHorz <= 18) {
-            launchSlotMachine("x", worldVx);
+          if (degHorz <= 15) {
+            launchSlotMachine("x", worldVx / RELEASE_DAMPING);
             return;
           }
         }
 
         // Altrimenti: INERZIA MURO 2D LIBERA (zero auto-assestamento o snap magnetico forzato)
         state.mode = "WALL_COAST";
-        state.vx = Math.max(-5500, Math.min(5500, worldVx));
-        state.vy = Math.max(-5500, Math.min(5500, worldVy));
+        state.vx = Math.max(-2600, Math.min(2600, worldVx));
+        state.vy = Math.max(-2600, Math.min(2600, worldVy));
       }
 
       /* Multi-touch nativo mobile (Pinch 2 dita + Pan simultaneo + transizione pulita 2->1 dito) */
@@ -3749,8 +3847,8 @@
         const z = Math.max(0.36, state.zoom);
         state.camX += e.deltaX / z;
         state.camY += e.deltaY / z;
-        state.vx = (e.deltaX / z) * 7.5;
-        state.vy = (e.deltaY / z) * 7.5;
+        state.vx = (e.deltaX / z) * 3.2;
+        state.vy = (e.deltaY / z) * 3.2;
         state.mode = "WALL_COAST";
         updatePassiveFocusFromCam();
       }, { passive: false });
@@ -3916,19 +4014,19 @@
           state.vx = 0;
           state.vy = 0;
         } else if (state.mode === "WALL_COAST") {
-          // Inerzia Muro 2D libera: attrito esponenziale morbido v *= Math.pow(0.93, dt * 60)
+          // Inerzia Muro 2D libera: attrito esponenziale v *= Math.pow(0.90, dt * 60)
           // SENZA MAI attivare snap magnetico o auto-assestamento
           state.camX += state.vx * dt;
           state.camY += state.vy * dt;
 
-          const decay = Math.pow(0.93, dt * 60);
+          const decay = Math.pow(0.90, dt * 60);
           state.vx *= decay;
           state.vy *= decay;
 
           updatePassiveFocusFromCam();
 
           const remScreenSpeed = Math.hypot(state.vx, state.vy) * Math.max(0.36, state.zoom);
-          if (remScreenSpeed < 7) {
+          if (remScreenSpeed < 9) {
             state.vx = 0;
             state.vy = 0;
             state.mode = "IDLE";
@@ -4872,6 +4970,42 @@
       const viewToggleText = document.getElementById("viewToggleText");
       const listView = document.getElementById("listView");
       const productList = document.getElementById("productList");
+      const productSearchInput = document.getElementById("productSearchInput");
+      const productSearchClear = document.getElementById("productSearchClear");
+      const productSearchStatus = document.getElementById("productSearchStatus");
+      const productSearchEmpty = document.getElementById("productSearchEmpty");
+      const productListEntries = [];
+
+      function normalizeSearchText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function applyProductFilter(rawQuery) {
+        const query = String(rawQuery || "").trim();
+        const tokens = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+        let visibleCount = 0;
+        for (let i = 0; i < productListEntries.length; i++) {
+          const entry = productListEntries[i];
+          let match = true;
+          for (let t = 0; t < tokens.length; t++) {
+            if (entry.text.indexOf(tokens[t]) === -1) { match = false; break; }
+          }
+          entry.li.hidden = !match;
+          if (match) visibleCount++;
+        }
+        const total = productListEntries.length;
+        if (!tokens.length) {
+          productSearchStatus.textContent = total + " prodotti disponibili";
+          productSearchEmpty.hidden = true;
+        } else {
+          productSearchStatus.textContent = visibleCount + (visibleCount === 1 ? " risultato" : " risultati") + " per \"" + query + "\"";
+          productSearchEmpty.hidden = visibleCount !== 0;
+        }
+        productSearchClear.hidden = query.length === 0;
+      }
 
       let currentProduct = null;
       let couponApplied = false;
@@ -5139,8 +5273,49 @@
 
           li.appendChild(btn);
           frag.appendChild(li);
+          productListEntries.push({
+            li: li,
+            text: normalizeSearchText([
+              p.shortTitle,
+              p.fullTitle,
+              p.category,
+              p.hook,
+              p.quote,
+              (p.chips || []).join(" "),
+              p.verdict,
+              p.idealFor,
+              p.asin
+            ].join(" "))
+          });
         }
         productList.appendChild(frag);
+        applyProductFilter(productSearchInput ? productSearchInput.value : "");
+      }
+
+      if (productSearchInput) {
+        productSearchInput.addEventListener("input", function () {
+          applyProductFilter(productSearchInput.value);
+        });
+        productSearchInput.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            if (productSearchInput.value) {
+              productSearchInput.value = "";
+              applyProductFilter("");
+            } else {
+              productSearchInput.blur();
+            }
+          }
+        });
+      }
+      if (productSearchClear) {
+        productSearchClear.addEventListener("click", function () {
+          if (!productSearchInput) return;
+          productSearchInput.value = "";
+          applyProductFilter("");
+          productSearchInput.focus();
+        });
       }
 
       function setListViewOpen(open) {
@@ -5489,11 +5664,16 @@
       sheetBackdrop.addEventListener("click", function () { closeProductSheet(false); });
       window.addEventListener("keydown", function (e) {
         if (!state.sheetOpen) {
-          // Con la vista elenco aperta: solo Esc per tornare al muro (le frecce scorrono la lista)
+          // Con la vista elenco aperta: Esc torna al muro, "/" porta il focus alla ricerca
           if (state.listViewOpen) {
+            const activeEl = document.activeElement;
+            const inSearch = activeEl === productSearchInput;
             if (e.key === "Escape") {
               e.preventDefault();
               setListViewOpen(false);
+            } else if (e.key === "/" && !inSearch && !e.ctrlKey && !e.metaKey && !e.altKey) {
+              e.preventDefault();
+              if (productSearchInput) productSearchInput.focus();
             }
             return;
           }
