@@ -6211,6 +6211,9 @@
         dragDist: 0,
         netDx: 0,
         netDy: 0,
+        railAxis: null,
+        railRefX: 0,
+        railRefY: 0,
         caughtInFlight: false,
         samples: [],
 
@@ -6240,11 +6243,11 @@
         const fine = Boolean(mqFine && mqFine.matches);
         let text;
         if (coarse && !fine) {
-          text = "Scorri o lancia • Pizzica con 2 dita per lo zoom • Tocca una scheda";
+          text = "Scorri su o giù (di lato se vuoi) • Pizzica con 2 dita per lo zoom • Tocca una scheda";
         } else if (fine && !coarse) {
-          text = "Trascina o scorri • +/− o Ctrl+rotella per lo zoom • Clicca una scheda (o frecce + Invio)";
+          text = "Trascina su/giù o di lato • +/− o Ctrl+rotella per lo zoom • Clicca una scheda (o frecce + Invio)";
         } else {
-          text = "Trascina, scorri o pizzica per esplorare • +/− per lo zoom • Tocca una scheda";
+          text = "Trascina su/giù o di lato • Pizzica per lo zoom • Tocca una scheda";
         }
         gestureHint.textContent = text;
       })();
@@ -6593,6 +6596,9 @@
         state.dragDist = 0;
         state.netDx = 0;
         state.netDy = 0;
+        state.railAxis = null;
+        state.railRefX = x;
+        state.railRefY = y;
         state.hasMoved = false;
         state.samples = [];
         pushSample(x, y);
@@ -6640,17 +6646,33 @@
           }
         }
 
-        // Rapporto 1:1 con "binario": se il trascinamento è chiaramente verticale (o orizzontale)
-        // ignoriamo il piccolo scarto laterale del dito, così il muro non deriva a destra/sinistra.
-        // Un movimento diagonale intenzionale (o un'inversione netta) resta libero in 2D.
+        // Rapporto 1:1 con "binario" e isteresi: all'inizio del trascinamento decidiamo l'asse
+        // (verticale o orizzontale) e lo manteniamo stabile; il laterale resta a zero finché
+        // il dito non si sposta di proposito oltre 36px dall'aggancio. Un diagonale deciso
+        // resta libero in 2D.
         if (state.mode === "DRAG" && state.isDragging) {
           const currentZoom = Math.max(0.31, state.zoom);
-          const absNetX = Math.abs(state.netDx);
-          const absNetY = Math.abs(state.netDy);
+          if (state.railAxis === null) {
+            const absNetX = Math.abs(state.netDx);
+            const absNetY = Math.abs(state.netDy);
+            if (absNetY > 8 && absNetY > absNetX * 1.6) {
+              state.railAxis = "y";
+              state.railRefX = x;
+            } else if (absNetX > 8 && absNetX > absNetY * 1.6) {
+              state.railAxis = "x";
+              state.railRefY = y;
+            } else if (Math.hypot(absNetX, absNetY) > 26) {
+              state.railAxis = "free";
+            }
+          } else if (state.railAxis === "y") {
+            if (Math.abs(x - state.railRefX) > 36) state.railAxis = "free";
+          } else if (state.railAxis === "x") {
+            if (Math.abs(y - state.railRefY) > 36) state.railAxis = "free";
+          }
           let moveX = dx;
           let moveY = dy;
-          if (absNetY > absNetX * 1.5) moveX = 0;
-          else if (absNetX > absNetY * 1.5) moveY = 0;
+          if (state.railAxis === "y") moveX = 0;
+          else if (state.railAxis === "x") moveY = 0;
           state.camX -= moveX / currentZoom;
           state.camY -= moveY / currentZoom;
           updatePassiveFocusFromCam();
@@ -6705,7 +6727,7 @@
         // Scorrimento "a ruota": la velocità iniziale è proporzionale alla spinta data col dito
         // (nessun lancio improvviso a velocità massima, niente zoom che fa sparire le card).
         // Poi la ruota rallenta da sola con attrito progressivo.
-        const RELEASE_GAIN = 0.95;
+        const RELEASE_GAIN = 0.92;
         const worldVx = (relScreen.vx / currentZoom) * RELEASE_GAIN;
         const worldVy = (relScreen.vy / currentZoom) * RELEASE_GAIN;
 
@@ -6713,18 +6735,22 @@
         const absVy = Math.abs(relScreen.vy);
         let coastVx = worldVx;
         let coastVy = worldVy;
-        // Binario: se la spinta è chiaramente verticale (o orizzontale) blocchiamo del tutto
-        // l'asse trasversale. La ruota gira dritta; il lato si prende solo con un gesto diagonale
-        // o orizzontale voluto.
-        if (absVy > absVx * 1.5) {
+        // Coerenza col binario del trascinamento: se il drag era agganciato su un asse,
+        // il rilascio continua su quell'asse (niente derive laterali da sollevamento curvo).
+        if (state.railAxis === "y") {
           coastVx = 0;
-        } else if (absVx > absVy * 1.5) {
+        } else if (state.railAxis === "x") {
           coastVy = 0;
+        } else if (state.railAxis === null) {
+          // Movimento minimo senza aggancio: decide la velocità prevalente
+          if (absVy > absVx * 1.5) coastVx = 0;
+          else if (absVx > absVy * 1.5) coastVy = 0;
         }
+        // railAxis === "free": diagonale voluto, inerzia libera in 2D
 
-        // Cap riferito allo schermo: la spinta più forte porta al massimo a 2400 px/s percepiti,
+        // Cap riferito allo schermo: la spinta più forte porta al massimo a 2100 px/s percepiti,
         // quindi il muro resta leggibile mentre scorre.
-        const maxWorldSpeed = 2400 / currentZoom;
+        const maxWorldSpeed = 2100 / currentZoom;
         state.mode = "WALL_COAST";
         state.vx = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, coastVx));
         state.vy = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, coastVy));
@@ -7110,19 +7136,19 @@
           state.vy = 0;
         } else if (state.mode === "WALL_COAST") {
           // Inerzia "a ruota" scivolosa: la spinta decide la velocità iniziale, poi l'attrito
-          // la fa decrescere in modo progressivo (~45% al secondo) lasciando il tempo di
+          // la fa decrescere in modo progressivo (~55% al secondo) lasciando il tempo di
           // vedere scorrere le card. Zero snap magnetico o auto-assestamento.
           state.camX += state.vx * dt;
           state.camY += state.vy * dt;
 
-          const decay = Math.pow(0.990, dt * 60);
+          const decay = Math.pow(0.987, dt * 60);
           state.vx *= decay;
           state.vy *= decay;
 
           updatePassiveFocusFromCam();
 
           const remScreenSpeed = Math.hypot(state.vx, state.vy) * Math.max(0.36, state.zoom);
-          if (remScreenSpeed < 12) {
+          if (remScreenSpeed < 16) {
             state.vx = 0;
             state.vy = 0;
             state.mode = "IDLE";
