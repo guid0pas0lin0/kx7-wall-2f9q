@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>KINETIC REEL • Scelte Amazon Anti-Fuffa</title>
   <style>
     :root {
@@ -636,6 +636,7 @@
     }
 
     .coupon-interactive {
+      width: 100%;
       margin-top: 10px;
       padding: 9px 11px;
       border-radius: 10px;
@@ -645,6 +646,19 @@
       align-items: center;
       gap: 9px;
       cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      text-align: left;
+    }
+
+    .coupon-interactive:focus-visible,
+    .sheet-tab-btn:focus-visible,
+    .sheet-close-btn:focus-visible,
+    .hud-pill-btn:focus-visible,
+    .cta-amazon-btn:focus-visible,
+    .at-copy-btn:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
     }
 
     .coupon-interactive.is-visible {
@@ -871,15 +885,22 @@
       color: #8A92A3;
       text-align: center;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- Canvas Fullscreen Mosaico Bento + 3 Rulli Slot -->
-  <canvas id="reelCanvas"></canvas>
+  <canvas id="reelCanvas" role="img" aria-label="Mosaico interattivo di 20 prodotti consigliati Amazon: scorri o pizzica per esplorare il muro, tocca una scheda per aprire dettagli, prezzo e link."></canvas>
 
   <!-- Mirino centrale discreto -->
-  <div id="centerReticle" class="center-reticle"></div>
+  <div id="centerReticle" class="center-reticle" aria-hidden="true"></div>
 
       <!-- Header Flottante Compatto -->
   <header class="top-hud">
@@ -920,7 +941,7 @@
   <!-- Backdrop & Bottom-Sheet (Partono nascosti visibility:hidden / pointer-events:none) -->
   <div id="sheetBackdrop" class="sheet-backdrop"></div>
 
-  <aside id="productSheet" class="product-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <aside id="productSheet" class="product-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
     <div id="sheetHeaderDrag" class="sheet-header-drag">
       <div class="sheet-grab-row">
         <div style="width:31px"></div>
@@ -949,14 +970,14 @@
 
     <div id="sheetBody" class="sheet-body">
       <!-- 3 Tab Interattive -->
-      <div class="sheet-tabs" role="tablist">
-        <button class="sheet-tab-btn is-active" data-tab="studio" type="button">Foto Studio</button>
-        <button class="sheet-tab-btn" data-tab="history" type="button">Storico 90gg</button>
-        <button class="sheet-tab-btn" data-tab="specs" type="button">Scheda &amp; Box</button>
+      <div class="sheet-tabs" role="tablist" aria-label="Sezioni scheda prodotto">
+        <button id="tabBtnStudio" class="sheet-tab-btn is-active" data-tab="studio" type="button" role="tab" aria-selected="true" aria-controls="tabStudio">Foto Studio</button>
+        <button id="tabBtnHistory" class="sheet-tab-btn" data-tab="history" type="button" role="tab" aria-selected="false" aria-controls="tabHistory" tabindex="-1">Storico 90gg</button>
+        <button id="tabBtnSpecs" class="sheet-tab-btn" data-tab="specs" type="button" role="tab" aria-selected="false" aria-controls="tabSpecs" tabindex="-1">Scheda &amp; Box</button>
       </div>
 
       <!-- Tab 1: Foto Studio -->
-      <div id="tabStudio" class="tab-pane is-active">
+      <div id="tabStudio" class="tab-pane is-active" role="tabpanel" aria-labelledby="tabBtnStudio">
         <div id="studioPreviewCard" class="studio-preview-card">
           <canvas id="studioMiniCanvas" width="164" height="164"></canvas>
           <div id="studioHighlightPill" class="studio-highlight-pill">✦ Highlight prodotto</div>
@@ -964,7 +985,7 @@
       </div>
 
       <!-- Tab 2: Storico 90gg -->
-      <div id="tabHistory" class="tab-pane">
+      <div id="tabHistory" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnHistory">
         <div class="history-box">
           <div class="history-kpis">
             <div class="h-kpi">
@@ -985,7 +1006,7 @@
       </div>
 
       <!-- Tab 3: Scheda & Box -->
-      <div id="tabSpecs" class="tab-pane">
+      <div id="tabSpecs" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnSpecs">
         <div class="specs-box">
           <div id="specsGrid" class="specs-grid"></div>
           <div id="boxContents" class="box-contents"></div>
@@ -1003,10 +1024,10 @@
           <span id="pdPromoTime" class="pd-promo-time">⏳ Scade tra 8h</span>
           <span>Venduto e spedito da Amazon</span>
         </div>
-        <div id="couponInteractive" class="coupon-interactive">
-          <span id="couponBoxIcon" class="coupon-box-icon">✓</span>
+        <button id="couponInteractive" class="coupon-interactive" type="button" aria-pressed="false">
+          <span id="couponBoxIcon" class="coupon-box-icon" aria-hidden="true">✓</span>
           <span id="couponLabelText" class="coupon-label-text">Applica Coupon Amazon -4,00€</span>
-        </div>
+        </button>
       </div>
 
       <!-- Il Verdetto Sincero -->
@@ -1030,7 +1051,7 @@
         <span id="ctaAmazonLabel">Guarda su Amazon.it ↗</span>
       </button>
 
-      <div id="affiliateToast" class="affiliate-toast">
+      <div id="affiliateToast" class="affiliate-toast" role="status" aria-live="polite">
         <div id="atTitle" class="at-title">Link affiliato Amazon.it pronto:</div>
         <div class="at-row">
           <div id="atUrl" class="at-url">https://www.amazon.it/dp/...</div>
@@ -4327,11 +4348,16 @@
 
       let currentProduct = null;
       let couponApplied = false;
+      let lastFocusedBeforeSheet = null;
+      const sheetTabs = document.querySelector(".sheet-tabs");
 
       function activateTab(tabKey) {
         for (let i = 0; i < tabButtons.length; i++) {
           const b = tabButtons[i];
-          b.classList.toggle("is-active", b.getAttribute("data-tab") === tabKey);
+          const isActive = b.getAttribute("data-tab") === tabKey;
+          b.classList.toggle("is-active", isActive);
+          b.setAttribute("aria-selected", isActive ? "true" : "false");
+          b.tabIndex = isActive ? 0 : -1;
         }
         tabPanes.studio.classList.toggle("is-active", tabKey === "studio");
         tabPanes.history.classList.toggle("is-active", tabKey === "history");
@@ -4346,6 +4372,26 @@
         tabButtons[i].addEventListener("click", function () {
           safeVibrate(6);
           activateTab(this.getAttribute("data-tab"));
+        });
+      }
+
+      // Navigazione da tastiera tra le tab (frecce sinistra/destra, Home/End)
+      if (sheetTabs) {
+        sheetTabs.addEventListener("keydown", function (e) {
+          const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+          if (keys.indexOf(e.key) === -1) return;
+          let idx = -1;
+          for (let i = 0; i < tabButtons.length; i++) {
+            if (tabButtons[i] === document.activeElement) idx = i;
+          }
+          if (idx === -1) return;
+          e.preventDefault();
+          if (e.key === "ArrowLeft") idx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (e.key === "ArrowRight") idx = (idx + 1) % tabButtons.length;
+          else if (e.key === "Home") idx = 0;
+          else idx = tabButtons.length - 1;
+          activateTab(tabButtons[idx].getAttribute("data-tab"));
+          tabButtons[idx].focus();
         });
       }
 
@@ -4463,12 +4509,14 @@
 
         if (p.coupon > 0) {
           couponInteractive.classList.add("is-visible");
+          couponInteractive.setAttribute("aria-pressed", couponApplied ? "true" : "false");
           couponBoxIcon.textContent = couponApplied ? "✓" : "";
           couponLabelText.textContent = couponApplied
             ? ("Coupon Amazon -" + formatEuro(p.coupon) + " applicato!")
             : ("Applica Coupon Amazon -" + formatEuro(p.coupon));
         } else {
           couponInteractive.classList.remove("is-visible");
+          couponInteractive.setAttribute("aria-pressed", "false");
         }
 
         ctaAmazonLabel.textContent = "Guarda su Amazon.it • " + finalStr + " ↗";
@@ -4476,6 +4524,7 @@
 
       function openProductSheet(p) {
         if (!p) return;
+        lastFocusedBeforeSheet = document.activeElement;
         currentProduct = p;
         couponApplied = false;
         state.sheetOpen = true;
@@ -4584,6 +4633,12 @@
         productSheet.style.transform = "";
         sheetBackdrop.classList.add("is-open");
         productSheet.classList.add("is-open");
+
+        // Sposta il focus dentro la dialog appena aperta
+        requestAnimationFrame(function () {
+          if (!state.sheetOpen) return;
+          try { sheetCloseBtn.focus({ preventScroll: true }); } catch (_) {}
+        });
       }
 
       function closeProductSheet() {
@@ -4592,13 +4647,54 @@
         productSheet.style.transform = "";
         sheetBackdrop.classList.remove("is-open");
         productSheet.classList.remove("is-open");
+        // Ripristina il focus sull'elemento precedente all'apertura
+        if (lastFocusedBeforeSheet && typeof lastFocusedBeforeSheet.focus === "function") {
+          try { lastFocusedBeforeSheet.focus({ preventScroll: true }); } catch (_) {}
+        }
+        lastFocusedBeforeSheet = null;
         safeVibrate(6);
+      }
+
+      function getSheetFocusables() {
+        const nodes = productSheet.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const list = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const el = nodes[i];
+          if (!el.disabled && el.offsetParent !== null) list.push(el);
+        }
+        return list;
       }
 
       sheetCloseBtn.addEventListener("click", closeProductSheet);
       sheetBackdrop.addEventListener("click", closeProductSheet);
       window.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && state.sheetOpen) closeProductSheet();
+        if (!state.sheetOpen) return;
+        if (e.key === "Escape") {
+          closeProductSheet();
+          return;
+        }
+        // Focus trap: il Tab resta ciclicamente dentro la bottom-sheet
+        if (e.key === "Tab") {
+          const focusables = getSheetFocusables();
+          if (focusables.length === 0) {
+            e.preventDefault();
+            productSheet.focus();
+            return;
+          }
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          const active = document.activeElement;
+          const inside = productSheet.contains(active);
+          if (e.shiftKey) {
+            if (!inside || active === first || active === productSheet) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else if (!inside || active === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       });
 
       /* Swipe verso il basso sull'header del bottom-sheet per chiuderlo */
