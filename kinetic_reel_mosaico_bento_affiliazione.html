@@ -3298,6 +3298,7 @@
       /* Mouse su Desktop */
       canvas.addEventListener("pointerdown", function (e) {
         if (e.pointerType === "touch" || state.sheetOpen || state.pointerDown) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
         state.pointerDown = true;
         state.pointerId = e.pointerId;
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
@@ -3317,7 +3318,13 @@
       }
 
       canvas.addEventListener("pointerup", onPointerFinish);
-      canvas.addEventListener("pointercancel", onPointerFinish);
+      canvas.addEventListener("pointercancel", function (e) {
+        if (e.pointerType === "touch" || !state.pointerDown || e.pointerId !== state.pointerId) return;
+        state.pointerDown = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        // Su pointercancel le coordinate possono essere 0: ferma il muro senza innescare lanci o tap
+        stopFreeOnWall();
+      });
 
       /* Rotella Mouse / Pinch Trackpad Desktop (senza alcun snap forzato a fine scroll) */
       let wheelZoomResetTimer = null;
@@ -3632,8 +3639,9 @@
 
       function drawSlotReels(halfW, halfH, lodMid, lodNear, lodFocus) {
         if (state.slotAxis === "y") {
-          const minOff = Math.max(-7, Math.floor(-halfW / STEP_X));
-          const maxOff = Math.min(7, Math.ceil(halfW / STEP_X));
+          // Nessun limite a ±7: oltre gli offset con rullo dedicato si riusa il rullo esterno
+          const minOff = Math.floor(-halfW / STEP_X);
+          const maxOff = Math.ceil(halfW / STEP_X);
           for (let off = minOff; off <= maxOff; off++) {
             const col = state.anchorCol + off;
             const reel = state.reels.get(off) || state.reels.get(off < 0 ? -7 : 7);
@@ -3647,8 +3655,8 @@
             }
           }
         } else {
-          const minOff = Math.max(-7, Math.floor(-halfH / STEP_Y));
-          const maxOff = Math.min(7, Math.ceil(halfH / STEP_Y));
+          const minOff = Math.floor(-halfH / STEP_Y);
+          const maxOff = Math.ceil(halfH / STEP_Y);
           for (let off = minOff; off <= maxOff; off++) {
             const row = state.anchorRow + off;
             const reel = state.reels.get(off) || state.reels.get(off < 0 ? -7 : 7);
@@ -4712,7 +4720,9 @@
       function mainLoop(now) {
         ensureCanvasDimensions();
         stepPhysics(now);
-        drawFrame();
+        // Con la bottom-sheet aperta il canvas resta congelato sotto il backdrop:
+        // niente rendering inutile (risparmio GPU/batteria su mobile).
+        if (!state.sheetOpen) drawFrame();
         requestAnimationFrame(mainLoop);
       }
 
