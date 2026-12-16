@@ -4656,11 +4656,17 @@
         atTitle.textContent = "Link affiliato Amazon.it pronto:";
       });
 
-      atCopyBtn.addEventListener("click", function () {
-        if (!currentProduct) return;
-        const url = buildAmazonAffiliateUrl(currentProduct);
-        let ok = false;
+      let copyFeedbackTimer = null;
+      function showCopyFeedback(ok) {
+        atCopyBtn.textContent = ok ? "Copiato ✓" : "Seleziona e copia";
+        safeVibrate(8);
+        clearTimeout(copyFeedbackTimer);
+        copyFeedbackTimer = setTimeout(function () {
+          atCopyBtn.textContent = "Copia link";
+        }, 2200);
+      }
 
+      function copyWithExecCommand(url) {
         try {
           const ta = document.createElement("textarea");
           ta.value = url;
@@ -4669,24 +4675,32 @@
           ta.style.opacity = "0";
           document.body.appendChild(ta);
           ta.select();
-          ok = document.execCommand("copy");
+          const ok = document.execCommand("copy");
           document.body.removeChild(ta);
-        } catch (_) {}
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
 
-        if (!ok) {
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(url);
-              ok = true;
+      atCopyBtn.addEventListener("click", function () {
+        if (!currentProduct) return;
+        const url = buildAmazonAffiliateUrl(currentProduct);
+
+        // 1) API Clipboard moderna (asincrona: feedback solo dopo l'esito reale)
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(url).then(
+            function () { showCopyFeedback(true); },
+            function () {
+              // 2) Fallback sincrono se il permesso viene negato
+              showCopyFeedback(copyWithExecCommand(url));
             }
-          } catch (_) {}
+          );
+          return;
         }
 
-        atCopyBtn.textContent = ok ? "Copiato ✓" : "Selezionato";
-        safeVibrate(8);
-        setTimeout(function () {
-          atCopyBtn.textContent = "Copia link";
-        }, 2200);
+        // 3) Fallback sincrono per contesti senza Clipboard API
+        showCopyFeedback(copyWithExecCommand(url));
       });
 
       /* =========================================================================
