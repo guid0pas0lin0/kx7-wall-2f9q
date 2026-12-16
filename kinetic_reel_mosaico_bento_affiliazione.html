@@ -6694,42 +6694,28 @@
         }
 
         const currentZoom = Math.max(0.35, state.zoom);
-        // Smorzamento del rilascio: il flick conserva il 65% dell'energia, così un tocco veloce
-        // non fa "schizzare" il muro e resta facile fermarsi sul prodotto desiderato.
-        const RELEASE_DAMPING = 0.65;
-        const worldVx = (relScreen.vx / currentZoom) * RELEASE_DAMPING;
-        const worldVy = (relScreen.vy / currentZoom) * RELEASE_DAMPING;
+        // Scorrimento "a ruota": la velocità iniziale è proporzionale alla spinta data col dito
+        // (nessun lancio improvviso a velocità massima, niente zoom che fa sparire le card).
+        // Poi la ruota rallenta da sola con attrito progressivo.
+        const RELEASE_GAIN = 0.85;
+        const worldVx = (relScreen.vx / currentZoom) * RELEASE_GAIN;
+        const worldVy = (relScreen.vy / currentZoom) * RELEASE_GAIN;
 
-        // ATTIVAZIONE SELETTIVA SLOT MACHINE per asse dominante:
-        // SOLO se velocità rilascio >= 1600 px/s, durata swipe < 260ms, distanza > 80px.
-        // L'asse è deciso dal componente nettamente prevalente (rapporto >= 1.8):
-        // così uno swipe verticale non può mai innescare i rulli orizzontali per rumore sul lato X.
         const absVx = Math.abs(relScreen.vx);
         const absVy = Math.abs(relScreen.vy);
-        if (screenSpeed >= 1600 && gestureDurationMs < 260 && netDistancePx > 80) {
-          if (absVy >= absVx * 1.8) {
-            launchSlotMachine("y", worldVy / RELEASE_DAMPING);
-            return;
-          }
-          if (absVx >= absVy * 1.8) {
-            launchSlotMachine("x", worldVx / RELEASE_DAMPING);
-            return;
-          }
-        }
-
-        // Altrimenti: INERZIA MURO 2D LIBERA (zero auto-assestamento o snap magnetico forzato).
-        // Se il flick è chiaramente verticale (o orizzontale) azzeriamo quasi del tutto la
-        // componente trasversale: il muro scorre dritto invece di "scivolare" di lato.
         let coastVx = worldVx;
         let coastVy = worldVy;
+        // Se la spinta è chiaramente verticale (o orizzontale) azzera quasi del tutto la
+        // componente trasversale: la ruota gira dritta invece di "scivolare" di lato.
         if (absVy > absVx * 1.8) {
-          coastVx *= 0.2;
+          coastVx *= 0.15;
         } else if (absVx > absVy * 1.8) {
-          coastVy *= 0.2;
+          coastVy *= 0.15;
         }
 
-        // Cap riferito allo schermo: a qualsiasi zoom la velocità massima percepita è 1800 px/s.
-        const maxWorldSpeed = 1800 / currentZoom;
+        // Cap riferito allo schermo: la spinta più forte porta al massimo a 2200 px/s percepiti,
+        // quindi il muro resta leggibile mentre scorre.
+        const maxWorldSpeed = 2200 / currentZoom;
         state.mode = "WALL_COAST";
         state.vx = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, coastVx));
         state.vy = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, coastVy));
@@ -7114,23 +7100,24 @@
           state.vx = 0;
           state.vy = 0;
         } else if (state.mode === "WALL_COAST") {
-          // Inerzia Muro 2D libera: attrito esponenziale v *= Math.pow(0.90, dt * 60)
-          // SENZA MAI attivare snap magnetico o auto-assestamento
+          // Inerzia "a ruota": la spinta decide la velocità iniziale, poi l'attrito la fa
+          // decrescere in modo progressivo (circa 40% al secondo) lasciando il tempo di
+          // vedere scorrere le card. Zero snap magnetico o auto-assestamento.
           state.camX += state.vx * dt;
           state.camY += state.vy * dt;
 
-          const decay = Math.pow(0.955, dt * 60);
+          const decay = Math.pow(0.985, dt * 60);
           state.vx *= decay;
           state.vy *= decay;
 
           updatePassiveFocusFromCam();
 
           const remScreenSpeed = Math.hypot(state.vx, state.vy) * Math.max(0.36, state.zoom);
-          if (remScreenSpeed < 24) {
+          if (remScreenSpeed < 16) {
             state.vx = 0;
             state.vy = 0;
             state.mode = "IDLE";
-            state.autoResumeAt = Math.max(state.autoResumeAt, now + 700);
+            state.autoResumeAt = Math.max(state.autoResumeAt, now + 1400);
           }
         } else if (state.mode === "TAP_CENTER") {
           // Dolce centratura fluida attivata SOLO quando l'utente tocca volontariamente una card per aprirla
