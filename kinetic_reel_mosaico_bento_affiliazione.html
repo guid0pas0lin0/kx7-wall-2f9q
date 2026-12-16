@@ -2634,6 +2634,8 @@
       let GAP = 15;
       let STEP_X = CARD_W + GAP;
       let STEP_Y = CARD_H + GAP;
+      // Flag di ridisegno: quando il muro è fermo e lo zoom è assestato il loop non ridisegna
+      let needsRedraw = true;
 
       function ensureCanvasDimensions() {
         const realW = Math.max(260, Math.round(window.innerWidth || document.documentElement.clientWidth || 390));
@@ -2655,25 +2657,33 @@
           GAP = compact ? 14 : 18;
           STEP_X = CARD_W + GAP;
           STEP_Y = CARD_H + GAP;
+          needsRedraw = true;
         }
       }
 
       ensureCanvasDimensions();
 
       // Ripartizione asimmetrica elegante per il Layout B (53% / 47%)
+      // Cache per CARD_H: evita di riallocare oggetti a ogni tessera disegnata
+      let layoutBMetricsCache = null;
       function getLayoutBMetrics() {
+        if (layoutBMetricsCache && layoutBMetricsCache.cardH === CARD_H) {
+          return layoutBMetricsCache;
+        }
         const subGap = 10;
         const avail = CARD_H - subGap;
         const h0 = Math.round(avail * 0.525);
         const h1 = avail - h0;
         const off0 = -CARD_H * 0.5 + h0 * 0.5;
         const off1 = CARD_H * 0.5 - h1 * 0.5;
-        return {
+        layoutBMetricsCache = {
+          cardH: CARD_H,
           subGap: subGap,
           heights: [h0, h1],
           offsets: [off0, off1],
           splitLocalY: -CARD_H * 0.5 + h0 + subGap * 0.5
         };
+        return layoutBMetricsCache;
       }
 
       function getSubOffsetY(subIdx) {
@@ -2787,6 +2797,7 @@
       }
 
       let lastHudZoomStr = "";
+      let lastReticleOpacity = "";
       function syncZoomHudPill() {
         const z = state.zoom;
         const pct = Math.round(z * 100);
@@ -2806,6 +2817,7 @@
 
       zoomHudBtn.addEventListener("click", function () {
         if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+        needsRedraw = true;
         safeVibrate(10);
         soundEngine.clack(0.75, false);
 
@@ -2875,6 +2887,7 @@
       // Consolida gli spostamenti interi dei singoli rulli nella matrice 2D azzerando ogni offset residuo
       function consolidateSlotReelsToWall(useCurrentPos) {
         if (state.reels.size === 0) return;
+        needsRedraw = true;
         const cReel = state.reels.get(0);
         if (!cReel) {
           state.reels.clear();
@@ -3066,6 +3079,7 @@
 
       function beginOneFinger(x, y) {
         if (soundEngine.enabled) soundEngine.ensure();
+        needsRedraw = true;
         const now = performance.now();
 
         state.downX = x;
@@ -3100,6 +3114,7 @@
       }
 
       function moveOneFinger(x, y) {
+        needsRedraw = true;
         const dx = x - state.prevX;
         const dy = y - state.prevY;
         state.prevX = x;
@@ -3133,6 +3148,7 @@
       }
 
       function stopFreeOnWall() {
+        needsRedraw = true;
         state.isDragging = false;
         state.vx = 0;
         state.vy = 0;
@@ -3291,6 +3307,7 @@
       function onTouchFinish(e) {
         if (state.sheetOpen) return;
         if (e.cancelable) e.preventDefault();
+        needsRedraw = true;
 
         if (state.isPinching && e.touches.length < 2) {
           state.isPinching = false;
@@ -3365,6 +3382,7 @@
       canvas.addEventListener("wheel", function (e) {
         if (state.sheetOpen) return;
         if (e.cancelable) e.preventDefault();
+        needsRedraw = true;
         dismissHint();
 
         if (state.mode === "SLOT_RUN") {
@@ -3616,7 +3634,11 @@
         }
 
         syncZoomHudPill();
-        centerReticle.style.opacity = (state.zoom >= 0.86 && !state.sheetOpen && !state.isPinching) ? "0.28" : "0";
+        const reticleOpacity = (state.zoom >= 0.86 && !state.sheetOpen && !state.isPinching) ? "0.28" : "0";
+        if (reticleOpacity !== lastReticleOpacity) {
+          lastReticleOpacity = reticleOpacity;
+          centerReticle.style.opacity = reticleOpacity;
+        }
       }
 
       /* =========================================================================
@@ -4643,6 +4665,7 @@
 
       function closeProductSheet() {
         if (!state.sheetOpen) return;
+        needsRedraw = true;
         state.sheetOpen = false;
         productSheet.style.transform = "";
         sheetBackdrop.classList.remove("is-open");
@@ -4826,12 +4849,22 @@
       ensureCanvasDimensions();
       drawFrame();
 
+      function isCameraSettled() {
+        return state.mode === "IDLE" &&
+          !state.zoomSpring &&
+          !state.isPinching &&
+          Math.abs(state.zoom - state.userZoom) < 0.0015;
+      }
+
       function mainLoop(now) {
         ensureCanvasDimensions();
         stepPhysics(now);
-        // Con la bottom-sheet aperta il canvas resta congelato sotto il backdrop:
-        // niente rendering inutile (risparmio GPU/batteria su mobile).
-        if (!state.sheetOpen) drawFrame();
+        // Con la bottom-sheet aperta il canvas resta congelato sotto il backdrop.
+        // A muro fermo e zoom assestato non si ridisegna: si risparmia GPU/batteria.
+        if (!state.sheetOpen && (needsRedraw || !isCameraSettled())) {
+          needsRedraw = false;
+          drawFrame();
+        }
         requestAnimationFrame(mainLoop);
       }
 
