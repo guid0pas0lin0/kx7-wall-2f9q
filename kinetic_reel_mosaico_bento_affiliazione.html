@@ -188,9 +188,13 @@
         gap: 3px;
       }
 
+      .hud-pill-btn {
+        min-height: 34px;
+      }
+
       .hud-icon-btn {
-        width: 26px;
-        height: 26px;
+        width: 30px;
+        height: 32px;
       }
 
       #audioHudText,
@@ -322,6 +326,171 @@
 
     .product-list li[hidden] {
       display: none;
+    }
+
+    /* Chip categorie in stile "pill con freccia" */
+    .category-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+      gap: 8px;
+      margin: 2px 0 10px;
+    }
+
+    .category-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #221B16;
+      border: 1px solid rgba(217, 138, 60, 0.42);
+      color: #F0B47A;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .category-chip:hover {
+      background: #2B2119;
+    }
+
+    .category-chip:active {
+      transform: scale(0.98);
+    }
+
+    .category-chip:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .category-chip .chip-label {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.25;
+    }
+
+    .category-chip .chip-count {
+      font-size: 9.5px;
+      font-weight: 750;
+      opacity: 0.72;
+      flex-shrink: 0;
+    }
+
+    .category-chip .chip-arrow {
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .category-chip.is-active {
+      background: linear-gradient(180deg, #F4B46A 0%, #DF8D38 100%);
+      color: #111215;
+      border-color: #F4B46A;
+    }
+
+    /* Accordion per categoria */
+    .product-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-group {
+      background: #16181D;
+      border: 1px solid #2A2F3B;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .product-group[hidden] {
+      display: none;
+    }
+
+    .product-group-heading {
+      margin: 0;
+      font-size: inherit;
+    }
+
+    .product-group-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 14px;
+      background: #181A1F;
+      border: none;
+      color: #F5F6F8;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .product-group-toggle:hover {
+      background: #1D2026;
+    }
+
+    .product-group-toggle:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: -2px;
+    }
+
+    .product-group-name {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-group-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .product-group-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #353C4B;
+      background: #20242C;
+      color: #E2E7F0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .product-group-body {
+      padding: 10px;
+      gap: 8px;
+    }
+
+    .product-group-body[hidden] {
+      display: none;
+    }
+
+    .product-group-body li {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 92px;
+    }
+
+    .category-chip .chip-label,
+    .product-group-count {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .product-list {
@@ -610,8 +779,8 @@
     }
 
     .sheet-close-btn {
-      width: 31px;
-      height: 31px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #232732;
       border: 1px solid #353C4B;
@@ -1214,7 +1383,7 @@
 <body>
 
   <!-- Canvas Fullscreen Mosaico Bento + 3 Rulli Slot -->
-  <canvas id="reelCanvas" role="img" aria-label="Mosaico interattivo di 20 prodotti consigliati Amazon: scorri o pizzica per esplorare il muro, tocca una scheda per aprire dettagli, prezzo e link."></canvas>
+  <canvas id="reelCanvas" role="img" aria-label="Mosaico interattivo di 60 prodotti consigliati Amazon: scorri o pizzica per esplorare il muro, tocca una scheda per aprire dettagli, prezzo e link."></canvas>
 
   <!-- Mirino centrale discreto -->
   <div id="centerReticle" class="center-reticle" aria-hidden="true"></div>
@@ -1265,14 +1434,15 @@
   <section id="listView" class="list-view" hidden aria-label="Elenco prodotti">
     <div class="list-view-inner">
       <h2 class="list-title">Tutti i prodotti</h2>
-      <p class="list-sub">Prodotti reali da Amazon.it: seleziona un prodotto per aprire scheda, prezzo e link.</p>
+      <p class="list-sub">Prodotti reali da Amazon.it: cerca, filtra per categoria e apri la scheda con prezzo e link.</p>
       <div class="list-search-box" role="search">
         <span class="list-search-icon" aria-hidden="true">⌕</span>
         <input id="productSearchInput" class="list-search-input" type="search" placeholder="Cerca per nome, categoria, caratteristica…" aria-label="Cerca prodotti" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
         <button id="productSearchClear" class="list-search-clear" type="button" aria-label="Cancella ricerca" hidden>✕</button>
       </div>
+      <div id="categoryChips" class="category-chips" role="group" aria-label="Filtra per categoria"></div>
       <p id="productSearchStatus" class="list-search-status" role="status" aria-live="polite"></p>
-      <ul id="productList" class="product-list"></ul>
+      <div id="productGroups" class="product-groups"></div>
       <p id="productSearchEmpty" class="list-empty" hidden>Nessun prodotto trovato. Prova con un altro termine.</p>
     </div>
   </section>
@@ -1410,10 +1580,18 @@
       "use strict";
 
       // Preferenza utente per animazioni ridotte (disattiva il drift automatico e lo zoom "aereo" dello slot)
-      const PREFERS_REDUCED_MOTION = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      // Scorrimento automatico continuo del muro (px mondo al secondo)
+      let prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      if (window.matchMedia) {
+        try {
+          const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+          const onReduceChange = function (ev) { prefersReducedMotion = Boolean(ev.matches); };
+          if (mqReduce.addEventListener) mqReduce.addEventListener("change", onReduceChange);
+          else if (mqReduce.addListener) mqReduce.addListener(onReduceChange);
+        } catch (_) {}
+      }
+      // Scorrimento automatico continuo del muro (px mondo al secondo, con rampa di avvio)
       const AUTO_SCROLL_VX = 3;
-      const AUTO_SCROLL_VY = 11;
+      const AUTO_SCROLL_VY = 9;
 
       /* =========================================================================
          1. HELPER BLINDATI ANTI-CRASH (drawRoundedRect, formatEuro, Haptic, Audio)
@@ -1583,7 +1761,7 @@
       });
 
       /* =========================================================================
-         2. CATALOGO COMPLETO DEI 20 PRODOTTI AMAZON.IT RICHIESTI (12 PUNTI STORICO)
+         2. CATALOGO COMPLETO DEI 60 PRODOTTI REALI AMAZON.IT (ETEROGENEI, 12 PUNTI STORICO)
          ========================================================================= */
       // Dati reali Amazon.it (rilevati il 16/12/2026): titoli, prezzi, valutazioni e immagini
       // provengono dalle schede prodotto pubbliche. Prezzi e disponibilità possono variare:
@@ -2308,6 +2486,2566 @@
             ["Misure", "154 × 31 × 55 mm • 83 g"]
           ],
           inBox: "Bilancia bagaglio MYCARBON. Dettagli nella scheda Amazon.it."
+        },
+        {
+          "id": "p21",
+          "asin": "B0C3HCD34R",
+          "category": "Tech",
+          "isRare": true,
+          "shortTitle": "Soundcore di Anker Q20i",
+          "fullTitle": "Soundcore di Anker Q20i, Cuffie Bluetooth Over-Ear con Cancellazione Rumore",
+          "hook": "CANCELLAZIONE ATTIVA DEL RUMORE IBRIDA: 2 microfoni interni e 2 esterni collaborano per…",
+          "quote": "IMMERGITI IN UN AUDIO DETTAGLIATO: le cuffie wireless bluetooth soundcore Q20i con cancellazione del rumore…",
+          "price": 27.99,
+          "oldPrice": 49.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "83.457",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p21.jpg",
+          "chips": [
+            "★ 4.6 / 5",
+            "83.457 recensioni"
+          ],
+          "history": [
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99
+          ],
+          "verdict": "CANCELLAZIONE ATTIVA DEL RUMORE IBRIDA: 2 microfoni interni e 2 esterni collaborano per rilevare il rumore esterno e ridurlo efficacemente fino al 90%, come quello dei motori di aerei e automobili. IMMERGITI IN UN AUDIO DETTAGLIATO: le cuffie wireless bluetooth soundcore Q20i con cancellazione del rumore sono dotate di driver dinamici sovradimensionati da 40 mm che producono un suono…",
+          "pros": [
+            "CANCELLAZIONE ATTIVA DEL RUMORE IBRIDA: 2 microfoni interni e 2 esterni collaborano per rilevare il rumore esterno e ridurlo…",
+            "IMMERGITI IN UN AUDIO DETTAGLIATO: le cuffie wireless bluetooth soundcore Q20i con cancellazione del rumore sono dotate di…",
+            "DURATA DELLA BATTERIA DI 40 ORE E RICARICA RAPIDA: con 40 ore di durata della batteria con cancellazione attiva del rumore e…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Soundcore"
+            ],
+            [
+              "Categoria",
+              "Tech"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "83.457"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p22",
+          "asin": "B0CCYFP62W",
+          "category": "Tech",
+          "isRare": false,
+          "shortTitle": "Sony SRS-XB100 Speaker Bluetooth…",
+          "fullTitle": "Sony SRS-XB100 Speaker Bluetooth portatile wireless",
+          "hook": "SUONO POTENTE E CRISTALLINO OVUNQUE TI TROVI: Questo altoparlante ultracompatto offre un suono…",
+          "quote": "COMPATTO E PORTATILE: XB100 è leggera e ultracompatta. La cinghia multiposizione consente di trasportare…",
+          "price": 28.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.4",
+          "reviews": "5.651",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p22.jpg",
+          "chips": [
+            "★ 4.4 / 5",
+            "5.651 recensioni"
+          ],
+          "history": [
+            28.99,
+            28.99,
+            28.99,
+            28.99,
+            28.99,
+            28.99,
+            28.99,
+            28.99,
+            28.99,
+            28.99,
+            28.99,
+            28.99
+          ],
+          "verdict": "SUONO POTENTE E CRISTALLINO OVUNQUE TI TROVI: Questo altoparlante ultracompatto offre un suono potente con bassi profondi. Il processore di diffusione del suono distribuisce il suono in tutte le direzioni. COMPATTO E PORTATILE: XB100 è leggera e ultracompatta. La cinghia multiposizione consente di trasportare l’altoparlante o fissarlo dove desideri.",
+          "pros": [
+            "SUONO POTENTE E CRISTALLINO OVUNQUE TI TROVI: Questo altoparlante ultracompatto offre un suono potente con bassi profondi…",
+            "COMPATTO E PORTATILE: XB100 è leggera e ultracompatta. La cinghia multiposizione consente di trasportare l’altoparlante o…",
+            "LUNGA DURATA DELLA BATTERIA: XB100 offre fino a 16 ore di autonomia e dispone di un pratico indicatore dello stato della…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Sony"
+            ],
+            [
+              "Categoria",
+              "Tech"
+            ],
+            [
+              "Valutazione",
+              "4.4 / 5"
+            ],
+            [
+              "Recensioni",
+              "5.651"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p23",
+          "asin": "B0002HAHUY",
+          "category": "Tech",
+          "isRare": false,
+          "shortTitle": "EMEET Full HD Webcam",
+          "fullTitle": "EMEET Full HD Webcam - C960 1080P Webcam con doppio microfono, 90° streaming videocamera con correzione automatica della luce, plug & play, per Linux, Win10, Mac OS X, YouTube, Skype, per conferenze",
+          "hook": "La webcam eMeet Full HD è stata sviluppata e ottimizzata per video telefonia HD. Lente in…",
+          "quote": "Ottima qualità del suono su entrambi i lati. Due microfoni digitali MHK di qualità della webcam Full HD con…",
+          "price": 24.36,
+          "oldPrice": 29.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "5.265",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p23.jpg",
+          "chips": [
+            "Eccellente qualità audio",
+            "Plug & play"
+          ],
+          "history": [
+            24.36,
+            24.36,
+            24.36,
+            24.36,
+            24.36,
+            24.36,
+            24.36,
+            24.36,
+            24.36,
+            24.36,
+            24.36,
+            24.36
+          ],
+          "verdict": "La webcam eMeet Full HD è stata sviluppata e ottimizzata per video telefonia HD. Lente in vetro a quattro strati. È possibile utilizzare la webcam HD 1080P per videochiamate, ad esempio tramite Skype ecc. La qualità video e delle immagini… Ottima qualità del suono su entrambi i lati. Due microfoni digitali MHK di qualità della webcam Full HD con riduzione del rumore per filtrare i rumori indesiderati. Anche i due microfoni…",
+          "pros": [
+            "La webcam eMeet Full HD è stata sviluppata e ottimizzata per video telefonia HD. Lente in vetro a quattro strati. È…",
+            "Ottima qualità del suono su entrambi i lati. Due microfoni digitali MHK di qualità della webcam Full HD con riduzione del…",
+            "La camera in streaming non richiede driver e può essere utilizzata collegando una porta USB per un accesso rapido e…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "EMEET"
+            ],
+            [
+              "Categoria",
+              "Tech"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "5.265"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p24",
+          "asin": "B0FYQG999Q",
+          "category": "Tech",
+          "isRare": false,
+          "shortTitle": "Samsung T7 Resurrected MU-PD1T0G/WW",
+          "fullTitle": "Samsung T7 Resurrected MU-PD1T0G/WW, SSD Esterno Portatile da 1TB, Memoria USB 3.2 Gen.2, Compatibile con Android, iPhone15, Mac, PC, e Console di Gioco, Colore: Argento",
+          "hook": "LA TUA MEMORIA, RINATA: Scopri l'SSD Portatile T7 Resurrected, un veloce SSD esterno da 1 TB…",
+          "quote": "RISULTATI ISTANTANEI: Trasferisci file di grandi dimensioni in pochi secondi. Con velocità di…",
+          "price": 160,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.8",
+          "reviews": "24.497",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p24.jpg",
+          "chips": [
+            "Memoria USB 3.2 Gen.2",
+            "Compatibile con Android"
+          ],
+          "history": [
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160,
+            160
+          ],
+          "verdict": "LA TUA MEMORIA, RINATA: Scopri l'SSD Portatile T7 Resurrected, un veloce SSD esterno da 1 TB con un robusto involucro in alluminio riciclato al 100% e protezione con password. Memoria portatile per PC, Mac, Android, iPhone 15, gaming e… RISULTATI ISTANTANEI: Trasferisci file di grandi dimensioni in pochi secondi. Con velocità di lettura/scrittura fino a 1.050/1.000 MB/s, puoi modificare direttamente video 4K e completare i tuoi…",
+          "pros": [
+            "LA TUA MEMORIA, RINATA: Scopri l'SSD Portatile T7 Resurrected, un veloce SSD esterno da 1 TB con un robusto involucro in…",
+            "RISULTATI ISTANTANEI: Trasferisci file di grandi dimensioni in pochi secondi. Con velocità di lettura/scrittura fino a…",
+            "CONNETTITI E INIZIA A UTILIZZARLO: Collega semplicemente l'SSD T7 Resurrected al tuo PC, Mac, iPhone 15, dispositivo Android…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Samsung"
+            ],
+            [
+              "Categoria",
+              "Tech"
+            ],
+            [
+              "Valutazione",
+              "4.8 / 5"
+            ],
+            [
+              "Recensioni",
+              "24.497"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p25",
+          "asin": "B0BR3M8XHK",
+          "category": "Tech",
+          "isRare": false,
+          "shortTitle": "UGREEN Revodok 105 Hub USB C 5 in 1…",
+          "fullTitle": "UGREEN Revodok 105 Hub USB C 5 in 1 Adattatore da USB-C a HDMI",
+          "hook": "Con una porta HDMI 4K, una porta di ricarica USB C PD 100W, una porta USB 3.0 e 2 porte USB…",
+          "quote": "Questo hub USB C HDMI con ricarica PD fornisce fino a 100W di potenza attraverso la porta di ricarica USB C…",
+          "price": 13.99,
+          "oldPrice": 17.98,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "33.172",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p25.jpg",
+          "chips": [
+            "Aggiungi Altre Porte",
+            "Power Delivery 100W"
+          ],
+          "history": [
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99
+          ],
+          "verdict": "Con una porta HDMI 4K, una porta di ricarica USB C PD 100W, una porta USB 3.0 e 2 porte USB 2.0, questo hub USB C 5 in 1 aggiunge porte al vostro dispositivo per liberarvi dalla fame di porte. Consiglio: l'uscita HDMI non funziona se la… Questo hub USB C HDMI con ricarica PD fornisce fino a 100W di potenza attraverso la porta di ricarica USB C, che fornisce energia ad alta velocità al dispositivo host (laptop) e migliora le…",
+          "pros": [
+            "Con una porta HDMI 4K, una porta di ricarica USB C PD 100W, una porta USB 3.0 e 2 porte USB 2.0, questo hub USB C 5 in 1…",
+            "Questo hub USB C HDMI con ricarica PD fornisce fino a 100W di potenza attraverso la porta di ricarica USB C, che fornisce…",
+            "L'adattatore USB C a HDMI supporta una risoluzione fino a 4K@30Hz (compatibile con 1080p@120Hz). È possibile duplicare o…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "UGREEN"
+            ],
+            [
+              "Categoria",
+              "Tech"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "33.172"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p26",
+          "asin": "B0D69NHWPG",
+          "category": "Scrivania",
+          "isRare": false,
+          "shortTitle": "GRIFEMA Supporto PC Portatile e Laptop…",
+          "fullTitle": "GRIFEMA Supporto PC Portatile e Laptop Regolabile, Rialzo Pieghevole",
+          "hook": "Offre 7 angoli di visualizzazione regolabili da 10° a 40° per garantire l'altezza perfetta a…",
+          "quote": "Con un peso di soli 222g e dimensioni ripiegate di appena 255x44x20mm, questo supporto leggero si inserisce…",
+          "price": 8.99,
+          "oldPrice": 10.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "4.701",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p26.jpg",
+          "chips": [
+            "Rialzo Pieghevole",
+            "★ 4.5 / 5"
+          ],
+          "history": [
+            8.99,
+            8.99,
+            8.99,
+            8.99,
+            8.99,
+            8.99,
+            8.99,
+            8.99,
+            8.99,
+            8.99,
+            8.99,
+            8.99
+          ],
+          "verdict": "Offre 7 angoli di visualizzazione regolabili da 10° a 40° per garantire l'altezza perfetta a livello degli occhi, correggendo efficacemente la postura e riducendo l'affaticamento del collo, il mal di schiena o lo sforzo visivo durante le… Con un peso di soli 222g e dimensioni ripiegate di appena 255x44x20mm, questo supporto leggero si inserisce facilmente nello zaino, mentre la custodia inclusa lo rende ideale per il pendolarismo…",
+          "pros": [
+            "Offre 7 angoli di visualizzazione regolabili da 10° a 40° per garantire l'altezza perfetta a livello degli occhi…",
+            "Con un peso di soli 222g e dimensioni ripiegate di appena 255x44x20mm, questo supporto leggero si inserisce facilmente nello…",
+            "Progettato con una struttura triangolare premium che fornisce un supporto stabile e senza oscillazioni durante la…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per scrivania e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "GRIFEMA"
+            ],
+            [
+              "Categoria",
+              "Scrivania"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "4.701"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p27",
+          "asin": "B07W7MQMDH",
+          "category": "Scrivania",
+          "isRare": false,
+          "shortTitle": "Logitech G G413 SE Tastiera Meccanica…",
+          "fullTitle": "Logitech G G413 SE Tastiera Meccanica Gaming Full Size ITA QWERTY",
+          "hook": "Porta le tue abilità di gioco al livello successivo: Logitech G413 SE è una tastiera gaming di…",
+          "quote": "Copritasti in PBT: resistente al calore e all'usura, la tastiera da gaming per computer è realizzata con il…",
+          "price": 44.59,
+          "oldPrice": 79.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "618",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p27.jpg",
+          "chips": [
+            "★ 4.5 / 5",
+            "618 recensioni"
+          ],
+          "history": [
+            44.59,
+            44.59,
+            44.59,
+            44.59,
+            44.59,
+            44.59,
+            44.59,
+            44.59,
+            44.59,
+            44.59,
+            44.59,
+            44.59
+          ],
+          "verdict": "Porta le tue abilità di gioco al livello successivo: Logitech G413 SE è una tastiera gaming di dimensioni standard che offre la durata e le prestazioni necessarie per vincere le tue competizioni Copritasti in PBT: resistente al calore e all'usura, la tastiera da gaming per computer è realizzata con il materiale più resistente utilizzato anche nella progettazione dei copritasti",
+          "pros": [
+            "Porta le tue abilità di gioco al livello successivo: Logitech G413 SE è una tastiera gaming di dimensioni standard che offre…",
+            "Copritasti in PBT: resistente al calore e all'usura, la tastiera da gaming per computer è realizzata con il materiale più…",
+            "Switch meccanici tattili: la tastiera da gioco cablata permette prestazioni elevate senza compromessi"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per scrivania e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Logitech"
+            ],
+            [
+              "Categoria",
+              "Scrivania"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "618"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p28",
+          "asin": "B07ZCYS2LJ",
+          "category": "Scrivania",
+          "isRare": false,
+          "shortTitle": "Lampada da Scrivania LED Protezione…",
+          "fullTitle": "Lampada da Scrivania LED Protezione Degli Occhi, lampada Touch Control Pieghevole per cameretta,ufficio, con porta di ricarica USB, 10 livelli di luminosità 5 modalità di illuminazione (T13)",
+          "hook": "Risparmio di nervi, protezione degli occhi: la lampada da scrivania a LED non produce…",
+          "quote": "Ampia gamma di utilizzi: la lampada LED da scrivania offre 10 livelli di luminosità e 5 modalità di…",
+          "price": 25.79,
+          "oldPrice": 27.69,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "9.914",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p28.jpg",
+          "chips": [
+            "Ufficio",
+            "★ 4.5 / 5"
+          ],
+          "history": [
+            25.79,
+            25.79,
+            25.79,
+            25.79,
+            25.79,
+            25.79,
+            25.79,
+            25.79,
+            25.79,
+            25.79,
+            25.79,
+            25.79
+          ],
+          "verdict": "Risparmio di nervi, protezione degli occhi: la lampada da scrivania a LED non produce sfarfallio. È quindi adatto per la lettura a lungo termine e per il tudio. La lampada non fa ombra e illumina la mano migliore, vitando la stanchezza… Ampia gamma di utilizzi: la lampada LED da scrivania offre 10 livelli di luminosità e 5 modalità di illuminazione per fornire livelli di illuminazione perfetti per il lavoro, il bucato, la lettura e…",
+          "pros": [
+            "Risparmio di nervi, protezione degli occhi: la lampada da scrivania a LED non produce sfarfallio. È quindi adatto per la…",
+            "Ampia gamma di utilizzi: la lampada LED da scrivania offre 10 livelli di luminosità e 5 modalità di illuminazione per…",
+            "Controllo touch semplice: questa lampada da tavolo LED funziona con l'interruttore tattile. Grazie alla funzione di m moire…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per scrivania e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Lampada"
+            ],
+            [
+              "Categoria",
+              "Scrivania"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "9.914"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p29",
+          "asin": "B07S5L1GFY",
+          "category": "Scrivania",
+          "isRare": false,
+          "shortTitle": "Extrastar Multipresa Ciabatta Elettrica…",
+          "fullTitle": "Extrastar Multipresa Ciabatta Elettrica con 6 Prese Universali ITA 10/16A e Schuko, Interruttore Luminoso, Cavo 3 m con Spina Italiana 16A, Bianco, bipasso",
+          "hook": "6 uscite con presa di corrente con spine Ita 10A/16A Schuko, ciabatta dotata di fori con…",
+          "quote": "Protezione sovraccarichi e sovratensione Oxide Varistor, cavo di alimentazione lungo 3 metri con spina…",
+          "price": 16.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "4.853",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p29.jpg",
+          "chips": [
+            "Interruttore Luminoso",
+            "Bianco"
+          ],
+          "history": [
+            16.99,
+            16.99,
+            16.99,
+            16.99,
+            16.99,
+            16.99,
+            16.99,
+            16.99,
+            16.99,
+            16.99,
+            16.99,
+            16.99
+          ],
+          "verdict": "6 uscite con presa di corrente con spine Ita 10A/16A Schuko, ciabatta dotata di fori con protezione per bambini. Protezione sovraccarichi e sovratensione Oxide Varistor, cavo di alimentazione lungo 3 metri con spina Italiana 16A, cavo: H05VV-F 3G 1.0 mm2.",
+          "pros": [
+            "6 uscite con presa di corrente con spine Ita 10A/16A Schuko, ciabatta dotata di fori con protezione per bambini.",
+            "Protezione sovraccarichi e sovratensione Oxide Varistor, cavo di alimentazione lungo 3 metri con spina Italiana 16A, cavo…",
+            "Prese angolate a 45°, voltaggio massimo: 250V/2500W."
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per scrivania e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Extrastar"
+            ],
+            [
+              "Categoria",
+              "Scrivania"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "4.853"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p30",
+          "asin": "B06X9NQ8GX",
+          "category": "Cucina",
+          "isRare": true,
+          "shortTitle": "Amazon Basics Bilancia digitale da…",
+          "fullTitle": "Amazon Basics Bilancia digitale da cucina con display LCD, priva di bisfenolo A (pile incluse), Pesa fino a 11 libbre, Nero e acciaio inossidabile",
+          "hook": "Bilancia digitale da cucina con ampio display LCD, in acciaio inox",
+          "quote": "Ideale per la pesatura di alimenti (pesata minima 2 g; pesata massima 5.000 g)",
+          "price": 9.89,
+          "oldPrice": 10.44,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "119.147",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p30.jpg",
+          "chips": [
+            "Pesa fino a 11 libbre",
+            "★ 4.6 / 5"
+          ],
+          "history": [
+            9.89,
+            9.89,
+            9.89,
+            9.89,
+            9.89,
+            9.89,
+            9.89,
+            9.89,
+            9.89,
+            9.89,
+            9.89,
+            9.89
+          ],
+          "verdict": "Bilancia digitale da cucina con ampio display LCD, in acciaio inox Ideale per la pesatura di alimenti (pesata minima 2 g; pesata massima 5.000 g)",
+          "pros": [
+            "Bilancia digitale da cucina con ampio display LCD, in acciaio inox",
+            "Ideale per la pesatura di alimenti (pesata minima 2 g; pesata massima 5.000 g)",
+            "Tecnologia avanzata dei sensori per una risposta rapida e precisa"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Amazon"
+            ],
+            [
+              "Categoria",
+              "Cucina"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "119.147"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p31",
+          "asin": "B08PVC4L4X",
+          "category": "Cucina",
+          "isRare": false,
+          "shortTitle": "H.Koenig Mini frullatore portatile…",
+          "fullTitle": "H.Koenig Mini frullatore portatile SMOO16,Compatto 570ml,Senza BPA,4 Lame Inox,300W,2 Bottiglie Portatili,2 Coperchi da Viaggio,Mixer per Smoothie",
+          "hook": "Corpo in acciaio inossidabile spazzolato",
+          "quote": "4 lame in acciaio inossidabile",
+          "price": 29.9,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "14.738",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p31.jpg",
+          "chips": [
+            "Compatto 570ml",
+            "Senza BPA"
+          ],
+          "history": [
+            29.9,
+            29.9,
+            29.9,
+            29.9,
+            29.9,
+            29.9,
+            29.9,
+            29.9,
+            29.9,
+            29.9,
+            29.9,
+            29.9
+          ],
+          "verdict": "Corpo in acciaio inossidabile spazzolato 4 lame in acciaio inossidabile",
+          "pros": [
+            "Corpo in acciaio inossidabile spazzolato",
+            "4 lame in acciaio inossidabile",
+            "Accessori: 2 bottiglie da 570 ml con coperchi da viaggio e contorno in silicone"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "H.Koenig"
+            ],
+            [
+              "Categoria",
+              "Cucina"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "14.738"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p32",
+          "asin": "B075FC8ZJ3",
+          "category": "Cucina",
+          "isRare": false,
+          "shortTitle": "Philips Bollitore Elettrico Daily",
+          "fullTitle": "Philips Bollitore Elettrico Daily, 1,7 L, Ebollizione rapida, Acciaio Inox",
+          "hook": "REALIZZATO PER DURARE NEL TEMPO: Dispositivo resistente dotato di resistenza piatta super…",
+          "quote": "CAPACITÀ DI 1,7 L: Prepara più di 7 tazze a capacità massima",
+          "price": 28.49,
+          "oldPrice": 54.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "41.209",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p32.jpg",
+          "chips": [
+            "Ebollizione rapida",
+            "Acciaio Inox"
+          ],
+          "history": [
+            28.49,
+            28.49,
+            28.49,
+            28.49,
+            28.49,
+            28.49,
+            28.49,
+            28.49,
+            28.49,
+            28.49,
+            28.49,
+            28.49
+          ],
+          "verdict": "REALIZZATO PER DURARE NEL TEMPO: Dispositivo resistente dotato di resistenza piatta super efficiente per garantire una bollitura rapida CAPACITÀ DI 1,7 L: Prepara più di 7 tazze a capacità massima",
+          "pros": [
+            "REALIZZATO PER DURARE NEL TEMPO: Dispositivo resistente dotato di resistenza piatta super efficiente per garantire una…",
+            "CAPACITÀ DI 1,7 L: Prepara più di 7 tazze a capacità massima",
+            "DESIGN IN ACCIAIO INOX: Realizzato in resistente acciaio inox spazzolato per un utilizzo affidabile e di lunga durata"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Philips"
+            ],
+            [
+              "Categoria",
+              "Cucina"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "41.209"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p33",
+          "asin": "B01N9XBDTI",
+          "category": "Cucina",
+          "isRare": false,
+          "shortTitle": "Philips Daily Collection Tostapane 2…",
+          "fullTitle": "Philips Daily Collection Tostapane 2 Fette, 8 Impostazioni, 830W, Nero",
+          "hook": "TOAST CROCCANTI E DORATI: Tostapane Philips Daily Collection per pane perfettamente tostato…",
+          "quote": "IMPOSTAZIONI PER TUTTI I GUSTI: 8 impostazioni per tutte le esigenze",
+          "price": 32.99,
+          "oldPrice": 39.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.2",
+          "reviews": "68.375",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p33.jpg",
+          "chips": [
+            "8 Impostazioni",
+            "830W"
+          ],
+          "history": [
+            32.99,
+            32.99,
+            32.99,
+            32.99,
+            32.99,
+            32.99,
+            32.99,
+            32.99,
+            32.99,
+            32.99,
+            32.99,
+            32.99
+          ],
+          "verdict": "TOAST CROCCANTI E DORATI: Tostapane Philips Daily Collection per pane perfettamente tostato ogni giorno - 2 fessure per fette spesse o sottili per risultati perfetti con qualsiasi formato di pane IMPOSTAZIONI PER TUTTI I GUSTI: 8 impostazioni per tutte le esigenze",
+          "pros": [
+            "TOAST CROCCANTI E DORATI: Tostapane Philips Daily Collection per pane perfettamente tostato ogni giorno - 2 fessure per…",
+            "IMPOSTAZIONI PER TUTTI I GUSTI: 8 impostazioni per tutte le esigenze",
+            "TOAST CALDI IN POCHI SECONDI: Con la funzione di riscaldamento il pane è pronto in un attimo - La funzione di scongelamento…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Philips"
+            ],
+            [
+              "Categoria",
+              "Cucina"
+            ],
+            [
+              "Valutazione",
+              "4.2 / 5"
+            ],
+            [
+              "Recensioni",
+              "68.375"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p34",
+          "asin": "B0CF5Y218J",
+          "category": "Caffè",
+          "isRare": false,
+          "shortTitle": "NESCAFÉ DOLCE GUSTO Genio S by KRUPS",
+          "fullTitle": "NESCAFÉ DOLCE GUSTO Genio S by KRUPS - Macchina automatica per capsule di caffè, colore: antracite",
+          "hook": "Salvaspazio: macchina per capsule ultra compatta per cucine piccole, compatibile con capsule…",
+          "quote": "Qualità professionale: fino a 15 bar di pressione per caffè aromatico con crema densa",
+          "price": 51.94,
+          "oldPrice": 59,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.4",
+          "reviews": "5.647",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p34.jpg",
+          "chips": [
+            "Colore: antracite",
+            "★ 4.4 / 5"
+          ],
+          "history": [
+            51.94,
+            51.94,
+            51.94,
+            51.94,
+            51.94,
+            51.94,
+            51.94,
+            51.94,
+            51.94,
+            51.94,
+            51.94,
+            51.94
+          ],
+          "verdict": "Salvaspazio: macchina per capsule ultra compatta per cucine piccole, compatibile con capsule NESCAFÉ Dolce Gusto sigillate ermeticamente Qualità professionale: fino a 15 bar di pressione per caffè aromatico con crema densa",
+          "pros": [
+            "Salvaspazio: macchina per capsule ultra compatta per cucine piccole, compatibile con capsule NESCAFÉ Dolce Gusto sigillate…",
+            "Qualità professionale: fino a 15 bar di pressione per caffè aromatico con crema densa",
+            "Godimento versatile: oltre 30 bevande calde e fredde, preparate premendo semplicemente un pulsante"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per caffè e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "NESCAFÉ"
+            ],
+            [
+              "Categoria",
+              "Caffè"
+            ],
+            [
+              "Valutazione",
+              "4.4 / 5"
+            ],
+            [
+              "Recensioni",
+              "5.647"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p35",
+          "asin": "B095P79GPV",
+          "category": "Cucina",
+          "isRare": false,
+          "shortTitle": "hecef Set Coltelli da Cucina 5 Pezzi",
+          "fullTitle": "hecef Set Coltelli da Cucina 5 Pezzi, Tutti in Acciaio Inox, Argento",
+          "hook": "Coltelli da cucina multifunzionali - Una vasta gamma di coltelli per soddisfare ogni esigenza…",
+          "quote": "Forgiati in un unico pezzo con manico cavo – Realizzati in un unico pezzo con manico cavo in acciaio…",
+          "price": 28.24,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "1.053",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p35.jpg",
+          "chips": [
+            "Tutti in Acciaio Inox",
+            "Argento"
+          ],
+          "history": [
+            28.24,
+            28.24,
+            28.24,
+            28.24,
+            28.24,
+            28.24,
+            28.24,
+            28.24,
+            28.24,
+            28.24,
+            28.24,
+            28.24
+          ],
+          "verdict": "Coltelli da cucina multifunzionali - Una vasta gamma di coltelli per soddisfare ogni esigenza: coltello da chef da 8'‘, coltello da pane da 8’', coltello Santoku da 7'‘, coltello multiuso da 5’', coltello da cucina da 3,5'' e set di… Forgiati in un unico pezzo con manico cavo – Realizzati in un unico pezzo con manico cavo in acciaio inossidabile, questi coltelli sono leggeri, ben bilanciati e offrono una presa confortevole per…",
+          "pros": [
+            "Coltelli da cucina multifunzionali - Una vasta gamma di coltelli per soddisfare ogni esigenza: coltello da chef da 8'‘…",
+            "Forgiati in un unico pezzo con manico cavo – Realizzati in un unico pezzo con manico cavo in acciaio inossidabile, questi…",
+            "Acciaio inossidabile ad alto tenore di carbonio – Lama in acciaio inossidabile ad alto tenore di carbonio di alta qualità e…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Hecef"
+            ],
+            [
+              "Categoria",
+              "Cucina"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "1.053"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p36",
+          "asin": "B0BJKYF1W2",
+          "category": "Cucina",
+          "isRare": false,
+          "shortTitle": "Axer 4x Tagliere da Cucina plastica…",
+          "fullTitle": "Axer 4x Tagliere da Cucina plastica senza BPA - flessibile grande 38x30 cm",
+          "hook": "EVITA LA CONTAMINAZIONE INCROCIATA - Viene fornito con 4 taglieri codificati a colori con…",
+          "quote": "TAGLIERI IN PLASTICA PER CUCINA - Realizzati in materiale PP senza BPA. I taglieri lavabili in lavastoviglie…",
+          "price": 9.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.2",
+          "reviews": "1.609",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p36.jpg",
+          "chips": [
+            "★ 4.2 / 5",
+            "1.609 recensioni"
+          ],
+          "history": [
+            9.99,
+            9.99,
+            9.99,
+            9.99,
+            9.99,
+            9.99,
+            9.99,
+            9.99,
+            9.99,
+            9.99,
+            9.99,
+            9.99
+          ],
+          "verdict": "EVITA LA CONTAMINAZIONE INCROCIATA - Viene fornito con 4 taglieri codificati a colori con icone di cibo (carne, verdure, pesce, cibo cotto). Aiuta ad evitare la contaminazione incrociata e a mescolare il gusto del cibo per la salute tua e… TAGLIERI IN PLASTICA PER CUCINA - Realizzati in materiale PP senza BPA. I taglieri lavabili in lavastoviglie hanno un design non poroso, assicurando che ogni tappetino da cucina abbia proprietà…",
+          "pros": [
+            "EVITA LA CONTAMINAZIONE INCROCIATA - Viene fornito con 4 taglieri codificati a colori con icone di cibo (carne, verdure…",
+            "TAGLIERI IN PLASTICA PER CUCINA - Realizzati in materiale PP senza BPA. I taglieri lavabili in lavastoviglie hanno un design…",
+            "TAGLIERE ANTISCIVOLO E FLESSIBILE - Leggero e facile da arricciare rende facile spostare il cibo tritato in una pentola o…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Axer"
+            ],
+            [
+              "Categoria",
+              "Cucina"
+            ],
+            [
+              "Valutazione",
+              "4.2 / 5"
+            ],
+            [
+              "Recensioni",
+              "1.609"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p37",
+          "asin": "B07RNQQMT3",
+          "category": "Cucina",
+          "isRare": true,
+          "shortTitle": "KICHLY Set di contenitori in vetro per…",
+          "fullTitle": "KICHLY Set di contenitori in vetro per la conservazione degli alimenti - 24 pezzi (12 contenitori e 12 coperchi) - A tenuta d'aria, a prova di perdite - Senza BPA",
+          "hook": "Set Di 24 Contenitori In Vetro - Questo set comprende 12 contenitori in vetro e 12 coperchi in…",
+          "quote": "Vetro Premium Borosilicato E Plastica Senza BPA - I contenitori per alimenti in vetro sono accuratamente…",
+          "price": 27.43,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "26.495",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p37.jpg",
+          "chips": [
+            "★ 4.6 / 5",
+            "26.495 recensioni"
+          ],
+          "history": [
+            27.43,
+            27.43,
+            27.43,
+            27.43,
+            27.43,
+            27.43,
+            27.43,
+            27.43,
+            27.43,
+            27.43,
+            27.43,
+            27.43
+          ],
+          "verdict": "Set Di 24 Contenitori In Vetro - Questo set comprende 12 contenitori in vetro e 12 coperchi in plastica trasparente. I contenitori sono disponibili in varie dimensioni (320 ml, 520 ml, 800 ml e 1200 ml - 3 pezzi per ciascuno) e sono di… Vetro Premium Borosilicato E Plastica Senza BPA - I contenitori per alimenti in vetro sono accuratamente progettati e realizzati con vetro borosilicato ad alta resistenza insieme al polipropilene…",
+          "pros": [
+            "Set Di 24 Contenitori In Vetro - Questo set comprende 12 contenitori in vetro e 12 coperchi in plastica trasparente. I…",
+            "Vetro Premium Borosilicato E Plastica Senza BPA - I contenitori per alimenti in vetro sono accuratamente progettati e…",
+            "Coperchi Con Tecnologia Ad Aria Compressa - I coperchi sono facili da aprire e chiudere con quattro chiusure che hanno una…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "KICHLY"
+            ],
+            [
+              "Categoria",
+              "Cucina"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "26.495"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p38",
+          "asin": "B07FDLS3NH",
+          "category": "Viaggio",
+          "isRare": false,
+          "shortTitle": "Zaino Uomo Antifurto Zaini per PC…",
+          "fullTitle": "Zaino Uomo Antifurto Zaini per PC Portatile, 15.6 Pollici Zaino Porta PC con Caricatore USB",
+          "hook": "TASCHE MULTIPLE/GRANDE CAPACITÀ - Lo zaino business per laptop ha 3 tasche PRINCIPALI e 9…",
+          "quote": "MULTIUSO/DIMENSIONE - Dimensioni dello zaino da viaggio per laptop: 17,7 x 11,8 x 7,4 pollici, perfetto da…",
+          "price": 29.44,
+          "oldPrice": 39.8,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "4.866",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p38.jpg",
+          "chips": [
+            "★ 4.5 / 5",
+            "4.866 recensioni"
+          ],
+          "history": [
+            29.44,
+            29.44,
+            29.44,
+            29.44,
+            29.44,
+            29.44,
+            29.44,
+            29.44,
+            29.44,
+            29.44,
+            29.44,
+            29.44
+          ],
+          "verdict": "TASCHE MULTIPLE/GRANDE CAPACITÀ - Lo zaino business per laptop ha 3 tasche PRINCIPALI e 9 piccole tasche INTERNE e 2 tasche LATERALI e 1 tasca POSTERIORE. La tasca per laptop è adatta per laptop da 15,6 pollici, 15 pollici o 14 pollici… MULTIUSO/DIMENSIONE - Dimensioni dello zaino da viaggio per laptop: 17,7 x 11,8 x 7,4 pollici, perfetto da mettere sotto il sedile dell'aereo quando sei in viaggio o in viaggio d'affari. Adatto per…",
+          "pros": [
+            "TASCHE MULTIPLE/GRANDE CAPACITÀ - Lo zaino business per laptop ha 3 tasche PRINCIPALI e 9 piccole tasche INTERNE e 2 tasche…",
+            "MULTIUSO/DIMENSIONE - Dimensioni dello zaino da viaggio per laptop: 17,7 x 11,8 x 7,4 pollici, perfetto da mettere sotto il…",
+            "COMODO DESIGN CON PORTA USB E JACK PER CUFFIE - Con il cavo di ricarica USB integrato, lo zaino per laptop da 15,6 pollici…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per viaggio e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Zaino"
+            ],
+            [
+              "Categoria",
+              "Viaggio"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "4.866"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p39",
+          "asin": "B0G35J4YZC",
+          "category": "Viaggio",
+          "isRare": false,
+          "shortTitle": "Valigetta Bagaglio a Mano 40x30x20 cm…",
+          "fullTitle": "Valigetta Bagaglio a Mano 40x30x20 cm Uomo Donna Ragazzo Ragazza Bambini Rigido 2 Ruote Maniglia Telescopica Valigia Compatta Piccola da Cabina Ryanair EasyJet Multicolore Offerta Mod:1203 (Nero)",
+          "hook": "DESIGN COMPATTO DA CABINA Valigetta bagaglio a mano 40x30x20 cm ideale per viaggi brevi…",
+          "quote": "ULTRA LEGGERA E MANEGGEVOLE Struttura compatta e peso ridotto, perfetta come valigia piccola, trolley…",
+          "price": 36.8,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "40",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p39.jpg",
+          "chips": [
+            "★ 4.6 / 5",
+            "40 recensioni"
+          ],
+          "history": [
+            36.8,
+            36.8,
+            36.8,
+            36.8,
+            36.8,
+            36.8,
+            36.8,
+            36.8,
+            36.8,
+            36.8,
+            36.8,
+            36.8
+          ],
+          "verdict": "DESIGN COMPATTO DA CABINA Valigetta bagaglio a mano 40x30x20 cm ideale per viaggi brevi, weekend e voli low-cost. Conforme alle misure più richieste dalle compagnie aeree come Ryanair, WizzAir, EasyJet (sotto sedile). ULTRA LEGGERA E MANEGGEVOLE Struttura compatta e peso ridotto, perfetta come valigia piccola, trolley leggero, mini bagaglio viaggio, facile da trasportare e riporre anche negli spazi più stretti.",
+          "pros": [
+            "DESIGN COMPATTO DA CABINA Valigetta bagaglio a mano 40x30x20 cm ideale per viaggi brevi, weekend e voli low-cost. Conforme…",
+            "ULTRA LEGGERA E MANEGGEVOLE Struttura compatta e peso ridotto, perfetta come valigia piccola, trolley leggero, mini bagaglio…",
+            "RESISTENTE ANTI URTO Realizzata in ABS rigido ad alta resistenza, materiale robusto, antigraffio e durevole. Protegge…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per viaggio e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Valigetta"
+            ],
+            [
+              "Categoria",
+              "Viaggio"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "40"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p40",
+          "asin": "B0GQSGMZRX",
+          "category": "Beauty",
+          "isRare": false,
+          "shortTitle": "Tagliacapelli Uomo Professionale",
+          "fullTitle": "Tagliacapelli Uomo Professionale, Regolabarba Uomo Rasoio Elettrico Barba con Display LED Kit Rifinitore Capelli e Barba Senza Fili Ricaricabile USB C Batteria Potente Regalo Uomo",
+          "hook": "PRESTAZIONI PROFESSIONALI A CASA: Sperimenta un taglio eccellente con la nostra macchinetta…",
+          "quote": "BATTERIA A LUNGA DURATA E DISPLAY LED: Dotato di una batteria al litio da 1500 mAh, questo rasoio elettrico…",
+          "price": 22.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.3",
+          "reviews": "34.228",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p40.jpg",
+          "chips": [
+            "★ 4.3 / 5",
+            "34.228 recensioni"
+          ],
+          "history": [
+            22.99,
+            22.99,
+            22.99,
+            22.99,
+            22.99,
+            22.99,
+            22.99,
+            22.99,
+            22.99,
+            22.99,
+            22.99,
+            22.99
+          ],
+          "verdict": "PRESTAZIONI PROFESSIONALI A CASA: Sperimenta un taglio eccellente con la nostra macchinetta per capelli dotata di lame in acciaio autoaffilanti. Progettato come un affidabile taglia capelli per uomo, questo dispositivo unisce la precisione… BATTERIA A LUNGA DURATA E DISPLAY LED: Dotato di una batteria al litio da 1500 mAh, questo rasoio elettrico garantisce fino a 180 minuti di autonomia con una ricarica rapida USB C. Ottima scelta…",
+          "pros": [
+            "PRESTAZIONI PROFESSIONALI A CASA: Sperimenta un taglio eccellente con la nostra macchinetta per capelli dotata di lame in…",
+            "BATTERIA A LUNGA DURATA E DISPLAY LED: Dotato di una batteria al litio da 1500 mAh, questo rasoio elettrico garantisce fino…",
+            "SILENZIOSO, LEGGERO E DA VIAGGIO: Il design ergonomico e compatto rende questo trimmer maneggevole e comodo da trasportare…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per beauty e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Tagliacapelli"
+            ],
+            [
+              "Categoria",
+              "Beauty"
+            ],
+            [
+              "Valutazione",
+              "4.3 / 5"
+            ],
+            [
+              "Recensioni",
+              "34.228"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p41",
+          "asin": "B0847ZTV5Q",
+          "category": "Beauty",
+          "isRare": false,
+          "shortTitle": "Rowenta CV5830 Studio Dry Glow…",
+          "fullTitle": "Rowenta CV5830 Studio Dry Glow Asciugacapelli con Booster Ionico, Phon per Capelli 2100W, Tecnologia Effiwatts, Thermo Control, 1 Diffusore e 1 Concentratore, 6 Combinazioni di Velocità/Temperatura",
+          "hook": "Booster ionico che aggiunge luminosita, con benefici di riduzione statica per ottenere capelli…",
+          "quote": "Asciugatura ad alta efficienza con tecnologia Effiwatt a risparmio energetico",
+          "price": 23.49,
+          "oldPrice": 35.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "5.837",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p41.jpg",
+          "chips": [
+            "Phon per Capelli 2100W",
+            "Tecnologia Effiwatts"
+          ],
+          "history": [
+            23.49,
+            23.49,
+            23.49,
+            23.49,
+            23.49,
+            23.49,
+            23.49,
+            23.49,
+            23.49,
+            23.49,
+            23.49,
+            23.49
+          ],
+          "verdict": "Booster ionico che aggiunge luminosita, con benefici di riduzione statica per ottenere capelli lisci, gestibili e migliorati Asciugatura ad alta efficienza con tecnologia Effiwatt a risparmio energetico",
+          "pros": [
+            "Booster ionico che aggiunge luminosita, con benefici di riduzione statica per ottenere capelli lisci, gestibili e migliorati",
+            "Asciugatura ad alta efficienza con tecnologia Effiwatt a risparmio energetico",
+            "6 impostazioni di temperatura/ velocita per regolare il flusso d'aria e la temperatura durante l'asciugatura"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per beauty e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Rowenta"
+            ],
+            [
+              "Categoria",
+              "Beauty"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "5.837"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p42",
+          "asin": "B0B4SCYCLS",
+          "category": "Beauty",
+          "isRare": false,
+          "shortTitle": "Oral-B Spazzolino Elettrico Vitality Pro",
+          "fullTitle": "Oral-B Spazzolino Elettrico Vitality Pro, Nero, 1 Testina",
+          "hook": "Oral-B Vitality Pro",
+          "quote": "Pulizia più delicata",
+          "price": 23.9,
+          "oldPrice": 34.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "34.651",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p42.jpg",
+          "chips": [
+            "Nero",
+            "1 Testina"
+          ],
+          "history": [
+            23.9,
+            23.9,
+            23.9,
+            23.9,
+            23.9,
+            23.9,
+            23.9,
+            23.9,
+            23.9,
+            23.9,
+            23.9,
+            23.9
+          ],
+          "verdict": "Oral-B Vitality Pro Pulizia più delicata",
+          "pros": [
+            "Oral-B Vitality Pro",
+            "Pulizia più delicata",
+            "Rimuove fino al 100% in più di placca rispetto ad uno spazzolino manuale"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per beauty e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Oral-B"
+            ],
+            [
+              "Categoria",
+              "Beauty"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "34.651"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p43",
+          "asin": "B01N1UX8RW",
+          "category": "Salute",
+          "isRare": false,
+          "shortTitle": "RENPHO Bilancia Pesapersone Digitale",
+          "fullTitle": "RENPHO Bilancia Pesapersone Digitale, Bilancia Impedenziometrica, 180 kg",
+          "hook": "Precisione costante: le nostre bilancia digitale per il grasso corporeo sono progettate per…",
+          "quote": "Facile da usare: la bilancia pesapersone è dotata di un display a LED super luminoso che facilita la lettura…",
+          "price": 29.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "363.447",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p43.jpg",
+          "chips": [
+            "180 kg",
+            "★ 4.5 / 5"
+          ],
+          "history": [
+            29.99,
+            29.99,
+            29.99,
+            29.99,
+            29.99,
+            29.99,
+            29.99,
+            29.99,
+            29.99,
+            29.99,
+            29.99,
+            29.99
+          ],
+          "verdict": "Precisione costante: le nostre bilancia digitale per il grasso corporeo sono progettate per garantire una precisione costante nel tempo. Dotata di 4 sensori di peso ad alta precisione e di 4 elettrodi ad alta sensibilità, garantisce… Facile da usare: la bilancia pesapersone è dotata di un display a LED super luminoso che facilita la lettura dei numeri in qualsiasi situazione e mantiene la stessa luminosità per tutta la durata…",
+          "pros": [
+            "Precisione costante: le nostre bilancia digitale per il grasso corporeo sono progettate per garantire una precisione…",
+            "Facile da usare: la bilancia pesapersone è dotata di un display a LED super luminoso che facilita la lettura dei numeri in…",
+            "Analisi corporea dettagliata: collegando questa bilancia all'app Renpho Health, è possibile analizzare 13 metriche corporee…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per salute e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "RENPHO"
+            ],
+            [
+              "Categoria",
+              "Salute"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "363.447"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p44",
+          "asin": "B073VB41W3",
+          "category": "Auto",
+          "isRare": false,
+          "shortTitle": "FORTEM Compressore Aria Portatile Auto…",
+          "fullTitle": "FORTEM Compressore Aria Portatile Auto 12V, Gonfia Gomme e Pneumatici",
+          "hook": "Portatile e compatto - Porta con te il tuo compressore portatile per auto ovunque tu vada, e…",
+          "quote": "Compressore auto portatile e compressore bici multiuso – La nostra pompa 12V è perfetta per pneumatici auto…",
+          "price": 28.87,
+          "oldPrice": 44.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "37.017",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p44.jpg",
+          "chips": [
+            "★ 4.5 / 5",
+            "37.017 recensioni"
+          ],
+          "history": [
+            28.87,
+            28.87,
+            28.87,
+            28.87,
+            28.87,
+            28.87,
+            28.87,
+            28.87,
+            28.87,
+            28.87,
+            28.87,
+            28.87
+          ],
+          "verdict": "Portatile e compatto - Porta con te il tuo compressore portatile per auto ovunque tu vada, e rimani pronto per qualsiasi emergenza. Il cavo di alimentazione da 4,25 m è riposto all'interno della piccola unità, rendendo il nostro… Compressore auto portatile e compressore bici multiuso – La nostra pompa 12V è perfetta per pneumatici auto, camion, suv, moto. Include tre ugelli per palloni sportivi, materassini ad aria…",
+          "pros": [
+            "Portatile e compatto - Porta con te il tuo compressore portatile per auto ovunque tu vada, e rimani pronto per qualsiasi…",
+            "Compressore auto portatile e compressore bici multiuso – La nostra pompa 12V è perfetta per pneumatici auto, camion, suv…",
+            "Funzioni di sicurezza integrate - La torcia a LED automatica super luminosa rende la nostra pompa bici ad aria adatta…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per auto e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "FORTEM"
+            ],
+            [
+              "Categoria",
+              "Auto"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "37.017"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p45",
+          "asin": "B01JG7ZMIW",
+          "category": "Auto",
+          "isRare": false,
+          "shortTitle": "YOSH Porta Cellulare Auto Magnetico…",
+          "fullTitle": "YOSH Porta Cellulare Auto Magnetico Universale, Supporto Telefono Auto",
+          "hook": "Non compatibile con Magsafe o PixelSnap: Il supporto richiede l’applicazione delle piastre…",
+          "quote": "Magnetismo potente e gomma anti-graffio: I magneti potenti del supporto magnetico per auto YOSH offrono una…",
+          "price": 9.42,
+          "oldPrice": 10.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "71.163",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p45.jpg",
+          "chips": [
+            "Supporto Telefono Auto",
+            "★ 4.5 / 5"
+          ],
+          "history": [
+            9.42,
+            9.42,
+            9.42,
+            9.42,
+            9.42,
+            9.42,
+            9.42,
+            9.42,
+            9.42,
+            9.42,
+            9.42,
+            9.42
+          ],
+          "verdict": "Non compatibile con Magsafe o PixelSnap: Il supporto richiede l’applicazione delle piastre metalliche incluse sul retro del telefono o della custodia, inclusi dispositivi per Magsafe, per un fissaggio magnetico stabile e sicuro. Dopo… Magnetismo potente e gomma anti-graffio: I magneti potenti del supporto magnetico per auto YOSH offrono una forte attrazione, tenendo saldamente il telefono anche su strade sconnesse, durante frenate…",
+          "pros": [
+            "Non compatibile con Magsafe o PixelSnap: Il supporto richiede l’applicazione delle piastre metalliche incluse sul retro del…",
+            "Magnetismo potente e gomma anti-graffio: I magneti potenti del supporto magnetico per auto YOSH offrono una forte…",
+            "Operazione con una mano e design elegante: Con il supporto per telefono YOSH, puoi facilmente attaccare o rimuovere il…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per auto e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "YOSH"
+            ],
+            [
+              "Categoria",
+              "Auto"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "71.163"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p46",
+          "asin": "B0HPSGNZ47",
+          "category": "Auto",
+          "isRare": false,
+          "shortTitle": "TT&C Aspirapolvere Portatile Senza Fili",
+          "fullTitle": "TT&C Aspirapolvere Portatile Senza Fili, 23000Pa Mini Aspirapolvere Portatile Per Auto,Potenti Funzionalità 4 in 1,per Tutti Gli Scenari in Ufficio,Auto,Casa,Capelli per Animali Domestici",
+          "hook": "1.【23000Pa Super Forza di Aspirazione】Questo aspirapolvere portatile senza fili offre una…",
+          "quote": "2.【Modalità multifunzione 4 in 1】 Questo versatile prodotto 4 in 1 non solo ha la funzione di aspirazione, ma…",
+          "price": 19.79,
+          "oldPrice": 23.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "2.371",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p46.jpg",
+          "chips": [
+            "Compatto e leggero",
+            "Auto"
+          ],
+          "history": [
+            19.79,
+            19.79,
+            19.79,
+            19.79,
+            19.79,
+            19.79,
+            19.79,
+            19.79,
+            19.79,
+            19.79,
+            19.79,
+            19.79
+          ],
+          "verdict": "1.【23000Pa Super Forza di Aspirazione】Questo aspirapolvere portatile senza fili offre una potente potenza di aspirazione fino a 23.000 Pa, prestazioni potenti, potenza superiore del 50% rispetto ai modelli tradizionali, potenza di… 2.【Modalità multifunzione 4 in 1】 Questo versatile prodotto 4 in 1 non solo ha la funzione di aspirazione, ma può anche soffiare, gonfiare e aspirare aria. È ideale per l'uso in auto (sedili…",
+          "pros": [
+            "1.【23000Pa Super Forza di Aspirazione】Questo aspirapolvere portatile senza fili offre una potente potenza di aspirazione…",
+            "2.【Modalità multifunzione 4 in 1】 Questo versatile prodotto 4 in 1 non solo ha la funzione di aspirazione, ma può anche…",
+            "3.【Compatto e leggero】 Questo aspirapolvere è stato progettato in modo elegante per la massima libertà, è molto compatto e…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per auto e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "TT&C"
+            ],
+            [
+              "Categoria",
+              "Auto"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "2.371"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p47",
+          "asin": "B07XLML2YS",
+          "category": "Casa",
+          "isRare": false,
+          "shortTitle": "Tapo C200 FHD Telecamera WiFi Interno…",
+          "fullTitle": "Tapo C200 FHD Telecamera WiFi Interno Videocamera Sorveglianza 360° PTZ",
+          "hook": "Hai difficoltà nella configurazione? puoi risolverlo facilmente guardando il video di unboxing…",
+          "quote": "Video di alta qualità: visione notturna fino a 8 metri, risoluzione 1080p per immagini nitide e chiare…",
+          "price": 18.99,
+          "oldPrice": 39.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "153.689",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p47.jpg",
+          "chips": [
+            "★ 4.6 / 5",
+            "153.689 recensioni"
+          ],
+          "history": [
+            18.99,
+            18.99,
+            18.99,
+            18.99,
+            18.99,
+            18.99,
+            18.99,
+            18.99,
+            18.99,
+            18.99,
+            18.99,
+            18.99
+          ],
+          "verdict": "Hai difficoltà nella configurazione? puoi risolverlo facilmente guardando il video di unboxing e configurazione pubblicato da tp-link in questa pagina Video di alta qualità: visione notturna fino a 8 metri, risoluzione 1080p per immagini nitide e chiare; ottieni una visione dettagliata della stanza - movimento orizzontale fino a 360° e movimento…",
+          "pros": [
+            "Hai difficoltà nella configurazione? puoi risolverlo facilmente guardando il video di unboxing e configurazione pubblicato…",
+            "Video di alta qualità: visione notturna fino a 8 metri, risoluzione 1080p per immagini nitide e chiare; ottieni una visione…",
+            "Rilevazione movimento e notifiche istantanee: ricevi istantaneamente notifiche push dall'app quando viene intercettato un…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Tapo"
+            ],
+            [
+              "Categoria",
+              "Casa"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "153.689"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p48",
+          "asin": "B086MT39RL",
+          "category": "Casa",
+          "isRare": false,
+          "shortTitle": "Lampadine Alexa Led E27 WiFi Lampadina…",
+          "fullTitle": "Lampadine Alexa Led E27 WiFi Lampadina Smart,EXTRASTAR Lampadine Intelligenti 10W 1000Lm Luci Calde/Fredde e 16 Milioni di Colori, Compatibile Con Alexa, Google Home e con timing- Pacco da 2",
+          "hook": "Con la più recente tecnologia di illuminazione a LED, 10W lampadine alexa LED 800Lm con base…",
+          "quote": "Anche se non si è a casa, è possibile utilizzare l'app per smartphone per accendere / spegnere la luce…",
+          "price": 11.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.4",
+          "reviews": "3.068",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p48.jpg",
+          "chips": [
+            "TELECOMANDO",
+            "Compatibile Con Alexa"
+          ],
+          "history": [
+            11.99,
+            11.99,
+            11.99,
+            11.99,
+            11.99,
+            11.99,
+            11.99,
+            11.99,
+            11.99,
+            11.99,
+            11.99,
+            11.99
+          ],
+          "verdict": "Con la più recente tecnologia di illuminazione a LED, 10W lampadine alexa LED 800Lm con base E27, equivalente a 80W tradizionali lampadine a incandescenza. Risparmia fino all 80% di energia, aiuta a risparmiare sulle bollette elettriche… Anche se non si è a casa, è possibile utilizzare l'app per smartphone per accendere / spegnere la luce intelligente e personalizzare il sistema di illuminazione domestica. Imposta facilmente il…",
+          "pros": [
+            "Con la più recente tecnologia di illuminazione a LED, 10W lampadine alexa LED 800Lm con base E27, equivalente a 80W…",
+            "Anche se non si è a casa, è possibile utilizzare l'app per smartphone per accendere / spegnere la luce intelligente e…",
+            "Smart wifi Light Bulb funziona con Amazon Alexa, Google Assistant . Basta dare un comando vocale per accendere / spegnere o…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Lampadine"
+            ],
+            [
+              "Categoria",
+              "Casa"
+            ],
+            [
+              "Valutazione",
+              "4.4 / 5"
+            ],
+            [
+              "Recensioni",
+              "3.068"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p49",
+          "asin": "B07Z5JD3T4",
+          "category": "Casa",
+          "isRare": true,
+          "shortTitle": "Tapo P100 Presa Smart WiFi 10A 2300W…",
+          "fullTitle": "Tapo P100 Presa Smart WiFi 10A 2300W Timer Controllo App Alexa Google",
+          "hook": "Accesso remoto - controlla i dispositivi connessi allo smart plug ovunque ci sia internet…",
+          "quote": "Pianificazione - programma lo smart plug per fornire automaticamente energia a seconda della necessità, come…",
+          "price": 7.89,
+          "oldPrice": 12.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.6",
+          "reviews": "79.435",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p49.jpg",
+          "chips": [
+            "★ 4.6 / 5",
+            "79.435 recensioni"
+          ],
+          "history": [
+            7.89,
+            7.89,
+            7.89,
+            7.89,
+            7.89,
+            7.89,
+            7.89,
+            7.89,
+            7.89,
+            7.89,
+            7.89,
+            7.89
+          ],
+          "verdict": "Accesso remoto - controlla i dispositivi connessi allo smart plug ovunque ci sia internet utilizzando la app tapo sul tuo smartphone Pianificazione - programma lo smart plug per fornire automaticamente energia a seconda della necessità, come impostare le luci al crepuscolo e spegnerle all'alba",
+          "pros": [
+            "Accesso remoto - controlla i dispositivi connessi allo smart plug ovunque ci sia internet utilizzando la app tapo sul tuo…",
+            "Pianificazione - programma lo smart plug per fornire automaticamente energia a seconda della necessità, come impostare le…",
+            "Controllo vocale - compatibile con alexa e google assistant per controllare lo smart plug semplicemente usando la voce"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Tapo"
+            ],
+            [
+              "Categoria",
+              "Casa"
+            ],
+            [
+              "Valutazione",
+              "4.6 / 5"
+            ],
+            [
+              "Recensioni",
+              "79.435"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p50",
+          "asin": "B0DK93FCMP",
+          "category": "Casa",
+          "isRare": false,
+          "shortTitle": "TMEZON Videocitofono Wifi Smart 2 Fili…",
+          "fullTitle": "TMEZON Videocitofono Wifi Smart 2 Fili Video Citofoni M790,1080P monitor e Campanello Esterno con Telecamera,APP/Carta RFID Unloc,Rilevamento del Movimento Umano",
+          "hook": "【L'ultimo modello di Videocitofono, supporta il rilevamento del movimento umanoide】A…",
+          "quote": "Schermo IP da 7 pollici, risoluzione 1080P, touch screen, è possibile modificare direttamente le impostazioni…",
+          "price": 169.99,
+          "oldPrice": 189.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.0",
+          "reviews": "399",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p50.jpg",
+          "chips": [
+            "APP/Carta RFID Unloc",
+            "★ 4.0 / 5"
+          ],
+          "history": [
+            169.99,
+            169.99,
+            169.99,
+            169.99,
+            169.99,
+            169.99,
+            169.99,
+            169.99,
+            169.99,
+            169.99,
+            169.99,
+            169.99
+          ],
+          "verdict": "【L'ultimo modello di Videocitofono, supporta il rilevamento del movimento umanoide】A differenza della vecchia versione del videocitofono, il video citofono può rilevare figure umane. Quando qualcuno attiva il rilevamento del movimento, la… Schermo IP da 7 pollici, risoluzione 1080P, touch screen, è possibile modificare direttamente le impostazioni sullo schermo, audio a 2 vie, connessione WiFi 2.4g e sblocco del pulsante dello schermo…",
+          "pros": [
+            "【L'ultimo modello di Videocitofono, supporta il rilevamento del movimento umanoide】A differenza della vecchia versione del…",
+            "Schermo IP da 7 pollici, risoluzione 1080P, touch screen, è possibile modificare direttamente le impostazioni sullo schermo…",
+            "Con questo campanello esterno, puoi facilmente vedere il visitatore con dettagli nitidi. La telecamera offre anche visione…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "TMEZON"
+            ],
+            [
+              "Categoria",
+              "Casa"
+            ],
+            [
+              "Valutazione",
+              "4.0 / 5"
+            ],
+            [
+              "Recensioni",
+              "399"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p51",
+          "asin": "B0D637HWC5",
+          "category": "Tech",
+          "isRare": false,
+          "shortTitle": "Life360 Tile Pro",
+          "fullTitle": "Life360 Tile Pro - Localizzatore, cerca oggetti e tracker Bluetooth per chiavi, borse e altro. Compatibile con iOS e Android. Trova telefono. Pacchetto da 1 (Nero)",
+          "hook": "IL NOSTRO TRACKER PIÙ POTENTE: Proteggi gli oggetti smarriti o rubati e semplifica la tua vita…",
+          "quote": "PROTEGGITI CON LA FUNZIONALITÀ SOS: Invia in modo discreto un avviso SOS ai tuoi cari in situazioni non sicure",
+          "price": 21.99,
+          "oldPrice": 39.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.2",
+          "reviews": "4.264",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p51.jpg",
+          "chips": [
+            "★ 4.2 / 5",
+            "4.264 recensioni"
+          ],
+          "history": [
+            21.99,
+            21.99,
+            21.99,
+            21.99,
+            21.99,
+            21.99,
+            21.99,
+            21.99,
+            21.99,
+            21.99,
+            21.99,
+            21.99
+          ],
+          "verdict": "IL NOSTRO TRACKER PIÙ POTENTE: Proteggi gli oggetti smarriti o rubati e semplifica la tua vita familiare. Applicalo a oggetti importanti come chiavi dell'auto, sacche da golf e attrezzatura fotografica PROTEGGITI CON LA FUNZIONALITÀ SOS: Invia in modo discreto un avviso SOS ai tuoi cari in situazioni non sicure",
+          "pros": [
+            "IL NOSTRO TRACKER PIÙ POTENTE: Proteggi gli oggetti smarriti o rubati e semplifica la tua vita familiare. Applicalo a…",
+            "PROTEGGITI CON LA FUNZIONALITÀ SOS: Invia in modo discreto un avviso SOS ai tuoi cari in situazioni non sicure",
+            "TROVA LE TUE COSE: Fai suonare il tuo Tile smarrito o rintraccialo nell'app gratuita"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Life360"
+            ],
+            [
+              "Categoria",
+              "Tech"
+            ],
+            [
+              "Valutazione",
+              "4.2 / 5"
+            ],
+            [
+              "Recensioni",
+              "4.264"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p52",
+          "asin": "B0CRZ1FSHP",
+          "category": "Viaggio",
+          "isRare": false,
+          "shortTitle": "Sparrow Borraccia Termica…",
+          "fullTitle": "Sparrow Borraccia Termica 500ml/750ml/1L/1.2L Bottiglia con Cannuccia",
+          "hook": "Design Ergonomico e Pratico: La borraccia acciaio inox Super Sparrow è dotata di un manico…",
+          "quote": "A Misura Di Bambino & Pronta Per Il Viaggio: La borraccia bambini 350ml in acciaio inox entra facilmente…",
+          "price": 18.59,
+          "oldPrice": 23.95,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "11.091",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p52.jpg",
+          "chips": [
+            "★ 4.5 / 5",
+            "11.091 recensioni"
+          ],
+          "history": [
+            18.59,
+            18.59,
+            18.59,
+            18.59,
+            18.59,
+            18.59,
+            18.59,
+            18.59,
+            18.59,
+            18.59,
+            18.59,
+            18.59
+          ],
+          "verdict": "Design Ergonomico e Pratico: La borraccia acciaio inox Super Sparrow è dotata di un manico ergonomico per una presa sicura e un tappo con cannuccia ribaltabile che consente un’idratazione rapida e con una sola mano durante le attività. A Misura Di Bambino & Pronta Per Il Viaggio: La borraccia bambini 350ml in acciaio inox entra facilmente nello zainetto – perfetta per scuola, sport e brevi gite. Leggera e senza perdite.",
+          "pros": [
+            "Design Ergonomico e Pratico: La borraccia acciaio inox Super Sparrow è dotata di un manico ergonomico per una presa sicura e…",
+            "A Misura Di Bambino & Pronta Per Il Viaggio: La borraccia bambini 350ml in acciaio inox entra facilmente nello zainetto…",
+            "Isolamento a Doppia Parete: Il design a doppia parete isolata di questa bottiglia termica mantiene le bevande calde o fredde…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per viaggio e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Sparrow"
+            ],
+            [
+              "Categoria",
+              "Viaggio"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "11.091"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p53",
+          "asin": "B0B56CHMSC",
+          "category": "Viaggio",
+          "isRare": false,
+          "shortTitle": "Lifewit Borsa Termica Porta Pranzo 9L/…",
+          "fullTitle": "Lifewit Borsa Termica Porta Pranzo 9L/ 15L/ 24L/ 33L, Borse Frigo Piccola",
+          "hook": "Isolamento Termico: questa borsa porta pranzo è dotata di un quadruplo isolamento che mantiene…",
+          "quote": "Grande Capacità: 25.4 cm x 17 cm x 20.3 cm, 9 litri, può contenere 12 lattine di bevande da 330 ml o panini…",
+          "price": 13.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.4",
+          "reviews": "38.631",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p53.jpg",
+          "chips": [
+            "Borse Frigo Piccola",
+            "★ 4.4 / 5"
+          ],
+          "history": [
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99,
+            13.99
+          ],
+          "verdict": "Isolamento Termico: questa borsa porta pranzo è dotata di un quadruplo isolamento che mantiene il cibo freddo, caldo o fresco fino a 4,5 ore. È dotata di una fodera in PEVA, di un isolamento in schiuma perlata da 2 mm di spessore e di un… Grande Capacità: 25.4 cm x 17 cm x 20.3 cm, 9 litri, può contenere 12 lattine di bevande da 330 ml o panini, insalate, bevande, frutta, ecc. Le tasche anteriori e laterali possono contenere altri…",
+          "pros": [
+            "Isolamento Termico: questa borsa porta pranzo è dotata di un quadruplo isolamento che mantiene il cibo freddo, caldo o…",
+            "Grande Capacità: 25.4 cm x 17 cm x 20.3 cm, 9 litri, può contenere 12 lattine di bevande da 330 ml o panini, insalate…",
+            "Impermeabile e Resistente: lo strato esterno è realizzato in tessuto Oxford 600D duraturo all'acqua e alle macchie…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per viaggio e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Lifewit"
+            ],
+            [
+              "Categoria",
+              "Viaggio"
+            ],
+            [
+              "Valutazione",
+              "4.4 / 5"
+            ],
+            [
+              "Recensioni",
+              "38.631"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p54",
+          "asin": "B08V12CT4C",
+          "category": "Casa",
+          "isRare": false,
+          "shortTitle": "TempPro TP49 2 Pezzi Igrometro Digitale…",
+          "fullTitle": "TempPro TP49 2 Pezzi Igrometro Digitale Termometro Ambiente Interno",
+          "hook": "Per un Clima Interno Salubre: Con questo mini termoigrometro, puoi facilmente conoscere la…",
+          "quote": "Sensore Avanzato di Alta Precisione: Il termometro igrometro casa con sensore di temperatura e umidità…",
+          "price": 12.82,
+          "oldPrice": 14.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.7",
+          "reviews": "27.748",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p54.jpg",
+          "chips": [
+            "★ 4.7 / 5",
+            "27.748 recensioni"
+          ],
+          "history": [
+            12.82,
+            12.82,
+            12.82,
+            12.82,
+            12.82,
+            12.82,
+            12.82,
+            12.82,
+            12.82,
+            12.82,
+            12.82,
+            12.82
+          ],
+          "verdict": "Per un Clima Interno Salubre: Con questo mini termoigrometro, puoi facilmente conoscere la temperatura e l'umidità dell'ambiente circostante. È dotato di un ampio display LCD, in modo da poter vedere chiaramente le cifre grandi a distanza… Sensore Avanzato di Alta Precisione: Il termometro igrometro casa con sensore di temperatura e umidità integrato accurato e sensibile, risposta rapida che misura ogni 10 secondi per fornire letture…",
+          "pros": [
+            "Per un Clima Interno Salubre: Con questo mini termoigrometro, puoi facilmente conoscere la temperatura e l'umidità…",
+            "Sensore Avanzato di Alta Precisione: Il termometro igrometro casa con sensore di temperatura e umidità integrato accurato e…",
+            "Risparmio Energetico: Questo monitor di temperatura e umidità ambientale alimentato da 1 batteria AAA, non come gli altri…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "TempPro"
+            ],
+            [
+              "Categoria",
+              "Casa"
+            ],
+            [
+              "Valutazione",
+              "4.7 / 5"
+            ],
+            [
+              "Recensioni",
+              "27.748"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p55",
+          "asin": "B0BRV61DPY",
+          "category": "Casa",
+          "isRare": false,
+          "shortTitle": "Jsdoin - Mini ventilatore portatile…",
+          "fullTitle": "Jsdoin - Mini ventilatore portatile, ricaricabile tramite USB, 5 velocità, a batteria, pieghevole, da scrivania, con display LED, per casa, ufficio, camera da letto, viaggi e all’aperto（Blu scuro）",
+          "hook": "Potente ventilatore portatile: questo ventilatore portatile personale è dotato di 5 pale…",
+          "quote": "5 velocità dell’aria regolabili: il mini ventilatore portatile ha 5 velocità dell’aria regolabili. Basta…",
+          "price": 15.18,
+          "oldPrice": 18.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "18.386",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p55.jpg",
+          "chips": [
+            "Ricaricabile tramite USB",
+            "5 velocità"
+          ],
+          "history": [
+            15.18,
+            15.18,
+            15.18,
+            15.18,
+            15.18,
+            15.18,
+            15.18,
+            15.18,
+            15.18,
+            15.18,
+            15.18,
+            15.18
+          ],
+          "verdict": "Potente ventilatore portatile: questo ventilatore portatile personale è dotato di 5 pale elicoidali, progettate per simulare l’uscita dell’aria di un motore aereo, per massimizzare l’intensità del flusso d’aria ed emettere un forte getto… 5 velocità dell’aria regolabili: il mini ventilatore portatile ha 5 velocità dell’aria regolabili. Basta premere il pulsante per passare da una velocità dell’aria all’altra e tenerlo premuto per 3…",
+          "pros": [
+            "Potente ventilatore portatile: questo ventilatore portatile personale è dotato di 5 pale elicoidali, progettate per simulare…",
+            "5 velocità dell’aria regolabili: il mini ventilatore portatile ha 5 velocità dell’aria regolabili. Basta premere il pulsante…",
+            "Lunga durata: il mini ventilatore portatile ha una batteria ricaricabile integrata da 5000 mAh dalla grande capacità ed è…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Jsdoin"
+            ],
+            [
+              "Categoria",
+              "Casa"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "18.386"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p56",
+          "asin": "B07MSJDB8M",
+          "category": "Casa",
+          "isRare": false,
+          "shortTitle": "Cecotec Umidificatore e Diffusore di…",
+          "fullTitle": "Cecotec Umidificatore e Diffusore di Aromi ad Ultrasuoni con Timer Pure Aroma 300 Yang 10 W, 300 ml, Timer fino a 6 ore, 7 colori LED, funzione aromaterapia, ultra silenzioso",
+          "hook": "L'umidificatore ad ultrasuoni aiuta a ridurre la secchezza ambientale Adatto per soggiorni di…",
+          "quote": "È anche un ottimo diffusore di aromi che ti aiuterà a mantenere un ottimo odore e atmosfera nella tua casa.",
+          "price": 24.9,
+          "oldPrice": 26.9,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.3",
+          "reviews": "24.912",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p56.jpg",
+          "chips": [
+            "300 ml",
+            "Timer fino a 6 ore"
+          ],
+          "history": [
+            24.9,
+            24.9,
+            24.9,
+            24.9,
+            24.9,
+            24.9,
+            24.9,
+            24.9,
+            24.9,
+            24.9,
+            24.9,
+            24.9
+          ],
+          "verdict": "L'umidificatore ad ultrasuoni aiuta a ridurre la secchezza ambientale Adatto per soggiorni di grandi dimensioni. Estremamente silenzioso grazie alla tecnologia a ultrasuoni. È anche un ottimo diffusore di aromi che ti aiuterà a mantenere un ottimo odore e atmosfera nella tua casa.",
+          "pros": [
+            "L'umidificatore ad ultrasuoni aiuta a ridurre la secchezza ambientale Adatto per soggiorni di grandi dimensioni…",
+            "È anche un ottimo diffusore di aromi che ti aiuterà a mantenere un ottimo odore e atmosfera nella tua casa.",
+            "Dispone di un grande serbatoio da 300 ml. Grazie alla sua funzione di aromaterapia, è possibile combattere numerosi problemi…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Cecotec"
+            ],
+            [
+              "Categoria",
+              "Casa"
+            ],
+            [
+              "Valutazione",
+              "4.3 / 5"
+            ],
+            [
+              "Recensioni",
+              "24.912"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p57",
+          "asin": "B01N67BRCF",
+          "category": "Sport",
+          "isRare": false,
+          "shortTitle": "Tappetino Palestra Antiscivolo 8mm",
+          "fullTitle": "Tappetino Palestra Antiscivolo 8mm – Tappetino Yoga Antiscivolo e Pilates 183x60 cm con Tracolla, Tappetino Fitness per Ginnastica a Casa, Tappeto Yoga Spesso e Comfortevole",
+          "hook": "Antiscivolo - Il nostro tappetino da palestra per uomo e donna è dotato di un materiale…",
+          "quote": "Massimo Comfort - Il nostro tappetino fitness è dotato di un' ammortizzazione di alta qualità per assorbire…",
+          "price": 24.99,
+          "oldPrice": 34.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.4",
+          "reviews": "20.405",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p57.jpg",
+          "chips": [
+            "★ 4.4 / 5",
+            "20.405 recensioni"
+          ],
+          "history": [
+            24.99,
+            24.99,
+            24.99,
+            24.99,
+            24.99,
+            24.99,
+            24.99,
+            24.99,
+            24.99,
+            24.99,
+            24.99,
+            24.99
+          ],
+          "verdict": "Antiscivolo - Il nostro tappetino da palestra per uomo e donna è dotato di un materiale antiscivolo a prova di sudore. È eccellente per yoga, pilates o fitness Massimo Comfort - Il nostro tappetino fitness è dotato di un' ammortizzazione di alta qualità per assorbire gli impatti e creare massimo comfort sotto i piedi",
+          "pros": [
+            "Antiscivolo - Il nostro tappetino da palestra per uomo e donna è dotato di un materiale antiscivolo a prova di sudore. È…",
+            "Massimo Comfort - Il nostro tappetino fitness è dotato di un' ammortizzazione di alta qualità per assorbire gli impatti e…",
+            "Massima Qualità - Non ci credi? Controlla le nostre recensioni. Se hai qualche problema con il tuo tappetino contattaci…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per sport e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Tappetino"
+            ],
+            [
+              "Categoria",
+              "Sport"
+            ],
+            [
+              "Valutazione",
+              "4.4 / 5"
+            ],
+            [
+              "Recensioni",
+              "20.405"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p58",
+          "asin": "B07JPD924Y",
+          "category": "Sport",
+          "isRare": false,
+          "shortTitle": "COOSPO Fascia toracica con…",
+          "fullTitle": "COOSPO Fascia toracica con cardiofrequenzimetro H6, Bluetooth ANT+ HRM, per corsa, ciclismo, palestra e sport",
+          "hook": "Più Preciso - Il cardiofrequenzimetro CooSpo è stato testato milioni di volte, la precisione è…",
+          "quote": "BLE 4.0 & ANT+ - Con la tecnologia Bluetooth e ANT+, il sensore di frequenza cardiaca CooSpo può essere…",
+          "price": 26.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.2",
+          "reviews": "5.630",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p58.jpg",
+          "chips": [
+            "Bluetooth ANT+ HRM",
+            "Per corsa"
+          ],
+          "history": [
+            26.99,
+            26.99,
+            26.99,
+            26.99,
+            26.99,
+            26.99,
+            26.99,
+            26.99,
+            26.99,
+            26.99,
+            26.99,
+            26.99
+          ],
+          "verdict": "Più Preciso - Il cardiofrequenzimetro CooSpo è stato testato milioni di volte, la precisione è fino a ±1bpm. Tiene traccia e cattura in tempo reale la frequenza cardiaca e le calorie in modo preciso con una connessione stabile. BLE 4.0 & ANT+ - Con la tecnologia Bluetooth e ANT+, il sensore di frequenza cardiaca CooSpo può essere collegato al tuo smartphone, tablet, orologio sportivo, computer da bicicletta, tapis roulant…",
+          "pros": [
+            "Più Preciso - Il cardiofrequenzimetro CooSpo è stato testato milioni di volte, la precisione è fino a ±1bpm. Tiene traccia e…",
+            "BLE 4.0 & ANT+ - Con la tecnologia Bluetooth e ANT+, il sensore di frequenza cardiaca CooSpo può essere collegato al tuo…",
+            "App Compatibili - Il sensore HR funziona perfettamente con Wahoo, REVOOLA, Zwift, Polar beat, Endomondo, Runkeeper, IpBike…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per sport e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "COOSPO"
+            ],
+            [
+              "Categoria",
+              "Sport"
+            ],
+            [
+              "Valutazione",
+              "4.2 / 5"
+            ],
+            [
+              "Recensioni",
+              "5.630"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p59",
+          "asin": "B086RFK6L3",
+          "category": "Sport",
+          "isRare": false,
+          "shortTitle": "Corda per saltare",
+          "fullTitle": "Corda per saltare, maniglia appesantita digitale allenamento corda per saltare con contatore di calorie per l'allenamento fitness, velocità di esercizio regolabile saltando la corda per tutti",
+          "hook": "Corda per saltare con contatore: viene fornito con contatore digitale integrato che consente…",
+          "quote": "Manico con corda a peso: costruito con blocco di metallo all'interno delle maniglie. Manico ergonomico in ABS…",
+          "price": 20.99,
+          "oldPrice": null,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.3",
+          "reviews": "6.047",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p59.jpg",
+          "chips": [
+            "★ 4.3 / 5",
+            "6.047 recensioni"
+          ],
+          "history": [
+            20.99,
+            20.99,
+            20.99,
+            20.99,
+            20.99,
+            20.99,
+            20.99,
+            20.99,
+            20.99,
+            20.99,
+            20.99,
+            20.99
+          ],
+          "verdict": "Corda per saltare con contatore: viene fornito con contatore digitale integrato che consente di inserire il peso per monitorare il tempo e le rotazioni e le calorie bruciate. Il piccolo schermo che mostra su questa corda per saltare mostra… Manico con corda a peso: costruito con blocco di metallo all'interno delle maniglie. Manico ergonomico in ABS con imbottitura in schiuma morbida che assorbe il sudore per offrire una presa…",
+          "pros": [
+            "Corda per saltare con contatore: viene fornito con contatore digitale integrato che consente di inserire il peso per…",
+            "Manico con corda a peso: costruito con blocco di metallo all'interno delle maniglie. Manico ergonomico in ABS con…",
+            "Corda regolabile: la corda per saltare per esercizi con 2,7 m di lunghezza della corda, ha una corda di ricambio per…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per sport e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Corda"
+            ],
+            [
+              "Categoria",
+              "Sport"
+            ],
+            [
+              "Valutazione",
+              "4.3 / 5"
+            ],
+            [
+              "Recensioni",
+              "6.047"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
+        },
+        {
+          "id": "p60",
+          "asin": "B0863RK1KX",
+          "category": "Fai da te",
+          "isRare": false,
+          "shortTitle": "Metro laser 50M",
+          "fullTitle": "Metro laser 50M,RockSeed Distanziometro Laser Digitale con 2 Livelle a Bolla,Telemetro Laser Portatile con unità M/in/Ft Commutazione LCD Retroilluminato e Misurazione Distanza/Area/Volume/Pitagorico",
+          "hook": "FUNZIONE PRATICA e MISURAZIONE AD ALTA PRECISIONE - Gamma di misurazione da 0,2 m a 50 m / 165…",
+          "quote": "GRANDE SCHERMO RETROILLUMINAZIONE LCD e impostazione muto - L'ampio schermo retroilluminato offre agli utenti…",
+          "price": 27.99,
+          "oldPrice": 29.99,
+          "coupon": 0,
+          "promoDuration": "✓ Disponibile su Amazon.it",
+          "rating": "4.5",
+          "reviews": "22.012",
+          "darkStage": false,
+          "icon": "",
+          "image": "images/p60.jpg",
+          "chips": [
+            "★ 4.5 / 5",
+            "22.012 recensioni"
+          ],
+          "history": [
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99,
+            27.99
+          ],
+          "verdict": "FUNZIONE PRATICA e MISURAZIONE AD ALTA PRECISIONE - Gamma di misurazione da 0,2 m a 50 m / 165 piedi, accuratezza: ± 2 mm, unità: m / ft / in / ft+in, distanza, area, volume, Pitagora (misurazione indiretta), misurazione continua… GRANDE SCHERMO RETROILLUMINAZIONE LCD e impostazione muto - L'ampio schermo retroilluminato offre agli utenti una migliore visibilità.L'impostazione muto consente diverse esigenze Con una precisione…",
+          "pros": [
+            "FUNZIONE PRATICA e MISURAZIONE AD ALTA PRECISIONE - Gamma di misurazione da 0,2 m a 50 m / 165 piedi, accuratezza: ± 2 mm…",
+            "GRANDE SCHERMO RETROILLUMINAZIONE LCD e impostazione muto - L'ampio schermo retroilluminato offre agli utenti una migliore…",
+            "FACILE DA USARE - La modalità pratica e compatta offre una buona sensazione di funzionamento; Il livello di impermeabilità…"
+          ],
+          "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
+          "idealFor": "Chi cerca una soluzione pratica per fai da te e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
+          "specs": [
+            [
+              "Marca",
+              "Metro"
+            ],
+            [
+              "Categoria",
+              "Fai da te"
+            ],
+            [
+              "Valutazione",
+              "4.5 / 5"
+            ],
+            [
+              "Recensioni",
+              "22.012"
+            ]
+          ],
+          "inBox": "Contenuto completo della confezione: vedi la scheda Amazon.it."
         }
       ];
 
@@ -2317,27 +5055,36 @@
       }
 
       /* =========================================================================
-         3. I 17 SLOT BENTO NON OMOGENEI (5 LAYOUT A-E, 3 SLOT B DOPPI = 20 PRODOTTI)
+         3. SLOT BENTO NON OMOGENEI (5 LAYOUT A-E): 12 SLOT B DOPPI + 36 SINGOLI = 48 SLOT, 60 PRODOTTI
          ========================================================================= */
-      const BENTO_SLOTS = [
-        { slotId: 0,  layout: "A", primary: PROD_BY_ID.p1 },
-        { slotId: 1,  layout: "C", primary: PROD_BY_ID.p2 },
-        { slotId: 2,  layout: "B", primary: PROD_BY_ID.p10, secondary: PROD_BY_ID.p18 },
-        { slotId: 3,  layout: "D", primary: PROD_BY_ID.p3 },
-        { slotId: 4,  layout: "E", primary: PROD_BY_ID.p4 },
-        { slotId: 5,  layout: "E", primary: PROD_BY_ID.p5 },
-        { slotId: 6,  layout: "A", primary: PROD_BY_ID.p6 },
-        { slotId: 7,  layout: "B", primary: PROD_BY_ID.p11, secondary: PROD_BY_ID.p15 },
-        { slotId: 8,  layout: "C", primary: PROD_BY_ID.p8 },
-        { slotId: 9,  layout: "E", primary: PROD_BY_ID.p9 },
-        { slotId: 10, layout: "D", primary: PROD_BY_ID.p7 },
-        { slotId: 11, layout: "C", primary: PROD_BY_ID.p12 },
-        { slotId: 12, layout: "B", primary: PROD_BY_ID.p13, secondary: PROD_BY_ID.p16 },
-        { slotId: 13, layout: "E", primary: PROD_BY_ID.p14 },
-        { slotId: 14, layout: "E", primary: PROD_BY_ID.p17 },
-        { slotId: 15, layout: "D", primary: PROD_BY_ID.p19 },
-        { slotId: 16, layout: "E", primary: PROD_BY_ID.p20 }
-      ];
+      const BENTO_SLOTS = (function () {
+        const layoutCycle = ["A", "C", "B", "D", "E", "E", "B", "A", "C", "D", "E", "B"];
+        const slots = [];
+        let nextProduct = 1;
+        let layoutIdx = 0;
+        while (nextProduct <= PRODUCTS.length) {
+          const layout = layoutCycle[layoutIdx % layoutCycle.length];
+          layoutIdx++;
+          const remaining = PRODUCTS.length - nextProduct + 1;
+          if (layout === "B" && remaining >= 2) {
+            slots.push({
+              slotId: slots.length,
+              layout: "B",
+              primary: PRODUCTS[nextProduct - 1],
+              secondary: PRODUCTS[nextProduct]
+            });
+            nextProduct += 2;
+          } else {
+            slots.push({
+              slotId: slots.length,
+              layout: layout === "B" ? "E" : layout,
+              primary: PRODUCTS[nextProduct - 1]
+            });
+            nextProduct += 1;
+          }
+        }
+        return slots;
+      })();
 
       // Matrice 16x16 mescolata anti-ripetizione per wrapping infinito 2D
       const MATRIX_SIZE = 16;
@@ -2388,7 +5135,7 @@
       }
 
       /* =========================================================================
-         4. ILLUSTRAZIONI STUDIO SU CANVAS PER TUTTI I 20 PRODOTTI
+         4. ILLUSTRAZIONI STUDIO SU CANVAS DI FALLBACK (finchè la foto reale non è caricata)
          ========================================================================= */
       function drawProductStudioArt(ctx, iconId, cx, cy, size, darkStage) {
         if (!ctx || size <= 4) return;
@@ -3157,6 +5904,7 @@
         sheetOpen: false,
         listViewOpen: false,
         autoResumeAt: performance.now() + 1200,
+        autoScrollRamp: 0,
         lastTime: performance.now()
       };
 
@@ -3385,15 +6133,15 @@
         const step = axis === "y" ? STEP_Y : STEP_X;
         const origin = axis === "y" ? state.camY : state.camX;
         const dir = worldVelocity >= 0 ? 1 : -1;
-        const mag = Math.min(Math.abs(worldVelocity), 4200);
+        const mag = Math.min(Math.abs(worldVelocity), 3400);
 
-        const centerSpan = Math.max(4, Math.round((mag * 0.48) / step));
-        const sideSpanA = Math.max(3, Math.round(centerSpan * 0.62));
-        const sideSpanB = Math.max(3, Math.round(centerSpan * 0.62));
+        const centerSpan = Math.max(4, Math.round((mag * 0.42) / step));
+        const sideSpanA = Math.max(3, Math.round(centerSpan * 0.58));
+        const sideSpanB = Math.max(3, Math.round(centerSpan * 0.58));
 
         const baseIdx = Math.round(origin / step);
         const now = performance.now();
-        const centerDur = Math.min(1650, Math.max(980, 700 + mag * 0.19));
+        const centerDur = Math.min(1450, Math.max(900, 680 + mag * 0.17));
 
         const offsetsOrder = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7];
         for (let i = 0; i < offsetsOrder.length; i++) {
@@ -3471,35 +6219,49 @@
       function pushSample(x, y) {
         const now = performance.now();
         state.samples.push({ x: x, y: y, t: now });
-        // Finestra mobile rigorosa degli ultimi 90ms
-        while (state.samples.length > 0 && now - state.samples[0].t > 90) {
+        // Finestra mobile degli ultimi 110ms
+        while (state.samples.length > 0 && now - state.samples[0].t > 110) {
           state.samples.shift();
         }
       }
 
-      // Restituisce velocità di rilascio in pixel schermo al secondo (screen px/s)
+      // Restituisce velocità di rilascio in pixel schermo al secondo (screen px/s).
+      // Usa la mediana delle velocità tra campioni consecutivi: un singolo campione
+      // rumoroso non può più far "schizzare" il muro.
       function estimateReleaseScreenVelocity() {
         const now = performance.now();
-        // Se il dito è rimasto fermo per oltre 100ms prima del rilascio -> velocità 0 esatta
-        if (now - state.lastMoveAt > 100) {
+        if (now - state.lastMoveAt > 90) {
           return { vx: 0, vy: 0 };
         }
         const s = state.samples;
         if (s.length < 2) return { vx: 0, vy: 0 };
 
-        let i = 0;
-        while (i < s.length - 2 && now - s[i].t > 90) {
-          i++;
-        }
-        const first = s[i];
-        const last = s[s.length - 1];
-        const dt = (last.t - first.t) / 1000;
-        if (dt <= 0.004) return { vx: 0, vy: 0 };
+        let i0 = 0;
+        while (i0 < s.length - 2 && now - s[i0].t > 110) i0++;
 
-        return {
-          vx: -(last.x - first.x) / dt,
-          vy: -(last.y - first.y) / dt
-        };
+        const vxs = [];
+        const vys = [];
+        for (let i = Math.max(1, i0 + 1); i < s.length; i++) {
+          const dt = (s[i].t - s[i - 1].t) / 1000;
+          if (dt < 0.004) continue;
+          vxs.push(-(s[i].x - s[i - 1].x) / dt);
+          vys.push(-(s[i].y - s[i - 1].y) / dt);
+        }
+
+        if (!vxs.length) {
+          const first = s[i0];
+          const last = s[s.length - 1];
+          const dt = (last.t - first.t) / 1000;
+          if (dt <= 0.004) return { vx: 0, vy: 0 };
+          return { vx: -(last.x - first.x) / dt, vy: -(last.y - first.y) / dt };
+        }
+
+        function median(arr) {
+          const a = arr.slice().sort(function (p, q) { return p - q; });
+          const mid = a.length >> 1;
+          return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) * 0.5;
+        }
+        return { vx: median(vxs), vy: median(vys) };
       }
 
       function beginOneFinger(x, y) {
@@ -3611,38 +6373,40 @@
         const screenSpeed = Math.hypot(relScreen.vx, relScreen.vy);
 
         // Micro-movimenti o rilascio quasi da fermo: il muro si ferma subito dove è lasciato
-        if (screenSpeed < 38 || netDistancePx < 12) {
+        if (screenSpeed < 60 || netDistancePx < 12) {
           stopFreeOnWall();
           return;
         }
 
         const currentZoom = Math.max(0.35, state.zoom);
-        // Smorzamento del rilascio: il flick conserva il 70% dell'energia, così un tocco veloce
+        // Smorzamento del rilascio: il flick conserva il 65% dell'energia, così un tocco veloce
         // non fa "schizzare" il muro e resta facile fermarsi sul prodotto desiderato.
-        const RELEASE_DAMPING = 0.70;
+        const RELEASE_DAMPING = 0.65;
         const worldVx = (relScreen.vx / currentZoom) * RELEASE_DAMPING;
         const worldVy = (relScreen.vy / currentZoom) * RELEASE_DAMPING;
 
         // ATTIVAZIONE SELETTIVA SLOT MACHINE:
-        // SOLO se velocità rilascio >= 1700 px/s, durata swipe < 240ms, distanza > 70px e angolo entro ±15°
-        if (screenSpeed >= 1700 && gestureDurationMs < 240 && netDistancePx > 70) {
+        // SOLO se velocità rilascio >= 2100 px/s, durata swipe < 200ms, distanza > 90px e angolo entro ±13°
+        if (screenSpeed >= 2100 && gestureDurationMs < 200 && netDistancePx > 90) {
           const degVert = (Math.atan2(Math.abs(relScreen.vx), Math.abs(relScreen.vy)) * 180) / Math.PI;
           const degHorz = (Math.atan2(Math.abs(relScreen.vy), Math.abs(relScreen.vx)) * 180) / Math.PI;
 
-          if (degVert <= 15) {
+          if (degVert <= 13) {
             launchSlotMachine("y", worldVy / RELEASE_DAMPING);
             return;
           }
-          if (degHorz <= 15) {
+          if (degHorz <= 13) {
             launchSlotMachine("x", worldVx / RELEASE_DAMPING);
             return;
           }
         }
 
-        // Altrimenti: INERZIA MURO 2D LIBERA (zero auto-assestamento o snap magnetico forzato)
+        // Altrimenti: INERZIA MURO 2D LIBERA (zero auto-assestamento o snap magnetico forzato).
+        // Cap riferito allo schermo: a qualsiasi zoom la velocità massima percepita è 1800 px/s.
+        const maxWorldSpeed = 1800 / currentZoom;
         state.mode = "WALL_COAST";
-        state.vx = Math.max(-2600, Math.min(2600, worldVx));
-        state.vy = Math.max(-2600, Math.min(2600, worldVy));
+        state.vx = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, worldVx));
+        state.vy = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, worldVy));
       }
 
       /* Multi-touch nativo mobile (Pinch 2 dita + Pan simultaneo + transizione pulita 2->1 dito) */
@@ -3821,9 +6585,15 @@
           consolidateSlotReelsToWall(true);
         }
 
+        // Normalizza deltaMode (0 = pixel, 1 = righe, 2 = pagine)
+        let dX = e.deltaX || 0;
+        let dY = e.deltaY || 0;
+        if (e.deltaMode === 1) { dX *= 16; dY *= 16; }
+        else if (e.deltaMode === 2) { dX *= viewW; dY *= viewH; }
+
         const isPinchGesture = e.ctrlKey || e.metaKey;
         if (isPinchGesture) {
-          const rawNext = state.zoom * Math.exp(-e.deltaY * 0.011);
+          const rawNext = state.zoom * Math.exp(-dY * 0.011);
           const elasticZ = applyRubberZoom(rawNext);
 
           state.userZoom = clampUserZoom(rawNext);
@@ -3843,13 +6613,13 @@
           return;
         }
 
-        // Scroll libero 2D su desktop (rotella verticale o trackpad a 2 dita) senza auto-centratura
+        // Scroll 2D su desktop (rotella o trackpad): spostamento esatto, senza inerzia aggiuntiva
         const z = Math.max(0.36, state.zoom);
-        state.camX += e.deltaX / z;
-        state.camY += e.deltaY / z;
-        state.vx = (e.deltaX / z) * 3.2;
-        state.vy = (e.deltaY / z) * 3.2;
-        state.mode = "WALL_COAST";
+        state.camX += dX / z;
+        state.camY += dY / z;
+        state.vx = 0;
+        state.vy = 0;
+        state.mode = "IDLE";
         updatePassiveFocusFromCam();
       }, { passive: false });
 
@@ -4019,14 +6789,14 @@
           state.camX += state.vx * dt;
           state.camY += state.vy * dt;
 
-          const decay = Math.pow(0.90, dt * 60);
+          const decay = Math.pow(0.955, dt * 60);
           state.vx *= decay;
           state.vy *= decay;
 
           updatePassiveFocusFromCam();
 
           const remScreenSpeed = Math.hypot(state.vx, state.vy) * Math.max(0.36, state.zoom);
-          if (remScreenSpeed < 9) {
+          if (remScreenSpeed < 24) {
             state.vx = 0;
             state.vy = 0;
             state.mode = "IDLE";
@@ -4125,8 +6895,8 @@
         }
 
         // Scorrimento automatico continuo: quando il muro è fermo e nessuno sta interagendo
-        // riparte da solo in diagonale, proponendo sempre i 20 prodotti del catalogo.
-        if (!PREFERS_REDUCED_MOTION &&
+        // riparte da solo in diagonale con una rampa morbida, proponendo sempre i 60 prodotti del catalogo.
+        if (!prefersReducedMotion &&
             state.mode === "IDLE" &&
             !state.sheetOpen &&
             !state.listViewOpen &&
@@ -4134,10 +6904,15 @@
             !state.pointerDown &&
             !state.isPinching &&
             now >= state.autoResumeAt) {
-          state.camX += AUTO_SCROLL_VX * dt;
-          state.camY += AUTO_SCROLL_VY * dt;
+          state.autoScrollRamp = Math.min(1, state.autoScrollRamp + dt * 1.6);
+          const r = state.autoScrollRamp;
+          const ramp = r * r * (3 - 2 * r); // smoothstep: parte piano, mai uno scatto
+          state.camX += AUTO_SCROLL_VX * ramp * dt;
+          state.camY += AUTO_SCROLL_VY * ramp * dt;
           updatePassiveFocusFromCam();
           needsRedraw = true;
+        } else {
+          state.autoScrollRamp = 0;
         }
 
         // Tick meccanici discreti al passaggio delle tessere
@@ -4166,7 +6941,7 @@
 
             const vNorm = Math.min(1, Math.max(0, (state.smoothSpeed - 180) / 2800));
             const curve = 1 - Math.pow(1 - vNorm, 1.65);
-            const minFlightZ = PREFERS_REDUCED_MOTION ? baseZ : Math.min(baseZ, 0.38);
+            const minFlightZ = prefersReducedMotion ? baseZ : Math.min(baseZ, 0.55);
             const targetZ = baseZ - curve * (baseZ - minFlightZ);
             state.zoomSpring = false;
             const rate = targetZ < state.zoom ? 9.5 : 6.4;
@@ -4969,12 +7744,16 @@
       const viewToggleIcon = document.getElementById("viewToggleIcon");
       const viewToggleText = document.getElementById("viewToggleText");
       const listView = document.getElementById("listView");
-      const productList = document.getElementById("productList");
+      const productGroupsEl = document.getElementById("productGroups");
+      const categoryChipsEl = document.getElementById("categoryChips");
       const productSearchInput = document.getElementById("productSearchInput");
       const productSearchClear = document.getElementById("productSearchClear");
       const productSearchStatus = document.getElementById("productSearchStatus");
       const productSearchEmpty = document.getElementById("productSearchEmpty");
-      const productListEntries = [];
+      const categoryGroups = [];
+      const categoryChipButtons = [];
+      let activeCategory = null;
+      let searchHadTokens = false;
 
       function normalizeSearchText(str) {
         return String(str || "")
@@ -4983,25 +7762,73 @@
           .replace(/[\u0300-\u036f]/g, "");
       }
 
+      function setGroupExpanded(group, expanded) {
+        group.open = expanded;
+        group.toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        group.iconEl.textContent = expanded ? "−" : "+";
+        group.bodyUl.hidden = !expanded;
+      }
+
+      function syncCategoryChips() {
+        const current = activeCategory || "__all__";
+        for (let i = 0; i < categoryChipButtons.length; i++) {
+          const chip = categoryChipButtons[i];
+          const isActive = chip.getAttribute("data-category") === current;
+          chip.classList.toggle("is-active", isActive);
+          chip.setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+      }
+
       function applyProductFilter(rawQuery) {
         const query = String(rawQuery || "").trim();
         const tokens = normalizeSearchText(query).split(/\s+/).filter(Boolean);
-        let visibleCount = 0;
-        for (let i = 0; i < productListEntries.length; i++) {
-          const entry = productListEntries[i];
-          let match = true;
-          for (let t = 0; t < tokens.length; t++) {
-            if (entry.text.indexOf(tokens[t]) === -1) { match = false; break; }
+        const hasTokens = tokens.length > 0;
+        // Quando parte una ricerca, i gruppi con risultati si aprono da soli
+        if (hasTokens && !searchHadTokens) {
+          for (let g = 0; g < categoryGroups.length; g++) {
+            const grp = categoryGroups[g];
+            if (activeCategory && grp.category !== activeCategory) continue;
+            let any = false;
+            for (let i = 0; i < grp.items.length && !any; i++) {
+              let ok = true;
+              for (let t = 0; t < tokens.length; t++) {
+                if (grp.items[i].text.indexOf(tokens[t]) === -1) { ok = false; break; }
+              }
+              if (ok) any = true;
+            }
+            if (any) setGroupExpanded(grp, true);
           }
-          entry.li.hidden = !match;
-          if (match) visibleCount++;
         }
-        const total = productListEntries.length;
-        if (!tokens.length) {
-          productSearchStatus.textContent = total + " prodotti disponibili";
+        searchHadTokens = hasTokens;
+
+        let visibleCount = 0;
+        for (let g = 0; g < categoryGroups.length; g++) {
+          const grp = categoryGroups[g];
+          if (activeCategory && grp.category !== activeCategory) {
+            grp.section.hidden = true;
+            continue;
+          }
+          let groupMatches = 0;
+          for (let i = 0; i < grp.items.length; i++) {
+            const item = grp.items[i];
+            let match = true;
+            for (let t = 0; t < tokens.length; t++) {
+              if (item.text.indexOf(tokens[t]) === -1) { match = false; break; }
+            }
+            item.li.hidden = !match;
+            if (match) groupMatches++;
+          }
+          grp.section.hidden = groupMatches === 0;
+          visibleCount += groupMatches;
+        }
+
+        if (!hasTokens) {
+          productSearchStatus.textContent = activeCategory
+            ? (visibleCount + (visibleCount === 1 ? " prodotto" : " prodotti") + " in " + activeCategory)
+            : (visibleCount + " prodotti disponibili");
           productSearchEmpty.hidden = true;
         } else {
-          productSearchStatus.textContent = visibleCount + (visibleCount === 1 ? " risultato" : " risultati") + " per \"" + query + "\"";
+          productSearchStatus.textContent = visibleCount + (visibleCount === 1 ? " risultato" : " risultati") + " per \"" + query + "\"" + (activeCategory ? " in " + activeCategory : "");
           productSearchEmpty.hidden = visibleCount !== 0;
         }
         productSearchClear.hidden = query.length === 0;
@@ -5183,112 +8010,229 @@
         ctaAmazonLabel.textContent = "Guarda su Amazon.it • " + finalStr + " ↗";
       }
 
-      /* Vista Elenco accessibile: stessi 20 prodotti in lista DOM (screen reader, tastiera, ricerca) */
+      /* Vista Elenco accessibile: catalogo DOM con ricerca, chip categorie e accordion per categoria */
       function buildProductList() {
-        if (!productList) return;
-        const frag = document.createDocumentFragment();
+        if (!productGroupsEl || !categoryChipsEl) return;
 
+        // Raggruppa per categoria mantenendo l'ordine di apparizione nel catalogo
+        const groupsMap = new Map();
         for (let i = 0; i < PRODUCTS.length; i++) {
           const p = PRODUCTS[i];
-          const li = document.createElement("li");
-
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "product-row" + (p.isRare ? " is-rare" : "");
-          btn.setAttribute("data-product-id", p.id);
-          btn.setAttribute("aria-label",
-            p.shortTitle + ", " + formatEuro(p.price) + (p.isRare ? ", scelta rara" : "") + ". Apri la scheda prodotto.");
-
-          const thumb = document.createElement("img");
-          thumb.className = "product-row-thumb" + (p.darkStage ? " is-dark" : "");
-          thumb.src = p.image;
-          thumb.alt = "";
-          thumb.width = 68;
-          thumb.height = 68;
-          thumb.loading = "lazy";
-          thumb.decoding = "async";
-          thumb.setAttribute("aria-hidden", "true");
-
-          const info = document.createElement("div");
-          info.className = "product-row-info";
-
-          const top = document.createElement("div");
-          top.className = "product-row-top";
-          const cat = document.createElement("span");
-          cat.className = "product-row-pill";
-          cat.textContent = p.category;
-          top.appendChild(cat);
-          if (p.isRare) {
-            const rare = document.createElement("span");
-            rare.className = "product-row-pill is-rare";
-            rare.textContent = "★ Rara";
-            top.appendChild(rare);
-          }
-
-          const title = document.createElement("span");
-          title.className = "product-row-title";
-          title.textContent = p.shortTitle;
-
-          const hook = document.createElement("span");
-          hook.className = "product-row-hook";
-          hook.textContent = p.hook;
-
-          const bottom = document.createElement("div");
-          bottom.className = "product-row-bottom";
-
-          const price = document.createElement("span");
-          price.className = "product-row-price";
-          price.textContent = formatEuro(p.price);
-          bottom.appendChild(price);
-
-          const disc = getDiscountBadge(p);
-          if (p.oldPrice && p.oldPrice > p.price) {
-            const old = document.createElement("span");
-            old.className = "product-row-old";
-            old.textContent = formatEuro(p.oldPrice);
-            bottom.appendChild(old);
-          }
-          if (disc) {
-            const save = document.createElement("span");
-            save.className = "product-row-save";
-            save.textContent = disc;
-            bottom.appendChild(save);
-          }
-
-          const rating = document.createElement("span");
-          rating.className = "product-row-rating";
-          rating.textContent = "★ " + p.rating;
-          bottom.appendChild(rating);
-
-          info.appendChild(top);
-          info.appendChild(title);
-          info.appendChild(hook);
-          info.appendChild(bottom);
-
-          btn.appendChild(thumb);
-          btn.appendChild(info);
-          btn.addEventListener("click", function () {
-            openProductSheet(p);
-          });
-
-          li.appendChild(btn);
-          frag.appendChild(li);
-          productListEntries.push({
-            li: li,
-            text: normalizeSearchText([
-              p.shortTitle,
-              p.fullTitle,
-              p.category,
-              p.hook,
-              p.quote,
-              (p.chips || []).join(" "),
-              p.verdict,
-              p.idealFor,
-              p.asin
-            ].join(" "))
-          });
+          if (!groupsMap.has(p.category)) groupsMap.set(p.category, []);
+          groupsMap.get(p.category).push(p);
         }
-        productList.appendChild(frag);
+
+        function makeChip(categoryKey, label, count) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "category-chip";
+          chip.setAttribute("data-category", categoryKey);
+          chip.setAttribute("aria-pressed", "false");
+
+          const labelSpan = document.createElement("span");
+          labelSpan.className = "chip-label";
+          labelSpan.textContent = label;
+
+          const countSpan = document.createElement("span");
+          countSpan.className = "chip-count";
+          countSpan.textContent = count;
+
+          const arrow = document.createElement("span");
+          arrow.className = "chip-arrow";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "→";
+
+          chip.appendChild(labelSpan);
+          chip.appendChild(countSpan);
+          chip.appendChild(arrow);
+          chip.addEventListener("click", function () {
+            activeCategory = categoryKey === "__all__" ? null : categoryKey;
+            syncCategoryChips();
+            if (activeCategory) {
+              for (let g = 0; g < categoryGroups.length; g++) {
+                if (categoryGroups[g].category === activeCategory) setGroupExpanded(categoryGroups[g], true);
+              }
+            }
+            applyProductFilter(productSearchInput ? productSearchInput.value : "");
+            if (listView) {
+              try { listView.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" }); }
+              catch (_) { listView.scrollTop = 0; }
+            }
+          });
+          categoryChipButtons.push(chip);
+          return chip;
+        }
+
+        const chipsFrag = document.createDocumentFragment();
+        chipsFrag.appendChild(makeChip("__all__", "Tutte le categorie", PRODUCTS.length));
+        groupsMap.forEach(function (list, cat) {
+          chipsFrag.appendChild(makeChip(cat, cat, list.length));
+        });
+        categoryChipsEl.appendChild(chipsFrag);
+
+        const groupsFrag = document.createDocumentFragment();
+        let groupIdx = 0;
+
+        groupsMap.forEach(function (list, cat) {
+          const section = document.createElement("section");
+          section.className = "product-group";
+          section.setAttribute("data-category", cat);
+
+          const heading = document.createElement("h3");
+          heading.className = "product-group-heading";
+
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "product-group-toggle";
+          toggleBtn.id = "productGroupBtn" + groupIdx;
+          toggleBtn.setAttribute("aria-controls", "productGroupBody" + groupIdx);
+
+          const nameEl = document.createElement("span");
+          nameEl.className = "product-group-name";
+          nameEl.textContent = cat;
+
+          const countEl = document.createElement("span");
+          countEl.className = "product-group-count";
+          countEl.textContent = list.length + (list.length === 1 ? " prodotto" : " prodotti");
+
+          const iconEl = document.createElement("span");
+          iconEl.className = "product-group-icon";
+          iconEl.setAttribute("aria-hidden", "true");
+
+          toggleBtn.appendChild(nameEl);
+          toggleBtn.appendChild(countEl);
+          toggleBtn.appendChild(iconEl);
+          heading.appendChild(toggleBtn);
+
+          const ul = document.createElement("ul");
+          ul.className = "product-list product-group-body";
+          ul.id = "productGroupBody" + groupIdx;
+          ul.setAttribute("aria-labelledby", toggleBtn.id);
+
+          const group = {
+            category: cat,
+            section: section,
+            toggleBtn: toggleBtn,
+            iconEl: iconEl,
+            bodyUl: ul,
+            items: [],
+            open: groupIdx === 0
+          };
+          toggleBtn.addEventListener("click", function () {
+            setGroupExpanded(group, !group.open);
+          });
+
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            const li = document.createElement("li");
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "product-row" + (p.isRare ? " is-rare" : "");
+            btn.setAttribute("data-product-id", p.id);
+            btn.setAttribute("aria-label",
+              p.shortTitle + ", " + formatEuro(p.price) + (p.isRare ? ", scelta rara" : "") + ". Apri la scheda prodotto.");
+
+            const thumb = document.createElement("img");
+            thumb.className = "product-row-thumb" + (p.darkStage ? " is-dark" : "");
+            thumb.src = p.image;
+            thumb.alt = "";
+            thumb.width = 68;
+            thumb.height = 68;
+            thumb.loading = "lazy";
+            thumb.decoding = "async";
+            thumb.setAttribute("aria-hidden", "true");
+
+            const info = document.createElement("div");
+            info.className = "product-row-info";
+
+            const top = document.createElement("div");
+            top.className = "product-row-top";
+            const catPill = document.createElement("span");
+            catPill.className = "product-row-pill";
+            catPill.textContent = p.category;
+            top.appendChild(catPill);
+            if (p.isRare) {
+              const rare = document.createElement("span");
+              rare.className = "product-row-pill is-rare";
+              rare.textContent = "★ Rara";
+              top.appendChild(rare);
+            }
+
+            const title = document.createElement("span");
+            title.className = "product-row-title";
+            title.textContent = p.shortTitle;
+
+            const hook = document.createElement("span");
+            hook.className = "product-row-hook";
+            hook.textContent = p.hook;
+
+            const bottom = document.createElement("div");
+            bottom.className = "product-row-bottom";
+
+            const price = document.createElement("span");
+            price.className = "product-row-price";
+            price.textContent = formatEuro(p.price);
+            bottom.appendChild(price);
+
+            const disc = getDiscountBadge(p);
+            if (p.oldPrice && p.oldPrice > p.price) {
+              const old = document.createElement("span");
+              old.className = "product-row-old";
+              old.textContent = formatEuro(p.oldPrice);
+              bottom.appendChild(old);
+            }
+            if (disc) {
+              const save = document.createElement("span");
+              save.className = "product-row-save";
+              save.textContent = disc;
+              bottom.appendChild(save);
+            }
+
+            const rating = document.createElement("span");
+            rating.className = "product-row-rating";
+            rating.textContent = "★ " + p.rating;
+            bottom.appendChild(rating);
+
+            info.appendChild(top);
+            info.appendChild(title);
+            info.appendChild(hook);
+            info.appendChild(bottom);
+
+            btn.appendChild(thumb);
+            btn.appendChild(info);
+            btn.addEventListener("click", function () {
+              openProductSheet(p);
+            });
+
+            li.appendChild(btn);
+            ul.appendChild(li);
+            group.items.push({
+              li: li,
+              text: normalizeSearchText([
+                p.shortTitle,
+                p.fullTitle,
+                p.category,
+                p.hook,
+                p.quote,
+                (p.chips || []).join(" "),
+                p.verdict,
+                p.idealFor,
+                p.asin
+              ].join(" "))
+            });
+          }
+
+          section.appendChild(heading);
+          section.appendChild(ul);
+          groupsFrag.appendChild(section);
+          categoryGroups.push(group);
+          setGroupExpanded(group, group.open);
+          groupIdx++;
+        });
+
+        productGroupsEl.appendChild(groupsFrag);
+        syncCategoryChips();
         applyProductFilter(productSearchInput ? productSearchInput.value : "");
       }
 
@@ -5302,6 +8246,7 @@
             e.stopPropagation();
             if (productSearchInput.value) {
               productSearchInput.value = "";
+              searchHadTokens = false;
               applyProductFilter("");
             } else {
               productSearchInput.blur();
@@ -5313,6 +8258,7 @@
         productSearchClear.addEventListener("click", function () {
           if (!productSearchInput) return;
           productSearchInput.value = "";
+          searchHadTokens = false;
           applyProductFilter("");
           productSearchInput.focus();
         });
