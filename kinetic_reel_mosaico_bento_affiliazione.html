@@ -290,6 +290,12 @@
       background: radial-gradient(circle at 50% 44%, #353B48 0%, #222630 100%);
     }
 
+    img.product-row-thumb {
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 3px;
+    }
+
     .product-row-info {
       flex: 1;
       min-width: 0;
@@ -669,6 +675,15 @@
 
     .studio-preview-card.is-dark-stage {
       background: radial-gradient(circle at 50% 44%, #353B48 0%, #222630 100%);
+    }
+
+    .studio-preview-img {
+      width: 164px;
+      height: 164px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #FFFFFF;
+      display: none;
     }
 
     .studio-highlight-pill {
@@ -1162,7 +1177,7 @@
   <section id="listView" class="list-view" hidden aria-label="Elenco prodotti">
     <div class="list-view-inner">
       <h2 class="list-title">Tutti i prodotti</h2>
-      <p class="list-sub">20 scelte verificate: seleziona un prodotto per aprire scheda, prezzo e link.</p>
+      <p class="list-sub">20 prodotti reali da Amazon.it: seleziona un prodotto per aprire scheda, prezzo e link.</p>
       <ul id="productList" class="product-list"></ul>
     </div>
   </section>
@@ -1185,7 +1200,7 @@
 
       <div class="sheet-meta-badges">
         <span id="sheetCatBadge" class="meta-pill meta-pill-cat">TECH</span>
-        <span id="sheetRareOrDealBadge" class="meta-pill meta-pill-deal">Minimo 90gg</span>
+        <span id="sheetRareOrDealBadge" class="meta-pill meta-pill-deal">Disponibile su Amazon.it</span>
       </div>
 
       <h2 id="sheetTitle" class="sheet-title">Titolo Prodotto</h2>
@@ -1193,7 +1208,7 @@
       <div class="sheet-rating-row">
         <span id="sheetStars" class="sr-stars">★ 4.8</span>
         <span id="sheetReviews" class="sr-reviews">(4.200 voti)</span>
-        <span class="sr-prime"><b>✓</b> Spedizione Prime Domani</span>
+        <span class="sr-prime"><b>✓</b> Disponibile su Amazon.it</span>
       </div>
     </div>
 
@@ -1208,6 +1223,7 @@
       <!-- Tab 1: Foto Studio -->
       <div id="tabStudio" class="tab-pane is-active" role="tabpanel" aria-labelledby="tabBtnStudio">
         <div id="studioPreviewCard" class="studio-preview-card">
+          <img id="studioPreviewImg" class="studio-preview-img" alt="" />
           <canvas id="studioMiniCanvas" width="164" height="164"></canvas>
           <div id="studioHighlightPill" class="studio-highlight-pill">✦ Highlight prodotto</div>
         </div>
@@ -1250,7 +1266,7 @@
           <span id="pdSaveBadge" class="pd-save-badge">-33% • Risparmi 15,00€</span>
         </div>
         <div class="pd-duration-row">
-          <span id="pdPromoTime" class="pd-promo-time">⏳ Scade tra 8h</span>
+          <span id="pdPromoTime" class="pd-promo-time">✓ Disponibile su Amazon.it</span>
           <span>Venduto e spedito da Amazon</span>
         </div>
         <button id="couponInteractive" class="coupon-interactive" type="button" aria-pressed="false">
@@ -1297,6 +1313,12 @@
   <script>
     (function () {
       "use strict";
+
+      // Preferenza utente per animazioni ridotte (disattiva il drift automatico e lo zoom "aereo" dello slot)
+      const PREFERS_REDUCED_MOTION = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      // Scorrimento automatico continuo del muro (px mondo al secondo)
+      const AUTO_SCROLL_VX = 7;
+      const AUTO_SCROLL_VY = 24;
 
       /* =========================================================================
          1. HELPER BLINDATI ANTI-CRASH (drawRoundedRect, formatEuro, Haptic, Audio)
@@ -1468,706 +1490,729 @@
       /* =========================================================================
          2. CATALOGO COMPLETO DEI 20 PRODOTTI AMAZON.IT RICHIESTI (12 PUNTI STORICO)
          ========================================================================= */
+      // Dati reali Amazon.it (rilevati il 16/12/2026): titoli, prezzi, valutazioni e immagini
+      // provengono dalle schede prodotto pubbliche. Prezzi e disponibilità possono variare:
+      // la fonte autorevole resta sempre la scheda Amazon.it aperta dal link affiliato.
       const PRODUCTS = [
         {
           id: "p1",
-          asin: "B0KR01GAN65",
+          asin: "B091BRJSRN",
           category: "Tech",
           isRare: false,
-          shortTitle: "Caricatore GaN 65W 3-Porte",
-          fullTitle: "VoltNano GaN III 65W — Caricatore Rapido Compatto 3-Porte (2x USB-C PD + USB-A) PPS",
-          hook: "Alimenta MacBook, smartphone e auricolari insieme in 110g",
-          quote: "«Ha sostituito tre alimentatori diversi nello zaino senza scaldare mai»",
-          price: 29.90,
-          oldPrice: 44.90,
-          coupon: 4.00,
-          promoDuration: "⏳ Scade tra 8h",
-          rating: "4.9",
-          reviews: "8.420",
+          shortTitle: "UGREEN Nexode 65W 3 Porte",
+          fullTitle: "UGREEN Nexode 65W Caricatore USB C Ricarica Rapida Alimentatore (Nero)",
+          hook: "Carica MacBook, tablet e telefono insieme con 3 porte e tecnologia GaN",
+          quote: "65 W su una porta USB-C, con PD 3.0/2.0, PPS e QC 4+.",
+          price: 23.99,
+          oldPrice: 29.99,
+          coupon: 0,
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.5",
+          reviews: "11.506",
           darkStage: false,
           icon: "gan65",
-          chips: ["65W GaN III", "2×USB-C + USB-A"],
-          history: [44.9, 44.9, 42.9, 44.9, 39.9, 41.9, 38.9, 39.9, 36.9, 34.9, 33.9, 29.9],
-          verdict: "Grande quanto una scatoletta d'auricolari ma eroga 65W reali su singola porta per un portatile o 45W + 20W caricando PC e telefono contemporaneamente.",
+          image: "images/p1.jpg",
+          chips: ["65W PD/PPS", "2×USB-C + 1×USB-A"],
+          history: [23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99],
+          verdict: "Caricatore GaN da 65 W con due porte USB-C e una USB-A: secondo UGREEN ricarica un MacBook Air dal 0% al 51% in 30 minuti e gestisce fino a tre dispositivi insieme, con protezioni contro sovratensione, sovracorrente e cortocircuiti.",
           pros: [
-            "Ripartizione intelligente 45W + 20W che non disconnette a lungo i dispositivi",
-            "Spina europea bilanciata che non pende dalle prese a muro di hotel e treni",
-            "Zero ronzii elettrici notturni sul comodino anche a pieno carico"
+            "Fino a 65 W su una porta, con protocolli PD 3.0/2.0, PPS e QC 4+",
+            "3 porte (2 USB-C + 1 USB-A) per caricare più dispositivi insieme",
+            "Design compatto con chip GaN e custodia in PC ignifuga UL94-V0"
           ],
-          con: "Cavo USB-C da 100W (5A) non incluso nella confezione.",
-          idealFor: "Chi viaggia con un solo zaino o vuole liberare due prese sulla ciabatta della scrivania.",
+          con: "La scheda non specifica se il cavo USB-C sia incluso: verifica i contenuti della confezione.",
+          idealFor: "Chi vuole un solo caricatore per laptop, tablet e smartphone a casa, in ufficio o in viaggio.",
           specs: [
-            ["Potenza Max", "65W PD 3.0 / PPS"],
+            ["Potenza Max", "65W PD/PPS"],
             ["Porte", "2× USB-C + 1× USB-A"],
-            ["Dimensioni", "5,2 × 3,9 × 3,2 cm (112g)"],
-            ["Protezioni", "Controllo termico GaN 200/sec"]
+            ["Tecnologia", "GaN (GaNInfinity)"],
+            ["Protezioni", "Sovratensione, sovracorrente, cortocircuito"]
           ],
-          inBox: "Caricatore GaN 65W 3-Porte antracite, guida rapida profili di potenza."
+          inBox: "Caricatore UGREEN Nexode 65W (Nero). Contenuto completo della confezione: vedi la scheda Amazon.it."
         },
         {
           id: "p2",
-          asin: "B0KR02ESPR18",
+          asin: "B0BRKFWPF3",
           category: "Caffè",
           isRare: true,
-          shortTitle: "Espresso Portatile 18 Bar USB-C",
-          fullTitle: "CremaNomad Pro 18 Bar — Macchina Espresso Portatile Auto-Riscaldante USB-C Capsule & Macinato",
-          hook: "Scalda l'acqua fredda ed estrae un vero espresso cremoso ovunque",
-          quote: "«Crema nocciola densa come al bar anche in auto o in vetta in montagna»",
-          price: 74.90,
-          oldPrice: 109.00,
+          shortTitle: "OutIn Nano Espresso Portatile",
+          fullTitle: "OutIn Nano Macchina da caffè espresso elettrica portatile, Space Gray",
+          hook: "Espresso a 20 bar con acqua fredda o calda, ovunque",
+          quote: "Riscalda 50 ml d'acqua da 25 °C a 92 °C in 200 secondi ed estrae a 20 bar.",
+          price: 119.99,
+          oldPrice: 149.99,
           coupon: 0,
-          promoDuration: "Minimo 90gg",
-          rating: "4.8",
-          reviews: "3.190",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.4",
+          reviews: "5.994",
           darkStage: false,
           icon: "espresso",
-          chips: ["18 Bar Reali", "Capsule + Polvere"],
-          history: [109.0, 105.0, 99.0, 104.0, 96.0, 92.0, 95.0, 89.0, 86.0, 82.0, 79.9, 74.9],
-          verdict: "Non serve portarsi il thermos bollente: versi acqua fredda, premi un tasto e in 3 minuti scalda a 92°C ed estrae a 18 bar con crema autentica.",
+          image: "images/p2.jpg",
+          chips: ["20 Bar Reali", "Polvere o Capsule"],
+          history: [119.99, 119.99, 119.99, 119.99, 119.99, 119.99, 119.99, 119.99, 119.99, 119.99, 119.99, 119.99],
+          verdict: "Macchina espresso portatile da 670 g con pompa a 20 bar: riscalda 50 ml d'acqua da 25 °C a 92 °C in 200 secondi e funziona sia con caffè macinato sia con capsule. La batteria 2500 mAh 3S supporta fino a 5 estrazioni calde partendo da acqua a temperatura ambiente.",
           pros: [
-            "Doppio adattatore incluso per capsule compatibili Nespresso e caffè macinato fresco",
-            "Batteria da 7800mAh USB-C per 5 caffè da acqua fredda o oltre 100 da acqua calda",
-            "Entra nel portabibite dell'auto e si sciacqua sotto il rubinetto in 10 secondi"
+            "Pressione di 20 bar e riscaldamento integrato per un espresso con crema",
+            "Compatibile con caffè macinato e capsule, con comando a un pulsante",
+            "Solo 670 g, smontabile e facile da pulire; ricarica USB-C"
           ],
-          con: "Serbatoio da 70 ml tarato per vero espresso italiano, non per caffè lungo americano.",
-          idealFor: "Amanti dell'espresso serio in viaggio, camper, ufficio o trasferte all'estero.",
+          con: "La batteria copre fino a 5 caffè caldi con acqua a temperatura ambiente: per un uso intenso serve una ricarica.",
+          idealFor: "Chi vuole un vero espresso in viaggio, in campeggio, in auto o in ufficio senza presa elettrica.",
           specs: [
-            ["Pressione", "Pompa 18 Bar stabilizzata"],
-            ["Batteria", "7800mAh ricarica USB-C"],
-            ["Temperatura", "Riscaldamento 92°C integrato"],
-            ["Peso", "620g • Camera Inox 316"]
+            ["Pressione", "20 Bar"],
+            ["Peso", "670 g"],
+            ["Batteria", "2500 mAh 3S, ricarica USB-C"],
+            ["Compatibilità", "Caffè macinato e capsule"]
           ],
-          inBox: "Macchina 18 Bar, modulo capsule, cestello macinato con pressino, tazzina integrata, custodia rigida, cavo USB-C."
+          inBox: "Macchina espresso portatile OutIn Nano (Space Gray). Contenuto completo: vedi la scheda Amazon.it."
         },
         {
           id: "p3",
-          asin: "B0KR03LINTPR",
+          asin: "B0CF2DJHFQ",
           category: "Casa",
           isRare: false,
-          shortTitle: "Leva-Pelucchi Elettrico USB-C Pro",
-          fullTitle: "NordikFabric Pro — Rasoio Leva-Pelucchi Elettrico USB-C a 6 Lame Inox con Display LED",
-          hook: "Maglioni in lana, cappotti e divano come nuovi in 40 secondi",
-          quote: "«Ho rimesso a nuovo 5 maglioni che stavo per buttare, zero fili tirati»",
-          price: 15.90,
-          oldPrice: 24.90,
+          shortTitle: "Philips Levapelucchi USB",
+          fullTitle: "Philips 1000 Levapelucchi Ricaricabile USB, per Tutti gli Indumenti",
+          hook: "Rimuove i pelucchi da maglioni e tessuti delicati, fino a 90 minuti",
+          quote: "Testina sicura sui capi delicati e contenitore removibile.",
+          price: 17.81,
+          oldPrice: 34.99,
           coupon: 0,
-          promoDuration: "⚡ Offerta Lampo -6h",
-          rating: "4.8",
-          reviews: "7.650",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.4",
+          reviews: "3.181",
           darkStage: false,
           icon: "lint",
-          chips: ["6 Lame Inox", "2 Testine Extra"],
-          history: [24.9, 24.9, 23.9, 22.9, 24.9, 21.9, 22.9, 19.9, 20.9, 18.9, 17.9, 15.9],
-          verdict: "Niente a che vedere con quelli a pile che si fermano appena premi: testina a 6 lame flottanti e griglia spessa a nido d'ape che rigenera i tessuti al primo passaggio.",
+          image: "images/p3.jpg",
+          chips: ["Autonomia 90 min", "Ricarica USB"],
+          history: [17.81, 17.81, 17.81, 17.81, 17.81, 17.81, 17.81, 17.81, 17.81, 17.81, 17.81, 17.81],
+          verdict: "Levapelucchi ricaricabile via USB con testina studiata per non danneggiare i capi delicati e reticolo che cattura pelucchi di ogni dimensione. Il contenitore si rimuove e si svuota facilmente.",
           pros: [
-            "3 velocità fino a 9.000 giri con aspirazione integrata che non lascia pelucchi in giro",
-            "Spegnimento immediato di sicurezza se la ghiera metallica non è ben avvitata",
-            "2 testine di ricambio a 6 lame già incluse nella scatola"
+            "Testina sicura su tutti gli indumenti, anche i più delicati",
+            "Fino a 90 minuti di autonomia con una ricarica USB completa",
+            "Contenitore per pelucchi removibile e facile da svuotare"
           ],
-          con: "Il serbatoio trasparente sui plaid grandi si riempie in fretta e va svuotato spesso.",
-          idealFor: "Chi vuole ridare vita a maglioni di lana, cashmere, felpe e cuscini del divano.",
+          con: "La scheda non indica lame o testine di ricambio aggiuntive nella confezione.",
+          idealFor: "Chi vuole rinfrescare maglioni, cappotti e tessuti senza rischiare di rovinarli.",
           specs: [
-            ["Lame", "6 lame flottanti Inox 304"],
-            ["Autonomia", "90 minuti continui USB-C"],
-            ["Display", "LED % batteria e velocità"],
-            ["Peso", "185g ergonomico"]
+            ["Alimentazione", "Batteria ricaricabile USB"],
+            ["Autonomia", "Fino a 90 minuti"],
+            ["Uso", "Tutti i tessuti, anche delicati"],
+            ["Manutenzione", "Contenitore removibile"]
           ],
-          inBox: "Rasoio leva-pelucchi Pro, 2 lame a 6 punte di ricambio, spazzolina pulizia, cavo USB-C."
+          inBox: "Levapelucchi Philips 1000 ricaricabile USB. Dettagli completi sulla confezione nella scheda Amazon.it."
         },
         {
           id: "p4",
-          asin: "B0KR04MONBAR",
+          asin: "B08DKQ3JG1",
           category: "Scrivania",
           isRare: true,
-          shortTitle: "Luce Monitor Bar Asimmetrica CRI95",
-          fullTitle: "LumiDesk Pro CRI95+ — Barra LED Monitor Asimmetrica Salva-Vista Touch & Comando Wireless",
-          hook: "Zero riflessi sullo schermo e scrivania illuminata alla perfezione",
-          quote: "«Sparito il bruciore agli occhi serale e libera spazio prezioso sul tavolo»",
-          price: 39.90,
-          oldPrice: 59.90,
-          coupon: 5.00,
-          promoDuration: "Coupon -5€ attivo",
-          rating: "4.9",
-          reviews: "5.410",
+          shortTitle: "Quntis Lampada Monitor 40 cm",
+          fullTitle: "Quntis 40cm Lampada Monitor con Telecomando e Touch, Protegge Gli Occhi",
+          hook: "Luce da scrivania orientata sul piano, senza riflessi sullo schermo",
+          quote: "Luminosità e temperatura 3000K–6500K regolabili con touch o telecomando.",
+          price: 51.99,
+          oldPrice: null,
+          coupon: 0,
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.5",
+          reviews: "19.181",
           darkStage: true,
           icon: "lightbar",
-          chips: ["Ottica 45° CRI95", "Dial Wireless"],
-          history: [59.9, 59.9, 57.9, 54.9, 58.9, 52.9, 51.9, 49.9, 47.9, 45.9, 43.9, 39.9],
-          verdict: "L'ottica tagliata a 45° proietta luce calda o neutra solo su tastiera e fogli senza mai colpire il pannello del monitor, regolabile dal comodo puck sul piano.",
+          image: "images/p4.jpg",
+          chips: ["3000K–6500K", "Touch + Telecomando"],
+          history: [51.99, 51.99, 51.99, 51.99, 51.99, 51.99, 51.99, 51.99, 51.99, 51.99, 51.99, 51.99],
+          verdict: "Barra luminosa da 40 cm che si aggancia al monitor e illumina il piano di lavoro verso il basso. Luminosità e temperatura colore (3000K–6500K) sono regolabili in modo continuo tramite touch o telecomando, con sensore di luminosità e timer di 2 ore.",
           pros: [
-            "Indice resa cromatica CRI95+ privo di sfarfallio PWM che rilassa la vista di sera",
-            "Morsetto a contrappeso gommato stabile sia su monitor piatti sottili che curvi",
-            "Regolazione continua temperatura (2700K–6500K) e luminosità a portata di dita"
+            "Doppio controllo: pulsanti touch sulla barra e telecomando",
+            "Temperatura da 3000K a 6500K e luminosità continua, con attenuazione automatica",
+            "Clip compatibile con schermi curvi 1000R–1800R e spessore fino a 9 cm"
           ],
-          con: "Se usi una webcam esterna centrale molto larga va poggiata sopra la clip.",
-          idealFor: "Chi lavora, studia, programma o gioca al PC nelle ore pomeridiane e serali.",
+          con: "Ingombra sopra il bordo superiore del monitor: verifica lo spazio se hai una webcam esterna.",
+          idealFor: "Chi lavora o studia al PC e vuole più luce sulla scrivania senza abbagliamento.",
           specs: [
-            ["Larghezza", "45 cm alluminio anodizzato"],
-            ["Resa Luce", "CRI Ra95+ • 2700K–6500K"],
-            ["Alimentazione", "USB-C 5V dalla porta monitor"],
-            ["Controllo", "Touch + Rotella wireless 2.4G"]
+            ["Lunghezza", "40 cm"],
+            ["Temperatura", "3000K–6500K continua"],
+            ["Controllo", "Touch + telecomando, timer 2h"],
+            ["Compatibilità", "Schermi curvi 1000R–1800R, spessore max 9 cm"]
           ],
-          inBox: "Barra LED 45cm, comando rotativo wireless (batterie incluse), cavo USB-C 1,5m."
+          inBox: "Barra LED Quntis 40 cm con clip, telecomando e cavo USB. Contenuto completo nella scheda Amazon.it."
         },
         {
           id: "p5",
-          asin: "B0KR05DRVS2",
+          asin: "B0F42MPV35",
           category: "EDC",
           isRare: false,
-          shortTitle: "Cacciavite Elettrico 48 Bit S2",
-          fullTitle: "TorquePen S2 — Cacciavite Elettrico di Precisione in Alluminio con 48 Punte Acciaio S2 & 3 LED",
-          hook: "Smonta PC, PS5, smartphone e occhiali con precisione chirurgica",
-          quote: "«Custodia magnetica a scatto stupenda: non ho più spanato una micro-vite»",
-          price: 24.90,
-          oldPrice: 36.90,
+          shortTitle: "JOREST Cacciavite Elettrico 38 in 1",
+          fullTitle: "JOREST Mini Cacciavite Elettrico, 38 in 1 Set di Cacciaviti di Precisione, kit di Riparazione per iPhone, laptop, Droni, Console di Gioco, Fotocamere, Occhiali, Orologi, Giocattoli",
+          hook: "5 coppie elettriche e 38 punte S2 per elettronica e occhiali",
+          quote: "38 punte in acciaio S2 in scomparto magnetico.",
+          price: 26.99,
+          oldPrice: null,
           coupon: 0,
-          promoDuration: "Minimo 90gg",
-          rating: "4.9",
-          reviews: "4.980",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.4",
+          reviews: "1.344",
           darkStage: true,
           icon: "driver",
-          chips: ["48 Punte S2 60HRC", "3 LED Senza Ombre"],
-          history: [36.9, 35.9, 36.9, 34.9, 33.9, 34.9, 31.9, 29.9, 30.9, 28.9, 26.9, 24.9],
-          verdict: "Penna in alluminio satinato con ghiera a 3 LED frontali e 48 inserti in vero acciaio temprato S2 che tengono magneticamente anche le viti più minuscole.",
+          image: "images/p5.jpg",
+          chips: ["38 Punte S2", "5 Coppie 0,05–0,2 N·m"],
+          history: [26.99, 26.99, 26.99, 26.99, 26.99, 26.99, 26.99, 26.99, 26.99, 26.99, 26.99, 26.99],
+          verdict: "Mini avvitatore a penna con 5 livelli di coppia elettrica da 0,05 a 0,2 N·m più coppia manuale fino a 5 N·m, e set di 38 punte in acciaio S2. La ricarica USB completa richiede circa un'ora e consente fino a 1,5 ore di funzionamento.",
           pros: [
-            "Doppia coppia elettrica delicata + blocco manuale fino a 3 N·m per allentare viti dure",
-            "Include Torx Security per PS5/Xbox, Pentalobe Apple, Phillips micro e Tri-Wing Switch",
-            "Case in alluminio pop-up magnetizzato: anche scosso aperto non cade alcun bit"
+            "5 marce elettriche regolabili più coppia manuale fino a 5 N·m",
+            "38 punte in acciaio S2 in scomparto magnetico che non le fa cadere",
+            "Protezione contro il surriscaldamento e fino a 1,5 ore di autonomia"
           ],
-          con: "Progettato per elettronica, occhiali e piccoli oggetti (non per montare mobili pesanti).",
-          idealFor: "Chi aggiorna SSD/RAM, pulisce console, cambia batterie o regola montature d'occhiali.",
+          con: "È pensato per elettronica e piccole riparazioni: non adatto a viti grandi o mobili.",
+          idealFor: "Chi ripara smartphone, laptop, console, droni, occhiali o orologi.",
           specs: [
-            ["Materiale Bit", "48 punte Acciaio S2 (60 HRC)"],
-            ["Velocità", "200 RPM • 2 livelli di coppia"],
-            ["Ricarica", "USB-C (fino a 400 viti/carica)"],
-            ["Custodia", "Guscio unibody alluminio CNC"]
+            ["Punte", "38 in 1, acciaio S2"],
+            ["Coppia", "0,05–0,2 N·m elettrica, 5 N·m manuale"],
+            ["Autonomia", "Fino a 1,5 ore, ricarica USB"],
+            ["Impugnatura", "Lega di alluminio, 60 g"]
           ],
-          inBox: "Cacciavite elettrico 3-LED, custodia magnetica alluminio, 48 punte S2, magnetizzatore/smagnetizzatore, leva apertura, cavo USB-C."
+          inBox: "Mini cacciavite elettrico JOREST, set da 38 punte, cavo di ricarica USB. Dettagli nella scheda Amazon.it."
         },
         {
           id: "p6",
-          asin: "B0KR06COFSCL",
+          asin: "B0CQY78HV6",
           category: "Caffè",
           isRare: false,
-          shortTitle: "Bilancia Caffè 0.1g Timer Auto",
-          fullTitle: "BrewGram Nano 0.1g — Bilancia Caffè Digitale Espresso & Pour-Over con Auto-Timer USB-C",
-          hook: "Parte il cronometro alla prima goccia per un caffè sempre identico",
-          quote: "«Così compatta che sta comodamente sul vassoio della mia macchina espresso»",
-          price: 19.90,
-          oldPrice: 29.90,
+          shortTitle: "Maestri House Bilancia Caffè",
+          fullTitle: "Bilancia Caffè Mini Ricaricabile con Timer, Maestri House per Espresso, Precisione 2kg/0,1g, Digitale Portatile con Timer Automatico - Nero & Argento",
+          hook: "Precisione 0,1 g, timer automatico e ricarica USB-C in formato tascabile",
+          quote: "10,5 × 10,5 × 2 cm, 340 g: sta nel palmo della mano.",
+          price: 36.99,
+          oldPrice: null,
           coupon: 0,
-          promoDuration: "Fino a domenica",
-          rating: "4.8",
-          reviews: "3.740",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.4",
+          reviews: "4.907",
           darkStage: false,
           icon: "coffeeScale",
-          chips: ["0.1g → 2000g", "Timer Automatico"],
-          history: [29.9, 28.9, 29.9, 27.9, 26.9, 28.9, 25.9, 24.9, 24.9, 22.9, 21.9, 19.9],
-          verdict: "Sensore istantaneo da 0,1 grammi e display LED invisibile da spenta: trasforma la costanza di espresso, moka e V60 ed è utilissima anche per lievito e spezie.",
+          image: "images/p6.jpg",
+          chips: ["0,1 g / 2000 g", "Timer Automatico"],
+          history: [36.99, 36.99, 36.99, 36.99, 36.99, 36.99, 36.99, 36.99, 36.99, 36.99, 36.99, 36.99],
+          verdict: "Bilancia da caffè compatta (10,5 × 10,5 × 2 cm, 340 g) con sensore da 0,1 g fino a 2000 g, doppia modalità di cronometraggio automatico e manuale, tre unità (g/oz/ml) e superficie in vetro borosilicato con display LED nascosto.",
           pros: [
-            "Formato 10×10 cm ultra-sottile compatibile con quasi tutte le macchine espresso domestiche",
-            "Interruttore fisico laterale ON/OFF che azzera il consumo di batteria in standby",
-            "Bip sonoro disattivabile per preparare il caffè la mattina presto in silenzio"
+            "Precisione 0,1 g con range 0,5–2000 g",
+            "Timer automatico e manuale, unità g/oz/ml",
+            "Batteria litio 500 mAh ricaricabile via USB-C"
           ],
-          con: "I tasti a sfioramento temono gli schizzi bollenti diretti se non monti il pad in silicone incluso.",
-          idealFor: "Appassionati di espresso, filtro V60, moka e impasti di precisione in cucina.",
+          con: "La portata massima di 2 kg la rende adatta al caffè ma non a impasti o preparazioni pesanti.",
+          idealFor: "Chi vuole dosare espresso, filtro o moka con costanza e cronometrare l'estrazione.",
           specs: [
-            ["Precisione", "0,1 g fino a 2.000 g"],
-            ["Dimensioni", "10,5 × 10,5 × 1,8 cm"],
-            ["Batteria", "Litio 800mAh USB-C"],
-            ["Modalità", "Manuale + Auto-Timer Espresso"]
+            ["Precisione", "0,1 g"],
+            ["Portata", "0,5–2000 g"],
+            ["Unità", "g / oz / ml"],
+            ["Batteria", "500 mAh, ricarica USB-C"]
           ],
-          inBox: "Bilancia digitale 0.1g, tappetino termico in silicone lavabile, cavo USB-C."
+          inBox: "Bilancia Maestri House, cavo USB-C. Contenuto completo nella scheda Amazon.it."
         },
         {
           id: "p7",
-          asin: "B0KR07VMOUSE",
+          asin: "B0DR1K3DM1",
           category: "Scrivania",
           isRare: false,
-          shortTitle: "Mouse Verticale Silenzioso Multi-PC",
-          fullTitle: "ErgoLift Quiet 57° — Mouse Verticale Ergonomico Wireless Silenzioso Bluetooth + 2.4G (3 Dispositivi)",
-          hook: "Angolo naturale a 57° che scarica subito la tensione dal polso",
-          quote: "«Dopo tre giorni è sparito il fastidio all'avambraccio di fine giornata»",
-          price: 27.90,
-          oldPrice: 39.90,
+          shortTitle: "UGREEN Mouse Verticale Bluetooth",
+          fullTitle: "UGREEN Mouse Ergonomico Wireless Verticale Bluetooth e 2,4Ghz Silenzioso",
+          hook: "Inclinazione 57° e click silenziosi, fino a 3 dispositivi",
+          quote: "4 livelli DPI: 1000 / 1600 / 2000 / 4000.",
+          price: 17.09,
+          oldPrice: 27.99,
           coupon: 0,
-          promoDuration: "⏳ Scade tra 11h",
-          rating: "4.7",
-          reviews: "6.120",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.5",
+          reviews: "2.573",
           darkStage: false,
           icon: "verticalMouse",
-          chips: ["Angolo 57° Relax", "Click Silenziosi"],
-          history: [39.9, 39.9, 38.9, 36.9, 37.9, 35.9, 34.9, 33.9, 32.9, 31.9, 29.9, 27.9],
-          verdict: "Mantiene mano e avambraccio nella posizione naturale di una stretta di mano eliminando la torsione del tunnel carpale, con switch muti perfetti in ufficio.",
+          image: "images/p7.jpg",
+          chips: ["Inclinazione 57°", "Bluetooth + 2,4 GHz"],
+          history: [17.09, 17.09, 17.09, 17.09, 17.09, 17.09, 17.09, 17.09, 17.09, 17.09, 17.09, 17.09],
+          verdict: "Mouse verticale inclinato a 57° con supporto per il pollice, pensato per una posizione più naturale di mano e polso. Si collega a 2 dispositivi via Bluetooth e a 1 tramite ricevitore USB 2,4 GHz, con 4 livelli DPI (1000/1600/2000/4000) e click silenziosi.",
           pros: [
-            "Collega fino a 3 computer/tablet insieme (2 Bluetooth + 1 ricevitore USB) cambiando con un tasto",
-            "Click attutiti al 95% e rotella in metallo gommato fluida e precisa",
-            "Batteria ricaricabile USB-C che dura oltre 2 mesi (usabile anche mentre carica)"
+            "Inclinazione di 57° con poggiapollice per ridurre la tensione",
+            "Passaggio tra 3 dispositivi: 2 Bluetooth + 1 ricevitore 2,4 GHz",
+            "4 livelli DPI e click silenziosi"
           ],
-          con: "La forma ergonomica è studiata per mani medie/grandi e solo per utenti destrorsi.",
-          idealFor: "Chi passa 6–10 ore al giorno tra fogli di calcolo, browser, CAD o smart working.",
+          con: "Il design è pensato per la mano destra: verifica le dimensioni se hai mani molto grandi.",
+          idealFor: "Chi passa molte ore al computer tra ufficio, studio e smart working.",
           specs: [
-            ["Inclinazione", "57° postura neutra polso"],
-            ["Connessione", "BT 5.2 (×2) + Dongle 2.4GHz"],
-            ["Sensore", "Ottico 1000 / 1600 / 2400 / 4000 DPI"],
-            ["Ricarica", "USB-C frontale (70 giorni)"]
+            ["Inclinazione", "57°"],
+            ["Connessione", "Bluetooth + 2,4 GHz (3 dispositivi)"],
+            ["Sensore", "1000 / 1600 / 2000 / 4000 DPI"],
+            ["Click", "Silenziosi"]
           ],
-          inBox: "Mouse verticale ErgoLift, ricevitore nano USB 2.4G (alloggiato sotto), cavo USB-C."
+          inBox: "Mouse verticale UGREEN, ricevitore USB 2,4 GHz. Contenuto completo nella scheda Amazon.it."
         },
         {
           id: "p8",
-          asin: "B0KR08GLSFRY",
+          asin: "B0D5NKX2HF",
           category: "Casa",
           isRare: true,
-          shortTitle: "Friggitrice Aria Cestello Vetro 4.5L",
-          fullTitle: "VitroCrisp 4.5L — Friggitrice ad Aria Panoramica 360° con Ciotola in Vetro Borosilicato Zero-PFAS",
-          hook: "Controlli la doratura a vista senza aprire e zero teflon sul cibo",
-          quote: "«Nessun odore chimico fin dal primo uso e il cestello in vetro esce nuovo dalla lavastoviglie»",
-          price: 79.90,
-          oldPrice: 119.00,
+          shortTitle: "NutriChef Friggitrice Vetro 5,5 L",
+          fullTitle: "NutriChef Friggitrice ad Aria in Vetro 5,5 L, Digitale Touch, 8 Programmi",
+          hook: "Ciotola in vetro trasparente e 8 programmi per vedere la cottura",
+          quote: "Ciotola in vetro trasparente: vedi la doratura senza aprire il cestello.",
+          price: 94.99,
+          oldPrice: null,
           coupon: 0,
-          promoDuration: "🔥 Minimo storico",
-          rating: "4.8",
-          reviews: "2.890",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.5",
+          reviews: "2.273",
           darkStage: false,
           icon: "airfryer",
-          chips: ["Vetro 6.5mm 360°", "Zero Teflon/PFAS"],
-          history: [119.0, 115.0, 112.0, 109.0, 114.0, 105.0, 99.0, 102.0, 94.0, 89.0, 86.0, 79.9],
-          verdict: "Elimina per sempre i cestelli antiaderenti che si graffiano: il cibo tocca solo vetro borosilicato spesso e acciaio inox, mentre vedi in diretta quando è croccante.",
+          image: "images/p8.jpg",
+          chips: ["Vetro 5,5 L", "1200 W • 8 Programmi"],
+          history: [94.99, 94.99, 94.99, 94.99, 94.99, 94.99, 94.99, 94.99, 94.99, 94.99, 94.99, 94.99],
+          verdict: "Friggitrice ad aria da 5,5 litri e 1200 W con ciotola in vetro trasparente per controllare la doratura senza aprire, cestello antiaderente removibile e display touch con 8 programmi, temperatura 41–199 °C e timer fino a 60 minuti.",
           pros: [
-            "Zero rivestimenti PFAS/PTFE e zero odore di plastica calda in cucina",
-            "Ciotola in vetro con manici termoisolati bella anche da portare direttamente in tavola",
-            "Vano da 4,5 litri compatto fuori (26 cm) ideale per 2–4 porzioni abbondanti"
+            "Ciotola in vetro trasparente: vedi la cottura in tempo reale",
+            "8 programmi preimpostati, 41–199 °C e timer fino a 60 minuti",
+            "Cestello antiaderente removibile lavabile in lavastoviglie"
           ],
-          con: "La ciotola in vero vetro temperato da 6,5 mm pesa sensibilmente più di un cassetto in lamiera.",
-          idealFor: "Chi cucina ogni giorno in modo sano e vuole materiali puri e lavabili in lavastoviglie.",
+          con: "Con un ingombro di 35,6 × 29,5 × 28,2 cm serve un piano di lavoro adeguato.",
+          idealFor: "Coppie e famiglie che vogliono friggere con poco olio controllando la cottura a vista.",
           specs: [
-            ["Capienza", "4,5 Litri • Vetro Borosilicato"],
-            ["Potenza", "1450W alogena + aria 3D (60–205°C)"],
-            ["Materiali", "100% PFAS-Free (Vetro + Inox 304)"],
-            ["Ingombro", "26,5 × 26,5 × 30,5 cm"]
+            ["Capienza", "5,5 Litri in vetro"],
+            ["Potenza", "1200 W"],
+            ["Temperatura", "41–199 °C"],
+            ["Programmi", "8 preimpostati, timer 60 min"]
           ],
-          inBox: "Unità motore touch digitale, ciotola vetro 4.5L, griglia rialzata Inox 304, tappetino sottopentola silicone."
+          inBox: "Friggitrice ad aria NutriChef con ciotola in vetro e cestello. Dettagli nella scheda Amazon.it."
         },
         {
           id: "p9",
-          asin: "B0KR09QI2SLM",
+          asin: "B0DJXN3N3L",
           category: "Tech",
           isRare: false,
-          shortTitle: "Powerbank Qi2 Slim 10.000mAh",
-          fullTitle: "MagSlim Air 10.000mAh Qi2 15W — Powerbank Magnetico Ultra-Sottile 12mm in Alluminio Anodizzato",
-          hook: "Spesso solo 12 mm: ricarica wireless a 15W senza ingombrare in tasca",
-          quote: "«Magneti fortissimi e non sporge mai sopra le lenti della fotocamera»",
-          price: 34.90,
-          oldPrice: 49.90,
-          coupon: 5.00,
-          promoDuration: "Coupon -5€ attivo",
-          rating: "4.8",
-          reviews: "4.310",
+          shortTitle: "UGREEN Zapix Qi2 15W 10000 mAh",
+          fullTitle: "UGREEN Zapix Qi2 15W Power Bank Magsafe 10000mAh Batteria Esterna USB C 20W",
+          hook: "Ricarica magnetica Qi2 da 15 W e USB-C PD 20 W in 220 g",
+          quote: "Capacità 10.000 mAh: fino a 1,7 ricariche di un iPhone 17 Pro secondo UGREEN.",
+          price: 43.99,
+          oldPrice: null,
+          coupon: 0,
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.3",
+          reviews: "2.518",
           darkStage: true,
           icon: "powerbank",
-          chips: ["Qi2 15W Ufficiale", "12mm Alluminio"],
-          history: [49.9, 49.9, 47.9, 48.9, 45.9, 44.9, 46.9, 42.9, 41.9, 39.9, 37.9, 34.9],
-          verdict: "Nuovo standard Qi2 certificato a 15W (il doppio dei vecchi MagSafe 7.5W economici) racchiuso in una scocca metallica sottilissima che dissipa meglio il calore.",
+          image: "images/p9.jpg",
+          chips: ["Qi2 15W", "10000 mAh • PD 20W"],
+          history: [43.99, 43.99, 43.99, 43.99, 43.99, 43.99, 43.99, 43.99, 43.99, 43.99, 43.99, 43.99],
+          verdict: "Power bank magnetico da 10.000 mAh con ricarica wireless Qi2 certificata da 15 W e porta USB-C bidirezionale PD da 20 W. Secondo UGREEN ricarica un iPhone 17 Pro fino a 1,7 volte; include una modalità a basso consumo per AirPods e smartwatch.",
           pros: [
-            "Allineamento magnetico N52 immediato che regge saldo anche scattando foto in camminata",
-            "Porta USB-C bidirezionale da 27W per ricaricare via cavo al 55% in soli 25 minuti",
-            "Solo 178 grammi e 12,2 mm di spessore con retro soft-touch anti-graffio"
+            "Ricarica wireless Qi2 certificata da 15 W",
+            "Porta USB-C bidirezionale con PD 20 W",
+            "Modalità a basso consumo per dispositivi piccoli"
           ],
-          con: "Come ogni batteria magnetica wireless a 15W, scalda leggermente il retro sotto uso 5G estivo.",
-          idealFor: "Giornate di viaggio, concerti e trasferte in treno senza cavi penzolanti.",
+          con: "Pesa 220 g e ha spessore di 2 cm: più massiccio di un power bank sottile da 5.000 mAh.",
+          idealFor: "Chi vuole ricaricare il telefono magneticamente senza cavi, in viaggio o in giornata.",
           specs: [
-            ["Capacità", "10.000 mAh alta densità"],
-            ["Wireless", "Qi2 15W certificato MagSafe"],
-            ["Cavo USB-C", "PD 27W In/Out"],
-            ["Spessore", "10,2 × 6,6 × 1,22 cm (178g)"]
+            ["Capacità", "10.000 mAh"],
+            ["Wireless", "Qi2 15 W"],
+            ["USB-C", "PD 20 W bidirezionale"],
+            ["Dimensioni", "10,5 × 6,9 × 2,0 cm • 220 g"]
           ],
-          inBox: "Powerbank MagSlim Qi2 10.000mAh, cavo USB-C intrecciato 25cm, anello magnetico aggiuntivo."
+          inBox: "Power bank UGREEN Zapix Qi2, cavo USB-C. Contenuto completo nella scheda Amazon.it."
         },
         {
           id: "p10",
-          asin: "B0KR10CBLCLP",
+          asin: "B0G92PGJM9",
           category: "Scrivania",
           isRare: false,
-          shortTitle: "Organizer Cavi Magnetico 6 Clip",
-          fullTitle: "SnapCord Set 6 Clip — Fermacavi Magnetici a Scatto in Silicone & PC per Scrivania, Comodino e Auto",
-          hook: "I cavi non cadono mai più dietro al comodino o sotto la scrivania",
-          quote: "«Si aprono con un dito grazie al magnete e l'adesivo non lascia tracce sul legno»",
-          price: 11.90,
-          oldPrice: 16.90,
+          shortTitle: "UGREEN 6 Clip Fermacavi Magnetiche",
+          fullTitle: "UGREEN 6 Pezzi Fermacavi Magnetico, Organizer per Cavi da Scrivania",
+          hook: "Clip magnetiche in silicone per tenere i cavi fermi sulla scrivania",
+          quote: "3 clip da 3,5 mm e 3 clip da 4,5 mm, con adesivo senza foratura.",
+          price: 9.74,
+          oldPrice: 14.99,
           coupon: 0,
-          promoDuration: "✓ Prezzo Prime",
-          rating: "4.8",
-          reviews: "9.450",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.4",
+          reviews: "355",
           darkStage: false,
           icon: "cableClips",
-          chips: ["6 Clip Singole", "Adesivo No-Aloni"],
-          history: [16.9, 16.9, 15.9, 16.9, 15.5, 14.9, 15.9, 14.5, 13.9, 13.5, 12.9, 11.9],
-          verdict: "Ogni clip blocca il cavo lasciandolo scorrere fluido quando tiri il telefono e trattenendo la punta USB-C esattamente sul bordo appena lo stacchi.",
+          image: "images/p10.jpg",
+          chips: ["6 Clip Magnetiche", "3,5 e 4,5 mm"],
+          history: [9.74, 9.74, 9.74, 9.74, 9.74, 9.74, 9.74, 9.74, 9.74, 9.74, 9.74, 9.74],
+          verdict: "Set di 6 clip fermacavi magnetiche in silicone, con adesivo per superfici lisce e chiusura a magnete. Il kit include tre clip da 3,5 mm e tre da 4,5 mm per adattarsi a cavi di diverso spessore.",
           pros: [
-            "Chiusura magnetica a scatto: sganci il cavo del portatile in un secondo per metterlo nello zaino",
-            "Foro da 7,5 mm compatibile anche con cavi USB-C intrecciati spessi e HDMI slim",
-            "Include 3 dischetti adesivi acrilici trasparenti di riserva per riposizionarli"
+            "Magneti al neodimio fino a 6 N per tenere fermi i cavi",
+            "6 clip in due misure: 3 da 3,5 mm e 3 da 4,5 mm",
+            "Installazione senza forare, con adesivo removibile senza residui"
           ],
-          con: "Bisogna attendere circa 20 minuti dopo aver incollato la base prima di mettere in trazione il cavo.",
-          idealFor: "Bordo del comodino, retro scrivania e console centrale dell'auto.",
+          con: "L'adesivo va applicato su superfici lisce e pulite: su muri ruvidi o gesso tiene meno.",
+          idealFor: "Scrivania, comodino, retro del monitor e console dell'auto.",
           specs: [
-            ["Quantità", "6 clip singole indipendenti"],
-            ["Diametro Cavo", "Fino a 7,5 mm"],
-            ["Chiusura", "Cerniera + magnete Neodimio"],
-            ["Adesivo", "Acrilico rimovibile zero residui"]
+            ["Quantità", "6 clip magnetiche"],
+            ["Misure", "3× 3,5 mm + 3× 4,5 mm"],
+            ["Materiale", "Silicone + magnete neodimio"],
+            ["Fissaggio", "Adesivo senza foratura"]
           ],
-          inBox: "6 clip fermacavi magnetiche antracite, 3 pad adesivi acrilici extra, salvietta sgrassante."
+          inBox: "6 clip fermacavi magnetiche UGREEN. Dettagli nella scheda Amazon.it."
         },
         {
           id: "p11",
-          asin: "B0KR11TOR650",
+          asin: "B0FNCB3369",
           category: "EDC",
           isRare: false,
-          shortTitle: "Torcia Portachiavi 650lm USB-C",
-          fullTitle: "LumenKey 650 — Micro Torcia EDC Portachiavi in Alluminio Aeronautico 650 Lumen USB-C IP66 & Calamita",
-          hook: "Lunga come un mignolo ma illumina a giorno un intero cortile",
-          quote: "«Pesa 19 grammi sulle chiavi di casa e la calamita in coda salva le mani al buio»",
-          price: 18.90,
-          oldPrice: 26.90,
+          shortTitle: "Blukar Mini Torcia EDC USB-C",
+          fullTitle: "Blukar Torcia LED Mini Ricaricabile, Torcia EDC Tascabile con Portachiavi",
+          hook: "Torcia tascabile con portachiavi, 3 modalità e ricarica USB-C",
+          quote: "Fino a 5,5 ore di luce continuativa a bassa intensità.",
+          price: 10.99,
+          oldPrice: null,
           coupon: 0,
-          promoDuration: "⏳ Offerta a tempo",
-          rating: "4.8",
-          reviews: "4.150",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.7",
+          reviews: "4.710",
           darkStage: false,
           icon: "flashlight",
-          chips: ["650 Lumen Turbo", "19g + Base Magnete"],
-          history: [26.9, 26.9, 25.9, 24.9, 25.9, 23.9, 23.9, 22.9, 21.9, 20.9, 19.9, 18.9],
-          verdict: "Sparisce nel mazzo di chiavi ma al doppio clic sprigiona un fascio largo da 650 lumen che surclassa di dieci volte il flash dello smartphone.",
+          image: "images/p11.jpg",
+          chips: ["3 Modalità", "IPX6 • USB-C"],
+          history: [10.99, 10.99, 10.99, 10.99, 10.99, 10.99, 10.99, 10.99, 10.99, 10.99, 10.99, 10.99],
+          verdict: "Mini torcia EDC in lega di alluminio con anello portachiavi, 3 modalità di luce (alta, media, bassa), ricarica USB-C e impermeabilità IPX6. Una ricarica completa richiede circa 2 ore e garantisce fino a 5,5 ore di luce continuativa a bassa intensità.",
           pros: [
-            "4 livelli da modalità lucciola 2 lumen (30 ore) fino a Turbo 650 lumen istantaneo",
-            "Coda magnetica per attaccarla al cofano auto o al quadro elettrico avendo entrambe le mani libere",
-            "Clip reversibile per agganciarla alla visiera di un cappellino come lampada frontale"
+            "Ultra compatta, con portachiavi per chiavi o zaino",
+            "3 modalità di luce con memoria dell'ultima usata",
+            "Ricarica USB-C e resistenza all'acqua IPX6"
           ],
-          con: "La modalità Turbo massima da 650 lumen scala a 250 lumen dopo 90 secondi per non scaldare.",
-          idealFor: "Mazzo di chiavi quotidiano, passeggiate serali col cane, blackout e guasti in auto.",
+          con: "La scheda non dichiara il valore esatto in lumen né la portata del fascio.",
+          idealFor: "Mazzo di chiavi, borsa, passeggiate serali e piccole emergenze.",
           specs: [
-            ["Flusso Luce", "650 Lumen max • Portata 95m"],
-            ["Scocca", "Alluminio CNC 6061 • IP66"],
-            ["Dimensioni", "6,1 × 1,5 cm (19 grammi)"],
-            ["Ricarica", "USB-C diretta (35 min piena)"]
+            ["Materiale", "Lega di alluminio"],
+            ["Modalità", "Alta / Media / Bassa"],
+            ["Ricarica", "USB-C, circa 2 ore"],
+            ["Resistenza", "IPX6"]
           ],
-          inBox: "Micro torcia LumenKey 650, anello portachiavi inox, clip reversibile cappellino, cavo USB-C."
+          inBox: "Mini torcia Blukar, cavo USB-C, portachiavi. Contenuto completo nella scheda Amazon.it."
         },
         {
           id: "p12",
-          asin: "B0KR12GRINDC",
+          asin: "B07M5BMJV1",
           category: "Caffè",
           isRare: true,
-          shortTitle: "Macinacaffè Manuale Acciaio CNC",
-          fullTitle: "BurrCraft Pro 420 — Macinacaffè Manuale in Alluminio Monoblocco con Macine Coniche Acciaio CNC 38mm",
-          hook: "Trasforma l'aroma di moka ed espresso con macinatura ultra-uniforme",
-          quote: "«Macina 18 grammi in 35 secondi senza sforzo: differenza in tazza abissale»",
-          price: 54.90,
-          oldPrice: 79.00,
+          shortTitle: "SILBERTHAL Macinacaffè Manuale",
+          fullTitle: "SILBERTHAL Macinacaffe manuale regolabile - Macinino a mano per moka",
+          hook: "6 gradi di macinatura e manovella in acciaio inox, senza corrente",
+          quote: "6 gradi di macinatura, dal caffè turco alla French press.",
+          price: 52.20,
+          oldPrice: 54.95,
           coupon: 0,
-          promoDuration: "Minimo 90gg",
-          rating: "4.9",
-          reviews: "2.340",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.4",
+          reviews: "2.736",
           darkStage: false,
           icon: "grinder",
-          chips: ["Macine CNC 420", "Doppio Cuscinetto"],
-          history: [79.0, 79.0, 76.0, 74.0, 75.0, 71.0, 69.0, 68.0, 64.9, 61.9, 58.9, 54.9],
-          verdict: "Dimentica le vecchie macine in ceramica lente e irregolari: le frese in acciaio inox 420 tagliate al CNC su doppio cuscinetto tagliano il chicco netto esaltando dolcezza e crema.",
+          image: "images/p12.jpg",
+          chips: ["6 Gradi Macinatura", "Contenitore Vetro 40 g"],
+          history: [52.20, 52.20, 52.20, 52.20, 52.20, 52.20, 52.20, 52.20, 52.20, 52.20, 52.20, 52.20],
+          verdict: "Macinacaffè manuale con manovella in acciaio inox e 6 gradi di macinatura, dal caffè turco all'espresso fino alla French press e al cold brew. Include un contenitore extra in vetro con coperchio da 40 g e un pennello per la pulizia.",
           pros: [
-            "36 clic micrometrici precisi dall'espresso fino a Moka, Aeropress e French Press",
-            "Corpo zigrinato antiscivolo ricavato dal pieno con pomello in legno di noce naturale",
-            "Zero polvere fine amara rispetto ai macinini elettrici economici a lame"
+            "6 gradi di macinatura per turco, espresso, filtro, French press e cold brew",
+            "Manovella in acciaio inox, senza elettricità né batterie",
+            "Contenitore extra in vetro da 40 g e pennello inclusi; vetro lavabile in lavastoviglie"
           ],
-          con: "Non va mai lavato sotto l'acqua corrente (si pulisce a secco in 30 secondi col pennello incluso).",
-          idealFor: "Chi compra caffè in grani e vuole il salto di qualità più netto possibile su moka ed espresso.",
+          con: "La macinatura è manuale: per dosi da espresso richiede più tempo rispetto a un macinino elettrico.",
+          idealFor: "Chi macina il caffè in grani a casa o in viaggio e vuole regolare la granulometria.",
           specs: [
-            ["Macine", "Coniche 38mm Acciaio Inox 420 CNC"],
-            ["Asse", "Centrale su doppio cuscinetto sfera"],
-            ["Capienza", "Fino a 25g di caffè in grani"],
-            ["Regolazione", "Ghiera numerata a scatti metallici"]
+            ["Macinatura", "6 gradi regolabili"],
+            ["Manovella", "Acciaio inox"],
+            ["Contenitore", "Vetro 40 g con coperchio"],
+            ["Alimentazione", "Manuale, nessuna batteria"]
           ],
-          inBox: "Macinacaffè BurrCraft CNC, manovella noce/acciaio, pennello pulizia setole naturali, sacca viaggio."
+          inBox: "Macinacaffè manuale SILBERTHAL, contenitore in vetro, pennello. Dettagli nella scheda Amazon.it."
         },
         {
           id: "p13",
-          asin: "B0KR13CUBES4",
+          asin: "B0CMTLJLTG",
           category: "Viaggio",
           isRare: false,
-          shortTitle: "Cubi Compressione Set 4 Ripstop",
-          fullTitle: "PackLite Pro Set 4 Pezzi — Organizer Valigia & Zaino a Doppia Zip di Compressione in Nylon Ripstop",
-          hook: "Riduci del 40% il volume dei vestiti nello zaino bagaglio a mano",
-          quote: "«Cinque giorni fuori volando solo con lo zainetto gratuito sotto il sedile»",
-          price: 22.90,
-          oldPrice: 32.90,
+          shortTitle: "Set 8 Organizer Valigia Compressione",
+          fullTitle: "Organizer Valigia 8 Pezzi Set, Packing Cubes Compression Organizzatori Valigia Viaggio Vacanze e Viaggi, Organizer Valigie Set, Viaggio Accessori Utili",
+          hook: "Otto cubi comprimibili in Oxford 300D per ordinare la valigia",
+          quote: "Etichette con simboli per riconoscere subito il contenuto di ogni cubo.",
+          price: 29.99,
+          oldPrice: null,
           coupon: 0,
-          promoDuration: "Fino a esaurimento",
-          rating: "4.8",
-          reviews: "7.890",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.6",
+          reviews: "4.040",
           darkStage: false,
           icon: "cubes",
-          chips: ["Doppia Zip YKK", "Nylon Ripstop 230g"],
-          history: [32.9, 31.9, 32.9, 30.9, 29.9, 31.9, 28.9, 27.9, 26.9, 25.9, 24.5, 22.9],
-          verdict: "Riempi il cubo, chiudi il coperchio e scorri la seconda cerniera perimetrale che schiaccia fuori l'aria senza bisogno di sacchetti sottovuoto che stropicciano tutto.",
+          image: "images/p13.jpg",
+          chips: ["Set 8 Pezzi", "Oxford 300D Impermeabile"],
+          history: [29.99, 29.99, 29.99, 29.99, 29.99, 29.99, 29.99, 29.99, 29.99, 29.99, 29.99, 29.99],
+          verdict: "Set di 8 organizer da valigia con compressione, realizzati in Oxford 300D resistente agli strappi e impermeabile. Ogni cubo è etichettato con simboli di abbigliamento per distinguere i vestiti; secondo il produttore il set copre viaggi di 7–10 giorni.",
           pros: [
-            "Tessuto paracadute Ripstop idrorepellente antistrappo che pesa in totale appena 230 grammi",
-            "Cordura rinforzata lungo la zip secondaria studiata per non pizzicare mai le magliette",
-            "Disfai e rifai lo zaino in hotel in 15 secondi tenendo divisi maglie, intimo e pantaloni"
+            "8 pezzi per separare e comprimere l'abbigliamento",
+            "Tessuto Oxford 300D impermeabile e resistente agli strappi",
+            "Etichette con simboli per riconoscere subito il contenuto"
           ],
-          con: "Se sovraccarichi troppo il cubo prima di comprimere tende a bombarsi un po' al centro.",
-          idealFor: "Viaggiatori con compagnie low-cost (zaino 40×20×25) e amanti del trolley sempre in ordine.",
+          con: "La chiusura a compressione riduce il volume ma non elimina le pieghe dei capi più rigidi.",
+          idealFor: "Chi viaggia con valigie, bagagli a mano o zaini e vuole tenere tutto in ordine.",
           specs: [
-            ["Set 4 Pezzi", "1 Grande, 2 Medi, 1 Slim + Sacca"],
-            ["Tessuto", "Nylon Ripstop 210D traspirante"],
-            ["Cerniere", "Doppia zip compressione fluida"],
-            ["Peso Totale", "230g l'intero kit"]
+            ["Pezzi", "8 organizer"],
+            ["Materiale", "Oxford 300D impermeabile"],
+            ["Tipo", "Cubi a compressione"],
+            ["Etichette", "Simboli abbigliamento"]
           ],
-          inBox: "1 Cubo XL maglie/felpe, 2 Cubi M t-shirt/camicie, 1 Cubo S intimo/calze."
+          inBox: "Set di 8 organizer da valigia a compressione. Elenco completo nella scheda Amazon.it."
         },
         {
           id: "p14",
-          asin: "B0KR14DUST11",
+          asin: "B0DSW7R4VN",
           category: "Tech",
           isRare: false,
-          shortTitle: "Soffiatore Elettrico 110.000 RPM",
-          fullTitle: "JetBreeze 110K Brushless — Soffiatore Aria Compressa Elettrico Ricaricabile USB-C Tascabile",
-          hook: "Spazza via la polvere da tastiere, ventole PC e auto: addio bombolette",
-          quote: "«Getto impressionante per quanto è piccolo, ripaga 4 bombolette spray in un mese»",
-          price: 31.90,
-          oldPrice: 46.90,
-          coupon: 4.00,
-          promoDuration: "Coupon -4€ attivo",
-          rating: "4.7",
-          reviews: "4.620",
+          shortTitle: "WOLFBOX MF50 Soffiatore 110.000 RPM",
+          fullTitle: "WOLFBOX MF50 Soffiatore a Batteria, Soffiatore Aria Compressa Elettrico",
+          hook: "Motore brushless a 110.000 giri/min per spolverare PC e tastiere",
+          quote: "Fino a 240 minuti di autonomia alla velocità minima, 200 g di peso.",
+          price: 35.99,
+          oldPrice: 47.49,
+          coupon: 0,
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.6",
+          reviews: "17.879",
           darkStage: true,
           icon: "blower",
-          chips: ["110.000 RPM", "Zero Condensa"],
-          history: [46.9, 45.9, 46.9, 44.9, 42.9, 43.9, 40.9, 39.9, 38.9, 36.9, 34.9, 31.9],
-          verdict: "Turbina brushless metallica tascabile che soffia aria secca fino a 48 m/s senza mai congelarsi o sputare liquido propellente sulle schede elettroniche.",
+          image: "images/p14.jpg",
+          chips: ["110.000 RPM Brushless", "3 Velocità • 200 g"],
+          history: [35.99, 35.99, 35.99, 35.99, 35.99, 35.99, 35.99, 35.99, 35.99, 35.99, 35.99, 35.99],
+          verdict: "Soffiatore a batteria con motore brushless fino a 110.000 RPM e 3 velocità regolabili. Pesa 200 g, include 4 ugelli e secondo WOLFBOX offre fino a 240 minuti di autonomia alla velocità minima e 30 minuti alla massima.",
           pros: [
-            "Rotella continua della potenza da brezza delicata per obiettivi foto a getto massimo per radiatori PC",
-            "Ottimo anche per pulire macinacaffè, bocchette dell'auto, filtri aspirapolvere e gonfiare materassini",
-            "Batteria da 6000mAh USB-C con ricarica rapida in 2 ore"
+            "Motore brushless da 110.000 RPM con flusso d'aria concentrato",
+            "3 velocità per adattarsi a superfici delicate o polvere ostinata",
+            "Solo 200 g con 4 ugelli in dotazione"
           ],
-          con: "Alla spinta massima da 110.000 giri produce un fischio acuto simile a un piccolo phon potente.",
-          idealFor: "Pulizia regolare di tastiere meccaniche, case PC, PS5, attrezzatura fotografica e interni auto.",
+          con: "Alla velocità massima l'autonomia scende a circa 30 minuti.",
+          idealFor: "Pulizia di tastiere, case PC, console, fotocamere e interni auto senza bombolette.",
           specs: [
-            ["Motore", "Brushless 110.000 giri/min"],
-            ["Velocità Aria", "Fino a 48 m/s regolabile"],
-            ["Batteria", "6000mAh USB-C (fino a 45 min)"],
-            ["Accessori", "4 bocchette magnetiche + spazzole"]
+            ["Motore", "Brushless 110.000 RPM"],
+            ["Velocità", "3 livelli"],
+            ["Autonomia", "Fino a 240 min a bassa velocità"],
+            ["Peso", "200 g • 4 ugelli inclusi"]
           ],
-          inBox: "Soffiatore JetBreeze 110K, 3 ugelli magnetici concentratori/gonfiaggio, 2 spazzole antistatiche, cavo USB-C."
+          inBox: "Soffiatore WOLFBOX MF50, 4 ugelli. Contenuto completo nella scheda Amazon.it."
         },
         {
           id: "p15",
-          asin: "B0KR15THERMO",
+          asin: "B01LXI5HYH",
           category: "Casa",
           isRare: false,
-          shortTitle: "Termometro Cucina Istantaneo IP67",
-          fullTitle: "InstaProbe 0.5s IP67 — Termometro Cucina Digitale Istantaneo Sonda Pieghevole Magnetico Lavabile",
-          hook: "Legge la temperatura al cuore in 0,5 secondi per bistecche e fritture",
-          quote: "«Mai più pollo secco o olio bruciato, e a fine cena lo lavi sotto il rubinetto»",
-          price: 16.90,
-          oldPrice: 23.90,
+          shortTitle: "TempPro TP02S Termometro Istantaneo",
+          fullTitle: "TempPro TP02S Termometro da Cucina Digitale a Lettura Istantanea",
+          hook: "Lettura in 1–3 secondi con sonda inox da 5,35 pollici",
+          quote: "Range da -50 °C a +300 °C con precisione ±0,5 °C.",
+          price: 9.99,
+          oldPrice: 11.99,
           coupon: 0,
-          promoDuration: "⏳ Scade tra 5h",
-          rating: "4.8",
-          reviews: "6.980",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.5",
+          reviews: "40.493",
           darkStage: false,
           icon: "thermo",
-          chips: ["Lettura 0,5s", "IP67 + Calamita"],
-          history: [23.9, 23.9, 22.9, 23.9, 21.9, 22.5, 20.9, 20.9, 19.9, 18.9, 18.5, 16.9],
-          verdict: "Apri la sonda in acciaio e si accende all'istante mostrando il grado esatto in mezzo secondo; finito di cucinare lo sciacqui con la spugna e lo attacchi al frigo.",
+          image: "images/p15.jpg",
+          chips: ["-50 °C / +300 °C", "Lettura 1–3 s"],
+          history: [9.99, 9.99, 9.99, 9.99, 9.99, 9.99, 9.99, 9.99, 9.99, 9.99, 9.99, 9.99],
+          verdict: "Termometro da cucina digitale con lettura in 1–3 secondi e precisione ±0,5 °C, intervallo da -50 °C a +300 °C. La sonda in acciaio inossidabile da 5,35 pollici tiene la mano lontana da schizzi e calore; si spegne da solo dopo 10 minuti di inattività.",
           pros: [
-            "Punta assottigliata da 1,7 mm che non lascia fori visibili né fa uscire i succhi dalla carne",
-            "Schermo retroilluminato grande che ruota automaticamente di 180° anche per i mancini",
-            "Impermeabile IP67 certificato e retro magnetico sempre pronto a portata di mano"
+            "Lettura rapida in 1–3 secondi con precisione ±0,5 °C",
+            "Range ampio da -50 °C a +300 °C, adatto anche al barbecue",
+            "Sonda lunga 5,35 pollici, gancio e custodia da tasca inclusi"
           ],
-          con: "Va usato per misurazioni istantanee manuali (non va chiuso dentro il forno caldo durante la cottura).",
-          idealFor: "Grigliate, tagliate al sangue perfetto, olio di frittura a 175°C, lievitati e temperaggio cioccolato.",
+          con: "La custodia è da tasca e il termometro non è dichiarato impermeabile: evitare il lavaggio in lavastoviglie.",
+          idealFor: "Grigliate, arrosti, fritture, lievitati e preparazioni in cucina.",
           specs: [
-            ["Tempo Risposta", "0,5 – 0,8 secondi (±0,3°C)"],
-            ["Range", "Da -50°C a +300°C"],
-            ["Protezione", "Impermeabile IP67 lavabile"],
-            ["Sonda", "Acciaio Inox 304 alimentare"]
+            ["Tempo di lettura", "1–3 secondi"],
+            ["Precisione", "±0,5 °C"],
+            ["Range", "-50 °C / +300 °C"],
+            ["Sonda", "Acciaio inox, 5,35 pollici"]
           ],
-          inBox: "Termometro pieghevole InstaProbe IP67, batteria AAA già inserita, guida temperature di cottura."
+          inBox: "Termometro TempPro TP02S con custodia protettiva. Dettagli nella scheda Amazon.it."
         },
         {
           id: "p16",
-          asin: "B0KR16TRVGAN",
+          asin: "B0GGGLZYSS",
           category: "Viaggio",
           isRare: false,
-          shortTitle: "Adattatore Viaggio GaN 45W 2×USB-C",
-          fullTitle: "WorldPlug GaN 45W — Adattatore Universale da Viaggio 180 Paesi (USA/UK/AUS/JP/EU) con 2×USB-C PD + 2×USB-A",
-          hook: "Prese per tutto il mondo + caricatore rapido GaN 45W in un solo cubo",
-          quote: "«Usato tra Londra, Tokyo e New York caricando iPad, due telefoni e fotocamera insieme»",
-          price: 26.90,
-          oldPrice: 37.90,
+          shortTitle: "UGREEN Adattatore Universale 6 in 1",
+          fullTitle: "UGREEN 6 IN 1 Adattatore Universale da Viaggio PD 45W 2 Prese AC 4 USB",
+          hook: "2 prese AC e 4 USB con PD 45 W per oltre 200 paesi",
+          quote: "2 USB-C PD 45 W + 2 USB-A + 2 prese AC in 150 g.",
+          price: 25.99,
+          oldPrice: 39.99,
           coupon: 0,
-          promoDuration: "Minimo 90gg",
-          rating: "4.8",
-          reviews: "5.120",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.7",
+          reviews: "467",
           darkStage: false,
           icon: "adapter",
-          chips: ["180+ Paesi", "GaN 45W + Fusibile"],
-          history: [37.9, 36.9, 37.9, 35.9, 34.9, 35.9, 33.9, 32.9, 31.9, 29.9, 28.9, 26.9],
-          verdict: "Scorrimenti fluidi bloccabili per USA, Regno Unito, Giappone e Australia con dentro un vero alimentatore GaN da 45W che carica anche un MacBook Air senza portarsi altri blocchi.",
+          image: "images/p16.jpg",
+          chips: ["Oltre 200 Paesi", "PD 45W • 6 in 1"],
+          history: [25.99, 25.99, 25.99, 25.99, 25.99, 25.99, 25.99, 25.99, 25.99, 25.99, 25.99, 25.99],
+          verdict: "Adattatore universale da viaggio con 2 prese AC (max 2300 W) e 4 porte USB (2 USB-C PD fino a 45 W su una porta + 2 USB-A), per 6 dispositivi contemporaneamente. Compatibile con spine di tipo A, I, G, C/E/K in oltre 200 paesi; piedini pieghevoli e peso di 150 g.",
           pros: [
-            "Alimenta 5 dispositivi insieme: 1 presa AC universale frontale + 2 USB-C PD + 2 USB-A",
-            "Doppio fusibile ceramico da 10A autoripristinante/di scorta alloggiato direttamente nella scocca",
-            "Meccanismo di sicurezza che impedisce l'uscita di due spine contemporaneamente"
+            "6 dispositivi insieme: 2 prese AC + 2 USB-C + 2 USB-A",
+            "USB-C PD 45 W su singola porta, senza caricatore supplementare",
+            "Compatibile con oltre 200 paesi e piedini pieghevoli"
           ],
-          con: "Come ogni adattatore da viaggio compatto non converte il voltaggio 110V→230V per vecchi phon non dual-voltage.",
-          idealFor: "Viaggi intercontinentali, Regno Unito, Stati Uniti e Giappone con un unico accessorio nello zaino.",
+          con: "Le prese AC non convertono la tensione: non usarlo con apparecchi a 110 V non dual-voltage.",
+          idealFor: "Viaggi intercontinentali in USA, Regno Unito, Giappone, Australia e oltre.",
           specs: [
-            ["Compatibilità", "USA, UK, EU, AUS, JP (180+ Paesi)"],
-            ["Uscita USB-C", "GaN 45W Power Delivery 3.0"],
-            ["Carico Presa AC", "Max 2500W a 250V (10A)"],
-            ["Dimensioni", "7,1 × 5,3 × 5,1 cm (155g)"]
+            ["Prese AC", "2 (max 2300 W)"],
+            ["USB", "2× USB-C PD 45W + 2× USB-A"],
+            ["Paesi", "Oltre 200 (tipi A, I, G, C/E/K)"],
+            ["Misure", "4,5 × 8,9 × 2,5 cm • 150 g"]
           ],
-          inBox: "Adattatore universale GaN 45W, fusibile 10A di ricambio integrato, custodia rigida zip da viaggio."
+          inBox: "Adattatore universale UGREEN 6 in 1. Contenuto completo nella scheda Amazon.it."
         },
         {
           id: "p17",
-          asin: "B0KR17DSKMAT",
+          asin: "B07W5JK3Z2",
           category: "Scrivania",
           isRare: false,
-          shortTitle: "Tappetino Scrivania Doppio 80×40",
-          fullTitle: "DeskFelt & Vegan Leather 80×40 cm — Tappetino Scrivania Impermeabile Doppio Lato (Antracite / Sughero)",
-          hook: "Ordina subito la postazione, protegge il tavolo e fa scorrere il mouse",
-          quote: "«Spessore morbido sotto i gomiti e basta un panno umido se cade una goccia di caffè»",
-          price: 18.90,
-          oldPrice: null,
+          shortTitle: "Logitech Desk Mat Studio Series",
+          fullTitle: "Logitech Desk Mat - Studio Series",
+          hook: "Tappetino extra-large idrorepellente con base in gomma antiscivolo",
+          quote: "Lavabile con un panno umido, con base in gomma naturale antiscivolo.",
+          price: 9.90,
+          oldPrice: 19.99,
           coupon: 0,
-          promoDuration: "Prezzo onesto stabile",
-          rating: "4.7",
-          reviews: "8.240",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.6",
+          reviews: "6.835",
           darkStage: true,
           icon: "deskmat",
-          chips: ["80 × 40 cm", "Pelle Vegana + Sughero"],
-          history: [18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9],
-          verdict: "Un prodotto senza finti sconti gonfiati che vale ogni centesimo: superficie opaca finissima per i sensori ottici dei mouse moderni e lato inferiore in sughero naturale caldo.",
+          image: "images/p17.jpg",
+          chips: ["Tessuto Idrorepellente", "Base Gomma Antiscivolo"],
+          history: [9.90, 9.90, 9.90, 9.90, 9.90, 9.90, 9.90, 9.90, 9.90, 9.90, 9.90, 9.90],
+          verdict: "Tappetino da scrivania extra-large in morbido tessuto idrorepellente, lavabile con un panno umido. La superficie a basso attrito fa scorrere il mouse in silenzio, mentre la base in gomma naturale antiscivolo mantiene il tappetino fermo.",
           pros: [
-            "Misura 80×40 cm generosa che ospita tastiera, mouse, tazza e taccuino attutendo i rumori",
-            "Trattamento idrorepellente opaco antiriflesso facilissimo da pulire in 5 secondi",
-            "Bordi tagliati al laser e cuciti piatti che non graffiano i polsi durante la scrittura"
+            "Superficie idrorepellente e facile da pulire con un panno umido",
+            "Scorrimento silenzioso e senza sforzo per il mouse",
+            "Bordi anti-sfregamento e base in gomma antiscivolo"
           ],
-          con: "Arrivando arrotolato nel tubo ci mette una nottata steso sul tavolo per appiattirsi del tutto agli angoli.",
-          idealFor: "Chi vuole dare ordine visivo e comfort tattile immediato alla scrivania sotto i 20€.",
+          con: "È disponibile in colori pastello: verifica che il colore scelto si abbini alla scrivania.",
+          idealFor: "Chi vuole proteggere la scrivania e migliorare comfort e ordine della postazione.",
           specs: [
-            ["Dimensioni", "80 × 40 cm • Spessore 2,5 mm"],
-            ["Lato A", "Pelle PU vegana opaca micro-testurizzata"],
-            ["Lato B", "Sughero naturale portoghese antiscivolo"],
-            ["Manutenzione", "Impermeabile • Lavabile con panno"]
+            ["Tipo", "Desk mat extra-large"],
+            ["Superficie", "Tessuto idrorepellente"],
+            ["Base", "Gomma naturale antiscivolo"],
+            ["Materiali", "Poliestere riciclato"]
           ],
-          inBox: "Tappetino reversibile 80×40 cm, fascetta in pelle vegana con bottone per trasporto."
+          inBox: "Tappetino Logitech Desk Mat Studio Series. Dettagli nella scheda Amazon.it."
         },
         {
           id: "p18",
-          asin: "B0KR18BOXCUT",
+          asin: "B07T8J6L75",
           category: "EDC",
           isRare: false,
-          shortTitle: "Apripacchi Ceramica Micro-EDC",
-          fullTitle: "SlicePill Micro — Tagliacarte & Apripacchi Magnetico con Lama Sicura in Ceramica Zirconio Auto-Retrattile",
-          hook: "Apre qualsiasi pacco Amazon senza mai tagliare dita o contenuto",
-          quote: "«Sta attaccato al frigo vicino all'ingresso: comodissimo ogni volta che suona il corriere»",
-          price: 12.90,
-          oldPrice: 17.90,
+          shortTitle: "Amazon Basics Taglierino Autobloccante",
+          fullTitle: "Amazon Basics Taglierino multiuso autobloccante, con corpo in lega di zinco, in confezione da 2 pezzi con 20 lame SK5 extra per tagli di precisione, Argento",
+          hook: "Due taglierini con 20 lame SK5 di ricambio",
+          quote: "Lama a 45 gradi tagliabile per restare sempre affilata.",
+          price: 6.29,
+          oldPrice: null,
           coupon: 0,
-          promoDuration: "✓ Offerta Prime",
-          rating: "4.8",
-          reviews: "5.340",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.6",
+          reviews: "3.441",
           darkStage: false,
           icon: "boxcutter",
-          chips: ["Ceramica Sicura", "Magnete Frigo"],
-          history: [17.9, 17.9, 16.9, 17.5, 16.9, 15.9, 16.5, 15.5, 14.9, 14.5, 13.9, 12.9],
-          verdict: "La micro-punta in ossido di zirconio sporge di soli 4 mm con angolo smussato: incide nastro telato e cartone come il burro ma è amica dei polpastrelli e non danneggia la merce dentro.",
+          image: "images/p18.jpg",
+          chips: ["2 Taglierini + 20 Lame", "Lame SK5 18 e 9 mm"],
+          history: [6.29, 6.29, 6.29, 6.29, 6.29, 6.29, 6.29, 6.29, 6.29, 6.29, 6.29, 6.29],
+          verdict: "Confezione da 2 taglierini multiuso con corpo in lega di zinco e 20 lame di ricambio SK5 (10 da 18 mm e 10 da 9 mm). Il blocco di sicurezza previene lo scivolamento della lama; la lama a 45 gradi è tagliabile per restare sempre affilata.",
           pros: [
-            "Molla auto-retrattile: appena togli il pollice la lama rientra da sola in totale sicurezza",
-            "Calamita integrata per tenerlo sempre pronto sulla porta blindata, sul frigo o sulla scaffalatura",
-            "La ceramica non arrugginisce mai, non si incolla di adesivo e dura 10 volte l'acciaio"
+            "2 taglierini di misure diverse con 20 lame SK5 incluse",
+            "Meccanismo autobloccante con linguetta di sicurezza",
+            "Clip da tasca e lama tagliabile per mantenerla affilata"
           ],
-          con: "Essendo sporgente solo 4 mm per sicurezza, non serve per tagliare lastre di polistirolo spesso.",
-          idealFor: "Ingresso di casa, ufficio e mazzo di chiavi per aprire pacchi, blister rigidi e buste in un lampo.",
+          con: "Le lame sono in acciaio SK5, non in ceramica: richiedono le normali precauzioni d'uso.",
+          idealFor: "Aprire scatole e pacchi, tagliare carta, vinile e materiali leggeri in casa o in ufficio.",
           specs: [
-            ["Lama", "Ceramica Ossido di Zirconio (4 mm)"],
-            ["Meccanismo", "Slitta a molla auto-retrattile"],
-            ["Fissaggio", "Magnete N52 + foro portachiavi"],
-            ["Dimensioni", "6,0 × 2,2 × 1,0 cm (18g)"]
+            ["Confezione", "2 taglierini + 20 lame"],
+            ["Lame", "SK5, 18 mm e 9 mm"],
+            ["Corpo", "Lega di zinco"],
+            ["Sicurezza", "Autobloccante"]
           ],
-          inBox: "Confezione da 2 Apripacchi magnetici SlicePill (1 Antracite + 1 Salvia)."
+          inBox: "2 taglierini Amazon Basics, 20 lame SK5 di ricambio. Dettagli nella scheda Amazon.it."
         },
         {
           id: "p19",
-          asin: "B0KR19FROTHR",
+          asin: "B07NW765HB",
           category: "Caffè",
           isRare: false,
-          shortTitle: "Montalatte Induzione Inox Caldo/Freddo",
-          fullTitle: "BaristaFoam Inox Pro — Montalatte Elettrico ad Induzione con Bricco Acciaio Inox Lavabile in Lavastoviglie",
-          hook: "Crema di latte densa da cappuccino o fredda in 70s, bricco in lavastoviglie",
-          quote: "«Finalmente il bricco si stacca dalla base elettrica e non si brucia mai il latte sul fondo»",
-          price: 42.90,
-          oldPrice: 59.90,
+          shortTitle: "Bialetti Milk Frother Elettrico",
+          fullTitle: "Bialetti Milk Frother Elettrico, Montalatte per Cappuccino, Capacità 150 ml Cappuccino o 300 ml Latte Caldo, Rosso",
+          hook: "Montalatte elettrico con doppia frusta e interno antiaderente",
+          quote: "150 ml per il cappuccino e 300 ml per il latte caldo.",
+          price: 39.90,
+          oldPrice: 54.90,
           coupon: 0,
-          promoDuration: "⏳ Scade stasera",
-          rating: "4.8",
-          reviews: "3.920",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.2",
+          reviews: "1.780",
           darkStage: false,
           icon: "frother",
-          chips: ["Induzione Inox", "Bricco Lavastoviglie"],
-          history: [59.9, 58.9, 59.9, 56.9, 54.9, 55.9, 52.9, 51.9, 49.9, 47.9, 45.9, 42.9],
-          verdict: "A differenza dei montalatte economici monoblocco che si bruciano sul fondo e non puoi lavare bene, qui la caraffa in puro acciaio Inox 304 si solleva dalla base ad induzione e va dritta in lavastoviglie.",
+          image: "images/p19.jpg",
+          chips: ["150 ml Cappuccino", "300 ml Latte Caldo"],
+          history: [39.90, 39.90, 39.90, 39.90, 39.90, 39.90, 39.90, 39.90, 39.90, 39.90, 39.90, 39.90],
+          verdict: "Montalatte elettrico Bialetti con doppia frusta per montare e mescolare il latte caldo, interno con rivestimento antiaderente facile da pulire e base fredda indipendente da appoggiare su qualsiasi superficie. Capacità 150 ml per cappuccino o 300 ml per latte caldo.",
           pros: [
-            "4 programmi dedicati: micro-schiuma vellutata cappuccino, schiuma fredda estiva, latte caldo e cioccolata densa",
-            "Ottimo risultato cremoso anche con bevande vegetali di avena e soia versione Barista",
-            "Beccuccio sagomato da vero bricco barista per versare comodamente senza sgocciolare"
+            "Doppia frusta per montare e riscaldare il latte",
+            "Interno antiaderente facile da pulire",
+            "Base indipendente appoggiabile su qualsiasi piano"
           ],
-          con: "Per la schiuma montata la capienza massima è 160 ml (due cappuccini), mentre per scaldare arriva a 350 ml.",
-          idealFor: "Amanti di cappuccino cremoso, iced coffee estivo e cioccolata calda fatta con pezzi di cioccolato vero.",
+          con: "Capacità contenuta: 150 ml per la schiuma e 300 ml per il latte caldo.",
+          idealFor: "Chi vuole preparare cappuccini e bevande calde con schiuma a casa.",
           specs: [
-            ["Sistema", "Riscaldamento magnetico a induzione"],
-            ["Caraffa", "Acciaio Inox 304 estraibile (lavastoviglie)"],
-            ["Capacità", "160 ml schiuma / 350 ml latte caldo"],
-            ["Programmi", "4 modalità + spegnimento automatico"]
+            ["Capacità", "150 ml cappuccino / 300 ml latte"],
+            ["Sistema", "Doppia frusta"],
+            ["Rivestimento", "Interno antiaderente"],
+            ["Base", "Fredda indipendente"]
           ],
-          inBox: "Base induzione 500W, caraffa Inox 304 con beccuccio, dischetto magnetico schiuma + dischetto cioccolata."
+          inBox: "Montalatte Bialetti Milk Frother (Rosso). Contenuto completo nella scheda Amazon.it."
         },
         {
           id: "p20",
-          asin: "B0KR20DYNLUG",
+          asin: "B0D7H9F4RD",
           category: "Viaggio",
           isRare: false,
-          shortTitle: "Bilancia Bagaglio Senza Batterie",
-          fullTitle: "KineticWeigh 50kg — Bilancia Pesa-Valigie Digitale Ecologica a Dinamo (Zero Pile Scariche in Aeroporto)",
-          hook: "Scuoti o premi 3 volte la leva e funziona sempre: mai più pile scariche",
-          quote: "«Geniale: la lasci in valigia un anno, dai tre pompate in hotel prima del ritorno ed è pronta»",
-          price: 14.90,
-          oldPrice: null,
+          shortTitle: "MYCARBON Bilancia Bagaglio 50 kg",
+          fullTitle: "MYCARBON Bilancia per Valigie Elettronica 50KG Funzione Tara LCD Display",
+          hook: "Fino a 50 kg con display retroilluminato e funzione tara",
+          quote: "Risoluzione di 10 g e blocco automatico della lettura.",
+          price: 10.82,
+          oldPrice: 15.00,
           coupon: 0,
-          promoDuration: "Prezzo onesto stabile",
-          rating: "4.8",
-          reviews: "6.410",
+          promoDuration: "✓ Disponibile su Amazon.it",
+          rating: "4.6",
+          reviews: "32.545",
           darkStage: true,
           icon: "luggageScale",
-          chips: ["Dinamo Zero Pile", "Fino a 50 kg (±50g)"],
-          history: [14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9, 14.9],
-          verdict: "Risolve il difetto numero uno di tutte le bilance da bagaglio: trovare la pila a bottone CR2032 morta la sera prima del volo di ritorno. Tre pressioni sul tasto dinamo e pesa fino a 50 kg.",
+          image: "images/p20.jpg",
+          chips: ["Fino a 50 kg", "Solo 83 g • LCD"],
+          history: [10.82, 10.82, 10.82, 10.82, 10.82, 10.82, 10.82, 10.82, 10.82, 10.82, 10.82, 10.82],
+          verdict: "Bilancia pesa-valigie digitale fino a 50 kg (110 lb) con risoluzione di 10 g, display LCD retroilluminato, funzione tara e blocco automatico della lettura. Pesa 83 g incluse le batterie, misura 154 × 31 × 55 mm e si alimenta con una batteria CR2032.",
           pros: [
-            "Micro-generatore cinetico eterno: zero batterie a bottone da comprare e permesso anche in stiva/cabina",
-            "Blocco automatico del peso sul display LCD con avviso sonoro appena la valigia è stabile",
-            "Cinghia in nylon intrecciato con gancio metallico robusto che non riga la maniglia del trolley"
+            "Portata fino a 50 kg con risoluzione di 10 g",
+            "Display retroilluminato, funzione tara e blocco automatico",
+            "Solo 83 g, entra in valigia senza ingombro"
           ],
-          con: "Con valigie oltre i 23 kg conviene sollevarla afferrando l'impugnatura con entrambe le mani.",
-          idealFor: "Chiunque voli almeno una volta l'anno e voglia evitare 55€ di supplemento per 1 kg di souvenir di troppo.",
+          con: "Usa una batteria a bottone CR2032: ricordati di controllarla prima del viaggio.",
+          idealFor: "Chi viaggia in aereo e vuole pesare valigie e bagagli a mano prima di partire.",
           specs: [
-            ["Alimentazione", "Dinamo cinetica (Zero batterie)"],
-            ["Portata Max", "50 kg / 110 lb (divisione 50g)"],
-            ["Funzioni", "Auto-Hold peso, Tara, °C/kg/lb"],
-            ["Peso", "95 grammi • Compatta da tasca"]
+            ["Portata", "Fino a 50 kg (110 lb)"],
+            ["Risoluzione", "10 g"],
+            ["Alimentazione", "Batteria CR2032"],
+            ["Misure", "154 × 31 × 55 mm • 83 g"]
           ],
-          inBox: "Bilancia bagaglio a dinamo KineticWeigh 50kg con cinghia aggancio rapido in acciaio."
+          inBox: "Bilancia bagaglio MYCARBON. Dettagli nella scheda Amazon.it."
         }
       ];
 
@@ -3016,6 +3061,7 @@
         hintDismissed: false,
         sheetOpen: false,
         listViewOpen: false,
+        autoResumeAt: performance.now() + 1200,
         lastTime: performance.now()
       };
 
@@ -3219,6 +3265,7 @@
         state.vx = 0;
         state.vy = 0;
         updatePassiveFocusFromCam();
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 1200);
         saveWallPosition();
       }
 
@@ -3438,6 +3485,7 @@
         state.smoothSpeed = 0;
         updatePassiveFocusFromCam();
         state.mode = "IDLE";
+        state.autoResumeAt = performance.now() + 1400;
         saveWallPosition();
       }
 
@@ -3592,6 +3640,7 @@
         if (state.sheetOpen) return;
         if (e.cancelable) e.preventDefault();
         needsRedraw = true;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 900);
 
         if (state.isPinching && e.touches.length < 2) {
           state.isPinching = false;
@@ -3667,6 +3716,7 @@
         if (state.sheetOpen) return;
         if (e.cancelable) e.preventDefault();
         needsRedraw = true;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 900);
         dismissHint();
 
         if (state.mode === "SLOT_RUN") {
@@ -3773,6 +3823,7 @@
         state.vy = 0;
         state.mode = "TAP_CENTER";
         needsRedraw = true;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 4500);
         safeVibrate(4);
         soundEngine.tick(0.45);
       }
@@ -3881,6 +3932,7 @@
             state.vx = 0;
             state.vy = 0;
             state.mode = "IDLE";
+            state.autoResumeAt = Math.max(state.autoResumeAt, now + 700);
           }
         } else if (state.mode === "TAP_CENTER") {
           // Dolce centratura fluida attivata SOLO quando l'utente tocca volontariamente una card per aprirla
@@ -3894,6 +3946,7 @@
             state.camX = state.snapX;
             state.camY = state.snapY;
             state.mode = "IDLE";
+            state.autoResumeAt = Math.max(state.autoResumeAt, now + 2600);
           }
         } else if (state.mode === "CATCH_SNAP") {
           // Micro-rimbalzo morbido attivo SOLO sul Freno al Volo (Catch-in-Flight)
@@ -3913,6 +3966,7 @@
             state.vx = 0;
             state.vy = 0;
             state.mode = "IDLE";
+            state.autoResumeAt = Math.max(state.autoResumeAt, now + 1600);
           }
         } else if (state.mode === "SLOT_RUN") {
           let allDone = true;
@@ -3968,7 +4022,24 @@
             // Consolida gli spostamenti interi delle celle nella matrice azzerando qualsiasi offset residuo
             consolidateSlotReelsToWall(false);
             state.mode = "IDLE";
+            state.autoResumeAt = Math.max(state.autoResumeAt, now + 1200);
           }
+        }
+
+        // Scorrimento automatico continuo: quando il muro è fermo e nessuno sta interagendo
+        // riparte da solo in diagonale, proponendo sempre i 20 prodotti del catalogo.
+        if (!PREFERS_REDUCED_MOTION &&
+            state.mode === "IDLE" &&
+            !state.sheetOpen &&
+            !state.listViewOpen &&
+            !state.isDragging &&
+            !state.pointerDown &&
+            !state.isPinching &&
+            now >= state.autoResumeAt) {
+          state.camX += AUTO_SCROLL_VX * dt;
+          state.camY += AUTO_SCROLL_VY * dt;
+          updatePassiveFocusFromCam();
+          needsRedraw = true;
         }
 
         // Tick meccanici discreti al passaggio delle tessere
@@ -3997,7 +4068,7 @@
 
             const vNorm = Math.min(1, Math.max(0, (state.smoothSpeed - 180) / 2800));
             const curve = 1 - Math.pow(1 - vNorm, 1.65);
-            const minFlightZ = Math.min(baseZ, 0.38);
+            const minFlightZ = PREFERS_REDUCED_MOTION ? baseZ : Math.min(baseZ, 0.38);
             const targetZ = baseZ - curve * (baseZ - minFlightZ);
             state.zoomSpring = false;
             const rate = targetZ < state.zoom ? 9.5 : 6.4;
@@ -4172,19 +4243,61 @@
         ctx.stroke();
       }
 
-      function drawPhotoStage(x, y, w, h, r, p, forceDark, artScale) {
-        const useDark = Boolean(forceDark || p.darkStage);
-        ctx.fillStyle = useDark ? "#262A33" : "#EAE7E1";
-        drawRoundedRect(ctx, x, y, w, h, r);
-        ctx.fill();
+      // Cache immagini reali dei prodotti (scaricate in /images) con fallback sull'illustrazione vettoriale
+      const productImageCache = {};
+      function getProductImage(p) {
+        if (!p || !p.image) return null;
+        let rec = productImageCache[p.id];
+        if (!rec) {
+          const img = new Image();
+          rec = productImageCache[p.id] = { img: img, loaded: false, failed: false };
+          img.onload = function () {
+            rec.loaded = true;
+            needsRedraw = true;
+          };
+          img.onerror = function () {
+            rec.failed = true;
+          };
+          img.decoding = "async";
+          img.src = p.image;
+        }
+        return rec.loaded ? rec.img : null;
+      }
 
-        ctx.strokeStyle = useDark ? "rgba(255, 255, 255, 0.07)" : "rgba(0, 0, 0, 0.06)";
+      function drawPhotoStage(x, y, w, h, r, p, forceDark, artScale) {
+        const img = getProductImage(p);
+        const useDark = Boolean(forceDark || p.darkStage);
+
+        if (img) {
+          // Foto ufficiale del prodotto su fondo bianco studio
+          ctx.fillStyle = "#FFFFFF";
+          drawRoundedRect(ctx, x, y, w, h, r);
+          ctx.fill();
+
+          ctx.save();
+          drawRoundedRect(ctx, x, y, w, h, r);
+          ctx.clip();
+          const iw = img.naturalWidth || img.width || 1;
+          const ih = img.naturalHeight || img.height || 1;
+          const pad = Math.min(w, h) * 0.05;
+          const scale = Math.min((w - pad * 2) / iw, (h - pad * 2) / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          ctx.drawImage(img, x + (w - dw) * 0.5, y + (h - dh) * 0.5, dw, dh);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = useDark ? "#262A33" : "#EAE7E1";
+          drawRoundedRect(ctx, x, y, w, h, r);
+          ctx.fill();
+
+          const artSize = Math.min(w, h) * (artScale || 0.88);
+          drawProductStudioArt(ctx, p.icon, x + w * 0.5, y + h * 0.52, artSize, useDark);
+        }
+
+        ctx.strokeStyle = img ? "rgba(0, 0, 0, 0.08)" : (useDark ? "rgba(255, 255, 255, 0.07)" : "rgba(0, 0, 0, 0.06)");
         ctx.lineWidth = 1;
         drawRoundedRect(ctx, x, y, w, h, r);
         ctx.stroke();
-
-        const artSize = Math.min(w, h) * (artScale || 0.88);
-        drawProductStudioArt(ctx, p.icon, x + w * 0.5, y + h * 0.52, artSize, useDark);
       }
 
       function drawStageOverlays(x, y, w, h, p, lodMid, lodNear) {
@@ -4238,7 +4351,7 @@
           ctx.fillText(disc, bx + bw * 0.5, by + bh * 0.5 + 0.5);
         }
 
-        // Basso Sinistra: Stelle + Prime Domani a Zoom Vicino (> 0.88x) o Coupon badge
+        // Basso Sinistra: Stelle + disponibilità Amazon a Zoom Vicino (> 0.88x) o Coupon badge
         if (lodNear > 0.12) {
           ctx.save();
           ctx.globalAlpha *= lodNear;
@@ -4251,7 +4364,7 @@
           ctx.fillStyle = "#F2B456";
           ctx.fillText("★ " + p.rating, x + 13, y + h - 16);
           ctx.fillStyle = "#5BB4F7";
-          ctx.fillText("✓ Prime Domani", x + 46, y + h - 16);
+          ctx.fillText("✓ Su Amazon.it", x + 46, y + h - 16);
           ctx.restore();
         }
 
@@ -4601,7 +4714,7 @@
           ctx.fillStyle = "#8D95A7";
           ctx.textAlign = "left";
           ctx.textBaseline = "alphabetic";
-          fitText(ctx, "Crollo 90gg", bx + 9, y + 12 + sq - 7, bw - 14);
+          fitText(ctx, "Storico 90gg", bx + 9, y + 12 + sq - 7, bw - 14);
         }
 
         const padX = x + 14;
@@ -4621,7 +4734,7 @@
           ctx.globalAlpha *= lodNear;
           ctx.font = "750 10px -apple-system, BlinkMacSystemFont, sans-serif";
           ctx.fillStyle = "#5BB4F7";
-          ctx.fillText("✓ Prime Domani  •  ★ " + p.rating, padX, y + sq + 53);
+          ctx.fillText("✓ Su Amazon.it  •  ★ " + p.rating, padX, y + sq + 53);
 
           ctx.font = "550 11px -apple-system, BlinkMacSystemFont, sans-serif";
           ctx.fillStyle = "#B8C0CF";
@@ -4721,6 +4834,7 @@
       };
 
       const studioPreviewCard = document.getElementById("studioPreviewCard");
+      const studioPreviewImg = document.getElementById("studioPreviewImg");
       const studioMiniCanvas = document.getElementById("studioMiniCanvas");
       const studioMiniCtx = studioMiniCanvas.getContext("2d");
       const studioHighlightPill = document.getElementById("studioHighlightPill");
@@ -4917,7 +5031,7 @@
           pdSaveBadge.textContent = "-" + pct + "% • Risparmi " + formatEuro(saved);
         } else {
           pdOld.style.display = "none";
-          pdSaveBadge.textContent = "Prezzo onesto verificato 90gg";
+          pdSaveBadge.textContent = "Prezzo rilevato su Amazon.it";
         }
 
         if (p.coupon > 0) {
@@ -4939,7 +5053,6 @@
       function buildProductList() {
         if (!productList) return;
         const frag = document.createDocumentFragment();
-        const tdpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
 
         for (let i = 0; i < PRODUCTS.length; i++) {
           const p = PRODUCTS[i];
@@ -4952,18 +5065,15 @@
           btn.setAttribute("aria-label",
             p.shortTitle + ", " + formatEuro(p.price) + (p.isRare ? ", scelta rara" : "") + ". Apri la scheda prodotto.");
 
-          const thumb = document.createElement("canvas");
+          const thumb = document.createElement("img");
           thumb.className = "product-row-thumb" + (p.darkStage ? " is-dark" : "");
-          thumb.width = Math.round(68 * tdpr);
-          thumb.height = Math.round(68 * tdpr);
+          thumb.src = p.image;
+          thumb.alt = "";
+          thumb.width = 68;
+          thumb.height = 68;
+          thumb.loading = "lazy";
+          thumb.decoding = "async";
           thumb.setAttribute("aria-hidden", "true");
-          const tctx = thumb.getContext("2d");
-          if (tctx) {
-            tctx.save();
-            tctx.scale(tdpr, tdpr);
-            drawProductStudioArt(tctx, p.icon, 34, 34, 54, Boolean(p.darkStage));
-            tctx.restore();
-          }
 
           const info = document.createElement("div");
           info.className = "product-row-info";
@@ -5051,6 +5161,7 @@
         viewToggleIcon.textContent = open ? "▦" : "☰";
         viewToggleText.textContent = open ? "Muro" : "Elenco";
         needsRedraw = true;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 600);
         safeVibrate(8);
         soundEngine.tick(0.5);
         if (!open && listView.contains(document.activeElement)) {
@@ -5086,7 +5197,7 @@
         sheetStars.textContent = "★ " + p.rating;
         sheetReviews.textContent = "(" + p.reviews + " recensioni)";
 
-        // Tab 1: Foto Studio HD su mini-canvas
+        // Tab 1: Foto Studio HD — foto reale del prodotto con fallback sull'illustrazione su canvas
         studioPreviewCard.classList.toggle("is-dark-stage", Boolean(p.darkStage));
         studioHighlightPill.textContent = "✦ " + p.hook;
         const sdpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
@@ -5100,6 +5211,30 @@
           studioMiniCtx.clearRect(0, 0, 164, 164);
           drawProductStudioArt(studioMiniCtx, p.icon, 82, 82, 136, Boolean(p.darkStage));
           studioMiniCtx.restore();
+        }
+        if (studioPreviewImg) {
+          if (p.image) {
+            studioPreviewImg.style.display = "none";
+            studioMiniCanvas.style.display = "block";
+            studioPreviewImg.onload = function () {
+              if (currentProduct !== p) return;
+              studioPreviewImg.style.display = "block";
+              studioMiniCanvas.style.display = "none";
+            };
+            studioPreviewImg.onerror = function () {
+              studioPreviewImg.style.display = "none";
+              studioMiniCanvas.style.display = "block";
+            };
+            studioPreviewImg.alt = p.shortTitle;
+            studioPreviewImg.src = p.image;
+            if (studioPreviewImg.complete && studioPreviewImg.naturalWidth > 0 && studioPreviewImg.src.indexOf(p.image) !== -1) {
+              studioPreviewImg.style.display = "block";
+              studioMiniCanvas.style.display = "none";
+            }
+          } else {
+            studioPreviewImg.style.display = "none";
+            studioMiniCanvas.style.display = "block";
+          }
         }
 
         // Tab 2: KPI Storico 90gg
@@ -5191,6 +5326,7 @@
         if (!state.sheetOpen) return;
         needsRedraw = true;
         state.sheetOpen = false;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 1400);
         productSheet.style.transform = "";
         sheetBackdrop.classList.remove("is-open");
         productSheet.classList.remove("is-open");
