@@ -3993,7 +3993,7 @@
             }
           }
 
-          const py = lodMid < 0.2 ? (y + h * 0.5 + 7) : (y + h - 12);
+          const py = lodMid < 0.2 ? (y + h - 10) : (y + h - 12);
           const pSize = Math.round(16 + (1 - lodMid) * 6);
           const pStr = formatEuro(p.price);
           ctx.font = "850 " + pSize + "px -apple-system, BlinkMacSystemFont, sans-serif";
