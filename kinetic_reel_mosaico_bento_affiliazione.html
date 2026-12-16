@@ -2248,6 +2248,488 @@
       text-align: center;
     }
 
+    /* =========================================================================
+       REDESIGN SCHEDA PRODOTTO — mobile-first, ispirazione Apple + TikTok
+       Gerarchia chiara: hero foto → prezzo protagonista → segmented control →
+       contenuto raggruppato. Meno bordi, più respiro, azioni secondarie leggere.
+       ========================================================================= */
+    .product-sheet {
+      background: #14161B;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.82);
+    }
+
+    .sheet-header-drag {
+      padding: 8px 18px 12px;
+      border-bottom: none;
+      cursor: grab;
+    }
+
+    .sheet-grab-row {
+      margin-bottom: 8px;
+    }
+
+    .sheet-grab-bar {
+      width: 40px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .sheet-close-btn {
+      background: #1C1F27;
+      border: 1px solid #2F3542;
+      color: #C6CCD9;
+    }
+
+    .sheet-meta-badges {
+      margin-bottom: 7px;
+      gap: 6px;
+    }
+
+    .meta-pill {
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      line-height: 1.24;
+      letter-spacing: -0.012em;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .sheet-rating-row {
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .sr-prime {
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+
+    .sheet-body {
+      padding: 4px 16px 22px;
+    }
+
+    /* Hero visiva */
+    .studio-preview-card,
+    .product-sheet .studio-preview-card.is-dark-stage {
+      height: 236px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+    }
+
+    .studio-preview-img {
+      width: 200px;
+      height: 200px;
+      max-width: 86%;
+      object-fit: contain;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .studio-highlight-pill {
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(17, 19, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #F3BC80;
+    }
+
+    .sheet-swipe-hint {
+      margin-bottom: 10px;
+      padding: 5px 8px;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      color: #8C95A8;
+      font-size: 10.6px;
+      font-weight: 650;
+    }
+
+    /* Prezzo protagonista */
+    .price-deal-box {
+      background: #101217;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      padding: 14px 14px 13px;
+      margin-bottom: 12px;
+    }
+
+    .pd-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pd-head-row .pd-title {
+      margin-bottom: 0;
+      font-size: 10.5px;
+      color: #8C95A8;
+      letter-spacing: 0.08em;
+    }
+
+    .pd-head-row .pd-promo-time {
+      font-size: 10.5px;
+      font-weight: 750;
+      color: #8FE4BA;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pd-top-row {
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 1px;
+    }
+
+    .pd-now {
+      font-size: 31px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .pd-old {
+      font-size: 14px;
+    }
+
+    .pd-save-badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 10.8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pd-subtitle {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #A7AEBD;
+      margin-bottom: 0;
+    }
+
+    .watch-details {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .watch-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #C6CCD9;
+    }
+
+    .watch-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .watch-summary::after {
+      content: "▾";
+      margin-left: auto;
+      color: #8C95A8;
+      transition: transform 0.2s ease;
+    }
+
+    .watch-details[open] .watch-summary::after {
+      transform: rotate(180deg);
+    }
+
+    .watch-target-row {
+      border-top: none;
+      margin-top: 8px;
+      padding-top: 0;
+    }
+
+    /* Segmented control */
+    .sheet-tabs {
+      background: #0E1015;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-tab-btn {
+      min-height: 38px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 750;
+      color: #9EA6B7;
+    }
+
+    .sheet-tab-btn.is-active {
+      background: #272C37;
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Verdetto: pulito, senza scatola pesante */
+    .verdict-box,
+    .product-sheet.is-rare .verdict-box {
+      background: transparent;
+      border-left: 2px solid #65A989;
+      border-radius: 0;
+      padding: 2px 0 2px 12px;
+      margin-bottom: 14px;
+    }
+
+    .product-sheet.is-rare .verdict-box {
+      border-left-color: var(--copper-rare);
+    }
+
+    .verdict-text {
+      font-size: 13.6px;
+      line-height: 1.5;
+      color: #E7EBF3;
+    }
+
+    /* Pro / Difetto: righe più leggere */
+    .pc-list {
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .pc-item {
+      background: #171A20;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 13px;
+      padding: 10px 11px;
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .pc-item.is-defect {
+      background: rgba(217, 138, 60, 0.08);
+      border-color: rgba(217, 138, 60, 0.26);
+    }
+
+    .critical-reviews-link {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      color: #C6CCD9;
+      font-size: 12px;
+      min-height: 44px;
+      margin: 0 0 14px;
+    }
+
+    .ideal-box {
+      background: transparent;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0;
+      padding: 12px 2px 0;
+      margin-bottom: 2px;
+      font-size: 12.8px;
+      color: #C6CCD9;
+    }
+
+    /* Community compatta: 3 chip orizzontali + form al tocco */
+    .community-box {
+      margin-top: 14px;
+      background: #101217;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      padding: 13px;
+    }
+
+    .community-title {
+      margin-bottom: 9px;
+    }
+
+    .community-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .comm-btn {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 52px;
+      padding: 7px 3px;
+      border-radius: 12px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .comm-label {
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .comm-count {
+      min-width: 22px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+    }
+
+    .comm-toggle-form {
+      width: 100%;
+      min-height: 40px;
+      margin-top: 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: transparent;
+      color: #A7AEBD;
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .comm-toggle-form:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #E7EBF3;
+    }
+
+    .comm-toggle-form:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .comm-form-wrap {
+      margin-top: 8px;
+    }
+
+    .comm-form-wrap[hidden] {
+      display: none;
+    }
+
+    /* Prezzo tab / Scheda tab: card coerenti */
+    .history-box,
+    .specs-box {
+      background: #101217;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+    }
+
+    /* Footer: CTA unica protagonista, azioni secondarie leggere */
+    .sheet-footer {
+      background: #0F1116;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .sheet-secondary-row {
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-sec-btn {
+      min-height: 38px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #A7AEBD;
+      font-size: 11.4px;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    .sheet-sec-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #E7EBF3;
+    }
+
+    .sheet-watch-btn[aria-pressed="true"] {
+      background: transparent;
+      border-color: transparent;
+      color: #F6BE82;
+    }
+
+    .cta-amazon-btn {
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 15.2px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    .cta-micro-note {
+      margin-top: 6px;
+      font-size: 10.8px;
+      color: #8C95A8;
+    }
+
+    .amazon-disclaimer {
+      margin-top: 5px;
+      font-size: 10.4px;
+      color: #7F8798;
+    }
+
+    .affiliate-toast {
+      margin-top: 8px;
+      border-radius: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .product-sheet {
+        max-height: 86dvh;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .sheet-header-drag {
+        padding: 7px 16px 10px;
+      }
+
+      .sheet-title {
+        font-size: 19px;
+      }
+
+      .sheet-body {
+        padding: 4px 14px 20px;
+      }
+
+      .studio-preview-card,
+      .product-sheet .studio-preview-card.is-dark-stage {
+        height: 222px;
+      }
+
+      .studio-preview-img {
+        width: 186px;
+        height: 186px;
+      }
+
+      .sheet-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -2396,20 +2878,95 @@
     </div>
 
     <div id="sheetBody" class="sheet-body">
-      <div id="sheetSwipeHint" class="sheet-swipe-hint" hidden>← Trascina o scorri la scheda per cambiare prodotto →</div>
-      <!-- 3 Tab Interattive -->
-      <div class="sheet-tabs" role="tablist" aria-label="Sezioni scheda prodotto">
-        <button id="tabBtnStudio" class="sheet-tab-btn is-active" data-tab="studio" type="button" role="tab" aria-selected="true" aria-controls="tabStudio">Foto Studio</button>
-        <button id="tabBtnHistory" class="sheet-tab-btn" data-tab="history" type="button" role="tab" aria-selected="false" aria-controls="tabHistory" tabindex="-1">Prezzo</button>
-        <button id="tabBtnSpecs" class="sheet-tab-btn" data-tab="specs" type="button" role="tab" aria-selected="false" aria-controls="tabSpecs" tabindex="-1">Scheda &amp; Box</button>
+      <!-- Hero visiva (stile TikTok): foto grande, badge e swipe -->
+      <div id="studioPreviewCard" class="studio-preview-card">
+        <img id="studioPreviewImg" class="studio-preview-img" alt="" />
+        <canvas id="studioMiniCanvas" width="164" height="164"></canvas>
+        <div id="studioHighlightPill" class="studio-highlight-pill">✦ Highlight prodotto</div>
+      </div>
+      <div id="sheetSwipeHint" class="sheet-swipe-hint" hidden>← Trascina o scorri per cambiare prodotto →</div>
+
+      <!-- Prezzo protagonista (stile Apple): una sola gerarchia chiara -->
+      <div class="price-deal-box">
+        <div class="pd-head-row">
+          <div class="pd-title">Trasparenza prezzo</div>
+          <div id="pdPromoTime" class="pd-promo-time">✓ Disponibile su Amazon.it</div>
+        </div>
+        <div class="pd-top-row">
+          <span id="pdNow" class="pd-now">—</span>
+          <span id="pdOld" class="pd-old"></span>
+        </div>
+        <div id="pdSaveBadge" class="pd-save-badge"></div>
+        <div id="pdSubtitle" class="pd-subtitle">Oggi paghi il prezzo rilevato sulla scheda Amazon.it.</div>
+        <button id="couponInteractive" class="coupon-interactive" type="button" aria-pressed="false">
+          <span id="couponBoxIcon" class="coupon-box-icon" aria-hidden="true">✓</span>
+          <span id="couponLabelText" class="coupon-label-text">Applica Coupon Amazon -4,00€</span>
+        </button>
+        <details class="watch-details">
+          <summary class="watch-summary">🔔 Avvisami se scende sotto un prezzo</summary>
+          <div class="watch-target-row">
+            <label for="watchTargetInput" class="watch-target-label">Soglia in euro</label>
+            <div class="watch-target-field">
+              <span class="watch-euro" aria-hidden="true">€</span>
+              <input id="watchTargetInput" class="watch-target-input" type="text" inputmode="decimal" autocomplete="off" placeholder="es. 19,90" aria-label="Prezzo soglia per l'avviso" />
+              <button id="watchTargetSave" class="watch-save-btn" type="button">Salva</button>
+            </div>
+          </div>
+          <p id="watchTargetStatus" class="watch-target-status" role="status" aria-live="polite"></p>
+        </details>
       </div>
 
-      <!-- Tab 1: Foto Studio -->
+      <!-- Segmented control stile Apple -->
+      <div class="sheet-tabs" role="tablist" aria-label="Sezioni scheda prodotto">
+        <button id="tabBtnStudio" class="sheet-tab-btn is-active" data-tab="studio" type="button" role="tab" aria-selected="true" aria-controls="tabStudio">Panoramica</button>
+        <button id="tabBtnHistory" class="sheet-tab-btn" data-tab="history" type="button" role="tab" aria-selected="false" aria-controls="tabHistory" tabindex="-1">Prezzo</button>
+        <button id="tabBtnSpecs" class="sheet-tab-btn" data-tab="specs" type="button" role="tab" aria-selected="false" aria-controls="tabSpecs" tabindex="-1">Scheda</button>
+      </div>
+
+      <!-- Tab 1: Panoramica -->
       <div id="tabStudio" class="tab-pane is-active" role="tabpanel" aria-labelledby="tabBtnStudio">
-        <div id="studioPreviewCard" class="studio-preview-card">
-          <img id="studioPreviewImg" class="studio-preview-img" alt="" />
-          <canvas id="studioMiniCanvas" width="164" height="164"></canvas>
-          <div id="studioHighlightPill" class="studio-highlight-pill">✦ Highlight prodotto</div>
+        <!-- Il Verdetto Sincero -->
+        <div class="verdict-box">
+          <div class="block-kicker">Il Verdetto Sincero</div>
+          <p id="verdictText" class="verdict-text"></p>
+        </div>
+
+        <!-- 3 Punti di Forza + 1 Difetto Reale Onesto -->
+        <div id="pcList" class="pc-list"></div>
+
+        <!-- Approfondimento recensioni critiche reali su Amazon.it -->
+        <a id="criticalReviewsLink" class="critical-reviews-link" href="#" target="_blank" rel="noopener noreferrer sponsored">Leggi le recensioni critiche su Amazon (1–2★) ↗</a>
+
+        <!-- Ideale per chi... -->
+        <div class="ideal-box">
+          <strong>Ideale per chi...</strong>
+          <span id="idealText"></span>
+        </div>
+
+        <!-- Community demo compatta: reazioni orizzontali + commento al tocco -->
+        <div id="communityBox" class="community-box">
+          <div class="community-title">Community <span class="community-note">demo • solo su questo dispositivo</span></div>
+          <div class="community-actions" role="group" aria-label="Feedback rapido della community">
+            <button id="commConfirmBtn" class="comm-btn" type="button" aria-pressed="false" aria-label="Prezzo confermato">
+              <span class="comm-label">✅ Confermato</span><span id="commConfirmCount" class="comm-count">0</span>
+            </button>
+            <button id="commBoughtBtn" class="comm-btn" type="button" aria-pressed="false" aria-label="L'ho preso">
+              <span class="comm-label">🛒 Preso</span><span id="commBoughtCount" class="comm-count">0</span>
+            </button>
+            <button id="commExpiredBtn" class="comm-btn" type="button" aria-pressed="false" aria-label="Scaduto o non disponibile">
+              <span class="comm-label">⚠️ Scaduto</span><span id="commExpiredCount" class="comm-count">0</span>
+            </button>
+          </div>
+          <button id="commToggleForm" class="comm-toggle-form" type="button" aria-expanded="false" aria-controls="commFormWrap">💬 Scrivi un feedback</button>
+          <div id="commFormWrap" class="comm-form-wrap" hidden>
+            <div class="comm-comment-form">
+              <input id="commCommentInput" class="comm-input" type="text" maxlength="140" placeholder="Feedback breve (max 140)…" aria-label="Scrivi un commento" autocomplete="off" />
+              <button id="commCommentSubmit" class="comm-submit" type="button">Pubblica</button>
+            </div>
+          </div>
+          <p id="commCommentStatus" class="comm-status" role="status" aria-live="polite"></p>
+          <ul id="commCommentList" class="comm-list"></ul>
+          <p id="commEmpty" class="comm-empty">Nessun feedback ancora: lascia il primo (resta solo sul tuo dispositivo).</p>
         </div>
       </div>
 
@@ -2440,75 +2997,6 @@
           <div id="specsGrid" class="specs-grid"></div>
           <div id="boxContents" class="box-contents"></div>
         </div>
-      </div>
-
-      <!-- Box Prezzo & Coupon Dinamico -->
-      <div class="price-deal-box">
-        <div class="pd-title">Trasparenza prezzo</div>
-        <div id="pdSubtitle" class="pd-subtitle">Oggi paghi il prezzo rilevato sulla scheda Amazon.it.</div>
-        <div class="pd-top-row">
-          <span id="pdNow" class="pd-now">—</span>
-          <span id="pdOld" class="pd-old"></span>
-          <span id="pdSaveBadge" class="pd-save-badge"></span>
-        </div>
-        <div class="pd-duration-row">
-          <span id="pdPromoTime" class="pd-promo-time">✓ Disponibile su Amazon.it</span>
-          <span>Scheda ufficiale Amazon.it</span>
-        </div>
-        <div class="watch-target-row">
-          <label for="watchTargetInput" class="watch-target-label">Avvisami se scende sotto</label>
-          <div class="watch-target-field">
-            <span class="watch-euro" aria-hidden="true">€</span>
-            <input id="watchTargetInput" class="watch-target-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Soglia" aria-label="Prezzo soglia per l'avviso" />
-            <button id="watchTargetSave" class="watch-save-btn" type="button">Salva</button>
-          </div>
-        </div>
-        <p id="watchTargetStatus" class="watch-target-status" role="status" aria-live="polite"></p>
-        <button id="couponInteractive" class="coupon-interactive" type="button" aria-pressed="false">
-          <span id="couponBoxIcon" class="coupon-box-icon" aria-hidden="true">✓</span>
-          <span id="couponLabelText" class="coupon-label-text">Applica Coupon Amazon -4,00€</span>
-        </button>
-      </div>
-
-      <!-- Il Verdetto Sincero -->
-      <div class="verdict-box">
-        <div class="block-kicker">Il Verdetto Sincero</div>
-        <p id="verdictText" class="verdict-text"></p>
-      </div>
-
-      <!-- 3 Punti di Forza + 1 Difetto Reale Onesto -->
-      <div id="pcList" class="pc-list"></div>
-
-      <!-- Approfondimento recensioni critiche reali su Amazon.it (link diretto, nessuno scraping) -->
-      <a id="criticalReviewsLink" class="critical-reviews-link" href="#" target="_blank" rel="noopener noreferrer sponsored">Leggi le recensioni critiche su Amazon (1–2★) ↗</a>
-
-      <!-- Ideale per chi... -->
-      <div class="ideal-box">
-        <strong>Ideale per chi...</strong>
-        <span id="idealText"></span>
-      </div>
-
-      <!-- Community demo: reazioni rapide e commento locale -->
-      <div id="communityBox" class="community-box">
-        <div class="community-title">Community <span class="community-note">demo • salvata solo su questo dispositivo</span></div>
-        <div class="community-actions" role="group" aria-label="Feedback rapido della community">
-          <button id="commConfirmBtn" class="comm-btn" type="button" aria-pressed="false">
-            <span>✅ Prezzo confermato</span><span id="commConfirmCount" class="comm-count">0</span>
-          </button>
-          <button id="commBoughtBtn" class="comm-btn" type="button" aria-pressed="false">
-            <span>🛒 L'ho preso</span><span id="commBoughtCount" class="comm-count">0</span>
-          </button>
-          <button id="commExpiredBtn" class="comm-btn" type="button" aria-pressed="false">
-            <span>⚠️ Scaduto / non disponibile</span><span id="commExpiredCount" class="comm-count">0</span>
-          </button>
-        </div>
-        <div class="comm-comment-form">
-          <input id="commCommentInput" class="comm-input" type="text" maxlength="140" placeholder="Scrivi un feedback breve (max 140)…" aria-label="Scrivi un commento" autocomplete="off" />
-          <button id="commCommentSubmit" class="comm-submit" type="button">Pubblica</button>
-        </div>
-        <p id="commCommentStatus" class="comm-status" role="status" aria-live="polite"></p>
-        <ul id="commCommentList" class="comm-list"></ul>
-        <p id="commEmpty" class="comm-empty">Nessun feedback ancora: lascia il primo (resta solo sul tuo dispositivo).</p>
       </div>
     </div>
 
@@ -8788,6 +9276,8 @@
       const commCommentStatus = document.getElementById("commCommentStatus");
       const commCommentList = document.getElementById("commCommentList");
       const commEmpty = document.getElementById("commEmpty");
+      const commToggleForm = document.getElementById("commToggleForm");
+      const commFormWrap = document.getElementById("commFormWrap");
       const sheetBody = document.getElementById("sheetBody");
 
       /* Community demo, watchlist e preferiti: tutto salvato solo in localStorage */
@@ -9533,6 +10023,11 @@
         if (commExpiredBtn) commExpiredBtn.setAttribute("aria-pressed", e.mine === "e" ? "true" : "false");
         if (commCommentInput) commCommentInput.value = "";
         if (commCommentStatus) commCommentStatus.textContent = "";
+        if (commToggleForm) {
+          commToggleForm.setAttribute("aria-expanded", "false");
+          commToggleForm.textContent = "💬 Scrivi un feedback";
+        }
+        if (commFormWrap) commFormWrap.hidden = true;
         renderCommunityComments(p);
       }
 
@@ -9651,6 +10146,17 @@
       if (commConfirmBtn) commConfirmBtn.addEventListener("click", function () { voteCommunity(currentProduct, "c"); });
       if (commBoughtBtn) commBoughtBtn.addEventListener("click", function () { voteCommunity(currentProduct, "b"); });
       if (commExpiredBtn) commExpiredBtn.addEventListener("click", function () { voteCommunity(currentProduct, "e"); });
+      if (commToggleForm && commFormWrap) {
+        commToggleForm.addEventListener("click", function () {
+          const willOpen = commFormWrap.hidden;
+          commFormWrap.hidden = !willOpen;
+          commToggleForm.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          commToggleForm.textContent = willOpen ? "💬 Chiudi feedback" : "💬 Scrivi un feedback";
+          if (willOpen && commCommentInput) {
+            try { commCommentInput.focus({ preventScroll: true }); } catch (_) {}
+          }
+        });
+      }
       if (commCommentSubmit) commCommentSubmit.addEventListener("click", publishCommunityComment);
       if (commCommentInput) commCommentInput.addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
