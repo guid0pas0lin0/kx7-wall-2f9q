@@ -2937,6 +2937,7 @@
         state.vx = 0;
         state.vy = 0;
         updatePassiveFocusFromCam();
+        saveWallPosition();
       }
 
       function launchSlotMachine(axis, worldVelocity) {
@@ -3155,6 +3156,7 @@
         state.smoothSpeed = 0;
         updatePassiveFocusFromCam();
         state.mode = "IDLE";
+        saveWallPosition();
       }
 
       function endOneFinger(clientX, clientY, suppressFlick) {
@@ -4544,9 +4546,9 @@
         ctaAmazonLabel.textContent = "Guarda su Amazon.it • " + finalStr + " ↗";
       }
 
-      function openProductSheet(p) {
+      function openProductSheet(p, fromHistory) {
         if (!p) return;
-        lastFocusedBeforeSheet = document.activeElement;
+        if (!state.sheetOpen) lastFocusedBeforeSheet = document.activeElement;
         currentProduct = p;
         couponApplied = false;
         state.sheetOpen = true;
@@ -4656,6 +4658,11 @@
         sheetBackdrop.classList.add("is-open");
         productSheet.classList.add("is-open");
 
+        // Deep link: salva nell'URL il prodotto aperto (tasto Indietro = chiude la scheda)
+        if (!fromHistory && location.hash !== "#" + p.id) {
+          try { history.pushState({ wallProduct: p.id }, "", "#" + p.id); } catch (_) {}
+        }
+
         // Sposta il focus dentro la dialog appena aperta
         requestAnimationFrame(function () {
           if (!state.sheetOpen) return;
@@ -4663,13 +4670,17 @@
         });
       }
 
-      function closeProductSheet() {
+      function closeProductSheet(fromHistory) {
         if (!state.sheetOpen) return;
         needsRedraw = true;
         state.sheetOpen = false;
         productSheet.style.transform = "";
         sheetBackdrop.classList.remove("is-open");
         productSheet.classList.remove("is-open");
+        // Chiudendo dalla UI si rimuove l'hash senza aggiungere voci alla cronologia
+        if (fromHistory !== true && productFromHash()) {
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+        }
         // Ripristina il focus sull'elemento precedente all'apertura
         if (lastFocusedBeforeSheet && typeof lastFocusedBeforeSheet.focus === "function") {
           try { lastFocusedBeforeSheet.focus({ preventScroll: true }); } catch (_) {}
@@ -4677,6 +4688,139 @@
         lastFocusedBeforeSheet = null;
         safeVibrate(6);
       }
+
+      /* =========================================================================
+         10b. DEEP LINK (#pN), CRONOLOGIA (tasto Indietro) E MEMORIA POSIZIONE MURO
+         ========================================================================= */
+      const WALL_POS_STORAGE_KEY = "kinetic_reel_wall_pos_v1";
+
+      function productFromHash() {
+        let raw = "";
+        try {
+          raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+        } catch (_) {
+          raw = (location.hash || "").replace(/^#/, "");
+        }
+        if (!raw) return null;
+        raw = raw.replace(/^p=/, "");
+        return Object.prototype.hasOwnProperty.call(PROD_BY_ID, raw) ? PROD_BY_ID[raw] : null;
+      }
+
+      function findProductSnap(p) {
+        let slotIdx = -1;
+        for (let i = 0; i < BENTO_SLOTS.length; i++) {
+          const s = BENTO_SLOTS[i];
+          if (s.primary === p || s.secondary === p) { slotIdx = i; break; }
+        }
+        if (slotIdx === -1) return null;
+
+        let cellR = -1;
+        let cellC = -1;
+        for (let r = 0; r < MATRIX_SIZE && cellR === -1; r++) {
+          for (let c = 0; c < MATRIX_SIZE; c++) {
+            if (wallCell[r][c] === slotIdx) { cellR = r; cellC = c; break; }
+          }
+        }
+        if (cellR === -1) return null;
+
+        const col = cellC > MATRIX_SIZE / 2 ? cellC - MATRIX_SIZE : cellC;
+        const row = cellR > MATRIX_SIZE / 2 ? cellR - MATRIX_SIZE : cellR;
+        const slot = BENTO_SLOTS[slotIdx];
+        let subIndex = -1;
+        let targetY = row * STEP_Y;
+
+        if (slot.layout === "B") {
+          subIndex = slot.primary === p ? 0 : 1;
+          targetY += getSubOffsetY(subIndex);
+        }
+
+        return {
+          col: col,
+          row: row,
+          subIndex: subIndex,
+          targetX: col * STEP_X,
+          targetY: targetY
+        };
+      }
+
+      function focusCameraOnProduct(p, animate) {
+        const snap = findProductSnap(p);
+        if (!snap) return;
+        state.focusCol = snap.col;
+        state.focusRow = snap.row;
+        state.focusSub = snap.subIndex;
+        state.snapX = snap.targetX;
+        state.snapY = snap.targetY;
+        state.vx = 0;
+        state.vy = 0;
+        if (animate) {
+          state.mode = "TAP_CENTER";
+        } else {
+          state.camX = snap.targetX;
+          state.camY = snap.targetY;
+          state.mode = "IDLE";
+        }
+        needsRedraw = true;
+      }
+
+      function saveWallPosition() {
+        try {
+          if (state.mode === "SLOT_RUN") return;
+          localStorage.setItem(WALL_POS_STORAGE_KEY, JSON.stringify({ x: state.camX, y: state.camY }));
+        } catch (_) {}
+      }
+
+      function loadWallPosition() {
+        try {
+          const raw = localStorage.getItem(WALL_POS_STORAGE_KEY);
+          if (!raw) return null;
+          const data = JSON.parse(raw);
+          if (data && isFinite(data.x) && isFinite(data.y)) {
+            return { x: Number(data.x), y: Number(data.y) };
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function applyInitialRoute() {
+        const deepProduct = productFromHash();
+        if (deepProduct) {
+          focusCameraOnProduct(deepProduct, false);
+          openProductSheet(deepProduct, true);
+          return;
+        }
+        const saved = loadWallPosition();
+        if (saved) {
+          state.camX = saved.x;
+          state.camY = saved.y;
+          const near = resolveNearestSnap(state.camX, state.camY);
+          state.snapX = near.targetX;
+          state.snapY = near.targetY;
+          state.focusCol = near.col;
+          state.focusRow = near.row;
+          state.focusSub = near.subIndex;
+          state.mode = "IDLE";
+          needsRedraw = true;
+        }
+      }
+
+      window.addEventListener("popstate", function () {
+        const p = productFromHash();
+        if (p) {
+          if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+          focusCameraOnProduct(p, true);
+          if (!state.sheetOpen || !currentProduct || currentProduct.id !== p.id) {
+            openProductSheet(p, true);
+          }
+        } else if (state.sheetOpen) {
+          closeProductSheet(true);
+        }
+      });
+
+      window.addEventListener("pagehide", saveWallPosition);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") saveWallPosition();
+      });
 
       function getSheetFocusables() {
         const nodes = productSheet.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
@@ -4688,12 +4832,12 @@
         return list;
       }
 
-      sheetCloseBtn.addEventListener("click", closeProductSheet);
-      sheetBackdrop.addEventListener("click", closeProductSheet);
+      sheetCloseBtn.addEventListener("click", function () { closeProductSheet(false); });
+      sheetBackdrop.addEventListener("click", function () { closeProductSheet(false); });
       window.addEventListener("keydown", function (e) {
         if (!state.sheetOpen) return;
         if (e.key === "Escape") {
-          closeProductSheet();
+          closeProductSheet(false);
           return;
         }
         // Focus trap: il Tab resta ciclicamente dentro la bottom-sheet
@@ -4746,7 +4890,7 @@
         try { sheetHeaderDrag.releasePointerCapture(e.pointerId); } catch (_) {}
         productSheet.style.transition = "";
         if (sheetDragOffset > 78) {
-          closeProductSheet();
+          closeProductSheet(false);
         } else {
           productSheet.style.transform = "";
         }
@@ -4847,6 +4991,7 @@
          11. AVVIO IMMEDIATO & LOOP PRINCIPALE A PROVA DI IFRAME 0x0
          ========================================================================= */
       ensureCanvasDimensions();
+      applyInitialRoute();
       drawFrame();
 
       function isCameraSettled() {
