@@ -22,7 +22,7 @@
       --star-amber: #F2B456;
       --text-primary: #F5F6F8;
       --text-secondary: #A7AEBD;
-      --text-muted: #707888;
+      --text-muted: #8C95A8;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -188,6 +188,93 @@
       color: #F0B47A;
       border-color: rgba(217, 138, 60, 0.55);
       background: #2A2119;
+    }
+
+    .hud-guide-btn {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1E222B;
+      border: 1px solid #353C4B;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 850;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .hud-guide-btn:hover {
+      background: #262B36;
+    }
+
+    .hud-guide-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hud-guide-btn:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .hud-guide-btn[aria-expanded="true"] {
+      color: #F6BE82;
+      border-color: rgba(217, 138, 60, 0.65);
+      background: #2A2119;
+    }
+
+    .guide-box .guide-title {
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #F4BC82;
+      margin-bottom: 9px;
+      padding-right: 22px;
+    }
+
+    .guide-box ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .guide-box li {
+      padding-left: 2px;
+    }
+
+    .guide-box kbd {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #111319;
+      border: 1px solid #353C4B;
+      color: #E3E7F0;
+    }
+
+    .sheet-swipe-hint {
+      margin-bottom: 10px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #12151B;
+      border: 1px dashed #353C4B;
+      color: #A7AEBD;
+      font-size: 11px;
+      font-weight: 650;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .sheet-swipe-hint[hidden] {
+      display: none;
     }
 
     .theme-sep {
@@ -402,8 +489,8 @@
     }
 
     .hud-icon-btn {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       padding: 0;
       justify-content: center;
       font-size: 16px;
@@ -446,12 +533,13 @@
       }
 
       .hud-icon-btn {
-        width: 30px;
-        height: 32px;
+        width: 32px;
+        height: 34px;
       }
 
       #audioHudText,
-      #viewToggleText {
+      #viewToggleText,
+      #searchHudText {
         display: none;
       }
     }
@@ -531,7 +619,7 @@
     }
 
     .list-control-label {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -886,7 +974,7 @@
     }
 
     .product-row-pill {
-      font-size: 9.5px;
+      font-size: 10.2px;
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -946,7 +1034,7 @@
     }
 
     .product-row-save {
-      font-size: 10.2px;
+      font-size: 10.8px;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 6px;
@@ -1109,7 +1197,7 @@
     }
 
     .sheet-sec-btn {
-      min-height: 40px;
+      min-height: 44px;
       padding: 9px 6px;
       border-radius: 11px;
       background: #1B1F28;
@@ -1214,7 +1302,7 @@
 
     .watch-target-status {
       margin-top: 5px;
-      font-size: 10.8px;
+      font-size: 11.2px;
       line-height: 1.35;
       color: #8FE4BA;
       min-height: 0;
@@ -1262,7 +1350,7 @@
       justify-content: space-between;
       gap: 8px;
       width: 100%;
-      min-height: 40px;
+      min-height: 44px;
       padding: 9px 11px;
       border-radius: 11px;
       background: #1A1E27;
@@ -1358,7 +1446,7 @@
 
     .comm-status {
       margin-top: 5px;
-      font-size: 10.8px;
+      font-size: 11.2px;
       color: #8FE4BA;
       min-height: 0;
     }
@@ -1376,6 +1464,17 @@
     }
 
     .comm-list:empty {
+      display: none;
+    }
+
+    .comm-empty {
+      margin-top: 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #8C95A8;
+    }
+
+    .comm-empty[hidden] {
       display: none;
     }
 
@@ -1400,7 +1499,7 @@
 
     .comm-item-meta {
       display: block;
-      font-size: 9.8px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #707888;
       margin-bottom: 2px;
@@ -1408,8 +1507,8 @@
 
     .comm-delete {
       flex-shrink: 0;
-      width: 26px;
-      height: 26px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid #353C4B;
       background: #232732;
@@ -1438,8 +1537,8 @@
     }
 
     .sheet-close-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #232732;
       border: 1px solid #353C4B;
@@ -1464,7 +1563,7 @@
     }
 
     .meta-pill {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       padding: 3.5px 9px;
       border-radius: 7px;
@@ -1554,9 +1653,10 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11.8px;
       font-weight: 750;
-      padding: 8px 6px;
+      min-height: 42px;
+      padding: 10px 6px;
       border-radius: 8.5px;
       cursor: pointer;
       transition: background 0.16s ease, color 0.16s ease;
@@ -1649,7 +1749,7 @@
     }
 
     .h-kpi-label {
-      font-size: 9.8px;
+      font-size: 10.4px;
       font-weight: 750;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -1697,7 +1797,7 @@
     }
 
     .spec-k {
-      font-size: 9.8px;
+      font-size: 10.4px;
       font-weight: 750;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -1735,7 +1835,7 @@
     }
 
     .pd-title {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 850;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -1861,7 +1961,7 @@
     }
 
     .block-kicker {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -1967,12 +2067,12 @@
 
     .pc-toggle {
       margin-top: 5px;
-      padding: 3px 0;
+      padding: 5px 0;
       border: none;
       background: none;
       color: #8FE4BA;
       font-family: inherit;
-      font-size: 10.8px;
+      font-size: 11.2px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -2071,7 +2171,7 @@
 
     .cta-micro-note {
       margin-top: 7px;
-      font-size: 10.8px;
+      font-size: 11.2px;
       line-height: 1.35;
       color: #9EA6B7;
       text-align: center;
@@ -2136,7 +2236,7 @@
 
     .amazon-disclaimer {
       margin-top: 8px;
-      font-size: 10.6px;
+      font-size: 11px;
       line-height: 1.35;
       color: #8A92A3;
       text-align: center;
@@ -2206,11 +2306,14 @@
         <span id="statusPillText">60/60 attivi</span>
       </button>
       <button id="motionToggleBtn" class="motion-pill" type="button" aria-pressed="true" title="Metti in pausa lo scorrimento automatico">⏸ Pausa auto</button>
+      <button id="guideBtn" class="hud-guide-btn" type="button" aria-label="Guida e scorciatoie" aria-expanded="false" aria-controls="guideBox" title="Guida e scorciatoie">?</button>
+      <button id="searchHudBtn" class="motion-pill search-hud-btn" type="button" aria-label="Cerca prodotti" title="Cerca prodotti (/)"><span aria-hidden="true">🔍</span><span id="searchHudText"> Cerca</span></button>
       <span class="theme-sep" aria-hidden="true"></span>
       <span id="themePillsHost" style="display:contents"></span>
     </div>
 
     <div id="catalogInfoBox" class="catalog-info-box" role="region" aria-label="Informazioni sul catalogo" hidden></div>
+    <div id="guideBox" class="catalog-info-box guide-box" role="region" aria-label="Guida e scorciatoie" hidden></div>
   </header>
 
   <!-- Suggerimento Gesti Inferiore -->
@@ -2287,6 +2390,7 @@
     </div>
 
     <div id="sheetBody" class="sheet-body">
+      <div id="sheetSwipeHint" class="sheet-swipe-hint" hidden>← Trascina o scorri la scheda per cambiare prodotto →</div>
       <!-- 3 Tab Interattive -->
       <div class="sheet-tabs" role="tablist" aria-label="Sezioni scheda prodotto">
         <button id="tabBtnStudio" class="sheet-tab-btn is-active" data-tab="studio" type="button" role="tab" aria-selected="true" aria-controls="tabStudio">Foto Studio</button>
@@ -2398,6 +2502,7 @@
         </div>
         <p id="commCommentStatus" class="comm-status" role="status" aria-live="polite"></p>
         <ul id="commCommentList" class="comm-list"></ul>
+        <p id="commEmpty" class="comm-empty">Nessun feedback ancora: lascia il primo (resta solo sul tuo dispositivo).</p>
       </div>
     </div>
 
@@ -8675,6 +8780,7 @@
       const commCommentSubmit = document.getElementById("commCommentSubmit");
       const commCommentStatus = document.getElementById("commCommentStatus");
       const commCommentList = document.getElementById("commCommentList");
+      const commEmpty = document.getElementById("commEmpty");
       const sheetBody = document.getElementById("sheetBody");
 
       /* Community demo, watchlist e preferiti: tutto salvato solo in localStorage */
@@ -8799,12 +8905,56 @@
       const statusPillBtn = document.getElementById("statusPillBtn");
       const statusPillText = document.getElementById("statusPillText");
       const motionToggleBtn = document.getElementById("motionToggleBtn");
+      const searchHudBtn = document.getElementById("searchHudBtn");
+      const guideBtn = document.getElementById("guideBtn");
+      const guideBox = document.getElementById("guideBox");
       const catalogInfoBox = document.getElementById("catalogInfoBox");
       const themePillsHost = document.getElementById("themePillsHost");
       const firstVisitToast = document.getElementById("firstVisitToast");
+      const sheetSwipeHint = document.getElementById("sheetSwipeHint");
       const themePillButtons = [];
       let activeThemeKey = "all";
       const AUTO_SCROLL_PREF_KEY = "kinetic_reel_auto_scroll_v1";
+      const SWIPE_HINT_KEY = "kinetic_reel_swipe_hint_v1";
+      let swipeHintDismissed = false;
+      try { swipeHintDismissed = localStorage.getItem(SWIPE_HINT_KEY) === "1"; } catch (_) {}
+
+      function updateSheetSwipeHint() {
+        if (!sheetSwipeHint) return;
+        sheetSwipeHint.hidden = swipeHintDismissed || PRODUCTS.length < 2;
+      }
+
+      function dismissSwipeHint() {
+        if (swipeHintDismissed) return;
+        swipeHintDismissed = true;
+        try { localStorage.setItem(SWIPE_HINT_KEY, "1"); } catch (_) {}
+        if (sheetSwipeHint) sheetSwipeHint.hidden = true;
+      }
+
+      function initGuide() {
+        if (!guideBox) return;
+        guideBox.innerHTML =
+          '<div class="guide-title">Come si usa</div>' +
+          '<ul>' +
+          '<li><strong>Muro:</strong> trascina su/giù sul binario; di lato o in diagonale per muoverti in 2D. Lo scorrimento automatico si mette in pausa con <strong>⏸ Pausa auto</strong>.</li>' +
+          '<li><strong>Zoom:</strong> pizzica con due dita, <kbd>Ctrl</kbd>+rotella, pulsanti <kbd>+</kbd>/<kbd>−</kbd> o tasti <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd>.</li>' +
+          '<li><strong>Scheda prodotto:</strong> tocca una card; scorri a sinistra/destra (o frecce <kbd>←</kbd> <kbd>→</kbd>) per cambiare prodotto; giù dall\'header, <kbd>Esc</kbd> o tocco fuori per chiudere.</li>' +
+          '<li><strong>Elenco e ricerca:</strong> pulsante <strong>☰ Elenco</strong> o tasto <kbd>/</kbd>; filtri Tema, Categoria e Ordinamento.</li>' +
+          '<li><strong>Community demo:</strong> ✅ conferma prezzo, 🛒 l\'ho preso, ⚠️ segnala scaduto; i feedback restano solo su questo dispositivo.</li>' +
+          '</ul>';
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "catalog-info-close";
+        closeBtn.setAttribute("aria-label", "Chiudi guida");
+        closeBtn.textContent = "✕";
+        closeBtn.addEventListener("click", function () { setGuideOpen(false); });
+        guideBox.appendChild(closeBtn);
+        if (guideBtn) {
+          guideBtn.addEventListener("click", function () {
+            setGuideOpen(guideBox.hidden);
+          });
+        }
+      }
 
       function updateMotionToggleUI() {
         if (!motionToggleBtn) return;
@@ -8843,8 +8993,22 @@
 
       function setCatalogInfoOpen(open) {
         if (!catalogInfoBox || !statusPillBtn) return;
+        if (open && guideBox) {
+          guideBox.hidden = true;
+          if (guideBtn) guideBtn.setAttribute("aria-expanded", "false");
+        }
         catalogInfoBox.hidden = !open;
         statusPillBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      function setGuideOpen(open) {
+        if (!guideBox) return;
+        if (open && catalogInfoBox) {
+          catalogInfoBox.hidden = true;
+          if (statusPillBtn) statusPillBtn.setAttribute("aria-expanded", "false");
+        }
+        guideBox.hidden = !open;
+        if (guideBtn) guideBtn.setAttribute("aria-expanded", open ? "true" : "false");
       }
 
       // Cambio "muro tematico": ricostruisce slot e matrice 16x16 con il sottoinsieme scelto
@@ -8918,10 +9082,17 @@
           });
         }
         window.addEventListener("pointerdown", function (e) {
-          if (!catalogInfoBox || catalogInfoBox.hidden) return;
           const t = e.target;
-          if (catalogInfoBox.contains(t) || (statusPillBtn && statusPillBtn.contains(t))) return;
-          setCatalogInfoOpen(false);
+          if (catalogInfoBox && !catalogInfoBox.hidden) {
+            if (!catalogInfoBox.contains(t) && !(statusPillBtn && statusPillBtn.contains(t))) {
+              setCatalogInfoOpen(false);
+            }
+          }
+          if (guideBox && !guideBox.hidden) {
+            if (!guideBox.contains(t) && !(guideBtn && guideBtn.contains(t))) {
+              setGuideOpen(false);
+            }
+          }
         });
 
         renderThemePills();
@@ -8956,7 +9127,8 @@
         for (let i = 0; i < WALL_THEMES.length; i++) {
           const th = WALL_THEMES[i];
           const list = getThemeProducts(th);
-          if (!list.length) continue;
+          // "Preferiti e osservati" resta sempre selezionabile per mostrare l'empty state
+          if (!list.length && th.key !== "watchlist") continue;
           const opt = document.createElement("option");
           opt.value = th.key;
           opt.textContent = formatThemeLabel(th, list.length);
@@ -9073,6 +9245,10 @@
           productSearchStatus.textContent = visibleCount + (visibleCount === 1 ? " risultato" : " risultati") + " per \"" + query + "\"" + (activeCategory ? " in " + activeCategory : "") + activeThemeName;
           productSearchEmpty.hidden = visibleCount !== 0;
         }
+        // Messaggio dedicato quando la watchlist è vuota
+        productSearchEmpty.textContent = (visibleCount === 0 && !hasTokens && themeKey === "watchlist")
+          ? "Non hai ancora osservato nessun prodotto: apri una scheda e tocca ♡ Osserva."
+          : "Nessun prodotto trovato. Prova con un altro termine.";
         productSearchClear.hidden = query.length === 0;
       }
 
@@ -9336,6 +9512,7 @@
           li.appendChild(del);
           commCommentList.appendChild(li);
         }
+        if (commEmpty) commEmpty.hidden = commCommentList.children.length > 0;
       }
 
       function renderCommunityUI(p) {
@@ -9427,9 +9604,6 @@
           applyTheme("all");
         }
         refreshListThemeOptions();
-        if (productThemeFilter && productThemeFilter.value === "watchlist" && watchCount === 0) {
-          productThemeFilter.value = "all";
-        }
         if (state.listViewOpen) applyProductFilter(productSearchInput ? productSearchInput.value : "");
       }
 
@@ -9831,6 +10005,20 @@
         setListViewOpen(!state.listViewOpen);
       });
 
+      // Ricerca raggiungibile dal muro: pulsante HUD, tasto "/" o Ctrl/Cmd+K
+      function openSearchFromWall() {
+        if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+        if (!state.listViewOpen) setListViewOpen(true);
+        if (!productSearchInput) return;
+        try {
+          productSearchInput.focus({ preventScroll: true });
+          productSearchInput.select();
+        } catch (_) {
+          try { productSearchInput.focus(); } catch (_) {}
+        }
+      }
+      if (searchHudBtn) searchHudBtn.addEventListener("click", openSearchFromWall);
+
       // Riga Pro/Difetto espandibile: testo completo, clamp a 3 righe con "Mostra tutto"
       function appendExpandablePcRow(container, iconClass, iconText, text, extraClass) {
         const row = document.createElement("div");
@@ -9989,6 +10177,7 @@
         affiliateToast.classList.remove("is-visible");
         atCopyBtn.textContent = "Copia link";
 
+        updateSheetSwipeHint();
         activateTab("studio");
         sheetBody.scrollTop = 0;
         productSheet.style.transform = "";
@@ -10271,9 +10460,15 @@
       sheetCloseBtn.addEventListener("click", function () { closeProductSheet(false); });
       sheetBackdrop.addEventListener("click", function () { closeProductSheet(false); });
       window.addEventListener("keydown", function (e) {
-        if (catalogInfoBox && !catalogInfoBox.hidden && e.key === "Escape") {
-          setCatalogInfoOpen(false);
-          return;
+        if (e.key === "Escape") {
+          if (catalogInfoBox && !catalogInfoBox.hidden) {
+            setCatalogInfoOpen(false);
+            return;
+          }
+          if (guideBox && !guideBox.hidden) {
+            setGuideOpen(false);
+            return;
+          }
         }
         if (!state.sheetOpen) {
           // Con la vista elenco aperta: Esc torna al muro, "/" porta il focus alla ricerca
@@ -10292,7 +10487,18 @@
           // Scorciatoie del muro (con scheda chiusa): frecce/Invio e + / - / 0
           const el = e.target;
           const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable === true);
-          if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+          if (typing) return;
+          if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
+            e.preventDefault();
+            openSearchFromWall();
+            return;
+          }
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          if (e.key === "/") {
+            e.preventDefault();
+            openSearchFromWall();
+            return;
+          }
           if (e.key === "ArrowLeft") {
             e.preventDefault();
             moveFocusByKey(-1, 0);
@@ -10475,6 +10681,7 @@
         }
 
         const dir = dx < 0 ? 1 : -1; // swipe a sinistra = successivo, a destra = precedente
+        dismissSwipeHint();
         sheetSwipeAnimating = true;
         const flyX = (dir > 0 ? -1 : 1) * (viewW + 90);
         productSheet.style.transition = "transform 0.20s ease-in, opacity 0.20s ease-in";
@@ -10600,6 +10807,7 @@
       ensureCanvasDimensions();
       buildThemeBar();
       initMotionToggle();
+      initGuide();
       buildProductList();
       applyInitialRoute();
       drawFrame();
