@@ -405,7 +405,7 @@
       align-items: center;
       gap: 9px;
       min-width: 0;
-      pointer-events: auto;
+      pointer-events: none;
     }
 
     .brand-dot {
@@ -496,6 +496,12 @@
       font-size: 16px;
       font-weight: 800;
       line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+      .product-sheet {
+        max-height: 85dvh;
+      }
     }
 
     @media (max-width: 430px) {
@@ -1145,8 +1151,8 @@
       border-right: 1px solid #252A34;
       border-radius: 24px 24px 0 0;
       box-shadow: 0 -22px 56px rgba(0, 0, 0, 0.85);
-      max-height: 91vh;
-      max-height: 91dvh;
+      max-height: 88vh;
+      max-height: 88dvh;
       display: flex;
       flex-direction: column;
       visibility: hidden;
@@ -7031,12 +7037,13 @@
         updatePassiveFocusFromCam();
       }
 
-      // Freno al volo attivo SOLO se la Slot Machine sta correndo o il muro viaggia veloce > 500 px/s
+      // Freno al volo attivo solo se il muro viaggia molto veloce (> 900 px/s percepiti):
+      // sotto questa soglia un tap apre subito la scheda invece di limitarsi a frenare.
       function isMovingFastForCatch() {
         if (state.mode === "SLOT_RUN") return true;
         if (state.mode === "WALL_COAST") {
           const screenSpeed = Math.hypot(state.vx, state.vy) * Math.max(0.36, state.zoom);
-          return screenSpeed > 500;
+          return screenSpeed > 900;
         }
         return false;
       }
@@ -10459,6 +10466,10 @@
 
       sheetCloseBtn.addEventListener("click", function () { closeProductSheet(false); });
       sheetBackdrop.addEventListener("click", function () { closeProductSheet(false); });
+      // Tocco fuori dalla scheda: chiusura immediata già su pointerdown (affidabile anche su mobile)
+      sheetBackdrop.addEventListener("pointerdown", function (e) {
+        if (e.target === sheetBackdrop) closeProductSheet(false);
+      });
       window.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           if (catalogInfoBox && !catalogInfoBox.hidden) {
@@ -10713,6 +10724,39 @@
         }
       }, true);
 
+      /* Failsafe input mobile: se il browser interrompe il gesto (blur, cambio app, chiamata)
+         azzera gli stati transitori per non restare "bloccati" in drag/swipe. */
+      function resetTransientInputState() {
+        if (state.mode === "DRAG") {
+          state.mode = "IDLE";
+          state.vx = 0;
+          state.vy = 0;
+        }
+        state.pointerDown = false;
+        state.isDragging = false;
+        state.isPinching = false;
+        state.hadMultiTouch = false;
+        sheetSwipePointerId = null;
+        if (sheetSwipeActive) {
+          sheetSwipeActive = false;
+          if (state.sheetOpen && !sheetSwipeAnimating) {
+            productSheet.style.transition = "";
+            productSheet.style.transform = "";
+          }
+        }
+        if (sheetDragging) {
+          sheetDragging = false;
+          if (state.sheetOpen && !sheetSwipeAnimating) {
+            productSheet.style.transition = "";
+            productSheet.style.transform = "";
+          }
+        }
+      }
+      window.addEventListener("blur", resetTransientInputState);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") resetTransientInputState();
+      });
+
       /* Checkbox interattiva Coupon Extra */
       couponInteractive.addEventListener("click", function () {
         if (!currentProduct || currentProduct.coupon <= 0) return;
@@ -10821,13 +10865,19 @@
       }
 
       function mainLoop(now) {
-        ensureCanvasDimensions();
-        stepPhysics(now);
-        // Con la bottom-sheet o la vista elenco aperta il canvas resta congelato sotto.
-        // A muro fermo e zoom assestato non si ridisegna: si risparmia GPU/batteria.
-        if (!state.sheetOpen && !state.listViewOpen && (needsRedraw || !isCameraSettled())) {
-          needsRedraw = false;
-          drawFrame();
+        try {
+          ensureCanvasDimensions();
+          stepPhysics(now);
+          // Con la bottom-sheet o la vista elenco aperta il canvas resta congelato sotto.
+          // A muro fermo e zoom assestato non si ridisegna: si risparmia GPU/batteria.
+          if (!state.sheetOpen && !state.listViewOpen && (needsRedraw || !isCameraSettled())) {
+            needsRedraw = false;
+            drawFrame();
+          }
+        } catch (err) {
+          // Failsafe: un errore in un singolo frame non deve congelare il muro
+          needsRedraw = true;
+          try { if (window.console && console.error) console.error(err); } catch (_) {}
         }
         requestAnimationFrame(mainLoop);
       }
