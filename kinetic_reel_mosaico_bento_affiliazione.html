@@ -4639,15 +4639,21 @@
         affiliateToast.classList.add("is-visible");
         safeVibrate(10);
 
-        let opened = false;
+        // Apertura in nuova scheda tramite <a> con rel noopener/noreferrer:
+        // a differenza di window.open(..., "noopener") non apre popup e non
+        // restituisce un riferimento null che renderebbe inaffidabile l'esito.
         try {
-          const w = window.open(url, "_blank", "noopener,noreferrer");
-          if (w) opened = true;
+          const link = document.createElement("a");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.style.display = "none";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
         } catch (_) {}
 
-        atTitle.textContent = opened
-          ? "Aperta scheda Amazon.it • Link affiliato pronto:"
-          : "Anteprima protetta • Copia il link affiliato Amazon.it:";
+        atTitle.textContent = "Link affiliato Amazon.it pronto:";
       });
 
       atCopyBtn.addEventListener("click", function () {
