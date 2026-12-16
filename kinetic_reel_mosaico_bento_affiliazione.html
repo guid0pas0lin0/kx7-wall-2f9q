@@ -1097,34 +1097,6 @@
       margin: 0 auto;
     }
 
-    .sheet-nav-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sheet-nav-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #232732;
-      border: 1px solid #353C4B;
-      color: #D6DCE8;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: inherit;
-      font-size: 22px;
-      line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .sheet-nav-btn:active {
-      transform: scale(0.92);
-    }
-
-    .sheet-nav-btn:focus-visible,
     .sheet-wall-btn:focus-visible {
       outline: 2px solid #8FE4BA;
       outline-offset: 2px;
@@ -1912,10 +1884,7 @@
   <aside id="productSheet" class="product-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
     <div id="sheetHeaderDrag" class="sheet-header-drag">
       <div class="sheet-grab-row">
-        <div class="sheet-nav-group">
-          <button id="sheetPrevBtn" class="sheet-nav-btn" type="button" aria-label="Prodotto precedente" title="Prodotto precedente">‹</button>
-          <button id="sheetNextBtn" class="sheet-nav-btn" type="button" aria-label="Prodotto successivo" title="Prodotto successivo">›</button>
-        </div>
+        <div style="width:38px;height:1px"></div>
         <div class="sheet-grab-bar"></div>
         <button id="sheetCloseBtn" class="sheet-close-btn" type="button" aria-label="Chiudi">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
@@ -8271,8 +8240,6 @@
       const productSheet = document.getElementById("productSheet");
       const sheetHeaderDrag = document.getElementById("sheetHeaderDrag");
       const sheetCloseBtn = document.getElementById("sheetCloseBtn");
-      const sheetPrevBtn = document.getElementById("sheetPrevBtn");
-      const sheetNextBtn = document.getElementById("sheetNextBtn");
       const sheetShowOnWallBtn = document.getElementById("sheetShowOnWallBtn");
       const sheetBody = document.getElementById("sheetBody");
 
@@ -9320,8 +9287,6 @@
         needsRedraw = true;
       }
 
-      if (sheetPrevBtn) sheetPrevBtn.addEventListener("click", function () { navigateProductSheet(-1); });
-      if (sheetNextBtn) sheetNextBtn.addEventListener("click", function () { navigateProductSheet(1); });
       if (sheetShowOnWallBtn) sheetShowOnWallBtn.addEventListener("click", showCurrentProductOnWall);
 
       /* =========================================================================
