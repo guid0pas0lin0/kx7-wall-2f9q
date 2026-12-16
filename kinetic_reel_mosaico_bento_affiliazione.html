@@ -1868,8 +1868,8 @@
           else if (mqReduce.addListener) mqReduce.addListener(onReduceChange);
         } catch (_) {}
       }
-      // Scorrimento automatico continuo del muro (px mondo al secondo, con rampa di avvio)
-      const AUTO_SCROLL_VX = 3;
+      // Scorrimento automatico continuo del muro: solo verticale, sul "binario", con rampa di avvio
+      const AUTO_SCROLL_VX = 0;
       const AUTO_SCROLL_VY = 9;
 
       /* =========================================================================
@@ -6640,11 +6640,19 @@
           }
         }
 
-        // Rapporto esatto 1:1 fin dal primo sub-pixel senza alcuna forza elastica o variazione di zoom
+        // Rapporto 1:1 con "binario": se il trascinamento è chiaramente verticale (o orizzontale)
+        // ignoriamo il piccolo scarto laterale del dito, così il muro non deriva a destra/sinistra.
+        // Un movimento diagonale intenzionale (o un'inversione netta) resta libero in 2D.
         if (state.mode === "DRAG" && state.isDragging) {
           const currentZoom = Math.max(0.31, state.zoom);
-          state.camX -= dx / currentZoom;
-          state.camY -= dy / currentZoom;
+          const absNetX = Math.abs(state.netDx);
+          const absNetY = Math.abs(state.netDy);
+          let moveX = dx;
+          let moveY = dy;
+          if (absNetY > absNetX * 1.5) moveX = 0;
+          else if (absNetX > absNetY * 1.5) moveY = 0;
+          state.camX -= moveX / currentZoom;
+          state.camY -= moveY / currentZoom;
           updatePassiveFocusFromCam();
         }
       }
@@ -6697,7 +6705,7 @@
         // Scorrimento "a ruota": la velocità iniziale è proporzionale alla spinta data col dito
         // (nessun lancio improvviso a velocità massima, niente zoom che fa sparire le card).
         // Poi la ruota rallenta da sola con attrito progressivo.
-        const RELEASE_GAIN = 0.85;
+        const RELEASE_GAIN = 0.95;
         const worldVx = (relScreen.vx / currentZoom) * RELEASE_GAIN;
         const worldVy = (relScreen.vy / currentZoom) * RELEASE_GAIN;
 
@@ -6705,17 +6713,18 @@
         const absVy = Math.abs(relScreen.vy);
         let coastVx = worldVx;
         let coastVy = worldVy;
-        // Se la spinta è chiaramente verticale (o orizzontale) azzera quasi del tutto la
-        // componente trasversale: la ruota gira dritta invece di "scivolare" di lato.
-        if (absVy > absVx * 1.8) {
-          coastVx *= 0.15;
-        } else if (absVx > absVy * 1.8) {
-          coastVy *= 0.15;
+        // Binario: se la spinta è chiaramente verticale (o orizzontale) blocchiamo del tutto
+        // l'asse trasversale. La ruota gira dritta; il lato si prende solo con un gesto diagonale
+        // o orizzontale voluto.
+        if (absVy > absVx * 1.5) {
+          coastVx = 0;
+        } else if (absVx > absVy * 1.5) {
+          coastVy = 0;
         }
 
-        // Cap riferito allo schermo: la spinta più forte porta al massimo a 2200 px/s percepiti,
+        // Cap riferito allo schermo: la spinta più forte porta al massimo a 2400 px/s percepiti,
         // quindi il muro resta leggibile mentre scorre.
-        const maxWorldSpeed = 2200 / currentZoom;
+        const maxWorldSpeed = 2400 / currentZoom;
         state.mode = "WALL_COAST";
         state.vx = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, coastVx));
         state.vy = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, coastVy));
@@ -7100,24 +7109,24 @@
           state.vx = 0;
           state.vy = 0;
         } else if (state.mode === "WALL_COAST") {
-          // Inerzia "a ruota": la spinta decide la velocità iniziale, poi l'attrito la fa
-          // decrescere in modo progressivo (circa 40% al secondo) lasciando il tempo di
+          // Inerzia "a ruota" scivolosa: la spinta decide la velocità iniziale, poi l'attrito
+          // la fa decrescere in modo progressivo (~45% al secondo) lasciando il tempo di
           // vedere scorrere le card. Zero snap magnetico o auto-assestamento.
           state.camX += state.vx * dt;
           state.camY += state.vy * dt;
 
-          const decay = Math.pow(0.985, dt * 60);
+          const decay = Math.pow(0.990, dt * 60);
           state.vx *= decay;
           state.vy *= decay;
 
           updatePassiveFocusFromCam();
 
           const remScreenSpeed = Math.hypot(state.vx, state.vy) * Math.max(0.36, state.zoom);
-          if (remScreenSpeed < 16) {
+          if (remScreenSpeed < 12) {
             state.vx = 0;
             state.vy = 0;
             state.mode = "IDLE";
-            state.autoResumeAt = Math.max(state.autoResumeAt, now + 1400);
+            state.autoResumeAt = Math.max(state.autoResumeAt, now + 1600);
           }
         } else if (state.mode === "TAP_CENTER") {
           // Dolce centratura fluida attivata SOLO quando l'utente tocca volontariamente una card per aprirla
@@ -7212,7 +7221,7 @@
         }
 
         // Scorrimento automatico continuo: quando il muro è fermo e nessuno sta interagendo
-        // riparte da solo in diagonale con una rampa morbida, proponendo sempre i 60 prodotti del catalogo.
+        // riparte da solo lungo il binario verticale con una rampa morbida, proponendo sempre i 60 prodotti del catalogo.
         if (!prefersReducedMotion &&
             state.mode === "IDLE" &&
             !state.sheetOpen &&
