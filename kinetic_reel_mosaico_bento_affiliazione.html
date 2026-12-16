@@ -1948,6 +1948,76 @@
       color: #F6BC80;
     }
 
+    .pc-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pc-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pc-item.is-expanded .pc-text {
+      display: block;
+      overflow: visible;
+    }
+
+    .pc-toggle {
+      margin-top: 5px;
+      padding: 3px 0;
+      border: none;
+      background: none;
+      color: #8FE4BA;
+      font-family: inherit;
+      font-size: 10.8px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pc-toggle:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .pc-item.is-defect .pc-toggle {
+      color: #F6BE80;
+    }
+
+    .critical-reviews-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: -4px 0 13px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #1B1F28;
+      border: 1px solid #353C4B;
+      color: #D6DCE8;
+      font-size: 11.8px;
+      font-weight: 750;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .critical-reviews-link:hover {
+      background: #222733;
+      border-color: #4A5264;
+    }
+
+    .critical-reviews-link:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
     /* Ideale per chi... */
     .ideal-box {
       background: #13161D;
@@ -2298,6 +2368,9 @@
 
       <!-- 3 Punti di Forza + 1 Difetto Reale Onesto -->
       <div id="pcList" class="pc-list"></div>
+
+      <!-- Approfondimento recensioni critiche reali su Amazon.it (link diretto, nessuno scraping) -->
+      <a id="criticalReviewsLink" class="critical-reviews-link" href="#" target="_blank" rel="noopener noreferrer sponsored">Leggi le recensioni critiche su Amazon (1–2★) ↗</a>
 
       <!-- Ideale per chi... -->
       <div class="ideal-box">
@@ -3301,11 +3374,11 @@
             27.99,
             27.99
           ],
-          "verdict": "CANCELLAZIONE ATTIVA DEL RUMORE IBRIDA: 2 microfoni interni e 2 esterni collaborano per rilevare il rumore esterno e ridurlo efficacemente fino al 90%, come quello dei motori di aerei e automobili. IMMERGITI IN UN AUDIO DETTAGLIATO: le cuffie wireless bluetooth soundcore Q20i con cancellazione del rumore sono dotate di driver dinamici sovradimensionati da 40 mm che producono un suono…",
+          "verdict": "CANCELLAZIONE ATTIVA DEL RUMORE IBRIDA: 2 microfoni interni e 2 esterni collaborano per rilevare il rumore esterno e ridurlo efficacemente fino al 90%, come quello dei motori di aerei e automobili. IMMERGITI IN UN AUDIO DETTAGLIATO: le cuffie wireless bluetooth soundcore Q20i con cancellazione del rumore sono dotate di driver dinamici sovradimensionati da 40 mm che producono un suono dettagliato e ritmi incalzanti con la tecnologia BassUp. Compatibile con audio certificato ad alta risoluzione tramite il cavo AUX per dettagli ancora maggiori.",
           "pros": [
-            "CANCELLAZIONE ATTIVA DEL RUMORE IBRIDA: 2 microfoni interni e 2 esterni collaborano per rilevare il rumore esterno e ridurlo…",
-            "IMMERGITI IN UN AUDIO DETTAGLIATO: le cuffie wireless bluetooth soundcore Q20i con cancellazione del rumore sono dotate di…",
-            "DURATA DELLA BATTERIA DI 40 ORE E RICARICA RAPIDA: con 40 ore di durata della batteria con cancellazione attiva del rumore e…"
+            "CANCELLAZIONE ATTIVA DEL RUMORE IBRIDA: 2 microfoni interni e 2 esterni collaborano per rilevare il rumore esterno e ridurlo efficacemente fino al 90%, come quello dei motori di aerei e automobili.",
+            "IMMERGITI IN UN AUDIO DETTAGLIATO: le cuffie wireless bluetooth soundcore Q20i con cancellazione del rumore sono dotate di driver dinamici sovradimensionati da 40 mm che producono un suono dettagliato e ritmi incalzanti con la tecnologia BassUp. Compatibile con audio certificato ad alta risoluzione tramite il cavo AUX per dettagli ancora maggiori.",
+            "DURATA DELLA BATTERIA DI 40 ORE E RICARICA RAPIDA: con 40 ore di durata della batteria con cancellazione attiva del rumore e 60 ore in modalità normale, puoi spostarti in tutta tranquillità senza pensare alla ricarica. Ricarica rapida in 5 minuti per 4 ore extra di riproduzione."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -3367,9 +3440,9 @@
           ],
           "verdict": "SUONO POTENTE E CRISTALLINO OVUNQUE TI TROVI: Questo altoparlante ultracompatto offre un suono potente con bassi profondi. Il processore di diffusione del suono distribuisce il suono in tutte le direzioni. COMPATTO E PORTATILE: XB100 è leggera e ultracompatta. La cinghia multiposizione consente di trasportare l’altoparlante o fissarlo dove desideri.",
           "pros": [
-            "SUONO POTENTE E CRISTALLINO OVUNQUE TI TROVI: Questo altoparlante ultracompatto offre un suono potente con bassi profondi…",
-            "COMPATTO E PORTATILE: XB100 è leggera e ultracompatta. La cinghia multiposizione consente di trasportare l’altoparlante o…",
-            "LUNGA DURATA DELLA BATTERIA: XB100 offre fino a 16 ore di autonomia e dispone di un pratico indicatore dello stato della…"
+            "SUONO POTENTE E CRISTALLINO OVUNQUE TI TROVI: Questo altoparlante ultracompatto offre un suono potente con bassi profondi. Il processore di diffusione del suono distribuisce il suono in tutte le direzioni.",
+            "COMPATTO E PORTATILE: XB100 è leggera e ultracompatta. La cinghia multiposizione consente di trasportare l’altoparlante o fissarlo dove desideri.",
+            "LUNGA DURATA DELLA BATTERIA: XB100 offre fino a 16 ore di autonomia e dispone di un pratico indicatore dello stato della batteria. Ricarica tramite USB-C."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -3429,11 +3502,11 @@
             24.36,
             24.36
           ],
-          "verdict": "La webcam eMeet Full HD è stata sviluppata e ottimizzata per video telefonia HD. Lente in vetro a quattro strati. È possibile utilizzare la webcam HD 1080P per videochiamate, ad esempio tramite Skype ecc. La qualità video e delle immagini… Ottima qualità del suono su entrambi i lati. Due microfoni digitali MHK di qualità della webcam Full HD con riduzione del rumore per filtrare i rumori indesiderati. Anche i due microfoni…",
+          "verdict": "La webcam eMeet Full HD è stata sviluppata e ottimizzata per video telefonia HD. Lente in vetro a quattro strati. È possibile utilizzare la webcam HD 1080P per videochiamate, ad esempio tramite Skype ecc. La qualità video e delle immagini è nitida, con colori chiari e ad alta risoluzione 1080p. La webcam in streaming potrebbe offrire anche dettagli chiari, colori vivaci e registrazione video fluida. La webcam Full HD è ideale per video su YouTube, Twitter, ecc. Ottima qualità del suono su entrambi i lati. Due microfoni digitali MHK di qualità della webcam Full HD con riduzione del rumore per filtrare i rumori indesiderati. Anche i due microfoni omnidirezionali integrati a 360° della webcam Full HD trasmettono il suono in una gamma ancora più ampia. 1080P webcam perfetto per la prossima conferenza o la prossima riunione di squadra con più partecipanti.",
           "pros": [
-            "La webcam eMeet Full HD è stata sviluppata e ottimizzata per video telefonia HD. Lente in vetro a quattro strati. È…",
-            "Ottima qualità del suono su entrambi i lati. Due microfoni digitali MHK di qualità della webcam Full HD con riduzione del…",
-            "La camera in streaming non richiede driver e può essere utilizzata collegando una porta USB per un accesso rapido e…"
+            "La webcam eMeet Full HD è stata sviluppata e ottimizzata per video telefonia HD. Lente in vetro a quattro strati. È possibile utilizzare la webcam HD 1080P per videochiamate, ad esempio tramite Skype ecc. La qualità video e delle immagini è nitida, con colori chiari e ad alta risoluzione 1080p. La webcam in streaming potrebbe offrire anche dettagli chiari, colori vivaci e registrazione video fluida. La webcam Full HD è ideale per video su YouTube, Twitter, ecc.",
+            "Ottima qualità del suono su entrambi i lati. Due microfoni digitali MHK di qualità della webcam Full HD con riduzione del rumore per filtrare i rumori indesiderati. Anche i due microfoni omnidirezionali integrati a 360° della webcam Full HD trasmettono il suono in una gamma ancora più ampia. 1080P webcam perfetto per la prossima conferenza o la prossima riunione di squadra con più partecipanti.",
+            "La camera in streaming non richiede driver e può essere utilizzata collegando una porta USB per un accesso rapido e semplice. La webcam è compatibile con la maggior parte dei sistemi operativi più diffusi come Windows XP, Windows Vista, Windows 7, 8, 10 e Mac OS X, Linux e la maggior parte delle applicazioni di chiamata video come Skype e Google Hangouts. Clip universale per treppiedi per laptop, LCD o monitor."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -3493,11 +3566,11 @@
             160,
             160
           ],
-          "verdict": "LA TUA MEMORIA, RINATA: Scopri l'SSD Portatile T7 Resurrected, un veloce SSD esterno da 1 TB con un robusto involucro in alluminio riciclato al 100% e protezione con password. Memoria portatile per PC, Mac, Android, iPhone 15, gaming e… RISULTATI ISTANTANEI: Trasferisci file di grandi dimensioni in pochi secondi. Con velocità di lettura/scrittura fino a 1.050/1.000 MB/s, puoi modificare direttamente video 4K e completare i tuoi…",
+          "verdict": "LA TUA MEMORIA, RINATA: Scopri l'SSD Portatile T7 Resurrected, un veloce SSD esterno da 1 TB con un robusto involucro in alluminio riciclato al 100% e protezione con password. Memoria portatile per PC, Mac, Android, iPhone 15, gaming e altro ancora RISULTATI ISTANTANEI: Trasferisci file di grandi dimensioni in pochi secondi. Con velocità di lettura/scrittura fino a 1.050/1.000 MB/s, puoi modificare direttamente video 4K e completare i tuoi progetti senza ritardi",
           "pros": [
-            "LA TUA MEMORIA, RINATA: Scopri l'SSD Portatile T7 Resurrected, un veloce SSD esterno da 1 TB con un robusto involucro in…",
-            "RISULTATI ISTANTANEI: Trasferisci file di grandi dimensioni in pochi secondi. Con velocità di lettura/scrittura fino a…",
-            "CONNETTITI E INIZIA A UTILIZZARLO: Collega semplicemente l'SSD T7 Resurrected al tuo PC, Mac, iPhone 15, dispositivo Android…"
+            "LA TUA MEMORIA, RINATA: Scopri l'SSD Portatile T7 Resurrected, un veloce SSD esterno da 1 TB con un robusto involucro in alluminio riciclato al 100% e protezione con password. Memoria portatile per PC, Mac, Android, iPhone 15, gaming e altro ancora",
+            "RISULTATI ISTANTANEI: Trasferisci file di grandi dimensioni in pochi secondi. Con velocità di lettura/scrittura fino a 1.050/1.000 MB/s, puoi modificare direttamente video 4K e completare i tuoi progetti senza ritardi",
+            "CONNETTITI E INIZIA A UTILIZZARLO: Collega semplicemente l'SSD T7 Resurrected al tuo PC, Mac, iPhone 15, dispositivo Android o console tramite il cavo USB-C in dotazione. Non è necessaria alcuna installazione complicata"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -3557,11 +3630,11 @@
             13.99,
             13.99
           ],
-          "verdict": "Con una porta HDMI 4K, una porta di ricarica USB C PD 100W, una porta USB 3.0 e 2 porte USB 2.0, questo hub USB C 5 in 1 aggiunge porte al vostro dispositivo per liberarvi dalla fame di porte. Consiglio: l'uscita HDMI non funziona se la… Questo hub USB C HDMI con ricarica PD fornisce fino a 100W di potenza attraverso la porta di ricarica USB C, che fornisce energia ad alta velocità al dispositivo host (laptop) e migliora le…",
+          "verdict": "Con una porta HDMI 4K, una porta di ricarica USB C PD 100W, una porta USB 3.0 e 2 porte USB 2.0, questo hub USB C 5 in 1 aggiunge porte al vostro dispositivo per liberarvi dalla fame di porte. Consiglio: l'uscita HDMI non funziona se la porta USB C del dispositivo non supporta lo streaming video. E si prega di notare che questo hub non ha la scheda SD. Questo hub USB C HDMI con ricarica PD fornisce fino a 100W di potenza attraverso la porta di ricarica USB C, che fornisce energia ad alta velocità al dispositivo host (laptop) e migliora le prestazioni delle periferiche collegate (tastiera, mouse, disco rigido esterno, memoria USB) fornendo loro energia supplementare.",
           "pros": [
-            "Con una porta HDMI 4K, una porta di ricarica USB C PD 100W, una porta USB 3.0 e 2 porte USB 2.0, questo hub USB C 5 in 1…",
-            "Questo hub USB C HDMI con ricarica PD fornisce fino a 100W di potenza attraverso la porta di ricarica USB C, che fornisce…",
-            "L'adattatore USB C a HDMI supporta una risoluzione fino a 4K@30Hz (compatibile con 1080p@120Hz). È possibile duplicare o…"
+            "Con una porta HDMI 4K, una porta di ricarica USB C PD 100W, una porta USB 3.0 e 2 porte USB 2.0, questo hub USB C 5 in 1 aggiunge porte al vostro dispositivo per liberarvi dalla fame di porte. Consiglio: l'uscita HDMI non funziona se la porta USB C del dispositivo non supporta lo streaming video. E si prega di notare che questo hub non ha la scheda SD.",
+            "Questo hub USB C HDMI con ricarica PD fornisce fino a 100W di potenza attraverso la porta di ricarica USB C, che fornisce energia ad alta velocità al dispositivo host (laptop) e migliora le prestazioni delle periferiche collegate (tastiera, mouse, disco rigido esterno, memoria USB) fornendo loro energia supplementare.",
+            "L'adattatore USB C a HDMI supporta una risoluzione fino a 4K@30Hz (compatibile con 1080p@120Hz). È possibile duplicare o estendere il display a un secondo monitor. Ideale per lo streaming di video 4K su uno schermo più grande per una migliore esperienza visiva o una presentazione animata."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per tech e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -3621,11 +3694,11 @@
             8.99,
             8.99
           ],
-          "verdict": "Offre 7 angoli di visualizzazione regolabili da 10° a 40° per garantire l'altezza perfetta a livello degli occhi, correggendo efficacemente la postura e riducendo l'affaticamento del collo, il mal di schiena o lo sforzo visivo durante le… Con un peso di soli 222g e dimensioni ripiegate di appena 255x44x20mm, questo supporto leggero si inserisce facilmente nello zaino, mentre la custodia inclusa lo rende ideale per il pendolarismo…",
+          "verdict": "Offre 7 angoli di visualizzazione regolabili da 10° a 40° per garantire l'altezza perfetta a livello degli occhi, correggendo efficacemente la postura e riducendo l'affaticamento del collo, il mal di schiena o lo sforzo visivo durante le lunghe ore di lavoro in ufficio o studio da casa. Con un peso di soli 222g e dimensioni ripiegate di appena 255x44x20mm, questo supporto leggero si inserisce facilmente nello zaino, mentre la custodia inclusa lo rende ideale per il pendolarismo quotidiano, i viaggi e lo smart working.",
           "pros": [
-            "Offre 7 angoli di visualizzazione regolabili da 10° a 40° per garantire l'altezza perfetta a livello degli occhi…",
-            "Con un peso di soli 222g e dimensioni ripiegate di appena 255x44x20mm, questo supporto leggero si inserisce facilmente nello…",
-            "Progettato con una struttura triangolare premium che fornisce un supporto stabile e senza oscillazioni durante la…"
+            "Offre 7 angoli di visualizzazione regolabili da 10° a 40° per garantire l'altezza perfetta a livello degli occhi, correggendo efficacemente la postura e riducendo l'affaticamento del collo, il mal di schiena o lo sforzo visivo durante le lunghe ore di lavoro in ufficio o studio da casa.",
+            "Con un peso di soli 222g e dimensioni ripiegate di appena 255x44x20mm, questo supporto leggero si inserisce facilmente nello zaino, mentre la custodia inclusa lo rende ideale per il pendolarismo quotidiano, i viaggi e lo smart working.",
+            "Progettato con una struttura triangolare premium che fornisce un supporto stabile e senza oscillazioni durante la digitazione, supportato da cuscinetti in silicone antiscivolo e ganci protettivi rialzati per bloccare saldamente il dispositivo senza graffiarlo."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per scrivania e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -3687,8 +3760,8 @@
           ],
           "verdict": "Porta le tue abilità di gioco al livello successivo: Logitech G413 SE è una tastiera gaming di dimensioni standard che offre la durata e le prestazioni necessarie per vincere le tue competizioni Copritasti in PBT: resistente al calore e all'usura, la tastiera da gaming per computer è realizzata con il materiale più resistente utilizzato anche nella progettazione dei copritasti",
           "pros": [
-            "Porta le tue abilità di gioco al livello successivo: Logitech G413 SE è una tastiera gaming di dimensioni standard che offre…",
-            "Copritasti in PBT: resistente al calore e all'usura, la tastiera da gaming per computer è realizzata con il materiale più…",
+            "Porta le tue abilità di gioco al livello successivo: Logitech G413 SE è una tastiera gaming di dimensioni standard che offre la durata e le prestazioni necessarie per vincere le tue competizioni",
+            "Copritasti in PBT: resistente al calore e all'usura, la tastiera da gaming per computer è realizzata con il materiale più resistente utilizzato anche nella progettazione dei copritasti",
             "Switch meccanici tattili: la tastiera da gioco cablata permette prestazioni elevate senza compromessi"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
@@ -3749,11 +3822,11 @@
             25.79,
             25.79
           ],
-          "verdict": "Risparmio di nervi, protezione degli occhi: la lampada da scrivania a LED non produce sfarfallio. È quindi adatto per la lettura a lungo termine e per il tudio. La lampada non fa ombra e illumina la mano migliore, vitando la stanchezza… Ampia gamma di utilizzi: la lampada LED da scrivania offre 10 livelli di luminosità e 5 modalità di illuminazione per fornire livelli di illuminazione perfetti per il lavoro, il bucato, la lettura e…",
+          "verdict": "Risparmio di nervi, protezione degli occhi: la lampada da scrivania a LED non produce sfarfallio. È quindi adatto per la lettura a lungo termine e per il tudio. La lampada non fa ombra e illumina la mano migliore, vitando la stanchezza oculare e la luce lampeggiante e la radiazione. È confortevole per gli occhi, e l'intensità della luce può variare a seconda del vostro sguardo, della vostra vista e dell'ambiente Ampia gamma di utilizzi: la lampada LED da scrivania offre 10 livelli di luminosità e 5 modalità di illuminazione per fornire livelli di illuminazione perfetti per il lavoro, il bucato, la lettura e la tenda. Può anche essere utilizzato come stazione di ricarica per i dispositivi mobili. Può anche essere utilizzato come lampada per il trucco, lampada da comodino, ecc. La vostra immaginazione è l'unico limite",
           "pros": [
-            "Risparmio di nervi, protezione degli occhi: la lampada da scrivania a LED non produce sfarfallio. È quindi adatto per la…",
-            "Ampia gamma di utilizzi: la lampada LED da scrivania offre 10 livelli di luminosità e 5 modalità di illuminazione per…",
-            "Controllo touch semplice: questa lampada da tavolo LED funziona con l'interruttore tattile. Grazie alla funzione di m moire…"
+            "Risparmio di nervi, protezione degli occhi: la lampada da scrivania a LED non produce sfarfallio. È quindi adatto per la lettura a lungo termine e per il tudio. La lampada non fa ombra e illumina la mano migliore, vitando la stanchezza oculare e la luce lampeggiante e la radiazione. È confortevole per gli occhi, e l'intensità della luce può variare a seconda del vostro sguardo, della vostra vista e dell'ambiente",
+            "Ampia gamma di utilizzi: la lampada LED da scrivania offre 10 livelli di luminosità e 5 modalità di illuminazione per fornire livelli di illuminazione perfetti per il lavoro, il bucato, la lettura e la tenda. Può anche essere utilizzato come stazione di ricarica per i dispositivi mobili. Può anche essere utilizzato come lampada per il trucco, lampada da comodino, ecc. La vostra immaginazione è l'unico limite",
+            "Controllo touch semplice: questa lampada da tavolo LED funziona con l'interruttore tattile. Grazie alla funzione di m moire, basta far scorrere la modalità di luminosità prima di tingerla per tornare automaticamente dopo averla riaccesa"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per scrivania e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -3816,7 +3889,7 @@
           "verdict": "6 uscite con presa di corrente con spine Ita 10A/16A Schuko, ciabatta dotata di fori con protezione per bambini. Protezione sovraccarichi e sovratensione Oxide Varistor, cavo di alimentazione lungo 3 metri con spina Italiana 16A, cavo: H05VV-F 3G 1.0 mm2.",
           "pros": [
             "6 uscite con presa di corrente con spine Ita 10A/16A Schuko, ciabatta dotata di fori con protezione per bambini.",
-            "Protezione sovraccarichi e sovratensione Oxide Varistor, cavo di alimentazione lungo 3 metri con spina Italiana 16A, cavo…",
+            "Protezione sovraccarichi e sovratensione Oxide Varistor, cavo di alimentazione lungo 3 metri con spina Italiana 16A, cavo: H05VV-F 3G 1.0 mm2.",
             "Prese angolate a 45°, voltaggio massimo: 250V/2500W."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
@@ -4007,7 +4080,7 @@
           ],
           "verdict": "REALIZZATO PER DURARE NEL TEMPO: Dispositivo resistente dotato di resistenza piatta super efficiente per garantire una bollitura rapida CAPACITÀ DI 1,7 L: Prepara più di 7 tazze a capacità massima",
           "pros": [
-            "REALIZZATO PER DURARE NEL TEMPO: Dispositivo resistente dotato di resistenza piatta super efficiente per garantire una…",
+            "REALIZZATO PER DURARE NEL TEMPO: Dispositivo resistente dotato di resistenza piatta super efficiente per garantire una bollitura rapida",
             "CAPACITÀ DI 1,7 L: Prepara più di 7 tazze a capacità massima",
             "DESIGN IN ACCIAIO INOX: Realizzato in resistente acciaio inox spazzolato per un utilizzo affidabile e di lunga durata"
           ],
@@ -4071,9 +4144,9 @@
           ],
           "verdict": "TOAST CROCCANTI E DORATI: Tostapane Philips Daily Collection per pane perfettamente tostato ogni giorno - 2 fessure per fette spesse o sottili per risultati perfetti con qualsiasi formato di pane IMPOSTAZIONI PER TUTTI I GUSTI: 8 impostazioni per tutte le esigenze",
           "pros": [
-            "TOAST CROCCANTI E DORATI: Tostapane Philips Daily Collection per pane perfettamente tostato ogni giorno - 2 fessure per…",
+            "TOAST CROCCANTI E DORATI: Tostapane Philips Daily Collection per pane perfettamente tostato ogni giorno - 2 fessure per fette spesse o sottili per risultati perfetti con qualsiasi formato di pane",
             "IMPOSTAZIONI PER TUTTI I GUSTI: 8 impostazioni per tutte le esigenze",
-            "TOAST CALDI IN POCHI SECONDI: Con la funzione di riscaldamento il pane è pronto in un attimo - La funzione di scongelamento…"
+            "TOAST CALDI IN POCHI SECONDI: Con la funzione di riscaldamento il pane è pronto in un attimo - La funzione di scongelamento consente di tostare il pane congelato in un'unica operazione"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4135,7 +4208,7 @@
           ],
           "verdict": "Salvaspazio: macchina per capsule ultra compatta per cucine piccole, compatibile con capsule NESCAFÉ Dolce Gusto sigillate ermeticamente Qualità professionale: fino a 15 bar di pressione per caffè aromatico con crema densa",
           "pros": [
-            "Salvaspazio: macchina per capsule ultra compatta per cucine piccole, compatibile con capsule NESCAFÉ Dolce Gusto sigillate…",
+            "Salvaspazio: macchina per capsule ultra compatta per cucine piccole, compatibile con capsule NESCAFÉ Dolce Gusto sigillate ermeticamente",
             "Qualità professionale: fino a 15 bar di pressione per caffè aromatico con crema densa",
             "Godimento versatile: oltre 30 bevande calde e fredde, preparate premendo semplicemente un pulsante"
           ],
@@ -4197,11 +4270,11 @@
             28.24,
             28.24
           ],
-          "verdict": "Coltelli da cucina multifunzionali - Una vasta gamma di coltelli per soddisfare ogni esigenza: coltello da chef da 8'‘, coltello da pane da 8’', coltello Santoku da 7'‘, coltello multiuso da 5’', coltello da cucina da 3,5'' e set di… Forgiati in un unico pezzo con manico cavo – Realizzati in un unico pezzo con manico cavo in acciaio inossidabile, questi coltelli sono leggeri, ben bilanciati e offrono una presa confortevole per…",
+          "verdict": "Coltelli da cucina multifunzionali - Una vasta gamma di coltelli per soddisfare ogni esigenza: coltello da chef da 8'‘, coltello da pane da 8’', coltello Santoku da 7'‘, coltello multiuso da 5’', coltello da cucina da 3,5'' e set di coltelli da 5 pezzi. Forgiati in un unico pezzo con manico cavo – Realizzati in un unico pezzo con manico cavo in acciaio inossidabile, questi coltelli sono leggeri, ben bilanciati e offrono una presa confortevole per ridurre l’affaticamento durante l’uso prolungato.",
           "pros": [
-            "Coltelli da cucina multifunzionali - Una vasta gamma di coltelli per soddisfare ogni esigenza: coltello da chef da 8'‘…",
-            "Forgiati in un unico pezzo con manico cavo – Realizzati in un unico pezzo con manico cavo in acciaio inossidabile, questi…",
-            "Acciaio inossidabile ad alto tenore di carbonio – Lama in acciaio inossidabile ad alto tenore di carbonio di alta qualità e…"
+            "Coltelli da cucina multifunzionali - Una vasta gamma di coltelli per soddisfare ogni esigenza: coltello da chef da 8'‘, coltello da pane da 8’', coltello Santoku da 7'‘, coltello multiuso da 5’', coltello da cucina da 3,5'' e set di coltelli da 5 pezzi.",
+            "Forgiati in un unico pezzo con manico cavo – Realizzati in un unico pezzo con manico cavo in acciaio inossidabile, questi coltelli sono leggeri, ben bilanciati e offrono una presa confortevole per ridurre l’affaticamento durante l’uso prolungato.",
+            "Acciaio inossidabile ad alto tenore di carbonio – Lama in acciaio inossidabile ad alto tenore di carbonio di alta qualità e manico in acciaio 2Cr13N. Si tratta di uno strumento robusto in acciaio inossidabile, facile da mantenere, riporre e affilare."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4261,11 +4334,11 @@
             9.99,
             9.99
           ],
-          "verdict": "EVITA LA CONTAMINAZIONE INCROCIATA - Viene fornito con 4 taglieri codificati a colori con icone di cibo (carne, verdure, pesce, cibo cotto). Aiuta ad evitare la contaminazione incrociata e a mescolare il gusto del cibo per la salute tua e… TAGLIERI IN PLASTICA PER CUCINA - Realizzati in materiale PP senza BPA. I taglieri lavabili in lavastoviglie hanno un design non poroso, assicurando che ogni tappetino da cucina abbia proprietà…",
+          "verdict": "EVITA LA CONTAMINAZIONE INCROCIATA - Viene fornito con 4 taglieri codificati a colori con icone di cibo (carne, verdure, pesce, cibo cotto). Aiuta ad evitare la contaminazione incrociata e a mescolare il gusto del cibo per la salute tua e della tua famiglia TAGLIERI IN PLASTICA PER CUCINA - Realizzati in materiale PP senza BPA. I taglieri lavabili in lavastoviglie hanno un design non poroso, assicurando che ogni tappetino da cucina abbia proprietà antibatteriche",
           "pros": [
-            "EVITA LA CONTAMINAZIONE INCROCIATA - Viene fornito con 4 taglieri codificati a colori con icone di cibo (carne, verdure…",
-            "TAGLIERI IN PLASTICA PER CUCINA - Realizzati in materiale PP senza BPA. I taglieri lavabili in lavastoviglie hanno un design…",
-            "TAGLIERE ANTISCIVOLO E FLESSIBILE - Leggero e facile da arricciare rende facile spostare il cibo tritato in una pentola o…"
+            "EVITA LA CONTAMINAZIONE INCROCIATA - Viene fornito con 4 taglieri codificati a colori con icone di cibo (carne, verdure, pesce, cibo cotto). Aiuta ad evitare la contaminazione incrociata e a mescolare il gusto del cibo per la salute tua e della tua famiglia",
+            "TAGLIERI IN PLASTICA PER CUCINA - Realizzati in materiale PP senza BPA. I taglieri lavabili in lavastoviglie hanno un design non poroso, assicurando che ogni tappetino da cucina abbia proprietà antibatteriche",
+            "TAGLIERE ANTISCIVOLO E FLESSIBILE - Leggero e facile da arricciare rende facile spostare il cibo tritato in una pentola o padella. La struttura a tratteggio sul retro del tappetino di plastica impedisce lo scivolamento sulla maggior parte dei piani di lavoro"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4325,11 +4398,11 @@
             27.43,
             27.43
           ],
-          "verdict": "Set Di 24 Contenitori In Vetro - Questo set comprende 12 contenitori in vetro e 12 coperchi in plastica trasparente. I contenitori sono disponibili in varie dimensioni (320 ml, 520 ml, 800 ml e 1200 ml - 3 pezzi per ciascuno) e sono di… Vetro Premium Borosilicato E Plastica Senza BPA - I contenitori per alimenti in vetro sono accuratamente progettati e realizzati con vetro borosilicato ad alta resistenza insieme al polipropilene…",
+          "verdict": "Set Di 24 Contenitori In Vetro - Questo set comprende 12 contenitori in vetro e 12 coperchi in plastica trasparente. I contenitori sono disponibili in varie dimensioni (320 ml, 520 ml, 800 ml e 1200 ml - 3 pezzi per ciascuno) e sono di forma quadrata. Uso multifunzionale - Congelare, cucinare, riscaldare, conservare e servire. Vetro Premium Borosilicato E Plastica Senza BPA - I contenitori per alimenti in vetro sono accuratamente progettati e realizzati con vetro borosilicato ad alta resistenza insieme al polipropilene trasparente - coperchi in plastica senza (PP) BPA. Il contenuto dei contenitori è facilmente visibile senza la necessità di aprire i coperchi, bloccando la freschezza e il sapore degli alimenti per lunghi periodi.",
           "pros": [
-            "Set Di 24 Contenitori In Vetro - Questo set comprende 12 contenitori in vetro e 12 coperchi in plastica trasparente. I…",
-            "Vetro Premium Borosilicato E Plastica Senza BPA - I contenitori per alimenti in vetro sono accuratamente progettati e…",
-            "Coperchi Con Tecnologia Ad Aria Compressa - I coperchi sono facili da aprire e chiudere con quattro chiusure che hanno una…"
+            "Set Di 24 Contenitori In Vetro - Questo set comprende 12 contenitori in vetro e 12 coperchi in plastica trasparente. I contenitori sono disponibili in varie dimensioni (320 ml, 520 ml, 800 ml e 1200 ml - 3 pezzi per ciascuno) e sono di forma quadrata. Uso multifunzionale - Congelare, cucinare, riscaldare, conservare e servire.",
+            "Vetro Premium Borosilicato E Plastica Senza BPA - I contenitori per alimenti in vetro sono accuratamente progettati e realizzati con vetro borosilicato ad alta resistenza insieme al polipropilene trasparente - coperchi in plastica senza (PP) BPA. Il contenuto dei contenitori è facilmente visibile senza la necessità di aprire i coperchi, bloccando la freschezza e il sapore degli alimenti per lunghi periodi.",
+            "Coperchi Con Tecnologia Ad Aria Compressa - I coperchi sono facili da aprire e chiudere con quattro chiusure che hanno una guarnizione in gomma che crea una forte tenuta per tenere fuori l'umidità. I contenitori sono ermetici, a tenuta d'aria, a tenuta d'acqua e a tenuta stagna che mantengono il cibo fresco come sempre. Sono ideali per l'uso in ufficio, in palestra, in cucina e in viaggio."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per cucina e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4389,11 +4462,11 @@
             29.44,
             29.44
           ],
-          "verdict": "TASCHE MULTIPLE/GRANDE CAPACITÀ - Lo zaino business per laptop ha 3 tasche PRINCIPALI e 9 piccole tasche INTERNE e 2 tasche LATERALI e 1 tasca POSTERIORE. La tasca per laptop è adatta per laptop da 15,6 pollici, 15 pollici o 14 pollici… MULTIUSO/DIMENSIONE - Dimensioni dello zaino da viaggio per laptop: 17,7 x 11,8 x 7,4 pollici, perfetto da mettere sotto il sedile dell'aereo quando sei in viaggio o in viaggio d'affari. Adatto per…",
+          "verdict": "TASCHE MULTIPLE/GRANDE CAPACITÀ - Lo zaino business per laptop ha 3 tasche PRINCIPALI e 9 piccole tasche INTERNE e 2 tasche LATERALI e 1 tasca POSTERIORE. La tasca per laptop è adatta per laptop da 15,6 pollici, 15 pollici o 14 pollici. Comode tasche principali per vestiti, caricabatterie, raccoglitori, libri, ecc. Tasca frontale obliqua perfetta per scoperte rapide, due tasche laterali per bottiglia d'acqua e ombrello compatto per organizzare i tuoi oggetti. MULTIUSO/DIMENSIONE - Dimensioni dello zaino da viaggio per laptop: 17,7 x 11,8 x 7,4 pollici, perfetto da mettere sotto il sedile dell'aereo quando sei in viaggio o in viaggio d'affari. Adatto per il pendolarismo o il bagaglio a mano, può essere facilmente riposto. Una buona scelta per uno zaino per laptop da lavoro, uno zaino da lavoro, una borsa da lavoro per ufficio per uomini e donne, una borsa per laptop da uomo, sarà anche una buona scelta per gli studenti delle scuole superiori.",
           "pros": [
-            "TASCHE MULTIPLE/GRANDE CAPACITÀ - Lo zaino business per laptop ha 3 tasche PRINCIPALI e 9 piccole tasche INTERNE e 2 tasche…",
-            "MULTIUSO/DIMENSIONE - Dimensioni dello zaino da viaggio per laptop: 17,7 x 11,8 x 7,4 pollici, perfetto da mettere sotto il…",
-            "COMODO DESIGN CON PORTA USB E JACK PER CUFFIE - Con il cavo di ricarica USB integrato, lo zaino per laptop da 15,6 pollici…"
+            "TASCHE MULTIPLE/GRANDE CAPACITÀ - Lo zaino business per laptop ha 3 tasche PRINCIPALI e 9 piccole tasche INTERNE e 2 tasche LATERALI e 1 tasca POSTERIORE. La tasca per laptop è adatta per laptop da 15,6 pollici, 15 pollici o 14 pollici. Comode tasche principali per vestiti, caricabatterie, raccoglitori, libri, ecc. Tasca frontale obliqua perfetta per scoperte rapide, due tasche laterali per bottiglia d'acqua e ombrello compatto per organizzare i tuoi oggetti.",
+            "MULTIUSO/DIMENSIONE - Dimensioni dello zaino da viaggio per laptop: 17,7 x 11,8 x 7,4 pollici, perfetto da mettere sotto il sedile dell'aereo quando sei in viaggio o in viaggio d'affari. Adatto per il pendolarismo o il bagaglio a mano, può essere facilmente riposto. Una buona scelta per uno zaino per laptop da lavoro, uno zaino da lavoro, una borsa da lavoro per ufficio per uomini e donne, una borsa per laptop da uomo, sarà anche una buona scelta per gli studenti delle scuole superiori.",
+            "COMODO DESIGN CON PORTA USB E JACK PER CUFFIE - Con il cavo di ricarica USB integrato, lo zaino per laptop da 15,6 pollici con porta USB ti offre un modo più conveniente per caricare il telefono mentre cammini. Tieni presente che questo zaino non include il power bank stesso. Un foro esterno per le cuffie consente un facile accesso all'utilizzo degli auricolari. Puoi ascoltare la tua musica preferita mentre sei in movimento a mani libere."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per viaggio e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4455,9 +4528,9 @@
           ],
           "verdict": "DESIGN COMPATTO DA CABINA Valigetta bagaglio a mano 40x30x20 cm ideale per viaggi brevi, weekend e voli low-cost. Conforme alle misure più richieste dalle compagnie aeree come Ryanair, WizzAir, EasyJet (sotto sedile). ULTRA LEGGERA E MANEGGEVOLE Struttura compatta e peso ridotto, perfetta come valigia piccola, trolley leggero, mini bagaglio viaggio, facile da trasportare e riporre anche negli spazi più stretti.",
           "pros": [
-            "DESIGN COMPATTO DA CABINA Valigetta bagaglio a mano 40x30x20 cm ideale per viaggi brevi, weekend e voli low-cost. Conforme…",
-            "ULTRA LEGGERA E MANEGGEVOLE Struttura compatta e peso ridotto, perfetta come valigia piccola, trolley leggero, mini bagaglio…",
-            "RESISTENTE ANTI URTO Realizzata in ABS rigido ad alta resistenza, materiale robusto, antigraffio e durevole. Protegge…"
+            "DESIGN COMPATTO DA CABINA Valigetta bagaglio a mano 40x30x20 cm ideale per viaggi brevi, weekend e voli low-cost. Conforme alle misure più richieste dalle compagnie aeree come Ryanair, WizzAir, EasyJet (sotto sedile).",
+            "ULTRA LEGGERA E MANEGGEVOLE Struttura compatta e peso ridotto, perfetta come valigia piccola, trolley leggero, mini bagaglio viaggio, facile da trasportare e riporre anche negli spazi più stretti.",
+            "RESISTENTE ANTI URTO Realizzata in ABS rigido ad alta resistenza, materiale robusto, antigraffio e durevole. Protegge oggetti personali, vestiti, dispositivi elettronici e accessori da viaggio."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per viaggio e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4517,11 +4590,11 @@
             22.99,
             22.99
           ],
-          "verdict": "PRESTAZIONI PROFESSIONALI A CASA: Sperimenta un taglio eccellente con la nostra macchinetta per capelli dotata di lame in acciaio autoaffilanti. Progettato come un affidabile taglia capelli per uomo, questo dispositivo unisce la precisione… BATTERIA A LUNGA DURATA E DISPLAY LED: Dotato di una batteria al litio da 1500 mAh, questo rasoio elettrico garantisce fino a 180 minuti di autonomia con una ricarica rapida USB C. Ottima scelta…",
+          "verdict": "PRESTAZIONI PROFESSIONALI A CASA: Sperimenta un taglio eccellente con la nostra macchinetta per capelli dotata di lame in acciaio autoaffilanti. Progettato come un affidabile taglia capelli per uomo, questo dispositivo unisce la precisione di un tagliacapelli uomo classico alla praticità di una macchinetta capelli moderna. Ottieni sfumature perfette e un taglio uniforme grazie a questo tagliacapelli avanzato, ideale per ogni tipo di acconciatura e perfetto come trimmer capelli per lo styling. BATTERIA A LUNGA DURATA E DISPLAY LED: Dotato di una batteria al litio da 1500 mAh, questo rasoio elettrico garantisce fino a 180 minuti di autonomia con una ricarica rapida USB C. Ottima scelta nella categoria rasoio elettrico uomo, il dispositivo integra un display LED che mostra la carica residua. Utilizzare questo innovativo rasoio elettrico capelli significa avere sempre il controllo totale e la massima potenza a disposizione per una sessione di rasatura fluida e senza interruzioni.",
           "pros": [
-            "PRESTAZIONI PROFESSIONALI A CASA: Sperimenta un taglio eccellente con la nostra macchinetta per capelli dotata di lame in…",
-            "BATTERIA A LUNGA DURATA E DISPLAY LED: Dotato di una batteria al litio da 1500 mAh, questo rasoio elettrico garantisce fino…",
-            "SILENZIOSO, LEGGERO E DA VIAGGIO: Il design ergonomico e compatto rende questo trimmer maneggevole e comodo da trasportare…"
+            "PRESTAZIONI PROFESSIONALI A CASA: Sperimenta un taglio eccellente con la nostra macchinetta per capelli dotata di lame in acciaio autoaffilanti. Progettato come un affidabile taglia capelli per uomo, questo dispositivo unisce la precisione di un tagliacapelli uomo classico alla praticità di una macchinetta capelli moderna. Ottieni sfumature perfette e un taglio uniforme grazie a questo tagliacapelli avanzato, ideale per ogni tipo di acconciatura e perfetto come trimmer capelli per lo styling.",
+            "BATTERIA A LUNGA DURATA E DISPLAY LED: Dotato di una batteria al litio da 1500 mAh, questo rasoio elettrico garantisce fino a 180 minuti di autonomia con una ricarica rapida USB C. Ottima scelta nella categoria rasoio elettrico uomo, il dispositivo integra un display LED che mostra la carica residua. Utilizzare questo innovativo rasoio elettrico capelli significa avere sempre il controllo totale e la massima potenza a disposizione per una sessione di rasatura fluida e senza interruzioni.",
+            "SILENZIOSO, LEGGERO E DA VIAGGIO: Il design ergonomico e compatto rende questo trimmer maneggevole e comodo da trasportare ovunque. Con un livello di rumore inferiore a 60 dB, questo efficiente trimmer barba garantisce un funzionamento silenzioso, ideale per l'uso a casa o in viaggio. Gestisci il tuo look con questo intuitivo regolabarba, progettato per offrire un'esperienza fluida. Scegliere questo pratico strumento di regola barba significa unire massima portabilità e ottime prestazioni."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per beauty e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4709,11 +4782,11 @@
             29.99,
             29.99
           ],
-          "verdict": "Precisione costante: le nostre bilancia digitale per il grasso corporeo sono progettate per garantire una precisione costante nel tempo. Dotata di 4 sensori di peso ad alta precisione e di 4 elettrodi ad alta sensibilità, garantisce… Facile da usare: la bilancia pesapersone è dotata di un display a LED super luminoso che facilita la lettura dei numeri in qualsiasi situazione e mantiene la stessa luminosità per tutta la durata…",
+          "verdict": "Precisione costante: le nostre bilancia digitale per il grasso corporeo sono progettate per garantire una precisione costante nel tempo. Dotata di 4 sensori di peso ad alta precisione e di 4 elettrodi ad alta sensibilità, garantisce misurazioni accurate e affidabili con una precisione di 0,05 kg. Se volete perdere peso, costruire muscoli o modellare il vostro corpo, questa bilancia è ciò che fa per voi Facile da usare: la bilancia pesapersone è dotata di un display a LED super luminoso che facilita la lettura dei numeri in qualsiasi situazione e mantiene la stessa luminosità per tutta la durata della batteria. È sufficiente salire sulla bilancia smart per misurare automaticamente il peso e la percentuale di grasso corporeo. È anche possibile cambiare le unità di misura (kg/lb/st) tramite l'app",
           "pros": [
-            "Precisione costante: le nostre bilancia digitale per il grasso corporeo sono progettate per garantire una precisione…",
-            "Facile da usare: la bilancia pesapersone è dotata di un display a LED super luminoso che facilita la lettura dei numeri in…",
-            "Analisi corporea dettagliata: collegando questa bilancia all'app Renpho Health, è possibile analizzare 13 metriche corporee…"
+            "Precisione costante: le nostre bilancia digitale per il grasso corporeo sono progettate per garantire una precisione costante nel tempo. Dotata di 4 sensori di peso ad alta precisione e di 4 elettrodi ad alta sensibilità, garantisce misurazioni accurate e affidabili con una precisione di 0,05 kg. Se volete perdere peso, costruire muscoli o modellare il vostro corpo, questa bilancia è ciò che fa per voi",
+            "Facile da usare: la bilancia pesapersone è dotata di un display a LED super luminoso che facilita la lettura dei numeri in qualsiasi situazione e mantiene la stessa luminosità per tutta la durata della batteria. È sufficiente salire sulla bilancia smart per misurare automaticamente il peso e la percentuale di grasso corporeo. È anche possibile cambiare le unità di misura (kg/lb/st) tramite l'app",
+            "Analisi corporea dettagliata: collegando questa bilancia all'app Renpho Health, è possibile analizzare 13 metriche corporee dettagliate, osservare le tendenze corporee a lungo termine e impostare obiettivi personalizzati di peso o grasso corporeo per un'esperienza di gestione della salute perfettamente integrata. L'app Renpho Health è compatibile con Apple Health, Samsung Health, Fitbit e Apple Watch, permettendo di archiviare e condividere i dati in modo semplice"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per salute e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4773,11 +4846,11 @@
             28.87,
             28.87
           ],
-          "verdict": "Portatile e compatto - Porta con te il tuo compressore portatile per auto ovunque tu vada, e rimani pronto per qualsiasi emergenza. Il cavo di alimentazione da 4,25 m è riposto all'interno della piccola unità, rendendo il nostro… Compressore auto portatile e compressore bici multiuso – La nostra pompa 12V è perfetta per pneumatici auto, camion, suv, moto. Include tre ugelli per palloni sportivi, materassini ad aria…",
+          "verdict": "Portatile e compatto - Porta con te il tuo compressore portatile per auto ovunque tu vada, e rimani pronto per qualsiasi emergenza. Il cavo di alimentazione da 4,25 m è riposto all'interno della piccola unità, rendendo il nostro compressore 12V perfetto per qualsiasi automobile. Compressore auto portatile e compressore bici multiuso – La nostra pompa 12V è perfetta per pneumatici auto, camion, suv, moto. Include tre ugelli per palloni sportivi, materassini ad aria, gonfiabili per piscina e tanto altro. Può essere utilizzato come compressore per auto o compressore per bicicletta. È compatibile con tutti i veicoli con presa accendisigari DC-12V.",
           "pros": [
-            "Portatile e compatto - Porta con te il tuo compressore portatile per auto ovunque tu vada, e rimani pronto per qualsiasi…",
-            "Compressore auto portatile e compressore bici multiuso – La nostra pompa 12V è perfetta per pneumatici auto, camion, suv…",
-            "Funzioni di sicurezza integrate - La torcia a LED automatica super luminosa rende la nostra pompa bici ad aria adatta…"
+            "Portatile e compatto - Porta con te il tuo compressore portatile per auto ovunque tu vada, e rimani pronto per qualsiasi emergenza. Il cavo di alimentazione da 4,25 m è riposto all'interno della piccola unità, rendendo il nostro compressore 12V perfetto per qualsiasi automobile.",
+            "Compressore auto portatile e compressore bici multiuso – La nostra pompa 12V è perfetta per pneumatici auto, camion, suv, moto. Include tre ugelli per palloni sportivi, materassini ad aria, gonfiabili per piscina e tanto altro. Può essere utilizzato come compressore per auto o compressore per bicicletta. È compatibile con tutti i veicoli con presa accendisigari DC-12V.",
+            "Funzioni di sicurezza integrate - La torcia a LED automatica super luminosa rende la nostra pompa bici ad aria adatta all’uso notturno e a qualsiasi emergenza stradale. Il compressore bicicletta Fortem 12v sarà sempre pronto all’uso."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per auto e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4837,11 +4910,11 @@
             9.42,
             9.42
           ],
-          "verdict": "Non compatibile con Magsafe o PixelSnap: Il supporto richiede l’applicazione delle piastre metalliche incluse sul retro del telefono o della custodia, inclusi dispositivi per Magsafe, per un fissaggio magnetico stabile e sicuro. Dopo… Magnetismo potente e gomma anti-graffio: I magneti potenti del supporto magnetico per auto YOSH offrono una forte attrazione, tenendo saldamente il telefono anche su strade sconnesse, durante frenate…",
+          "verdict": "Non compatibile con Magsafe o PixelSnap: Il supporto richiede l’applicazione delle piastre metalliche incluse sul retro del telefono o della custodia, inclusi dispositivi per Magsafe, per un fissaggio magnetico stabile e sicuro. Dopo l’applicazione, si consiglia di attendere 24 ore per una migliore adesione ed evitare distacchi. Le piastre metalliche possono influire sulla ricarica wireless; si consiglia quindi di posizionarle all’esterno della custodia oppure rimuoverle durante la ricarica. Non adatto a superfici in silicone liquido, custodie morbide o vetro. Magnetismo potente e gomma anti-graffio: I magneti potenti del supporto magnetico per auto YOSH offrono una forte attrazione, tenendo saldamente il telefono anche su strade sconnesse, durante frenate improvvise o curve strette, garantendo una guida stabile e sicura senza cadute del dispositivo. La gomma siliconica morbida tipo 50D protegge sia la bocchetta dell'aria che il telefono dai graffi, con eccellente resistenza al calore per prevenire deformazioni del supporto.",
           "pros": [
-            "Non compatibile con Magsafe o PixelSnap: Il supporto richiede l’applicazione delle piastre metalliche incluse sul retro del…",
-            "Magnetismo potente e gomma anti-graffio: I magneti potenti del supporto magnetico per auto YOSH offrono una forte…",
-            "Operazione con una mano e design elegante: Con il supporto per telefono YOSH, puoi facilmente attaccare o rimuovere il…"
+            "Non compatibile con Magsafe o PixelSnap: Il supporto richiede l’applicazione delle piastre metalliche incluse sul retro del telefono o della custodia, inclusi dispositivi per Magsafe, per un fissaggio magnetico stabile e sicuro. Dopo l’applicazione, si consiglia di attendere 24 ore per una migliore adesione ed evitare distacchi. Le piastre metalliche possono influire sulla ricarica wireless; si consiglia quindi di posizionarle all’esterno della custodia oppure rimuoverle durante la ricarica. Non adatto a superfici in silicone liquido, custodie morbide o vetro.",
+            "Magnetismo potente e gomma anti-graffio: I magneti potenti del supporto magnetico per auto YOSH offrono una forte attrazione, tenendo saldamente il telefono anche su strade sconnesse, durante frenate improvvise o curve strette, garantendo una guida stabile e sicura senza cadute del dispositivo. La gomma siliconica morbida tipo 50D protegge sia la bocchetta dell'aria che il telefono dai graffi, con eccellente resistenza al calore per prevenire deformazioni del supporto.",
+            "Operazione con una mano e design elegante: Con il supporto per telefono YOSH, puoi facilmente attaccare o rimuovere il telefono con una mano e regolare comodamente l'angolo del dispositivo, perfetto per l’uso quotidiano di navigazione GPS, musica e chiamate, mantenendo sempre il controllo della guida. Le dimensioni ridotte, con un diametro di 40 mm, rendono il supporto magnetico YOSH quasi invisibile quando non è in uso e non ostruisce la vista durante la guida."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per auto e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4901,11 +4974,11 @@
             19.79,
             19.79
           ],
-          "verdict": "1.【23000Pa Super Forza di Aspirazione】Questo aspirapolvere portatile senza fili offre una potente potenza di aspirazione fino a 23.000 Pa, prestazioni potenti, potenza superiore del 50% rispetto ai modelli tradizionali, potenza di… 2.【Modalità multifunzione 4 in 1】 Questo versatile prodotto 4 in 1 non solo ha la funzione di aspirazione, ma può anche soffiare, gonfiare e aspirare aria. È ideale per l'uso in auto (sedili…",
+          "verdict": "1.【23000Pa Super Forza di Aspirazione】Questo aspirapolvere portatile senza fili offre una potente potenza di aspirazione fino a 23.000 Pa, prestazioni potenti, potenza superiore del 50% rispetto ai modelli tradizionali, potenza di aspirazione superiore, prestazioni migliori e durata di vita più lunga. Potente aspirazione per pulire facilmente l'interno dell'auto e i divani, i cassetti della scrivania, le tastiere del computer, i moquetti, le fessure delle porte e finestre, nonché i peli degli animali domestici, i frammenti di pane, la polvere e la sabbia 2.【Modalità multifunzione 4 in 1】 Questo versatile prodotto 4 in 1 non solo ha la funzione di aspirazione, ma può anche soffiare, gonfiare e aspirare aria. È ideale per l'uso in auto (sedili, tappeti, vasche di ventilazione), in ambienti domestici (angoli, parafinestre) e durante i viaggi (gonfiamento di cuscini a aria, sacchi da letto compressi). Offre una gamma completa di aiuti pratici per le attività domestiche, automobilistiche e di avventura, aspirando particelle sottili da superfici sottili e soffiando la polvere fuori da aree difficili da toccare",
           "pros": [
-            "1.【23000Pa Super Forza di Aspirazione】Questo aspirapolvere portatile senza fili offre una potente potenza di aspirazione…",
-            "2.【Modalità multifunzione 4 in 1】 Questo versatile prodotto 4 in 1 non solo ha la funzione di aspirazione, ma può anche…",
-            "3.【Compatto e leggero】 Questo aspirapolvere è stato progettato in modo elegante per la massima libertà, è molto compatto e…"
+            "1.【23000Pa Super Forza di Aspirazione】Questo aspirapolvere portatile senza fili offre una potente potenza di aspirazione fino a 23.000 Pa, prestazioni potenti, potenza superiore del 50% rispetto ai modelli tradizionali, potenza di aspirazione superiore, prestazioni migliori e durata di vita più lunga. Potente aspirazione per pulire facilmente l'interno dell'auto e i divani, i cassetti della scrivania, le tastiere del computer, i moquetti, le fessure delle porte e finestre, nonché i peli degli animali domestici, i frammenti di pane, la polvere e la sabbia",
+            "2.【Modalità multifunzione 4 in 1】 Questo versatile prodotto 4 in 1 non solo ha la funzione di aspirazione, ma può anche soffiare, gonfiare e aspirare aria. È ideale per l'uso in auto (sedili, tappeti, vasche di ventilazione), in ambienti domestici (angoli, parafinestre) e durante i viaggi (gonfiamento di cuscini a aria, sacchi da letto compressi). Offre una gamma completa di aiuti pratici per le attività domestiche, automobilistiche e di avventura, aspirando particelle sottili da superfici sottili e soffiando la polvere fuori da aree difficili da toccare",
+            "3.【Compatto e leggero】 Questo aspirapolvere è stato progettato in modo elegante per la massima libertà, è molto compatto e leggero e non perde potenza. Si mantiene comodamente, risparmia spazio, è facile da trasportare e immagazzinare. È l'ideale per una pulizia rapida e pulita in qualsiasi luogo"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per auto e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -4965,11 +5038,11 @@
             18.99,
             18.99
           ],
-          "verdict": "Hai difficoltà nella configurazione? puoi risolverlo facilmente guardando il video di unboxing e configurazione pubblicato da tp-link in questa pagina Video di alta qualità: visione notturna fino a 8 metri, risoluzione 1080p per immagini nitide e chiare; ottieni una visione dettagliata della stanza - movimento orizzontale fino a 360° e movimento…",
+          "verdict": "Hai difficoltà nella configurazione? puoi risolverlo facilmente guardando il video di unboxing e configurazione pubblicato da tp-link in questa pagina Video di alta qualità: visione notturna fino a 8 metri, risoluzione 1080p per immagini nitide e chiare; ottieni una visione dettagliata della stanza - movimento orizzontale fino a 360° e movimento verticale fino a 114°",
           "pros": [
-            "Hai difficoltà nella configurazione? puoi risolverlo facilmente guardando il video di unboxing e configurazione pubblicato…",
-            "Video di alta qualità: visione notturna fino a 8 metri, risoluzione 1080p per immagini nitide e chiare; ottieni una visione…",
-            "Rilevazione movimento e notifiche istantanee: ricevi istantaneamente notifiche push dall'app quando viene intercettato un…"
+            "Hai difficoltà nella configurazione? puoi risolverlo facilmente guardando il video di unboxing e configurazione pubblicato da tp-link in questa pagina",
+            "Video di alta qualità: visione notturna fino a 8 metri, risoluzione 1080p per immagini nitide e chiare; ottieni una visione dettagliata della stanza - movimento orizzontale fino a 360° e movimento verticale fino a 114°",
+            "Rilevazione movimento e notifiche istantanee: ricevi istantaneamente notifiche push dall'app quando viene intercettato un movimento; tp-link ha anche fornito una funzione avanzata di impostazione del tempo di registrazione specifico"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5029,11 +5102,11 @@
             11.99,
             11.99
           ],
-          "verdict": "Con la più recente tecnologia di illuminazione a LED, 10W lampadine alexa LED 800Lm con base E27, equivalente a 80W tradizionali lampadine a incandescenza. Risparmia fino all 80% di energia, aiuta a risparmiare sulle bollette elettriche… Anche se non si è a casa, è possibile utilizzare l'app per smartphone per accendere / spegnere la luce intelligente e personalizzare il sistema di illuminazione domestica. Imposta facilmente il…",
+          "verdict": "Con la più recente tecnologia di illuminazione a LED, 10W lampadine alexa LED 800Lm con base E27, equivalente a 80W tradizionali lampadine a incandescenza. Risparmia fino all 80% di energia, aiuta a risparmiare sulle bollette elettriche. Questa lampadina e27 è perfetta per l'illuminazione interna domestica, l'hotel, la sala riunioni, il museo, i ristoranti, il bar, il caffè, le decorazioni per le feste, la festa di compleanno. Anche se non si è a casa, è possibile utilizzare l'app per smartphone per accendere / spegnere la luce intelligente e personalizzare il sistema di illuminazione domestica. Imposta facilmente il programma per le lampadine luce intelligenti. Puoi dormire nella luce calda e svegliarti nel comfort della luce. Compatibile con reti Wi-Fi a 2,4 GHz,non 5G.",
           "pros": [
-            "Con la più recente tecnologia di illuminazione a LED, 10W lampadine alexa LED 800Lm con base E27, equivalente a 80W…",
-            "Anche se non si è a casa, è possibile utilizzare l'app per smartphone per accendere / spegnere la luce intelligente e…",
-            "Smart wifi Light Bulb funziona con Amazon Alexa, Google Assistant . Basta dare un comando vocale per accendere / spegnere o…"
+            "Con la più recente tecnologia di illuminazione a LED, 10W lampadine alexa LED 800Lm con base E27, equivalente a 80W tradizionali lampadine a incandescenza. Risparmia fino all 80% di energia, aiuta a risparmiare sulle bollette elettriche. Questa lampadina e27 è perfetta per l'illuminazione interna domestica, l'hotel, la sala riunioni, il museo, i ristoranti, il bar, il caffè, le decorazioni per le feste, la festa di compleanno.",
+            "Anche se non si è a casa, è possibile utilizzare l'app per smartphone per accendere / spegnere la luce intelligente e personalizzare il sistema di illuminazione domestica. Imposta facilmente il programma per le lampadine luce intelligenti. Puoi dormire nella luce calda e svegliarti nel comfort della luce. Compatibile con reti Wi-Fi a 2,4 GHz,non 5G.",
+            "Smart wifi Light Bulb funziona con Amazon Alexa, Google Assistant . Basta dare un comando vocale per accendere / spegnere o attenuare / illuminare la luce, anche accendere la luce su uno specifico olor di cui hai bisogno. Nessun hub richiesto, nessun abbonamento necessario e facile da installare. la luce su uno specifico olor di cui hai bisogno. Nessun hub richiesto, nessun abbonamento necessario e facile da installare."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5095,8 +5168,8 @@
           ],
           "verdict": "Accesso remoto - controlla i dispositivi connessi allo smart plug ovunque ci sia internet utilizzando la app tapo sul tuo smartphone Pianificazione - programma lo smart plug per fornire automaticamente energia a seconda della necessità, come impostare le luci al crepuscolo e spegnerle all'alba",
           "pros": [
-            "Accesso remoto - controlla i dispositivi connessi allo smart plug ovunque ci sia internet utilizzando la app tapo sul tuo…",
-            "Pianificazione - programma lo smart plug per fornire automaticamente energia a seconda della necessità, come impostare le…",
+            "Accesso remoto - controlla i dispositivi connessi allo smart plug ovunque ci sia internet utilizzando la app tapo sul tuo smartphone",
+            "Pianificazione - programma lo smart plug per fornire automaticamente energia a seconda della necessità, come impostare le luci al crepuscolo e spegnerle all'alba",
             "Controllo vocale - compatibile con alexa e google assistant per controllare lo smart plug semplicemente usando la voce"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
@@ -5157,11 +5230,11 @@
             169.99,
             169.99
           ],
-          "verdict": "【L'ultimo modello di Videocitofono, supporta il rilevamento del movimento umanoide】A differenza della vecchia versione del videocitofono, il video citofono può rilevare figure umane. Quando qualcuno attiva il rilevamento del movimento, la… Schermo IP da 7 pollici, risoluzione 1080P, touch screen, è possibile modificare direttamente le impostazioni sullo schermo, audio a 2 vie, connessione WiFi 2.4g e sblocco del pulsante dello schermo…",
+          "verdict": "【L'ultimo modello di Videocitofono, supporta il rilevamento del movimento umanoide】A differenza della vecchia versione del videocitofono, il video citofono può rilevare figure umane. Quando qualcuno attiva il rilevamento del movimento, la telecamera all'aperto scatterà foto o video e li memorizzerà nella scheda TF. Un rilevamento più accurato può ridurre i falsi allarmi e fornire una protezione più sicura della vostra casa. Schermo IP da 7 pollici, risoluzione 1080P, touch screen, è possibile modificare direttamente le impostazioni sullo schermo, audio a 2 vie, connessione WiFi 2.4g e sblocco del pulsante dello schermo, rispondere ai visitatori e salvare clip video importanti. Ogni volta che un visitatore suona alla tua porta, puoi vederlo dallo schermo interno.",
           "pros": [
-            "【L'ultimo modello di Videocitofono, supporta il rilevamento del movimento umanoide】A differenza della vecchia versione del…",
-            "Schermo IP da 7 pollici, risoluzione 1080P, touch screen, è possibile modificare direttamente le impostazioni sullo schermo…",
-            "Con questo campanello esterno, puoi facilmente vedere il visitatore con dettagli nitidi. La telecamera offre anche visione…"
+            "【L'ultimo modello di Videocitofono, supporta il rilevamento del movimento umanoide】A differenza della vecchia versione del videocitofono, il video citofono può rilevare figure umane. Quando qualcuno attiva il rilevamento del movimento, la telecamera all'aperto scatterà foto o video e li memorizzerà nella scheda TF. Un rilevamento più accurato può ridurre i falsi allarmi e fornire una protezione più sicura della vostra casa.",
+            "Schermo IP da 7 pollici, risoluzione 1080P, touch screen, è possibile modificare direttamente le impostazioni sullo schermo, audio a 2 vie, connessione WiFi 2.4g e sblocco del pulsante dello schermo, rispondere ai visitatori e salvare clip video importanti. Ogni volta che un visitatore suona alla tua porta, puoi vederlo dallo schermo interno.",
+            "Con questo campanello esterno, puoi facilmente vedere il visitatore con dettagli nitidi. La telecamera offre anche visione notturna infrarossa, non perderai mai alcun dettaglio nella notte. E può collegare due serrature elettroniche (NO o NC), sblocco del badge di supporto e messaggistica vocale."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5223,7 +5296,7 @@
           ],
           "verdict": "IL NOSTRO TRACKER PIÙ POTENTE: Proteggi gli oggetti smarriti o rubati e semplifica la tua vita familiare. Applicalo a oggetti importanti come chiavi dell'auto, sacche da golf e attrezzatura fotografica PROTEGGITI CON LA FUNZIONALITÀ SOS: Invia in modo discreto un avviso SOS ai tuoi cari in situazioni non sicure",
           "pros": [
-            "IL NOSTRO TRACKER PIÙ POTENTE: Proteggi gli oggetti smarriti o rubati e semplifica la tua vita familiare. Applicalo a…",
+            "IL NOSTRO TRACKER PIÙ POTENTE: Proteggi gli oggetti smarriti o rubati e semplifica la tua vita familiare. Applicalo a oggetti importanti come chiavi dell'auto, sacche da golf e attrezzatura fotografica",
             "PROTEGGITI CON LA FUNZIONALITÀ SOS: Invia in modo discreto un avviso SOS ai tuoi cari in situazioni non sicure",
             "TROVA LE TUE COSE: Fai suonare il tuo Tile smarrito o rintraccialo nell'app gratuita"
           ],
@@ -5287,9 +5360,9 @@
           ],
           "verdict": "Design Ergonomico e Pratico: La borraccia acciaio inox Super Sparrow è dotata di un manico ergonomico per una presa sicura e un tappo con cannuccia ribaltabile che consente un’idratazione rapida e con una sola mano durante le attività. A Misura Di Bambino & Pronta Per Il Viaggio: La borraccia bambini 350ml in acciaio inox entra facilmente nello zainetto – perfetta per scuola, sport e brevi gite. Leggera e senza perdite.",
           "pros": [
-            "Design Ergonomico e Pratico: La borraccia acciaio inox Super Sparrow è dotata di un manico ergonomico per una presa sicura e…",
-            "A Misura Di Bambino & Pronta Per Il Viaggio: La borraccia bambini 350ml in acciaio inox entra facilmente nello zainetto…",
-            "Isolamento a Doppia Parete: Il design a doppia parete isolata di questa bottiglia termica mantiene le bevande calde o fredde…"
+            "Design Ergonomico e Pratico: La borraccia acciaio inox Super Sparrow è dotata di un manico ergonomico per una presa sicura e un tappo con cannuccia ribaltabile che consente un’idratazione rapida e con una sola mano durante le attività.",
+            "A Misura Di Bambino & Pronta Per Il Viaggio: La borraccia bambini 350ml in acciaio inox entra facilmente nello zainetto – perfetta per scuola, sport e brevi gite. Leggera e senza perdite.",
+            "Isolamento a Doppia Parete: Il design a doppia parete isolata di questa bottiglia termica mantiene le bevande calde o fredde per ore, ideale per qualsiasi tipo di bevanda."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per viaggio e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5349,11 +5422,11 @@
             13.99,
             13.99
           ],
-          "verdict": "Isolamento Termico: questa borsa porta pranzo è dotata di un quadruplo isolamento che mantiene il cibo freddo, caldo o fresco fino a 4,5 ore. È dotata di una fodera in PEVA, di un isolamento in schiuma perlata da 2 mm di spessore e di un… Grande Capacità: 25.4 cm x 17 cm x 20.3 cm, 9 litri, può contenere 12 lattine di bevande da 330 ml o panini, insalate, bevande, frutta, ecc. Le tasche anteriori e laterali possono contenere altri…",
+          "verdict": "Isolamento Termico: questa borsa porta pranzo è dotata di un quadruplo isolamento che mantiene il cibo freddo, caldo o fresco fino a 4,5 ore. È dotata di una fodera in PEVA, di un isolamento in schiuma perlata da 2 mm di spessore e di un tessuto Oxford antistrappo con rivestimento in PU per una protezione ottimale Grande Capacità: 25.4 cm x 17 cm x 20.3 cm, 9 litri, può contenere 12 lattine di bevande da 330 ml o panini, insalate, bevande, frutta, ecc. Le tasche anteriori e laterali possono contenere altri piccoli oggetti",
           "pros": [
-            "Isolamento Termico: questa borsa porta pranzo è dotata di un quadruplo isolamento che mantiene il cibo freddo, caldo o…",
-            "Grande Capacità: 25.4 cm x 17 cm x 20.3 cm, 9 litri, può contenere 12 lattine di bevande da 330 ml o panini, insalate…",
-            "Impermeabile e Resistente: lo strato esterno è realizzato in tessuto Oxford 600D duraturo all'acqua e alle macchie…"
+            "Isolamento Termico: questa borsa porta pranzo è dotata di un quadruplo isolamento che mantiene il cibo freddo, caldo o fresco fino a 4,5 ore. È dotata di una fodera in PEVA, di un isolamento in schiuma perlata da 2 mm di spessore e di un tessuto Oxford antistrappo con rivestimento in PU per una protezione ottimale",
+            "Grande Capacità: 25.4 cm x 17 cm x 20.3 cm, 9 litri, può contenere 12 lattine di bevande da 330 ml o panini, insalate, bevande, frutta, ecc. Le tasche anteriori e laterali possono contenere altri piccoli oggetti",
+            "Impermeabile e Resistente: lo strato esterno è realizzato in tessuto Oxford 600D duraturo all'acqua e alle macchie, durevole, impermeabile e facile da pulire, mantenendo frutta e bevande fresche e a prova di perdite anche quando riempito con acqua e refrigeratore"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per viaggio e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5413,11 +5486,11 @@
             12.82,
             12.82
           ],
-          "verdict": "Per un Clima Interno Salubre: Con questo mini termoigrometro, puoi facilmente conoscere la temperatura e l'umidità dell'ambiente circostante. È dotato di un ampio display LCD, in modo da poter vedere chiaramente le cifre grandi a distanza… Sensore Avanzato di Alta Precisione: Il termometro igrometro casa con sensore di temperatura e umidità integrato accurato e sensibile, risposta rapida che misura ogni 10 secondi per fornire letture…",
+          "verdict": "Per un Clima Interno Salubre: Con questo mini termoigrometro, puoi facilmente conoscere la temperatura e l'umidità dell'ambiente circostante. È dotato di un ampio display LCD, in modo da poter vedere chiaramente le cifre grandi a distanza. Molto utile per casa, stanza dei bambini e ufficio Sensore Avanzato di Alta Precisione: Il termometro igrometro casa con sensore di temperatura e umidità integrato accurato e sensibile, risposta rapida che misura ogni 10 secondi per fornire letture aggiornate e accurate. Intervallo di misurazione della temperatura da -50 ℃ a 70 ℃ (precisione: ± 0.5 ° C), umidità dal 10% al 99% (precisione: ± 2 ~ 3% RH)",
           "pros": [
-            "Per un Clima Interno Salubre: Con questo mini termoigrometro, puoi facilmente conoscere la temperatura e l'umidità…",
-            "Sensore Avanzato di Alta Precisione: Il termometro igrometro casa con sensore di temperatura e umidità integrato accurato e…",
-            "Risparmio Energetico: Questo monitor di temperatura e umidità ambientale alimentato da 1 batteria AAA, non come gli altri…"
+            "Per un Clima Interno Salubre: Con questo mini termoigrometro, puoi facilmente conoscere la temperatura e l'umidità dell'ambiente circostante. È dotato di un ampio display LCD, in modo da poter vedere chiaramente le cifre grandi a distanza. Molto utile per casa, stanza dei bambini e ufficio",
+            "Sensore Avanzato di Alta Precisione: Il termometro igrometro casa con sensore di temperatura e umidità integrato accurato e sensibile, risposta rapida che misura ogni 10 secondi per fornire letture aggiornate e accurate. Intervallo di misurazione della temperatura da -50 ℃ a 70 ℃ (precisione: ± 0.5 ° C), umidità dal 10% al 99% (precisione: ± 2 ~ 3% RH)",
+            "Risparmio Energetico: Questo monitor di temperatura e umidità ambientale alimentato da 1 batteria AAA, non come gli altri (CR2032). Le dimensioni ridotte indicano che la batteria dura 18-24 mesi in normali condizioni d'uso"
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5477,11 +5550,11 @@
             15.18,
             15.18
           ],
-          "verdict": "Potente ventilatore portatile: questo ventilatore portatile personale è dotato di 5 pale elicoidali, progettate per simulare l’uscita dell’aria di un motore aereo, per massimizzare l’intensità del flusso d’aria ed emettere un forte getto… 5 velocità dell’aria regolabili: il mini ventilatore portatile ha 5 velocità dell’aria regolabili. Basta premere il pulsante per passare da una velocità dell’aria all’altra e tenerlo premuto per 3…",
+          "verdict": "Potente ventilatore portatile: questo ventilatore portatile personale è dotato di 5 pale elicoidali, progettate per simulare l’uscita dell’aria di un motore aereo, per massimizzare l’intensità del flusso d’aria ed emettere un forte getto d’aria fresca ad alta pressione. 5 velocità dell’aria regolabili: il mini ventilatore portatile ha 5 velocità dell’aria regolabili. Basta premere il pulsante per passare da una velocità dell’aria all’altra e tenerlo premuto per 3 secondi per spegnere il ventilatore direttamente. È possibile regolare liberamente il getto d’aria notturno, il getto d’aria naturale, il getto d’aria fresca, il getto d’aria forte e il getto d’aria che circola in base alle tue diverse esigenze. Questo ventilatore portatile ti rinfrescherà nella stagione calda, adattandosi a varie occasioni d’utilizzo e mantenendoti fresco tutto il tempo.",
           "pros": [
-            "Potente ventilatore portatile: questo ventilatore portatile personale è dotato di 5 pale elicoidali, progettate per simulare…",
-            "5 velocità dell’aria regolabili: il mini ventilatore portatile ha 5 velocità dell’aria regolabili. Basta premere il pulsante…",
-            "Lunga durata: il mini ventilatore portatile ha una batteria ricaricabile integrata da 5000 mAh dalla grande capacità ed è…"
+            "Potente ventilatore portatile: questo ventilatore portatile personale è dotato di 5 pale elicoidali, progettate per simulare l’uscita dell’aria di un motore aereo, per massimizzare l’intensità del flusso d’aria ed emettere un forte getto d’aria fresca ad alta pressione.",
+            "5 velocità dell’aria regolabili: il mini ventilatore portatile ha 5 velocità dell’aria regolabili. Basta premere il pulsante per passare da una velocità dell’aria all’altra e tenerlo premuto per 3 secondi per spegnere il ventilatore direttamente. È possibile regolare liberamente il getto d’aria notturno, il getto d’aria naturale, il getto d’aria fresca, il getto d’aria forte e il getto d’aria che circola in base alle tue diverse esigenze. Questo ventilatore portatile ti rinfrescherà nella stagione calda, adattandosi a varie occasioni d’utilizzo e mantenendoti fresco tutto il tempo.",
+            "Lunga durata: il mini ventilatore portatile ha una batteria ricaricabile integrata da 5000 mAh dalla grande capacità ed è possibile utilizzare qualsiasi dispositivo USB per ricaricarlo in qualsiasi momento. Può essere utilizzato in maniera continuativa per 8-15 ore a seconda del volume d’aria. La batteria del nostro ventilatore portatile ha una lunga durata. Ti consente di goderti il fresco durante i viaggi, il lavoro e altre attività all’aperto."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5543,9 +5616,9 @@
           ],
           "verdict": "L'umidificatore ad ultrasuoni aiuta a ridurre la secchezza ambientale Adatto per soggiorni di grandi dimensioni. Estremamente silenzioso grazie alla tecnologia a ultrasuoni. È anche un ottimo diffusore di aromi che ti aiuterà a mantenere un ottimo odore e atmosfera nella tua casa.",
           "pros": [
-            "L'umidificatore ad ultrasuoni aiuta a ridurre la secchezza ambientale Adatto per soggiorni di grandi dimensioni…",
+            "L'umidificatore ad ultrasuoni aiuta a ridurre la secchezza ambientale Adatto per soggiorni di grandi dimensioni. Estremamente silenzioso grazie alla tecnologia a ultrasuoni.",
             "È anche un ottimo diffusore di aromi che ti aiuterà a mantenere un ottimo odore e atmosfera nella tua casa.",
-            "Dispone di un grande serbatoio da 300 ml. Grazie alla sua funzione di aromaterapia, è possibile combattere numerosi problemi…"
+            "Dispone di un grande serbatoio da 300 ml. Grazie alla sua funzione di aromaterapia, è possibile combattere numerosi problemi di salute e ridurne i sintomi."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per casa e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5607,9 +5680,9 @@
           ],
           "verdict": "Antiscivolo - Il nostro tappetino da palestra per uomo e donna è dotato di un materiale antiscivolo a prova di sudore. È eccellente per yoga, pilates o fitness Massimo Comfort - Il nostro tappetino fitness è dotato di un' ammortizzazione di alta qualità per assorbire gli impatti e creare massimo comfort sotto i piedi",
           "pros": [
-            "Antiscivolo - Il nostro tappetino da palestra per uomo e donna è dotato di un materiale antiscivolo a prova di sudore. È…",
-            "Massimo Comfort - Il nostro tappetino fitness è dotato di un' ammortizzazione di alta qualità per assorbire gli impatti e…",
-            "Massima Qualità - Non ci credi? Controlla le nostre recensioni. Se hai qualche problema con il tuo tappetino contattaci…"
+            "Antiscivolo - Il nostro tappetino da palestra per uomo e donna è dotato di un materiale antiscivolo a prova di sudore. È eccellente per yoga, pilates o fitness",
+            "Massimo Comfort - Il nostro tappetino fitness è dotato di un' ammortizzazione di alta qualità per assorbire gli impatti e creare massimo comfort sotto i piedi",
+            "Massima Qualità - Non ci credi? Controlla le nostre recensioni. Se hai qualche problema con il tuo tappetino contattaci subito e lo risolveremo al più presto."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per sport e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5669,11 +5742,11 @@
             26.99,
             26.99
           ],
-          "verdict": "Più Preciso - Il cardiofrequenzimetro CooSpo è stato testato milioni di volte, la precisione è fino a ±1bpm. Tiene traccia e cattura in tempo reale la frequenza cardiaca e le calorie in modo preciso con una connessione stabile. BLE 4.0 & ANT+ - Con la tecnologia Bluetooth e ANT+, il sensore di frequenza cardiaca CooSpo può essere collegato al tuo smartphone, tablet, orologio sportivo, computer da bicicletta, tapis roulant…",
+          "verdict": "Più Preciso - Il cardiofrequenzimetro CooSpo è stato testato milioni di volte, la precisione è fino a ±1bpm. Tiene traccia e cattura in tempo reale la frequenza cardiaca e le calorie in modo preciso con una connessione stabile. BLE 4.0 & ANT+ - Con la tecnologia Bluetooth e ANT+, il sensore di frequenza cardiaca CooSpo può essere collegato al tuo smartphone, tablet, orologio sportivo, computer da bicicletta, tapis roulant, spin bike, vogatore e altre attrezzature di fitness.",
           "pros": [
-            "Più Preciso - Il cardiofrequenzimetro CooSpo è stato testato milioni di volte, la precisione è fino a ±1bpm. Tiene traccia e…",
-            "BLE 4.0 & ANT+ - Con la tecnologia Bluetooth e ANT+, il sensore di frequenza cardiaca CooSpo può essere collegato al tuo…",
-            "App Compatibili - Il sensore HR funziona perfettamente con Wahoo, REVOOLA, Zwift, Polar beat, Endomondo, Runkeeper, IpBike…"
+            "Più Preciso - Il cardiofrequenzimetro CooSpo è stato testato milioni di volte, la precisione è fino a ±1bpm. Tiene traccia e cattura in tempo reale la frequenza cardiaca e le calorie in modo preciso con una connessione stabile.",
+            "BLE 4.0 & ANT+ - Con la tecnologia Bluetooth e ANT+, il sensore di frequenza cardiaca CooSpo può essere collegato al tuo smartphone, tablet, orologio sportivo, computer da bicicletta, tapis roulant, spin bike, vogatore e altre attrezzature di fitness.",
+            "App Compatibili - Il sensore HR funziona perfettamente con Wahoo, REVOOLA, Zwift, Polar beat, Endomondo, Runkeeper, IpBike, Peloton, elite hrv app, iCardio, DDP Yoga, Connect2, vzfit, CoospoRide, iFIT, Komoot, mirror, Tempo, MYX FITNESS, Tonal."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per sport e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5733,11 +5806,11 @@
             20.99,
             20.99
           ],
-          "verdict": "Corda per saltare con contatore: viene fornito con contatore digitale integrato che consente di inserire il peso per monitorare il tempo e le rotazioni e le calorie bruciate. Il piccolo schermo che mostra su questa corda per saltare mostra… Manico con corda a peso: costruito con blocco di metallo all'interno delle maniglie. Manico ergonomico in ABS con imbottitura in schiuma morbida che assorbe il sudore per offrire una presa…",
+          "verdict": "Corda per saltare con contatore: viene fornito con contatore digitale integrato che consente di inserire il peso per monitorare il tempo e le rotazioni e le calorie bruciate. Il piccolo schermo che mostra su questa corda per saltare mostra timer, peso, calorie e cerchi è utile per monitorare i progressi dell'allenamento. È anche incorporato con un effetto sonoro quando si raggiunge l'obiettivo di esercizio impostato. Manico con corda a peso: costruito con blocco di metallo all'interno delle maniglie. Manico ergonomico in ABS con imbottitura in schiuma morbida che assorbe il sudore per offrire una presa antiscivolo in modo da poter allenarsi più facilmente e più a lungo, mantenendo le mani comode. Sistema di corda per saltare pesante costruito per aiutarti a raggiungere i tuoi obiettivi di perdita di peso e fitness. Attrezzatura perfetta per la perdita di peso e attrezzature per l'allenamento per donne e uom",
           "pros": [
-            "Corda per saltare con contatore: viene fornito con contatore digitale integrato che consente di inserire il peso per…",
-            "Manico con corda a peso: costruito con blocco di metallo all'interno delle maniglie. Manico ergonomico in ABS con…",
-            "Corda regolabile: la corda per saltare per esercizi con 2,7 m di lunghezza della corda, ha una corda di ricambio per…"
+            "Corda per saltare con contatore: viene fornito con contatore digitale integrato che consente di inserire il peso per monitorare il tempo e le rotazioni e le calorie bruciate. Il piccolo schermo che mostra su questa corda per saltare mostra timer, peso, calorie e cerchi è utile per monitorare i progressi dell'allenamento. È anche incorporato con un effetto sonoro quando si raggiunge l'obiettivo di esercizio impostato.",
+            "Manico con corda a peso: costruito con blocco di metallo all'interno delle maniglie. Manico ergonomico in ABS con imbottitura in schiuma morbida che assorbe il sudore per offrire una presa antiscivolo in modo da poter allenarsi più facilmente e più a lungo, mantenendo le mani comode. Sistema di corda per saltare pesante costruito per aiutarti a raggiungere i tuoi obiettivi di perdita di peso e fitness. Attrezzatura perfetta per la perdita di peso e attrezzature per l'allenamento per donne e uom",
+            "Corda regolabile: la corda per saltare per esercizi con 2,7 m di lunghezza della corda, ha una corda di ricambio per adattarsi a una lunghezza maggiore senza attrezzi per una persona più alta. Non solo gli adulti ma anche i bambini possono giocare. Corda per saltare perfetta per uomini, donne, bambini, ragazze, giovani. Corda ideale per esercizi fisici, fitness, allenamento, boxe, palestra, cardio, o semplicemente per l'esercizio quotidiano."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per sport e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -5797,11 +5870,11 @@
             27.99,
             27.99
           ],
-          "verdict": "FUNZIONE PRATICA e MISURAZIONE AD ALTA PRECISIONE - Gamma di misurazione da 0,2 m a 50 m / 165 piedi, accuratezza: ± 2 mm, unità: m / ft / in / ft+in, distanza, area, volume, Pitagora (misurazione indiretta), misurazione continua… GRANDE SCHERMO RETROILLUMINAZIONE LCD e impostazione muto - L'ampio schermo retroilluminato offre agli utenti una migliore visibilità.L'impostazione muto consente diverse esigenze Con una precisione…",
+          "verdict": "FUNZIONE PRATICA e MISURAZIONE AD ALTA PRECISIONE - Gamma di misurazione da 0,2 m a 50 m / 165 piedi, accuratezza: ± 2 mm, unità: m / ft / in / ft+in, distanza, area, volume, Pitagora (misurazione indiretta), misurazione continua, addizione e sottrazione, massimo e minimo. È possibile scegliere come punto di partenza della misurazione sia la parte anteriore che quella posteriore del dispositivo. I due livelli a bolla consentono di trovare facilmente la direzione orizzontale, rendendo più accurate le misurazioni degli angoli. GRANDE SCHERMO RETROILLUMINAZIONE LCD e impostazione muto - L'ampio schermo retroilluminato offre agli utenti una migliore visibilità.L'impostazione muto consente diverse esigenze Con una precisione fino a ± 2 mm, la misura laser portatile può completare perfettamente una misurazione fino a 50 m.Anche 4 unità intercambiabili tra m / in / ft / ft + in sono progettate per persone con diverse abitudini di lettura.",
           "pros": [
-            "FUNZIONE PRATICA e MISURAZIONE AD ALTA PRECISIONE - Gamma di misurazione da 0,2 m a 50 m / 165 piedi, accuratezza: ± 2 mm…",
-            "GRANDE SCHERMO RETROILLUMINAZIONE LCD e impostazione muto - L'ampio schermo retroilluminato offre agli utenti una migliore…",
-            "FACILE DA USARE - La modalità pratica e compatta offre una buona sensazione di funzionamento; Il livello di impermeabilità…"
+            "FUNZIONE PRATICA e MISURAZIONE AD ALTA PRECISIONE - Gamma di misurazione da 0,2 m a 50 m / 165 piedi, accuratezza: ± 2 mm, unità: m / ft / in / ft+in, distanza, area, volume, Pitagora (misurazione indiretta), misurazione continua, addizione e sottrazione, massimo e minimo. È possibile scegliere come punto di partenza della misurazione sia la parte anteriore che quella posteriore del dispositivo. I due livelli a bolla consentono di trovare facilmente la direzione orizzontale, rendendo più accurate le misurazioni degli angoli.",
+            "GRANDE SCHERMO RETROILLUMINAZIONE LCD e impostazione muto - L'ampio schermo retroilluminato offre agli utenti una migliore visibilità.L'impostazione muto consente diverse esigenze Con una precisione fino a ± 2 mm, la misura laser portatile può completare perfettamente una misurazione fino a 50 m.Anche 4 unità intercambiabili tra m / in / ft / ft + in sono progettate per persone con diverse abitudini di lettura.",
+            "FACILE DA USARE - La modalità pratica e compatta offre una buona sensazione di funzionamento; Il livello di impermeabilità IP54 e la funzione antipolvere proteggono la misura della distanza laser nella massima misura, è adatto all'uso ovunque."
           ],
           "con": "Prezzo, disponibilità e varianti possono variare su Amazon.it: controlla sempre la scheda aggiornata prima dell'acquisto.",
           "idealFor": "Chi cerca una soluzione pratica per fai da te e vuole confrontare specifiche e recensioni aggiornate sulla scheda Amazon.it.",
@@ -8586,6 +8659,7 @@
       const sheetHeaderDrag = document.getElementById("sheetHeaderDrag");
       const sheetCloseBtn = document.getElementById("sheetCloseBtn");
       const sheetShowOnWallBtn = document.getElementById("sheetShowOnWallBtn");
+      const criticalReviewsLink = document.getElementById("criticalReviewsLink");
       const sheetWatchBtn = document.getElementById("sheetWatchBtn");
       const sheetShareBtn = document.getElementById("sheetShareBtn");
       const watchTargetInput = document.getElementById("watchTargetInput");
@@ -9757,6 +9831,39 @@
         setListViewOpen(!state.listViewOpen);
       });
 
+      // Riga Pro/Difetto espandibile: testo completo, clamp a 3 righe con "Mostra tutto"
+      function appendExpandablePcRow(container, iconClass, iconText, text, extraClass) {
+        const row = document.createElement("div");
+        row.className = "pc-item" + (extraClass ? " " + extraClass : "");
+        const ic = document.createElement("span");
+        ic.className = "pc-icon " + iconClass;
+        ic.textContent = iconText;
+        const body = document.createElement("div");
+        body.className = "pc-body";
+        const sp = document.createElement("span");
+        sp.className = "pc-text";
+        sp.textContent = text;
+        body.appendChild(sp);
+        row.appendChild(ic);
+        row.appendChild(body);
+        container.appendChild(row);
+
+        const needsToggle = sp.scrollHeight > sp.clientHeight + 2 || (text && text.length > 170);
+        if (needsToggle) {
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "pc-toggle";
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.textContent = "Mostra tutto ▾";
+          toggle.addEventListener("click", function () {
+            const expanded = row.classList.toggle("is-expanded");
+            toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+            toggle.textContent = expanded ? "Mostra meno ▴" : "Mostra tutto ▾";
+          });
+          body.appendChild(toggle);
+        }
+      }
+
       function openProductSheet(p, fromHistory) {
         if (!p) return;
         if (!state.sheetOpen) lastFocusedBeforeSheet = document.activeElement;
@@ -9859,16 +9966,7 @@
         pcList.appendChild(prosHeader);
 
         for (let i = 0; i < p.pros.length; i++) {
-          const row = document.createElement("div");
-          row.className = "pc-item";
-          const ic = document.createElement("span");
-          ic.className = "pc-icon pro";
-          ic.textContent = "✓";
-          const sp = document.createElement("span");
-          sp.textContent = p.pros[i];
-          row.appendChild(ic);
-          row.appendChild(sp);
-          pcList.appendChild(row);
+          appendExpandablePcRow(pcList, "pro", "✓", p.pros[i], "");
         }
 
         const conHeader = document.createElement("div");
@@ -9876,16 +9974,11 @@
         conHeader.textContent = "⚠️ Il difetto onesto (da sapere prima)";
         pcList.appendChild(conHeader);
 
-        const defRow = document.createElement("div");
-        defRow.className = "pc-item is-defect";
-        const defIc = document.createElement("span");
-        defIc.className = "pc-icon con";
-        defIc.textContent = "!";
-        const defSp = document.createElement("span");
-        defSp.textContent = p.con;
-        defRow.appendChild(defIc);
-        defRow.appendChild(defSp);
-        pcList.appendChild(defRow);
+        appendExpandablePcRow(pcList, "con", "!", p.con, "is-defect");
+
+        if (criticalReviewsLink) {
+          criticalReviewsLink.href = "https://www.amazon.it/product-reviews/" + encodeURIComponent(p.asin) + "/?filterByStar=critical&tag=kineticreel-21";
+        }
 
         idealText.textContent = p.idealFor;
 
