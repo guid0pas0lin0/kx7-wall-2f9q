@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>KINETIC REEL • Scelte Amazon Anti-Fuffa</title>
+  <title>KINETIC REEL — Solo 60 scelte vere. Zero fuffa.</title>
+  <meta name="description" content="Muro interattivo di 60 prodotti reali Amazon.it: prezzo rilevato, prezzo di riferimento dichiarato e un difetto onesto per ogni scheda. Zero countdown finti." />
   <style>
     :root {
       --bg-anthracite: #111215;
@@ -72,12 +73,206 @@
       right: 0;
       z-index: 20;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+      background: linear-gradient(180deg, rgba(17, 18, 21, 0.97) 0%, rgba(17, 18, 21, 0.86) 72%, rgba(17, 18, 21, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hud-main-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: max(10px, env(safe-area-inset-top)) 14px 14px;
-      background: linear-gradient(180deg, rgba(17, 18, 21, 0.96) 0%, rgba(17, 18, 21, 0.72) 64%, rgba(17, 18, 21, 0) 100%);
+    }
+
+    /* Barra "Muri Tematici" orizzontale + pillola stato catalogo */
+    .hud-themes {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      pointer-events: auto;
+      padding: 2px 1px 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
+    }
+
+    .hud-themes::-webkit-scrollbar {
+      display: none;
+    }
+
+    .status-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #17231E;
+      border: 1px solid rgba(143, 228, 186, 0.36);
+      color: #9AF3C5;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .status-pill:hover {
+      background: #1C2B24;
+    }
+
+    .status-pill:active {
+      transform: scale(0.97);
+    }
+
+    .status-pill:focus-visible,
+    .theme-pill:focus-visible,
+    .catalog-info-close:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .status-pill .status-dot {
+      color: #5CE29A;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .status-pill[aria-expanded="true"] {
+      background: #203329;
+      border-color: rgba(143, 228, 186, 0.65);
+    }
+
+    .theme-sep {
+      flex-shrink: 0;
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .theme-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #232732;
+      border: 1px solid #343B4A;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 750;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .theme-pill:hover {
+      background: #2A2F3C;
+    }
+
+    .theme-pill:active {
+      transform: scale(0.97);
+    }
+
+    .theme-pill.is-active {
+      background: linear-gradient(180deg, #F4B46A 0%, #DF8D38 100%);
+      color: #111215;
+      border-color: #F4B46A;
+    }
+
+    .catalog-info-box {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(460px, calc(100vw - 24px));
+      z-index: 30;
+      pointer-events: auto;
+      background: #171A21;
+      border: 1px solid #3A4254;
+      border-radius: 16px;
+      padding: 13px 15px 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62);
+      color: #DDE2EC;
+      font-size: 12.3px;
+      line-height: 1.5;
+    }
+
+    .catalog-info-box[hidden] {
+      display: none;
+    }
+
+    .catalog-info-box p {
+      margin: 0 0 8px;
+      padding-right: 22px;
+    }
+
+    .catalog-info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .catalog-info-box strong {
+      color: #F4BC82;
+    }
+
+    .catalog-info-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #3A4254;
+      background: #222732;
+      color: #D6DCE8;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tagline-short {
+      display: none;
+    }
+
+    /* Toast primo atterraggio (solo prima visita, sparisce al tocco) */
+    .first-visit-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(max(14px, env(safe-area-inset-bottom)) + 48px);
+      transform: translateX(-50%) translateY(10px);
+      z-index: 16;
+      width: min(360px, calc(100vw - 28px));
+      padding: 11px 15px;
+      border-radius: 16px;
+      background: rgba(20, 23, 29, 0.97);
+      border: 1px solid #3A4254;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      color: #E7EBF3;
+      font-size: 12px;
+      line-height: 1.42;
+      text-align: center;
       pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .first-visit-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .first-visit-toast[hidden] {
+      display: none;
     }
 
     .brand-cluster {
@@ -184,6 +379,26 @@
         padding-right: 10px;
       }
 
+      .brand-dot {
+        display: none;
+      }
+
+      .brand-name {
+        font-size: 12px;
+      }
+
+      .brand-sub {
+        font-size: 10px;
+      }
+
+      .tagline-long {
+        display: none;
+      }
+
+      .tagline-short {
+        display: inline;
+      }
+
       .hud-actions {
         gap: 3px;
       }
@@ -213,7 +428,7 @@
       overscroll-behavior: contain;
       touch-action: pan-y;
       -webkit-overflow-scrolling: touch;
-      padding: calc(68px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+      padding: calc(118px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
       user-select: text;
       -webkit-user-select: text;
     }
@@ -961,7 +1176,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Tab 2: Storico 90gg */
+    /* Tab 2: Prezzo (confronto con prezzo di riferimento) */
     .history-box {
       background: #12151B;
       border: 1px solid #272D3A;
@@ -1073,6 +1288,22 @@
       border-radius: 15px;
       padding: 12px 14px;
       margin-bottom: 13px;
+    }
+
+    .pd-title {
+      font-size: 10.5px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8F97A9;
+      margin-bottom: 4px;
+    }
+
+    .pd-subtitle {
+      font-size: 12px;
+      line-height: 1.42;
+      color: #C6CCD9;
+      margin-bottom: 9px;
     }
 
     .pd-top-row {
@@ -1210,6 +1441,23 @@
       margin-bottom: 13px;
     }
 
+    .pc-header {
+      font-size: 10.5px;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin: 3px 1px 1px;
+    }
+
+    .pc-header-pro {
+      color: #8FE4BA;
+    }
+
+    .pc-header-con {
+      color: #F2B778;
+      margin-top: 6px;
+    }
+
     .pc-item {
       display: flex;
       align-items: flex-start;
@@ -1307,6 +1555,14 @@
       transform: scale(0.98);
     }
 
+    .cta-micro-note {
+      margin-top: 7px;
+      font-size: 10.8px;
+      line-height: 1.35;
+      color: #9EA6B7;
+      text-align: center;
+    }
+
     .affiliate-toast {
       margin-top: 9px;
       padding: 9px 11px;
@@ -1389,16 +1645,20 @@
   <div id="centerReticle" class="center-reticle" aria-hidden="true"></div>
 
       <!-- Header Flottante Compatto -->
-  <header class="top-hud">
-    <div class="brand-cluster">
-      <span class="brand-dot"></span>
-      <div class="brand-texts">
-        <div class="brand-name">KINETIC REEL</div>
-        <div class="brand-sub">Scelte Amazon Anti-Fuffa</div>
+  <header class="top-hud" id="topHud">
+    <div class="hud-main-row">
+      <div class="brand-cluster">
+        <span class="brand-dot"></span>
+        <div class="brand-texts">
+          <div class="brand-name">KINETIC REEL</div>
+          <div id="brandTagline" class="brand-sub">
+            <span class="tagline-long">Solo <span class="tagline-count">60</span> scelte vere. Zero fuffa.</span>
+            <span class="tagline-short"><span class="tagline-count">60</span> scelte vere. Zero fuffa.</span>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="hud-actions">
+      <div class="hud-actions">
       <button id="viewToggleBtn" class="hud-pill-btn" type="button" aria-label="Apri la vista elenco" aria-pressed="false" title="Apri la vista elenco">
         <span id="viewToggleIcon" aria-hidden="true">☰</span>
         <span id="viewToggleText">Elenco</span>
@@ -1423,12 +1683,28 @@
         <span id="audioHudText">Audio OFF</span>
       </button>
     </div>
+    </div>
+
+    <!-- Barra Muri Tematici + pillola stato catalogo -->
+    <div class="hud-themes" id="themeBar" role="toolbar" aria-label="Muri tematici e stato catalogo">
+      <button id="statusPillBtn" class="status-pill" type="button" aria-expanded="false" aria-controls="catalogInfoBox" title="Info catalogo">
+        <span class="status-dot" aria-hidden="true">●</span>
+        <span id="statusPillText">60/60 attivi</span>
+      </button>
+      <span class="theme-sep" aria-hidden="true"></span>
+      <span id="themePillsHost" style="display:contents"></span>
+    </div>
+
+    <div id="catalogInfoBox" class="catalog-info-box" role="region" aria-label="Informazioni sul catalogo" hidden></div>
   </header>
 
   <!-- Suggerimento Gesti Inferiore -->
   <div id="gestureHint" class="gesture-hint">
     Scorri o lancia • Pizzica con 2 dita per lo zoom • Tocca una scheda
   </div>
+
+  <!-- Toast di primo atterraggio (solo prima visita) -->
+  <div id="firstVisitToast" class="first-visit-toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Vista Elenco accessibile (alternativa DOM al canvas) -->
   <section id="listView" class="list-view" hidden aria-label="Elenco prodotti">
@@ -1481,7 +1757,7 @@
       <!-- 3 Tab Interattive -->
       <div class="sheet-tabs" role="tablist" aria-label="Sezioni scheda prodotto">
         <button id="tabBtnStudio" class="sheet-tab-btn is-active" data-tab="studio" type="button" role="tab" aria-selected="true" aria-controls="tabStudio">Foto Studio</button>
-        <button id="tabBtnHistory" class="sheet-tab-btn" data-tab="history" type="button" role="tab" aria-selected="false" aria-controls="tabHistory" tabindex="-1">Storico 90gg</button>
+        <button id="tabBtnHistory" class="sheet-tab-btn" data-tab="history" type="button" role="tab" aria-selected="false" aria-controls="tabHistory" tabindex="-1">Prezzo</button>
         <button id="tabBtnSpecs" class="sheet-tab-btn" data-tab="specs" type="button" role="tab" aria-selected="false" aria-controls="tabSpecs" tabindex="-1">Scheda &amp; Box</button>
       </div>
 
@@ -1494,24 +1770,24 @@
         </div>
       </div>
 
-      <!-- Tab 2: Storico 90gg -->
+      <!-- Tab 2: Prezzo (confronto trasparente con il prezzo di riferimento Amazon) -->
       <div id="tabHistory" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnHistory">
         <div class="history-box">
           <div class="history-kpis">
             <div class="h-kpi">
-              <div class="h-kpi-label">Massimo 90gg</div>
-              <div id="kpiMax" class="h-kpi-val">44,90€</div>
+              <div class="h-kpi-label">Riferimento</div>
+              <div id="kpiMax" class="h-kpi-val">—</div>
             </div>
             <div class="h-kpi">
-              <div class="h-kpi-label">Media 90gg</div>
-              <div id="kpiAvg" class="h-kpi-val">38,50€</div>
+              <div class="h-kpi-label">Risparmio</div>
+              <div id="kpiAvg" class="h-kpi-val">—</div>
             </div>
             <div class="h-kpi is-today">
               <div class="h-kpi-label">Prezzo Oggi</div>
-              <div id="kpiToday" class="h-kpi-val">29,90€</div>
+              <div id="kpiToday" class="h-kpi-val">—</div>
             </div>
           </div>
-          <canvas id="historyMiniCanvas" width="440" height="114"></canvas>
+          <canvas id="historyMiniCanvas" width="440" height="114" aria-label="Confronto tra prezzo di oggi e prezzo di riferimento Amazon"></canvas>
         </div>
       </div>
 
@@ -1525,14 +1801,16 @@
 
       <!-- Box Prezzo & Coupon Dinamico -->
       <div class="price-deal-box">
+        <div class="pd-title">Trasparenza prezzo</div>
+        <div id="pdSubtitle" class="pd-subtitle">Oggi paghi il prezzo rilevato sulla scheda Amazon.it.</div>
         <div class="pd-top-row">
-          <span id="pdNow" class="pd-now">29,90€</span>
-          <span id="pdOld" class="pd-old">44,90€</span>
-          <span id="pdSaveBadge" class="pd-save-badge">-33% • Risparmi 15,00€</span>
+          <span id="pdNow" class="pd-now">—</span>
+          <span id="pdOld" class="pd-old"></span>
+          <span id="pdSaveBadge" class="pd-save-badge"></span>
         </div>
         <div class="pd-duration-row">
           <span id="pdPromoTime" class="pd-promo-time">✓ Disponibile su Amazon.it</span>
-          <span>Venduto e spedito da Amazon</span>
+          <span>Scheda ufficiale Amazon.it</span>
         </div>
         <button id="couponInteractive" class="coupon-interactive" type="button" aria-pressed="false">
           <span id="couponBoxIcon" class="coupon-box-icon" aria-hidden="true">✓</span>
@@ -1558,8 +1836,9 @@
 
     <div class="sheet-footer">
       <button id="ctaAmazonBtn" class="cta-amazon-btn" type="button">
-        <span id="ctaAmazonLabel">Guarda su Amazon.it ↗</span>
+        <span id="ctaAmazonLabel">Vedi offerta su Amazon ↗</span>
       </button>
+      <p id="ctaMicroNote" class="cta-micro-note">Prezzo rilevato il 16/12/2026 su Amazon.it • Nessun sovrapprezzo per te.</p>
 
       <div id="affiliateToast" class="affiliate-toast" role="status" aria-live="polite">
         <div id="atTitle" class="at-title">Link affiliato Amazon.it pronto:</div>
@@ -5055,64 +5334,100 @@
       }
 
       /* =========================================================================
-         3. SLOT BENTO NON OMOGENEI (5 LAYOUT A-E): 12 SLOT B DOPPI + 36 SINGOLI = 48 SLOT, 60 PRODOTTI
+         3. SLOT BENTO NON OMOGENEI (5 LAYOUT A-E) + MURI TEMATICI
+         I 60 prodotti completi generano 48 slot (12 doppi B + 36 singoli); ogni tema
+         ricostruisce gli slot e la matrice 16x16 con il sottoinsieme di prodotti scelto.
          ========================================================================= */
-      const BENTO_SLOTS = (function () {
-        const layoutCycle = ["A", "C", "B", "D", "E", "E", "B", "A", "C", "D", "E", "B"];
+      const PRICE_SNAPSHOT_DATE = "16/12/2026";
+
+      // I prodotti p21..p60 sono quelli aggiunti per ultimi al muro
+      function isNewProduct(p) {
+        const n = parseInt(String(p.id).replace(/\D/g, ""), 10);
+        return isFinite(n) && n >= 21;
+      }
+
+      const BENTO_LAYOUT_CYCLE = ["A", "C", "B", "D", "E", "E", "B", "A", "C", "D", "E", "B"];
+
+      function buildBentoSlots(products) {
         const slots = [];
         let nextProduct = 1;
         let layoutIdx = 0;
-        while (nextProduct <= PRODUCTS.length) {
-          const layout = layoutCycle[layoutIdx % layoutCycle.length];
+        while (nextProduct <= products.length) {
+          const layout = BENTO_LAYOUT_CYCLE[layoutIdx % BENTO_LAYOUT_CYCLE.length];
           layoutIdx++;
-          const remaining = PRODUCTS.length - nextProduct + 1;
+          const remaining = products.length - nextProduct + 1;
           if (layout === "B" && remaining >= 2) {
             slots.push({
               slotId: slots.length,
               layout: "B",
-              primary: PRODUCTS[nextProduct - 1],
-              secondary: PRODUCTS[nextProduct]
+              primary: products[nextProduct - 1],
+              secondary: products[nextProduct]
             });
             nextProduct += 2;
           } else {
             slots.push({
               slotId: slots.length,
               layout: layout === "B" ? "E" : layout,
-              primary: PRODUCTS[nextProduct - 1]
+              primary: products[nextProduct - 1]
             });
             nextProduct += 1;
           }
         }
         return slots;
-      })();
+      }
 
-      // Matrice 16x16 mescolata anti-ripetizione per wrapping infinito 2D
+      let BENTO_SLOTS = buildBentoSlots(PRODUCTS);
+
+      // Matrice 16x16 mescolata anti-ripetizione per wrapping infinito 2D.
+      // Mappa corrente del muro (toro 16x16): cella fisica -> indice BENTO_SLOTS.
+      // Ogni consolidamento dei rulli la aggiorna come permutazione esatta, così i lanci
+      // verticali e orizzontali restano visivamente continui in qualsiasi ordine.
       const MATRIX_SIZE = 16;
+      const WALL_MATRIX = [];
+      const wallCell = [];
 
-      const WALL_MATRIX = (function () {
-        const N = MATRIX_SIZE;
-        const m = [];
-        for (let r = 0; r < N; r++) {
-          const row = [];
-          for (let c = 0; c < N; c++) {
-            let idx = (c * 5 + r * 11 + ((r & 1) * 3)) % BENTO_SLOTS.length;
-            if (c > 0 && idx === row[c - 1]) idx = (idx + 1) % BENTO_SLOTS.length;
-            if (r > 0 && idx === m[r - 1][c]) idx = (idx + 2) % BENTO_SLOTS.length;
-            row.push(idx);
+      function rebuildWallMatrix() {
+        const count = Math.max(1, BENTO_SLOTS.length);
+        for (let r = 0; r < MATRIX_SIZE; r++) {
+          if (!WALL_MATRIX[r]) {
+            WALL_MATRIX[r] = [];
+            wallCell[r] = [];
           }
-          m.push(row);
+          for (let c = 0; c < MATRIX_SIZE; c++) {
+            let idx = (c * 5 + r * 11 + ((r & 1) * 3)) % count;
+            if (c > 0 && idx === WALL_MATRIX[r][c - 1]) idx = (idx + 1) % count;
+            if (r > 0 && idx === WALL_MATRIX[r - 1][c]) idx = (idx + 2) % count;
+            WALL_MATRIX[r][c] = idx;
+            wallCell[r][c] = idx;
+          }
         }
-        return m;
-      })();
+      }
+      rebuildWallMatrix();
 
       function mod16(n) {
         return ((n % MATRIX_SIZE) + MATRIX_SIZE) % MATRIX_SIZE;
       }
 
-      // Mappa corrente del muro (toro 16x16): cella fisica -> indice BENTO_SLOTS.
-      // Ogni consolidamento dei rulli la aggiorna come permutazione esatta, così i lanci
-      // verticali e orizzontali restano visivamente continui in qualsiasi ordine.
-      const wallCell = WALL_MATRIX.map(function (row) { return row.slice(); });
+      // Muri tematici: stessi prodotti reali, raggruppati per desiderio (niente categorie fredde)
+      const WALL_THEMES = [
+        { key: "all", icon: "🔥", label: "Tutti", filter: null },
+        { key: "new", icon: "🆕", label: "Aggiunti di recente", filter: function (p) { return isNewProduct(p); } },
+        { key: "gift", icon: "🎁", label: "Regali < 25€ che fanno figura", filter: function (p) { return p.price < 25; } },
+        { key: "desk", icon: "💻", label: "Svolta Scrivania", filter: function (p) { return p.category === "Scrivania"; } },
+        { key: "coffee", icon: "☕", label: "Angolo Caffè Serio", filter: function (p) { return p.category === "Caffè"; } },
+        { key: "backpack", icon: "🎒", label: "Mai più senza in zaino", filter: function (p) { return p.category === "Viaggio" || p.category === "EDC" || p.category === "Sport"; } },
+        { key: "deals", icon: "💎", label: "Sconti vs prezzo di riferimento", filter: function (p) { return Boolean(p.oldPrice && p.oldPrice > p.price); } }
+      ];
+
+      function getThemeProducts(theme) {
+        if (!theme || theme.key === "all" || !theme.filter) return PRODUCTS.slice();
+        return PRODUCTS.filter(theme.filter);
+      }
+
+      function formatThemeLabel(theme, count) {
+        if (theme.key === "all") return "🔥 Tutti i " + count;
+        return theme.icon + " " + theme.label + " (" + count + ")";
+      }
 
       function getSlotAt(col, row) {
         return BENTO_SLOTS[wallCell[mod16(row)][mod16(col)]];
@@ -7208,20 +7523,21 @@
           ctx.restore();
         }
 
-        // Alto Destra: Badge Sconto verde salvia (o Coupon) sempre visibile anche a < 0.58x
+        // Alto Destra: Badge Sconto sul prezzo di riferimento Amazon (non un finto listino)
         if (disc) {
-          const bw = isFar ? 58 : 48;
+          const badgeTxt = disc + " vs rif.";
           const bh = isFar ? 26 : 22;
+          ctx.font = (isFar ? "900 11.2px" : "850 10.2px") + " -apple-system, BlinkMacSystemFont, sans-serif";
+          const bw = Math.max(isFar ? 58 : 48, Math.ceil(ctx.measureText(badgeTxt).width) + 14);
           const bx = x + w - 8 - bw;
           const by = y + 8;
           ctx.fillStyle = p.isRare ? "#D98A3C" : "#2E6F54";
           drawRoundedRect(ctx, bx, by, bw, bh, 7);
           ctx.fill();
           ctx.fillStyle = p.isRare ? "#151311" : "#FFFFFF";
-          ctx.font = (isFar ? "900 13.2px" : "850 11.2px") + " -apple-system, BlinkMacSystemFont, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(disc, bx + bw * 0.5, by + bh * 0.5 + 0.5);
+          ctx.fillText(badgeTxt, bx + bw * 0.5, by + bh * 0.5 + 0.5);
         }
 
         // Basso Sinistra: Stelle + disponibilità Amazon a Zoom Vicino (> 0.88x) o Coupon badge
@@ -7291,28 +7607,29 @@
           ctx.restore();
         }
 
-        // Durata promo + "Tocca per aprire" a Zoom Vicino (> 0.88x)
+        // Freschezza + micro-segnale di fiducia "3 Pro • 1 Difetto" a Zoom Vicino (> 0.88x)
         if (lodNear > 0.12) {
           ctx.save();
           ctx.globalAlpha *= lodNear;
 
+          const freshLabel = isNewProduct(p) ? "🆕 Aggiunto di recente" : p.promoDuration;
           ctx.font = "700 9.8px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillStyle = p.oldPrice ? "#F0B475" : "#9AA2B3";
+          ctx.fillStyle = isNewProduct(p) ? "#8FE4BA" : (p.oldPrice ? "#F0B475" : "#9AA2B3");
           ctx.textAlign = "left";
-          fitText(ctx, p.promoDuration, x, bottomY - 22, isFocused ? maxW * 0.56 : maxW);
+          fitText(ctx, freshLabel, x, bottomY - 22, isFocused ? maxW * 0.56 : maxW);
 
           if (isFocused && lodFocus > 0.45) {
             ctx.font = "750 9.8px -apple-system, BlinkMacSystemFont, sans-serif";
             ctx.fillStyle = p.isRare ? "#F6BE80" : "#8FE4BA";
             ctx.textAlign = "right";
-            ctx.fillText("Tocca per aprire", x + maxW, bottomY - 22);
-          } else if (p.oldPrice) {
-            const saveStr = "-" + formatEuro(p.oldPrice - p.price);
-            ctx.font = "750 10px -apple-system, BlinkMacSystemFont, sans-serif";
-            ctx.fillStyle = "#8FE4BA";
-            ctx.textAlign = "right";
-            ctx.fillText(saveStr, x + maxW, bottomY - 2);
+            fitText(ctx, "Tocca per aprire", x + maxW, bottomY - 22, maxW * 0.42);
           }
+
+          // Micro-riga in basso: curiosità del difetto dichiarato
+          ctx.font = "800 9.6px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#8FE4BA";
+          ctx.textAlign = "right";
+          fitText(ctx, "3 Pro • 1 Difetto →", x + maxW, bottomY - 2, maxW * 0.55);
           ctx.restore();
         }
 
@@ -7513,7 +7830,7 @@
         ctx.restore();
       }
 
-      /* LAYOUT D: Ribasso Verificato + Sparkline 90gg */
+      /* LAYOUT D: Prezzo rilevato + grafico prezzo di riferimento */
       function renderLayoutD(cx, cy, p, lodMid, lodNear, lodFocus, isFocused, dimSide) {
         ctx.save();
         ctx.translate(cx, cy);
@@ -7587,7 +7904,7 @@
           ctx.fillStyle = "#8D95A7";
           ctx.textAlign = "left";
           ctx.textBaseline = "alphabetic";
-          fitText(ctx, "Storico 90gg", bx + 9, y + 12 + sq - 7, bw - 14);
+          fitText(ctx, "Prezzo rilevato", bx + 9, y + 12 + sq - 7, bw - 14);
         }
 
         const padX = x + 14;
@@ -7721,6 +8038,7 @@
       const specsGrid = document.getElementById("specsGrid");
       const boxContents = document.getElementById("boxContents");
 
+      const pdSubtitle = document.getElementById("pdSubtitle");
       const pdNow = document.getElementById("pdNow");
       const pdOld = document.getElementById("pdOld");
       const pdSaveBadge = document.getElementById("pdSaveBadge");
@@ -7754,6 +8072,142 @@
       const categoryChipButtons = [];
       let activeCategory = null;
       let searchHadTokens = false;
+
+      const statusPillBtn = document.getElementById("statusPillBtn");
+      const statusPillText = document.getElementById("statusPillText");
+      const catalogInfoBox = document.getElementById("catalogInfoBox");
+      const themePillsHost = document.getElementById("themePillsHost");
+      const firstVisitToast = document.getElementById("firstVisitToast");
+      const themePillButtons = [];
+      let activeThemeKey = "all";
+
+      function updateStatusPill() {
+        if (!statusPillText) return;
+        const total = PRODUCTS.length;
+        statusPillText.textContent = total + "/" + total + " attivi • " + PRICE_SNAPSHOT_DATE;
+      }
+
+      function setCatalogInfoOpen(open) {
+        if (!catalogInfoBox || !statusPillBtn) return;
+        catalogInfoBox.hidden = !open;
+        statusPillBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      // Cambio "muro tematico": ricostruisce slot e matrice 16x16 con il sottoinsieme scelto
+      function applyTheme(themeKey) {
+        const theme = WALL_THEMES.filter(function (t) { return t.key === themeKey; })[0] || WALL_THEMES[0];
+        const list = getThemeProducts(theme);
+        if (!list.length) return;
+        activeThemeKey = theme.key;
+        BENTO_SLOTS = buildBentoSlots(list);
+        rebuildWallMatrix();
+        if (state.reels && state.reels.size) state.reels.clear();
+        state.vx = 0;
+        state.vy = 0;
+        state.mode = "IDLE";
+        state.smoothSpeed = 0;
+        state.zoomSpring = false;
+        state.autoScrollRamp = 0;
+        const near = resolveNearestSnap(0, 0);
+        state.camX = near.targetX;
+        state.camY = near.targetY;
+        state.snapX = near.targetX;
+        state.snapY = near.targetY;
+        state.focusCol = near.col;
+        state.focusRow = near.row;
+        state.focusSub = near.subIndex;
+        state.autoResumeAt = performance.now() + 700;
+        needsRedraw = true;
+        for (let i = 0; i < themePillButtons.length; i++) {
+          const isActive = themePillButtons[i].getAttribute("data-theme") === theme.key;
+          themePillButtons[i].classList.toggle("is-active", isActive);
+          themePillButtons[i].setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+        updateStatusPill();
+      }
+
+      function buildThemeBar() {
+        const counts = document.querySelectorAll(".tagline-count");
+        for (let i = 0; i < counts.length; i++) counts[i].textContent = String(PRODUCTS.length);
+        updateStatusPill();
+
+        // Mini-box info catalogo (4 righe, dati reali e dichiarati)
+        if (catalogInfoBox) {
+          catalogInfoBox.innerHTML = "";
+          const lines = [
+            "Questo non è un catalogo infinito. Sul muro vivono solo " + PRODUCTS.length + " prodotti reali alla volta: foto, prezzo, rating e recensioni sono rilevati dalla scheda Amazon.it il " + PRICE_SNAPSHOT_DATE + ".",
+            "Niente countdown finti né listini gonfiati: mostriamo un prezzo di riferimento solo quando Amazon ne indica uno (Consigliato o Mediano) e lo dichiariamo nella scheda.",
+            "Ogni scheda dichiara almeno un difetto onesto, così sai cosa aspettarti prima di comprare.",
+            "Prezzi e disponibilità cambiano nel tempo: la fonte aggiornata è sempre la scheda Amazon aperta dal link."
+          ];
+          for (let i = 0; i < lines.length; i++) {
+            const p = document.createElement("p");
+            p.textContent = lines[i];
+            catalogInfoBox.appendChild(p);
+          }
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "catalog-info-close";
+          closeBtn.setAttribute("aria-label", "Chiudi informazioni");
+          closeBtn.textContent = "✕";
+          closeBtn.addEventListener("click", function () { setCatalogInfoOpen(false); });
+          catalogInfoBox.appendChild(closeBtn);
+        }
+
+        if (statusPillBtn) {
+          statusPillBtn.addEventListener("click", function () {
+            setCatalogInfoOpen(catalogInfoBox.hidden);
+          });
+        }
+        window.addEventListener("pointerdown", function (e) {
+          if (!catalogInfoBox || catalogInfoBox.hidden) return;
+          const t = e.target;
+          if (catalogInfoBox.contains(t) || (statusPillBtn && statusPillBtn.contains(t))) return;
+          setCatalogInfoOpen(false);
+        });
+
+        if (themePillsHost) {
+          for (let i = 0; i < WALL_THEMES.length; i++) {
+            const theme = WALL_THEMES[i];
+            const list = getThemeProducts(theme);
+            if (!list.length) continue;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "theme-pill" + (theme.key === activeThemeKey ? " is-active" : "");
+            btn.setAttribute("data-theme", theme.key);
+            btn.setAttribute("aria-pressed", theme.key === activeThemeKey ? "true" : "false");
+            btn.textContent = formatThemeLabel(theme, list.length);
+            btn.addEventListener("click", function () { applyTheme(theme.key); });
+            themePillsHost.appendChild(btn);
+            themePillButtons.push(btn);
+          }
+        }
+      }
+
+      const FIRST_VISIT_KEY = "kinetic_reel_first_visit_toast_v1";
+      let firstVisitToastTimer = null;
+      function hideFirstVisitToast() {
+        if (!firstVisitToast || firstVisitToast.hidden) return;
+        firstVisitToast.classList.remove("is-visible");
+        clearTimeout(firstVisitToastTimer);
+        setTimeout(function () { firstVisitToast.hidden = true; }, 380);
+      }
+      function initFirstVisitToast() {
+        if (!firstVisitToast || state.sheetOpen) return;
+        let alreadySeen = false;
+        try { alreadySeen = localStorage.getItem(FIRST_VISIT_KEY) === "1"; } catch (_) {}
+        if (alreadySeen) return;
+        try { localStorage.setItem(FIRST_VISIT_KEY, "1"); } catch (_) {}
+        firstVisitToast.textContent = "Trascina o lancia il muro. Solo " + PRODUCTS.length + " prodotti reali con prezzo rilevato su Amazon.it e il difetto onesto dichiarato.";
+        firstVisitToast.hidden = false;
+        requestAnimationFrame(function () {
+          firstVisitToast.classList.add("is-visible");
+        });
+        firstVisitToastTimer = setTimeout(hideFirstVisitToast, 4000);
+        ["pointerdown", "touchstart", "wheel"].forEach(function (evtName) {
+          canvas.addEventListener(evtName, hideFirstVisitToast, { passive: true, once: true });
+        });
+      }
 
       function normalizeSearchText(str) {
         return String(str || "")
@@ -7888,6 +8342,7 @@
         return Math.max(1, p.price - c);
       }
 
+      // Confronto trasparente: prezzo di oggi vs prezzo di riferimento Amazon (nessuno storico inventato)
       function renderHistoryMiniChart(p) {
         if (!historyMiniCtx) return;
         const cW = Math.max(260, historyMiniCanvas.clientWidth || 420);
@@ -7901,76 +8356,52 @@
         g.scale(hdpr, hdpr);
         g.clearRect(0, 0, cW, cH);
 
-        const pts = p.history.slice();
-        pts[pts.length - 1] = getEffectivePrice(p);
+        const today = getEffectivePrice(p);
+        const ref = (p.oldPrice && p.oldPrice > today) ? p.oldPrice : null;
+        const maxV = Math.max(today, ref || 0, 1);
 
-        const minV = Math.min.apply(null, pts);
-        const maxV = Math.max.apply(null, pts);
-        const span = Math.max(1, maxV - minV);
+        const labelW = 78;
+        const x0 = 12 + labelW;
+        const x1 = cW - 14;
+        const barH = 22;
 
-        const x0 = 16;
-        const x1 = cW - 18;
-        const yTop = 18;
-        const yBot = cH - 24;
-
-        g.strokeStyle = "rgba(255, 255, 255, 0.07)";
-        g.lineWidth = 1;
-        for (let l = 0; l < 3; l++) {
-          const gy = yTop + (l * 0.5) * (yBot - yTop);
-          g.beginPath();
-          g.moveTo(x0, gy);
-          g.lineTo(x1, gy);
-          g.stroke();
-        }
-
-        // Area sotto curva
-        g.beginPath();
-        for (let i = 0; i < pts.length; i++) {
-          const px = x0 + (i / (pts.length - 1)) * (x1 - x0);
-          const py = yBot - ((pts[i] - minV) / span) * (yBot - yTop);
-          if (i === 0) g.moveTo(px, py);
-          else g.lineTo(px, py);
-        }
-        g.lineTo(x1, yBot);
-        g.lineTo(x0, yBot);
-        g.closePath();
-        const grad = g.createLinearGradient(0, yTop, 0, yBot);
-        grad.addColorStop(0, "rgba(143, 228, 186, 0.28)");
-        grad.addColorStop(1, "rgba(143, 228, 186, 0.02)");
-        g.fillStyle = grad;
-        g.fill();
-
-        // Curva 12 punti
-        g.beginPath();
-        for (let i = 0; i < pts.length; i++) {
-          const px = x0 + (i / (pts.length - 1)) * (x1 - x0);
-          const py = yBot - ((pts[i] - minV) / span) * (yBot - yTop);
-          if (i === 0) g.moveTo(px, py);
-          else g.lineTo(px, py);
-        }
-        g.strokeStyle = "#8FE4BA";
-        g.lineWidth = 2.5;
-        g.stroke();
-
-        // Punti intermedi + punto Oggi evidenziato
-        for (let i = 0; i < pts.length; i++) {
-          const px = x0 + (i / (pts.length - 1)) * (x1 - x0);
-          const py = yBot - ((pts[i] - minV) / span) * (yBot - yTop);
-          g.fillStyle = i === pts.length - 1 ? "#A2F8CC" : "rgba(143, 228, 186, 0.55)";
-          g.beginPath();
-          g.arc(px, py, i === pts.length - 1 ? 4.4 : 2.1, 0, Math.PI * 2);
+        function drawBar(y, label, value, color, textColor) {
+          g.fillStyle = "#8D95A7";
+          g.font = "700 11px -apple-system, BlinkMacSystemFont, sans-serif";
+          g.textAlign = "left";
+          g.textBaseline = "middle";
+          g.fillText(label, 12, y + barH * 0.5);
+          // binario
+          g.fillStyle = "rgba(255, 255, 255, 0.06)";
+          drawRoundedRect(g, x0, y, x1 - x0, barH, 7);
           g.fill();
+          // barra proporzionale
+          const bw = Math.max(6, Math.round(((x1 - x0) * value) / maxV));
+          g.fillStyle = color;
+          drawRoundedRect(g, x0, y, bw, barH, 7);
+          g.fill();
+          g.fillStyle = textColor;
+          g.font = "800 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          g.textAlign = "right";
+          g.fillText(formatEuro(value), x1 - 8, y + barH * 0.5 + 0.5);
         }
 
-        g.fillStyle = "#868FA2";
-        g.font = "600 10px -apple-system, BlinkMacSystemFont, sans-serif";
-        g.textAlign = "left";
-        g.fillText("-90gg", x0, cH - 7);
-        g.textAlign = "center";
-        g.fillText("-45gg", (x0 + x1) * 0.5, cH - 7);
-        g.fillStyle = "#9AF3C5";
-        g.textAlign = "right";
-        g.fillText("Oggi: " + formatEuro(pts[pts.length - 1]), x1, cH - 7);
+        drawBar(18, "Oggi", today, "#2E6F54", "#C8F7DE");
+        if (ref) {
+          drawBar(54, "Riferimento", ref, "#4A5264", "#E7EBF3");
+          const save = ref - today;
+          g.fillStyle = "#8FE4BA";
+          g.font = "750 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          g.textAlign = "left";
+          g.textBaseline = "alphabetic";
+          g.fillText("Risparmio rispetto al riferimento: " + formatEuro(save) + " (" + Math.round((save / ref) * 100) + "%)", 12, cH - 7);
+        } else {
+          g.fillStyle = "#8D95A7";
+          g.font = "650 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          g.textAlign = "left";
+          g.textBaseline = "alphabetic";
+          g.fillText("Nessun prezzo di riferimento superiore indicato da Amazon.it", 12, cH - 7);
+        }
 
         g.restore();
       }
@@ -7985,14 +8416,25 @@
         kpiToday.textContent = finalStr;
 
         if (p.oldPrice && p.oldPrice > finalPrice) {
-          pdOld.textContent = formatEuro(p.oldPrice);
-          pdOld.style.display = "inline";
           const saved = p.oldPrice - finalPrice;
           const pct = Math.round((saved / p.oldPrice) * 100);
-          pdSaveBadge.textContent = "-" + pct + "% • Risparmi " + formatEuro(saved);
+          pdOld.textContent = formatEuro(p.oldPrice);
+          pdOld.style.display = "inline";
+          pdSaveBadge.textContent = "-" + pct + "% sul riferimento • Risparmi " + formatEuro(saved);
+          kpiMax.textContent = formatEuro(p.oldPrice);
+          kpiAvg.textContent = formatEuro(saved);
+          if (pdSubtitle) {
+            pdSubtitle.textContent = "Oggi paghi " + finalStr + ". Prezzo di riferimento Amazon " + formatEuro(p.oldPrice) +
+              ": risparmio di " + formatEuro(saved) + " (nessun listino gonfiato, è il prezzo Consigliato o Mediano indicato sulla scheda).";
+          }
         } else {
           pdOld.style.display = "none";
           pdSaveBadge.textContent = "Prezzo rilevato su Amazon.it";
+          kpiMax.textContent = "—";
+          kpiAvg.textContent = "—";
+          if (pdSubtitle) {
+            pdSubtitle.textContent = "Oggi paghi " + finalStr + ". Nessun prezzo barrato: su Amazon.it non risulta un prezzo di riferimento superiore.";
+          }
         }
 
         if (p.coupon > 0) {
@@ -8007,7 +8449,7 @@
           couponInteractive.setAttribute("aria-pressed", "false");
         }
 
-        ctaAmazonLabel.textContent = "Guarda su Amazon.it • " + finalStr + " ↗";
+        ctaAmazonLabel.textContent = "Vedi offerta su Amazon (" + finalStr + ") ↗";
       }
 
       /* Vista Elenco accessibile: catalogo DOM con ricerca, chip categorie e accordion per categoria */
@@ -8185,7 +8627,7 @@
             if (disc) {
               const save = document.createElement("span");
               save.className = "product-row-save";
-              save.textContent = disc;
+              save.textContent = disc + " vs rif.";
               bottom.appendChild(save);
             }
 
@@ -8358,13 +8800,9 @@
           }
         }
 
-        // Tab 2: KPI Storico 90gg
-        const maxH = Math.max.apply(null, p.history);
-        let sumH = 0;
-        for (let i = 0; i < p.history.length; i++) sumH += p.history[i];
-        const avgH = sumH / p.history.length;
-        kpiMax.textContent = formatEuro(maxH);
-        kpiAvg.textContent = formatEuro(avgH);
+        // Tab 2: KPI Prezzo (Riferimento / Risparmio / Oggi) impostati da updateSheetPriceAndCouponUI
+        kpiMax.textContent = "—";
+        kpiAvg.textContent = "—";
 
         // Tab 3: Specifiche & Contenuto Scatola
         specsGrid.innerHTML = "";
@@ -8387,12 +8825,18 @@
         boxContents.appendChild(st);
         boxContents.appendChild(document.createTextNode(p.inBox));
 
-        pdPromoTime.textContent = p.promoDuration;
+        pdPromoTime.textContent = isNewProduct(p) ? "🆕 Aggiunto di recente" : p.promoDuration;
         updateSheetPriceAndCouponUI();
 
         // Verdetto + 3 Pro + 1 Difetto Onesto + Ideale per chi
         verdictText.textContent = p.verdict;
         pcList.innerHTML = "";
+
+        const prosHeader = document.createElement("div");
+        prosHeader.className = "pc-header pc-header-pro";
+        prosHeader.textContent = "✓ Perché è nei nostri " + PRODUCTS.length;
+        pcList.appendChild(prosHeader);
+
         for (let i = 0; i < p.pros.length; i++) {
           const row = document.createElement("div");
           row.className = "pc-item";
@@ -8406,16 +8850,18 @@
           pcList.appendChild(row);
         }
 
+        const conHeader = document.createElement("div");
+        conHeader.className = "pc-header pc-header-con";
+        conHeader.textContent = "⚠️ Il difetto onesto (da sapere prima)";
+        pcList.appendChild(conHeader);
+
         const defRow = document.createElement("div");
         defRow.className = "pc-item is-defect";
         const defIc = document.createElement("span");
         defIc.className = "pc-icon con";
         defIc.textContent = "!";
         const defSp = document.createElement("span");
-        const defBold = document.createElement("strong");
-        defBold.textContent = "Difetto onesto: ";
-        defSp.appendChild(defBold);
-        defSp.appendChild(document.createTextNode(p.con));
+        defSp.textContent = p.con;
         defRow.appendChild(defIc);
         defRow.appendChild(defSp);
         pcList.appendChild(defRow);
@@ -8609,6 +9055,10 @@
       sheetCloseBtn.addEventListener("click", function () { closeProductSheet(false); });
       sheetBackdrop.addEventListener("click", function () { closeProductSheet(false); });
       window.addEventListener("keydown", function (e) {
+        if (catalogInfoBox && !catalogInfoBox.hidden && e.key === "Escape") {
+          setCatalogInfoOpen(false);
+          return;
+        }
         if (!state.sheetOpen) {
           // Con la vista elenco aperta: Esc torna al muro, "/" porta il focus alla ricerca
           if (state.listViewOpen) {
@@ -8814,9 +9264,11 @@
          11. AVVIO IMMEDIATO & LOOP PRINCIPALE A PROVA DI IFRAME 0x0
          ========================================================================= */
       ensureCanvasDimensions();
+      buildThemeBar();
       buildProductList();
       applyInitialRoute();
       drawFrame();
+      initFirstVisitToast();
 
       function isCameraSettled() {
         return state.mode === "IDLE" &&
