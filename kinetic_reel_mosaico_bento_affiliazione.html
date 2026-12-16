@@ -163,6 +163,36 @@
       flex-shrink: 0;
     }
 
+    .hud-pill-btn:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+
+    .hud-icon-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    @media (max-width: 430px) {
+      .hud-actions {
+        gap: 4px;
+      }
+
+      .hud-icon-btn {
+        width: 28px;
+        height: 28px;
+      }
+
+      #audioHudText {
+        display: none;
+      }
+    }
+
     /* Mirino centrale discreto */
     .center-reticle {
       position: fixed;
@@ -913,9 +943,11 @@
     </div>
 
     <div class="hud-actions">
+      <button id="zoomOutBtn" class="hud-pill-btn hud-icon-btn" type="button" aria-label="Riduci zoom" title="Riduci zoom">−</button>
       <button id="zoomHudBtn" class="hud-pill-btn" type="button" title="Tocca per riportare lo zoom a 105%">
         <span id="zoomHudText">🔍 105%</span>
       </button>
+      <button id="zoomInBtn" class="hud-pill-btn hud-icon-btn" type="button" aria-label="Aumenta zoom" title="Aumenta zoom">+</button>
 
       <button id="audioHudBtn" class="hud-pill-btn" type="button" aria-pressed="false">
         <svg id="iconAudioOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -2617,6 +2649,8 @@
       const ctx = canvas.getContext("2d");
       const zoomHudBtn = document.getElementById("zoomHudBtn");
       const zoomHudText = document.getElementById("zoomHudText");
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const zoomInBtn = document.getElementById("zoomInBtn");
       const centerReticle = document.getElementById("centerReticle");
       const gestureHint = document.getElementById("gestureHint");
 
@@ -2813,9 +2847,14 @@
           zoomHudText.textContent = txt;
         }
         zoomHudBtn.classList.toggle("is-active", isCustom);
+
+        const atMin = state.userZoom <= ZOOM_MIN + 0.004;
+        const atMax = state.userZoom >= ZOOM_MAX - 0.004;
+        if (zoomOutBtn.disabled !== atMin) zoomOutBtn.disabled = atMin;
+        if (zoomInBtn.disabled !== atMax) zoomInBtn.disabled = atMax;
       }
 
-      zoomHudBtn.addEventListener("click", function () {
+      function resetUserZoom() {
         if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
         needsRedraw = true;
         safeVibrate(10);
@@ -2832,7 +2871,32 @@
         state.focusRow = near.row;
         state.focusSub = near.subIndex;
         state.mode = "IDLE";
-      });
+      }
+
+      function setUserZoomAnimated(targetZoom) {
+        if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+        state.userZoom = clampUserZoom(targetZoom);
+        state.pinchRawZoom = state.userZoom;
+        state.zoomSpring = true;
+        state.vx = 0;
+        state.vy = 0;
+        if (state.mode === "WALL_COAST" || state.mode === "CATCH_SNAP") state.mode = "IDLE";
+        needsRedraw = true;
+        safeVibrate(6);
+        syncZoomHudPill();
+      }
+
+      function zoomByStep(direction) {
+        // Passo di zoom del 25% a partire dallo zoom corrente (o da quello assestato)
+        const cur = Math.abs(state.zoom - state.userZoom) > 0.03 ? state.zoom : state.userZoom;
+        const next = Math.round((cur + direction * 0.25) * 100) / 100;
+        setUserZoomAnimated(next);
+        soundEngine.tick(0.5);
+      }
+
+      zoomHudBtn.addEventListener("click", resetUserZoom);
+      zoomOutBtn.addEventListener("click", function () { zoomByStep(-1); });
+      zoomInBtn.addEventListener("click", function () { zoomByStep(1); });
 
       function setSnapTarget(snap) {
         state.snapX = snap.targetX;
@@ -3424,6 +3488,17 @@
       }, { passive: false });
 
       /* Tap su qualsiasi Card o Sub-Card da fermo -> Dolce centratura + Apertura Scheda */
+      const QUICK_ZOOM_MACRO = 1.38;
+      let lastGapTapAt = 0;
+      let lastGapTapX = 0;
+      let lastGapTapY = 0;
+
+      function toggleQuickZoom() {
+        const isDefault = Math.abs(state.userZoom - ZOOM_DEFAULT) < 0.05;
+        setUserZoomAnimated(isDefault ? QUICK_ZOOM_MACRO : ZOOM_DEFAULT);
+        soundEngine.clack(0.7, false);
+      }
+
       function handleTapOnCanvas(clientX, clientY) {
         const z = Math.max(0.3, state.zoom);
         const worldX = state.camX + (clientX - viewW * 0.5) / z;
@@ -3436,9 +3511,19 @@
         const localX = worldX - col * STEP_X;
         const localY = worldY - row * STEP_Y;
 
-        // Tap nello spazio vuoto tra le tessere: resta fermo senza tirare le card
+        // Tap nello spazio vuoto tra le tessere: resta fermo senza tirare le card.
+        // Doppio tap (o doppio clic) nello spazio vuoto: alterna vista default / macro.
         if (Math.abs(localX) > CARD_W * 0.5 + 8 || Math.abs(localY) > CARD_H * 0.5 + 8) {
           stopFreeOnWall();
+          const now = performance.now();
+          if (now - lastGapTapAt < 340 && Math.hypot(clientX - lastGapTapX, clientY - lastGapTapY) < 44) {
+            lastGapTapAt = 0;
+            toggleQuickZoom();
+          } else {
+            lastGapTapAt = now;
+            lastGapTapX = clientX;
+            lastGapTapY = clientY;
+          }
           return;
         }
 
@@ -4835,7 +4920,23 @@
       sheetCloseBtn.addEventListener("click", function () { closeProductSheet(false); });
       sheetBackdrop.addEventListener("click", function () { closeProductSheet(false); });
       window.addEventListener("keydown", function (e) {
-        if (!state.sheetOpen) return;
+        if (!state.sheetOpen) {
+          // Scorciatoie zoom del muro (con scheda chiusa): + / - / 0
+          const el = e.target;
+          const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable === true);
+          if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+          if (e.key === "+" || e.key === "=") {
+            e.preventDefault();
+            zoomByStep(1);
+          } else if (e.key === "-" || e.key === "_") {
+            e.preventDefault();
+            zoomByStep(-1);
+          } else if (e.key === "0") {
+            e.preventDefault();
+            resetUserZoom();
+          }
+          return;
+        }
         if (e.key === "Escape") {
           closeProductSheet(false);
           return;
