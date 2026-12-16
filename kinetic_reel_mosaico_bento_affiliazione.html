@@ -6700,28 +6700,39 @@
         const worldVx = (relScreen.vx / currentZoom) * RELEASE_DAMPING;
         const worldVy = (relScreen.vy / currentZoom) * RELEASE_DAMPING;
 
-        // ATTIVAZIONE SELETTIVA SLOT MACHINE:
-        // SOLO se velocità rilascio >= 2100 px/s, durata swipe < 200ms, distanza > 90px e angolo entro ±13°
-        if (screenSpeed >= 2100 && gestureDurationMs < 200 && netDistancePx > 90) {
-          const degVert = (Math.atan2(Math.abs(relScreen.vx), Math.abs(relScreen.vy)) * 180) / Math.PI;
-          const degHorz = (Math.atan2(Math.abs(relScreen.vy), Math.abs(relScreen.vx)) * 180) / Math.PI;
-
-          if (degVert <= 13) {
+        // ATTIVAZIONE SELETTIVA SLOT MACHINE per asse dominante:
+        // SOLO se velocità rilascio >= 1600 px/s, durata swipe < 260ms, distanza > 80px.
+        // L'asse è deciso dal componente nettamente prevalente (rapporto >= 1.8):
+        // così uno swipe verticale non può mai innescare i rulli orizzontali per rumore sul lato X.
+        const absVx = Math.abs(relScreen.vx);
+        const absVy = Math.abs(relScreen.vy);
+        if (screenSpeed >= 1600 && gestureDurationMs < 260 && netDistancePx > 80) {
+          if (absVy >= absVx * 1.8) {
             launchSlotMachine("y", worldVy / RELEASE_DAMPING);
             return;
           }
-          if (degHorz <= 13) {
+          if (absVx >= absVy * 1.8) {
             launchSlotMachine("x", worldVx / RELEASE_DAMPING);
             return;
           }
         }
 
         // Altrimenti: INERZIA MURO 2D LIBERA (zero auto-assestamento o snap magnetico forzato).
+        // Se il flick è chiaramente verticale (o orizzontale) azzeriamo quasi del tutto la
+        // componente trasversale: il muro scorre dritto invece di "scivolare" di lato.
+        let coastVx = worldVx;
+        let coastVy = worldVy;
+        if (absVy > absVx * 1.8) {
+          coastVx *= 0.2;
+        } else if (absVx > absVy * 1.8) {
+          coastVy *= 0.2;
+        }
+
         // Cap riferito allo schermo: a qualsiasi zoom la velocità massima percepita è 1800 px/s.
         const maxWorldSpeed = 1800 / currentZoom;
         state.mode = "WALL_COAST";
-        state.vx = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, worldVx));
-        state.vy = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, worldVy));
+        state.vx = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, coastVx));
+        state.vy = Math.max(-maxWorldSpeed, Math.min(maxWorldSpeed, coastVy));
       }
 
       /* Multi-touch nativo mobile (Pinch 2 dita + Pan simultaneo + transizione pulita 2->1 dito) */
@@ -6905,6 +6916,10 @@
         let dY = e.deltaY || 0;
         if (e.deltaMode === 1) { dX *= 16; dY *= 16; }
         else if (e.deltaMode === 2) { dX *= viewW; dY *= viewH; }
+        // Su trackpad lo swipe verticale porta spesso un piccolo deltaX di disturbo:
+        // se un asse è nettamente dominante, azzera l'altro per uno scorrimento dritto.
+        if (Math.abs(dY) > Math.abs(dX) * 1.8) dX = 0;
+        else if (Math.abs(dX) > Math.abs(dY) * 1.8) dY = 0;
 
         const isPinchGesture = e.ctrlKey || e.metaKey;
         if (isPinchGesture) {
