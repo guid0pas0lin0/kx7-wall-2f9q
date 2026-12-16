@@ -902,6 +902,10 @@
       color: #F6BE80;
     }
 
+    .product-row-pill[hidden] {
+      display: none;
+    }
+
     .product-row-title {
       display: block;
       font-size: 14px;
@@ -1097,36 +1101,340 @@
       margin: 0 auto;
     }
 
-    .sheet-wall-btn:focus-visible {
-      outline: 2px solid #8FE4BA;
-      outline-offset: 2px;
+    .sheet-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.92fr;
+      gap: 7px;
+      margin-bottom: 9px;
     }
 
-    .sheet-wall-btn {
-      width: 100%;
-      margin-bottom: 8px;
-      padding: 10px 12px;
+    .sheet-sec-btn {
+      min-height: 40px;
+      padding: 9px 6px;
       border-radius: 11px;
       background: #1B1F28;
       border: 1px solid #353C4B;
       color: #D6DCE8;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 11.6px;
       font-weight: 750;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
+      white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.16s ease;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
 
-    .sheet-wall-btn:hover {
+    .sheet-sec-btn:hover {
       background: #222733;
     }
 
-    .sheet-wall-btn:active {
+    .sheet-sec-btn:active {
       transform: scale(0.985);
+    }
+
+    .sheet-sec-btn:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .sheet-watch-btn[aria-pressed="true"] {
+      color: #F6BE82;
+      border-color: rgba(217, 138, 60, 0.65);
+      background: #2A2119;
+    }
+
+    /* Avviso di prezzo (demo locale) */
+    .watch-target-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .watch-target-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #C6CCD9;
+    }
+
+    .watch-target-field {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .watch-euro {
+      font-size: 12px;
+      font-weight: 800;
+      color: #9EA6B7;
+    }
+
+    .watch-target-input {
+      width: 78px;
+      min-height: 36px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      background: #111319;
+      border: 1px solid #2B313E;
+      color: #F5F6F8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .watch-target-input:focus {
+      border-color: #8FE4BA;
+    }
+
+    .watch-save-btn {
+      min-height: 36px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid #3D4557;
+      background: #272D3A;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11.2px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .watch-save-btn:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .watch-target-status {
+      margin-top: 5px;
+      font-size: 10.8px;
+      line-height: 1.35;
+      color: #8FE4BA;
+      min-height: 0;
+    }
+
+    .watch-target-status:empty {
+      display: none;
+    }
+
+    /* Community demo: reazioni e commenti locali */
+    .community-box {
+      margin-top: 13px;
+      background: #12151B;
+      border: 1px solid #272D3A;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .community-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8F97A9;
+      margin-bottom: 8px;
+    }
+
+    .community-note {
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: #707888;
+    }
+
+    .community-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .comm-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #1A1E27;
+      border: 1px solid #282E3B;
+      color: #E3E7F0;
+      font-family: inherit;
+      font-size: 12.4px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .comm-btn:hover {
+      background: #20242E;
+    }
+
+    .comm-btn:active {
+      transform: scale(0.99);
+    }
+
+    .comm-btn:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .comm-btn[aria-pressed="true"] {
+      background: rgba(46, 111, 84, 0.24);
+      border-color: rgba(143, 228, 186, 0.45);
+      color: #C8F7DE;
+    }
+
+    #commExpiredBtn[aria-pressed="true"] {
+      background: rgba(217, 138, 60, 0.16);
+      border-color: rgba(217, 138, 60, 0.55);
+      color: #F6BE80;
+    }
+
+    .comm-count {
+      min-width: 24px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #111319;
+      border: 1px solid #2B313E;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      color: #D6DCE8;
+    }
+
+    .comm-comment-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .comm-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 38px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #111319;
+      border: 1px solid #2B313E;
+      color: #F5F6F8;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .comm-input:focus {
+      border-color: #8FE4BA;
+    }
+
+    .comm-submit {
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #3D4557;
+      background: #272D3A;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 750;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .comm-submit:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .comm-status {
+      margin-top: 5px;
+      font-size: 10.8px;
+      color: #8FE4BA;
+      min-height: 0;
+    }
+
+    .comm-status:empty {
+      display: none;
+    }
+
+    .comm-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .comm-list:empty {
+      display: none;
+    }
+
+    .comm-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #1A1E27;
+      border: 1px solid #272D3A;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #E3E7F0;
+    }
+
+    .comm-item-body {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .comm-item-meta {
+      display: block;
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #707888;
+      margin-bottom: 2px;
+    }
+
+    .comm-delete {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #353C4B;
+      background: #232732;
+      color: #A7AEBD;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .product-row-pill.is-community {
+      background: rgba(46, 111, 84, 0.25);
+      border: 1px solid rgba(143, 228, 186, 0.35);
+      color: #9AF3C5;
+    }
+
+    .product-row-pill.is-community.is-expired {
+      background: rgba(217, 138, 60, 0.16);
+      border: 1px solid rgba(217, 138, 60, 0.5);
+      color: #F6BE80;
+    }
+
+    .product-row-pill.is-watch {
+      background: rgba(217, 138, 60, 0.14);
+      border: 1px solid rgba(217, 138, 60, 0.45);
+      color: #F6BE82;
     }
 
     .sheet-close-btn {
@@ -1967,6 +2275,15 @@
           <span id="pdPromoTime" class="pd-promo-time">✓ Disponibile su Amazon.it</span>
           <span>Scheda ufficiale Amazon.it</span>
         </div>
+        <div class="watch-target-row">
+          <label for="watchTargetInput" class="watch-target-label">Avvisami se scende sotto</label>
+          <div class="watch-target-field">
+            <span class="watch-euro" aria-hidden="true">€</span>
+            <input id="watchTargetInput" class="watch-target-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Soglia" aria-label="Prezzo soglia per l'avviso" />
+            <button id="watchTargetSave" class="watch-save-btn" type="button">Salva</button>
+          </div>
+        </div>
+        <p id="watchTargetStatus" class="watch-target-status" role="status" aria-live="polite"></p>
         <button id="couponInteractive" class="coupon-interactive" type="button" aria-pressed="false">
           <span id="couponBoxIcon" class="coupon-box-icon" aria-hidden="true">✓</span>
           <span id="couponLabelText" class="coupon-label-text">Applica Coupon Amazon -4,00€</span>
@@ -1987,10 +2304,36 @@
         <strong>Ideale per chi...</strong>
         <span id="idealText"></span>
       </div>
+
+      <!-- Community demo: reazioni rapide e commento locale -->
+      <div id="communityBox" class="community-box">
+        <div class="community-title">Community <span class="community-note">demo • salvata solo su questo dispositivo</span></div>
+        <div class="community-actions" role="group" aria-label="Feedback rapido della community">
+          <button id="commConfirmBtn" class="comm-btn" type="button" aria-pressed="false">
+            <span>✅ Prezzo confermato</span><span id="commConfirmCount" class="comm-count">0</span>
+          </button>
+          <button id="commBoughtBtn" class="comm-btn" type="button" aria-pressed="false">
+            <span>🛒 L'ho preso</span><span id="commBoughtCount" class="comm-count">0</span>
+          </button>
+          <button id="commExpiredBtn" class="comm-btn" type="button" aria-pressed="false">
+            <span>⚠️ Scaduto / non disponibile</span><span id="commExpiredCount" class="comm-count">0</span>
+          </button>
+        </div>
+        <div class="comm-comment-form">
+          <input id="commCommentInput" class="comm-input" type="text" maxlength="140" placeholder="Scrivi un feedback breve (max 140)…" aria-label="Scrivi un commento" autocomplete="off" />
+          <button id="commCommentSubmit" class="comm-submit" type="button">Pubblica</button>
+        </div>
+        <p id="commCommentStatus" class="comm-status" role="status" aria-live="polite"></p>
+        <ul id="commCommentList" class="comm-list"></ul>
+      </div>
     </div>
 
     <div class="sheet-footer">
-      <button id="sheetShowOnWallBtn" class="sheet-wall-btn" type="button">◎ Vedi sul muro</button>
+      <div class="sheet-secondary-row">
+        <button id="sheetWatchBtn" class="sheet-sec-btn sheet-watch-btn" type="button" aria-pressed="false" aria-label="Aggiungi ai preferiti e osservati">♡ Osserva</button>
+        <button id="sheetShowOnWallBtn" class="sheet-sec-btn sheet-wall-btn" type="button" aria-label="Vedi sul muro">◎ Vedi sul muro</button>
+        <button id="sheetShareBtn" class="sheet-sec-btn sheet-share-btn" type="button" aria-label="Condividi questo prodotto">↗ Condividi</button>
+      </div>
       <button id="ctaAmazonBtn" class="cta-amazon-btn" type="button">
         <span id="ctaAmazonLabel">Vedi offerta su Amazon ↗</span>
       </button>
@@ -5568,6 +5911,7 @@
       const WALL_THEMES = [
         { key: "all", icon: "🔥", label: "Tutti", filter: null },
         { key: "new", icon: "🆕", label: "Aggiunti di recente", filter: function (p) { return isNewProduct(p); } },
+        { key: "watchlist", icon: "❤️", label: "Preferiti e osservati", filter: function (p) { return isProductWatched(p); } },
         { key: "gift", icon: "🎁", label: "Regali < 25€ che fanno figura", filter: function (p) { return p.price < 25; } },
         { key: "desk", icon: "💻", label: "Svolta Scrivania", filter: function (p) { return p.category === "Scrivania"; } },
         { key: "coffee", icon: "☕", label: "Angolo Caffè Serio", filter: function (p) { return p.category === "Caffè"; } },
@@ -7844,9 +8188,10 @@
           ctx.save();
           ctx.globalAlpha *= lodNear;
 
-          const freshLabel = isNewProduct(p) ? "🆕 Aggiunto di recente" : p.promoDuration;
+          const communityBadge = getCommunityBadge(p);
+          const freshLabel = communityBadge ? communityBadge.text : (isNewProduct(p) ? "🆕 Aggiunto di recente" : p.promoDuration);
           ctx.font = "700 9.8px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillStyle = isNewProduct(p) ? "#8FE4BA" : (p.oldPrice ? "#F0B475" : "#9AA2B3");
+          ctx.fillStyle = communityBadge ? (communityBadge.kind === "expired" ? "#F2B778" : "#8FE4BA") : (isNewProduct(p) ? "#8FE4BA" : (p.oldPrice ? "#F0B475" : "#9AA2B3"));
           ctx.textAlign = "left";
           fitText(ctx, freshLabel, x, bottomY - 22, isFocused ? maxW * 0.56 : maxW);
 
@@ -8241,7 +8586,76 @@
       const sheetHeaderDrag = document.getElementById("sheetHeaderDrag");
       const sheetCloseBtn = document.getElementById("sheetCloseBtn");
       const sheetShowOnWallBtn = document.getElementById("sheetShowOnWallBtn");
+      const sheetWatchBtn = document.getElementById("sheetWatchBtn");
+      const sheetShareBtn = document.getElementById("sheetShareBtn");
+      const watchTargetInput = document.getElementById("watchTargetInput");
+      const watchTargetSave = document.getElementById("watchTargetSave");
+      const watchTargetStatus = document.getElementById("watchTargetStatus");
+      const commConfirmBtn = document.getElementById("commConfirmBtn");
+      const commBoughtBtn = document.getElementById("commBoughtBtn");
+      const commExpiredBtn = document.getElementById("commExpiredBtn");
+      const commConfirmCount = document.getElementById("commConfirmCount");
+      const commBoughtCount = document.getElementById("commBoughtCount");
+      const commExpiredCount = document.getElementById("commExpiredCount");
+      const commCommentInput = document.getElementById("commCommentInput");
+      const commCommentSubmit = document.getElementById("commCommentSubmit");
+      const commCommentStatus = document.getElementById("commCommentStatus");
+      const commCommentList = document.getElementById("commCommentList");
       const sheetBody = document.getElementById("sheetBody");
+
+      /* Community demo, watchlist e preferiti: tutto salvato solo in localStorage */
+      const COMMUNITY_STORAGE_KEY = "kinetic_reel_community_v1";
+      const WATCHLIST_STORAGE_KEY = "kinetic_reel_watchlist_v1";
+      let communityData = {};
+      let watchlistData = {};
+      const communityPills = {};
+      const watchPills = {};
+      try {
+        const rawComm = localStorage.getItem(COMMUNITY_STORAGE_KEY);
+        const parsedComm = rawComm ? JSON.parse(rawComm) : {};
+        if (parsedComm && typeof parsedComm === "object" && !Array.isArray(parsedComm)) communityData = parsedComm;
+      } catch (_) {}
+      try {
+        const rawWatch = localStorage.getItem(WATCHLIST_STORAGE_KEY);
+        const parsedWatch = rawWatch ? JSON.parse(rawWatch) : {};
+        if (parsedWatch && typeof parsedWatch === "object" && !Array.isArray(parsedWatch)) watchlistData = parsedWatch;
+      } catch (_) {}
+
+      function saveCommunityData() {
+        try { localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(communityData)); } catch (_) {}
+      }
+      function saveWatchlistData() {
+        try { localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(watchlistData)); } catch (_) {}
+      }
+      function isProductWatched(p) {
+        return Boolean(p && watchlistData && Object.prototype.hasOwnProperty.call(watchlistData, p.id));
+      }
+      function getWatchEntry(p) {
+        return (p && watchlistData[p.id]) ? watchlistData[p.id] : null;
+      }
+      function ensureCommunityEntry(p) {
+        if (!p) return null;
+        let e = communityData[p.id];
+        if (!e || typeof e !== "object") {
+          e = communityData[p.id] = { c: 0, b: 0, e: 0, mine: null, comments: [] };
+        }
+        e.c = e.c | 0;
+        e.b = e.b | 0;
+        e.e = e.e | 0;
+        if (!Array.isArray(e.comments)) e.comments = [];
+        if (e.mine !== "c" && e.mine !== "b" && e.mine !== "e") e.mine = null;
+        return e;
+      }
+      function getCommunityBadge(p) {
+        if (!p) return null;
+        const e = communityData[p.id];
+        if (!e) return null;
+        const expired = e.e | 0;
+        const positive = (e.c | 0) + (e.b | 0);
+        if (expired > positive) return { text: "⚠️ Segnalato scaduto", kind: "expired" };
+        if (positive > 0) return { text: "👍 Confermato (" + positive + ")", kind: "confirmed" };
+        return null;
+      }
 
       const sheetCatBadge = document.getElementById("sheetCatBadge");
       const sheetRareOrDealBadge = document.getElementById("sheetRareOrDealBadge");
@@ -8436,22 +8850,46 @@
           setCatalogInfoOpen(false);
         });
 
-        if (themePillsHost) {
-          for (let i = 0; i < WALL_THEMES.length; i++) {
-            const theme = WALL_THEMES[i];
-            const list = getThemeProducts(theme);
-            if (!list.length) continue;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "theme-pill" + (theme.key === activeThemeKey ? " is-active" : "");
-            btn.setAttribute("data-theme", theme.key);
-            btn.setAttribute("aria-pressed", theme.key === activeThemeKey ? "true" : "false");
-            btn.textContent = formatThemeLabel(theme, list.length);
-            btn.addEventListener("click", function () { applyTheme(theme.key); });
-            themePillsHost.appendChild(btn);
-            themePillButtons.push(btn);
-          }
+        renderThemePills();
+      }
+
+      // (Ri)genera le pillole dei muri tematici: va richiamata quando cambia la watchlist
+      function renderThemePills() {
+        if (!themePillsHost) return;
+        themePillsHost.innerHTML = "";
+        themePillButtons.length = 0;
+        for (let i = 0; i < WALL_THEMES.length; i++) {
+          const theme = WALL_THEMES[i];
+          const list = getThemeProducts(theme);
+          if (!list.length) continue;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "theme-pill" + (theme.key === activeThemeKey ? " is-active" : "");
+          btn.setAttribute("data-theme", theme.key);
+          btn.setAttribute("aria-pressed", theme.key === activeThemeKey ? "true" : "false");
+          btn.textContent = formatThemeLabel(theme, list.length);
+          btn.addEventListener("click", function () { applyTheme(theme.key); });
+          themePillsHost.appendChild(btn);
+          themePillButtons.push(btn);
         }
+      }
+
+      // (Ri)genera le opzioni del filtro Tema nella vista Elenco
+      function refreshListThemeOptions() {
+        if (!productThemeFilter) return;
+        const previous = productThemeFilter.value || "all";
+        productThemeFilter.innerHTML = "";
+        for (let i = 0; i < WALL_THEMES.length; i++) {
+          const th = WALL_THEMES[i];
+          const list = getThemeProducts(th);
+          if (!list.length) continue;
+          const opt = document.createElement("option");
+          opt.value = th.key;
+          opt.textContent = formatThemeLabel(th, list.length);
+          productThemeFilter.appendChild(opt);
+        }
+        const stillExists = Array.prototype.some.call(productThemeFilter.options, function (o) { return o.value === previous; });
+        productThemeFilter.value = stillExists ? previous : "all";
       }
 
       const FIRST_VISIT_KEY = "kinetic_reel_first_visit_toast_v1";
@@ -8752,6 +9190,257 @@
         ctaAmazonLabel.textContent = "Vedi offerta su Amazon (" + finalStr + ") ↗";
       }
 
+      /* Community demo + Watchlist + Condivisione */
+      function updateCommunityPill(p) {
+        if (!p) return;
+        const pill = communityPills[p.id];
+        if (!pill) return;
+        const badge = getCommunityBadge(p);
+        if (!badge) {
+          pill.hidden = true;
+          pill.textContent = "";
+          pill.classList.remove("is-expired");
+        } else {
+          pill.hidden = false;
+          pill.textContent = badge.text;
+          pill.classList.toggle("is-expired", badge.kind === "expired");
+        }
+      }
+
+      function updateWatchPill(p) {
+        if (!p) return;
+        const pill = watchPills[p.id];
+        if (pill) pill.hidden = !isProductWatched(p);
+      }
+
+      function formatCommunityTime(ts) {
+        const d = new Date(Number(ts) || Date.now());
+        try {
+          return d.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function renderCommunityComments(p) {
+        if (!commCommentList) return;
+        commCommentList.innerHTML = "";
+        const e = p ? communityData[p.id] : null;
+        const comments = (e && Array.isArray(e.comments)) ? e.comments : [];
+        for (let i = 0; i < comments.length; i++) {
+          const c = comments[i];
+          if (!c || typeof c.t !== "string") continue;
+          const li = document.createElement("li");
+          li.className = "comm-item";
+          const body = document.createElement("div");
+          body.className = "comm-item-body";
+          const meta = document.createElement("span");
+          meta.className = "comm-item-meta";
+          meta.textContent = "Tu · " + formatCommunityTime(c.at);
+          const txt = document.createElement("span");
+          txt.textContent = c.t;
+          body.appendChild(meta);
+          body.appendChild(txt);
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "comm-delete";
+          del.setAttribute("aria-label", "Elimina commento");
+          del.textContent = "✕";
+          (function (index) {
+            del.addEventListener("click", function () {
+              if (!currentProduct) return;
+              const entry = communityData[currentProduct.id];
+              if (entry && Array.isArray(entry.comments) && entry.comments[index]) {
+                entry.comments.splice(index, 1);
+                saveCommunityData();
+                renderCommunityComments(currentProduct);
+                if (commCommentStatus) commCommentStatus.textContent = "Commento eliminato.";
+              }
+            });
+          })(i);
+          li.appendChild(body);
+          li.appendChild(del);
+          commCommentList.appendChild(li);
+        }
+      }
+
+      function renderCommunityUI(p) {
+        if (!p) return;
+        const e = communityData[p.id] || { c: 0, b: 0, e: 0, mine: null, comments: [] };
+        if (commConfirmCount) commConfirmCount.textContent = String(e.c | 0);
+        if (commBoughtCount) commBoughtCount.textContent = String(e.b | 0);
+        if (commExpiredCount) commExpiredCount.textContent = String(e.e | 0);
+        if (commConfirmBtn) commConfirmBtn.setAttribute("aria-pressed", e.mine === "c" ? "true" : "false");
+        if (commBoughtBtn) commBoughtBtn.setAttribute("aria-pressed", e.mine === "b" ? "true" : "false");
+        if (commExpiredBtn) commExpiredBtn.setAttribute("aria-pressed", e.mine === "e" ? "true" : "false");
+        if (commCommentInput) commCommentInput.value = "";
+        if (commCommentStatus) commCommentStatus.textContent = "";
+        renderCommunityComments(p);
+      }
+
+      function voteCommunity(p, type) {
+        if (!p || (type !== "c" && type !== "b" && type !== "e")) return;
+        const e = ensureCommunityEntry(p);
+        if (e.mine === type) {
+          e[type] = Math.max(0, (e[type] | 0) - 1);
+          e.mine = null;
+        } else {
+          if (e.mine) e[e.mine] = Math.max(0, (e[e.mine] | 0) - 1);
+          e[type] = (e[type] | 0) + 1;
+          e.mine = type;
+        }
+        saveCommunityData();
+        renderCommunityUI(p);
+        updateCommunityPill(p);
+        needsRedraw = true;
+        if (state.listViewOpen) applyProductFilter(productSearchInput ? productSearchInput.value : "");
+        safeVibrate(6);
+        soundEngine.tick(0.45);
+      }
+
+      function publishCommunityComment() {
+        if (!currentProduct || !commCommentInput) return;
+        const text = commCommentInput.value.trim();
+        if (!text) {
+          if (commCommentStatus) commCommentStatus.textContent = "Scrivi un feedback prima di pubblicare.";
+          commCommentInput.focus();
+          return;
+        }
+        const e = ensureCommunityEntry(currentProduct);
+        e.comments.unshift({ t: text.slice(0, 140), at: Date.now() });
+        if (e.comments.length > 30) e.comments.length = 30;
+        saveCommunityData();
+        commCommentInput.value = "";
+        renderCommunityComments(currentProduct);
+        if (commCommentStatus) commCommentStatus.textContent = "Feedback pubblicato (demo locale).";
+        safeVibrate(6);
+      }
+
+      function renderWatchUI(p) {
+        if (!p) return;
+        const watched = isProductWatched(p);
+        if (sheetWatchBtn) {
+          sheetWatchBtn.setAttribute("aria-pressed", watched ? "true" : "false");
+          sheetWatchBtn.textContent = watched ? "♥ Osservato" : "♡ Osserva";
+          sheetWatchBtn.setAttribute("aria-label", watched ? "Rimuovi da preferiti e osservati" : "Aggiungi ai preferiti e osservati");
+        }
+        const entry = getWatchEntry(p);
+        if (watchTargetInput && document.activeElement !== watchTargetInput) {
+          watchTargetInput.value = (entry && entry.target) ? String(entry.target) : "";
+        }
+        if (watchTargetStatus) {
+          const cur = getEffectivePrice(p);
+          if (watched && entry && entry.target) {
+            if (entry.target >= cur) {
+              watchTargetStatus.textContent = "Il prezzo attuale (" + formatEuro(cur) + ") è già sotto la soglia " + formatEuro(entry.target) + ". Avviso demo salvato in locale.";
+            } else {
+              watchTargetStatus.textContent = "Avviso demo salvato in locale: ti segnaleremo se scende sotto " + formatEuro(entry.target) + ".";
+            }
+          } else if (watched) {
+            watchTargetStatus.textContent = "Osservato (nessuna soglia impostata, demo locale).";
+          } else {
+            watchTargetStatus.textContent = "";
+          }
+        }
+      }
+
+      function afterWatchlistChange() {
+        for (let i = 0; i < PRODUCTS.length; i++) updateWatchPill(PRODUCTS[i]);
+        renderThemePills();
+        const watchTheme = WALL_THEMES.filter(function (t) { return t.key === "watchlist"; })[0];
+        const watchCount = watchTheme ? getThemeProducts(watchTheme).length : 0;
+        if (activeThemeKey === "watchlist" && watchCount === 0) {
+          applyTheme("all");
+        }
+        refreshListThemeOptions();
+        if (productThemeFilter && productThemeFilter.value === "watchlist" && watchCount === 0) {
+          productThemeFilter.value = "all";
+        }
+        if (state.listViewOpen) applyProductFilter(productSearchInput ? productSearchInput.value : "");
+      }
+
+      function shareFeedback(ok) {
+        if (!sheetShareBtn) return;
+        sheetShareBtn.textContent = ok ? "✓ Link copiato" : "↗ Condividi";
+        setTimeout(function () {
+          if (sheetShareBtn) sheetShareBtn.textContent = "↗ Condividi";
+        }, 1800);
+      }
+
+      function shareCurrentProduct() {
+        if (!currentProduct) return;
+        const p = currentProduct;
+        const base = (location.origin && location.origin !== "null") ? (location.origin + location.pathname) : location.href.split("#")[0];
+        const url = base + composeHash(p.id, activeThemeKey);
+        const title = p.shortTitle + " — KINETIC REEL";
+        const text = p.shortTitle + " a " + formatEuro(getEffectivePrice(p)) + " su Amazon.it (prezzo rilevato il " + PRICE_SNAPSHOT_DATE + ")";
+        function copyUrl() {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(url).then(function () { shareFeedback(true); }, function () { shareFeedback(copyWithExecCommand(url)); });
+          } else {
+            shareFeedback(copyWithExecCommand(url));
+          }
+        }
+        if (navigator.share) {
+          navigator.share({ title: title, text: text, url: url }).then(function () {
+            safeVibrate(6);
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyUrl();
+          });
+          return;
+        }
+        copyUrl();
+      }
+
+      if (commConfirmBtn) commConfirmBtn.addEventListener("click", function () { voteCommunity(currentProduct, "c"); });
+      if (commBoughtBtn) commBoughtBtn.addEventListener("click", function () { voteCommunity(currentProduct, "b"); });
+      if (commExpiredBtn) commExpiredBtn.addEventListener("click", function () { voteCommunity(currentProduct, "e"); });
+      if (commCommentSubmit) commCommentSubmit.addEventListener("click", publishCommunityComment);
+      if (commCommentInput) commCommentInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          publishCommunityComment();
+        }
+      });
+      if (sheetShareBtn) sheetShareBtn.addEventListener("click", shareCurrentProduct);
+      if (sheetWatchBtn) sheetWatchBtn.addEventListener("click", function () {
+        if (!currentProduct) return;
+        const p = currentProduct;
+        if (isProductWatched(p)) delete watchlistData[p.id];
+        else watchlistData[p.id] = { target: null };
+        saveWatchlistData();
+        renderWatchUI(p);
+        afterWatchlistChange();
+        safeVibrate(6);
+        soundEngine.tick(0.45);
+      });
+      if (watchTargetSave) watchTargetSave.addEventListener("click", function () {
+        if (!currentProduct) return;
+        const p = currentProduct;
+        const raw = watchTargetInput ? watchTargetInput.value.trim().replace(",", ".") : "";
+        const val = parseFloat(raw);
+        if (!isFinite(val) || val <= 0) {
+          if (watchTargetStatus) watchTargetStatus.textContent = "Inserisci una soglia valida in euro (es. 19,90).";
+          if (watchTargetInput) watchTargetInput.focus();
+          return;
+        }
+        const target = Math.round(val * 100) / 100;
+        if (!watchlistData[p.id]) watchlistData[p.id] = { target: null };
+        watchlistData[p.id].target = target;
+        saveWatchlistData();
+        renderWatchUI(p);
+        afterWatchlistChange();
+        safeVibrate(6);
+        soundEngine.tick(0.45);
+      });
+      if (watchTargetInput) watchTargetInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (watchTargetSave) watchTargetSave.click();
+        }
+      });
+
       /* Vista Elenco accessibile: catalogo DOM con ricerca, chip categorie e accordion per categoria */
       function buildProductList() {
         if (!productGroupsEl || !categoryChipsEl) return;
@@ -8900,6 +9589,18 @@
               rare.textContent = "★ Rara";
               top.appendChild(rare);
             }
+            const commPill = document.createElement("span");
+            commPill.className = "product-row-pill is-community";
+            commPill.hidden = true;
+            top.appendChild(commPill);
+            communityPills[p.id] = commPill;
+            const watchPill = document.createElement("span");
+            watchPill.className = "product-row-pill is-watch";
+            watchPill.textContent = "❤️ Osservato";
+            watchPill.hidden = !isProductWatched(p);
+            top.appendChild(watchPill);
+            watchPills[p.id] = watchPill;
+            updateCommunityPill(p);
 
             const title = document.createElement("span");
             title.className = "product-row-title";
@@ -8978,19 +9679,8 @@
         productGroupsEl.appendChild(groupsFrag);
 
         // Opzioni filtro Tema (stessi muri tematici del muro, combinabili con categoria e ricerca)
-        if (productThemeFilter) {
-          productThemeFilter.innerHTML = "";
-          for (let i = 0; i < WALL_THEMES.length; i++) {
-            const th = WALL_THEMES[i];
-            const list = getThemeProducts(th);
-            if (!list.length) continue;
-            const opt = document.createElement("option");
-            opt.value = th.key;
-            opt.textContent = formatThemeLabel(th, list.length);
-            productThemeFilter.appendChild(opt);
-          }
-          productThemeFilter.value = "all";
-        }
+        refreshListThemeOptions();
+        if (productThemeFilter) productThemeFilter.value = "all";
 
         syncCategoryChips();
         sortProductRows();
@@ -9198,6 +9888,10 @@
         pcList.appendChild(defRow);
 
         idealText.textContent = p.idealFor;
+
+        // Community demo e watchlist per il prodotto corrente
+        renderCommunityUI(p);
+        renderWatchUI(p);
 
         affiliateToast.classList.remove("is-visible");
         atCopyBtn.textContent = "Copia link";
