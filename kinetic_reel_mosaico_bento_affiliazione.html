@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>KINETIC REEL — Solo 60 scelte vere. Zero fuffa.</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111215'/%3E%3Crect x='14' y='14' width='36' height='36' rx='11' fill='%23E39A4D'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23111215'/%3E%3C/svg%3E" />
-  <meta name="description" content="Muro interattivo di 60 schede demo con contenuti editoriali originali, placeholder grafici e un difetto onesto per ogni scheda. Nessun prezzo o dato Amazon statico." />
+  <meta name="description" content="Simulazione API del muro KINETIC REEL: 60 schede demo con prezzi, sconti, rating e recensioni inventati per mostrare il layout conforme alle linee guida. Nessun link affiliato attivo." />
   <style>
     :root {
       --bg-anthracite: #111215;
@@ -2187,6 +2187,51 @@
       color: #F5F6F8;
     }
 
+    .affiliate-disclosure-bar.is-sim {
+      border-color: rgba(244, 180, 106, 0.42);
+      background: rgba(34, 27, 20, 0.94);
+      color: #EAD9C4;
+    }
+
+    .affiliate-disclosure-bar.is-sim strong {
+      color: #F4BC82;
+    }
+
+    .api-source-note {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 10.4px;
+      line-height: 1.4;
+      color: #8FE4BA;
+    }
+
+    .sim-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      z-index: 80;
+      max-width: min(92vw, 460px);
+      background: #1D222C;
+      border: 1px solid rgba(244, 180, 106, 0.45);
+      color: #F5F6F8;
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 11.6px;
+      line-height: 1.45;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      text-align: center;
+    }
+
+    .sim-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     /* =========================================================================
        DESIGN REVIEW MOBILE — fix incrementali (non ribaltano la struttura)
        Prezzo prima della foto, foto compatta, target 44px, input 16px anti-zoom
@@ -3739,8 +3784,8 @@
       <span id="themePillsHost" style="display:contents"></span>
     </div>
 
-    <div class="affiliate-disclosure-bar" role="note" aria-label="Informativa sul sito demo">
-      <span>Demo dimostrativa: nessun link affiliato Amazon attivo.</span>
+    <div class="affiliate-disclosure-bar is-sim" role="note" aria-label="Informativa simulazione API">
+      <span><strong>SIMULAZIONE API · DATI FINTI</strong> — prezzi, sconti, rating e recensioni sono inventati; nessun link affiliato attivo.</span>
       <button id="legalInfoBtn" class="legal-link-btn" type="button" aria-label="Apri informativa privacy e cookie">Privacy e cookie</button>
     </div>
 
@@ -3756,11 +3801,14 @@
   <!-- Toast di primo atterraggio (solo prima visita) -->
   <div id="firstVisitToast" class="first-visit-toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- Toast simulazione API -->
+  <div id="simToast" class="sim-toast" role="status" aria-live="polite"></div>
+
   <!-- Vista Elenco accessibile (alternativa DOM al canvas) -->
   <section id="listView" class="list-view" hidden aria-label="Elenco prodotti">
     <div class="list-view-inner">
       <h2 class="list-title">Tutti i prodotti</h2>
-      <p class="list-sub">60 schede demo con contenuti editoriali originali: cerca, filtra per categoria e apri la scheda. Nessun prezzo né dato Amazon in tempo reale.</p>
+      <p class="list-sub">Simulazione API: 60 schede con prezzi, sconti, valutazioni e recensioni inventati per mostrare il layout conforme alle linee guida. Nessun link affiliato attivo.</p>
       <div id="listSearchSticky" class="list-search-sticky">
         <div class="list-search-box" role="search">
           <span class="list-search-icon" aria-hidden="true">⌕</span>
@@ -3777,8 +3825,12 @@
           <span class="list-control-label">Ordina</span>
           <select id="productSortSelect" class="list-select" aria-label="Ordina prodotti">
             <option value="default">Consigliati</option>
+            <option value="priceAsc">Prezzo: più basso</option>
+            <option value="priceDesc">Prezzo: più alto</option>
+            <option value="discountDesc">Sconto: maggiore</option>
+            <option value="ratingDesc">Valutazione: più alta</option>
+            <option value="reviewsDesc">Recensioni: più numerose</option>
             <option value="titleAsc">Nome: A → Z</option>
-            <option value="categoryAsc">Categoria: A → Z</option>
           </select>
         </label>
       </div>
@@ -3807,19 +3859,37 @@
 
       <div class="sheet-meta-badges">
         <span id="sheetCatBadge" class="meta-pill meta-pill-cat">TECH</span>
-        <span id="sheetRareOrDealBadge" class="meta-pill meta-pill-deal">Scheda demo</span>
+        <span id="sheetRareOrDealBadge" class="meta-pill meta-pill-deal">Dati API simulati</span>
         <span id="sheetCounter" class="sheet-counter" title="Scorri a sinistra o destra per cambiare prodotto"></span>
       </div>
 
       <h2 id="sheetTitle" class="sheet-title">Titolo Prodotto</h2>
 
       <div class="sheet-rating-row">
-        <span class="sr-prime"><b>i</b> Contenuto editoriale demo · nessun prezzo o dato Amazon in tempo reale</span>
+        <span id="sheetStars" class="sr-stars">★ 4.5</span>
+        <span id="sheetReviews" class="sr-reviews">(1.234 recensioni)</span>
+        <span id="sheetAvailability" class="sr-prime"><b>✓</b> Disponibile su Amazon.it</span>
       </div>
     </div>
 
     <div id="sheetBody" class="sheet-body">
       <div id="sheetSwipeHint" class="sheet-swipe-hint" hidden>← Trascina o scorri la scheda per cambiare prodotto →</div>
+
+      <!-- Box prezzo alimentato da API (in questa versione: simulazione) -->
+      <div class="price-deal-box">
+        <div class="pd-title">Trasparenza prezzo</div>
+        <div id="pdSubtitle" class="pd-subtitle">Prezzo attuale e disponibilità forniti da API simulata.</div>
+        <div class="pd-top-row">
+          <span id="pdNow" class="pd-now">—</span>
+          <span id="pdOld" class="pd-old"></span>
+          <span id="pdSaveBadge" class="pd-save-badge"></span>
+        </div>
+        <div class="pd-duration-row">
+          <span id="pdPromoTime" class="pd-promo-time">Dati API simulati</span>
+          <span id="pdUpdated">Aggiornato 17/12/2026 15:42</span>
+        </div>
+        <div id="pdApiNote" class="api-source-note">Dati aggiornati via API il 17/12/2026 alle 15:42 (simulazione) · il prezzo valido è sempre quello mostrato su Amazon.it al momento dell'acquisto.</div>
+      </div>
 
       <!-- 2 Tab Interattive -->
       <div class="sheet-tabs" role="tablist" aria-label="Sezioni scheda prodotto">
@@ -3923,13 +3993,13 @@
         <button id="sheetShowOnWallBtn" class="sheet-sec-btn sheet-wall-btn" type="button" aria-label="Vedi sul muro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Vedi sul muro</span></button>
         <button id="sheetShareBtn" class="sheet-sec-btn sheet-share-btn" type="button" aria-label="Condividi questo prodotto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M5 20h14"></path></svg><span>Condividi</span></button>
       </div>
-      <a id="ctaAmazonBtn" class="cta-amazon-btn" href="#" target="_blank" rel="noopener noreferrer">
-        <span id="ctaAmazonLabel">Vedi la scheda su Amazon.it ↗</span>
+      <a id="ctaAmazonBtn" class="cta-amazon-btn" href="#" rel="sponsored noopener noreferrer">
+        <span id="ctaAmazonLabel">Vedi su Amazon.it ↗</span>
       </a>
-      <p id="ctaMicroNote" class="cta-micro-note">Demo senza link affiliati attivi • Prezzi e disponibilità si verificano su Amazon.it.</p>
+      <p id="ctaMicroNote" class="cta-micro-note">Simulazione API: prezzi e dati sono finti · con le chiavi reali il CTA apre Amazon.it con il tuo tag affiliato.</p>
 
       <p class="amazon-disclaimer">
-        Demo dimostrativa: nessun link affiliato Amazon attivo.
+        In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei. <span style="opacity:.75">(simulazione: nessun link attivo)</span>
         <button id="sheetLegalLink" class="legal-inline-link" type="button">Privacy e cookie</button>
       </p>
     </div>
@@ -3948,16 +4018,19 @@
       <div class="compare-controls">
         <label class="compare-sort-label" for="compareSortSelect">Ordina per</label>
         <select id="compareSortSelect" class="list-select">
-          <option value="categoryAsc">Categoria: A → Z</option>
+          <option value="priceAsc">Prezzo: più basso</option>
+          <option value="priceDesc">Prezzo: più alto</option>
+          <option value="discountDesc">Sconto: maggiore</option>
+          <option value="ratingDesc">Valutazione: più alta</option>
+          <option value="reviewsDesc">Recensioni: più numerose</option>
           <option value="titleAsc">Nome: A → Z</option>
-          <option value="rareFirst">Scelte rare prima</option>
         </select>
         <button id="compareSaveCanvasBtn" class="compare-clear" type="button" hidden>Salva canvas</button>
         <button id="compareClearBtn" class="compare-clear" type="button">Svuota</button>
       </div>
       <div id="tensorAxisIndicator" class="tensor-axis-indicator">
         <span class="axis-arrows" aria-hidden="true"><span class="up">▲</span><span class="down">▼</span></span>
-        <span id="tensorAxisText">Asse: Categoria A → Z</span>
+        <span id="tensorAxisText">Asse: Prezzo ↑ (più basso)</span>
         <span class="tensor-hint">Trascina su/giù sulle tile per ruotare i criteri</span>
       </div>
       <div id="compareTiles" class="compare-tiles"></div>
@@ -4031,13 +4104,13 @@
       </div>
 
       <div class="profile-card">
-        <div class="profile-card-title">Link e affiliazione</div>
-        <p class="legal-panel-text"><strong>Questa demo non utilizza link affiliati e non genera commissioni.</strong> I pulsanti verso Amazon.it aprono la scheda prodotto senza tag affiliato. Se in futuro verranno attivati link affiliati, qui troverai l'informativa completa.</p>
+        <div class="profile-card-title">Simulazione API e affiliazione</div>
+        <p class="legal-panel-text"><strong>Questa è una simulazione: nessun link affiliato è attivo e non ricevo commissioni.</strong> Prezzi, sconti, valutazioni, recensioni e disponibilità sono dati inventati per mostrare come funzionerà il sito quando sarà collegato a PA-API / Creators API. Con le chiavi reali, il CTA aprirà Amazon.it con il tag affiliato e la disclosure &laquo;In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.&raquo; resterà visibile qui e in header.</p>
       </div>
 
       <div class="profile-card">
         <div class="profile-card-title">Dati prodotto e contenuti</div>
-        <p class="legal-panel-text">Questa è una demo: prezzi, valutazioni, recensioni, disponibilità e immagini Amazon non vengono mostrati e non sono aggiornati in tempo reale. Le immagini dei prodotti sono placeholder grafici originali.</p>
+        <p class="legal-panel-text">I dati mostrati in questa versione sono simulati: non provengono da Amazon e non sono aggiornati in tempo reale. Le immagini sono placeholder grafici originali, non foto Amazon.</p>
         <p class="legal-panel-text">Il verdetto, il &laquo;difetto onesto&raquo;, i pro e le altre opinioni sono contenuti editoriali originali di KINETIC REEL e non provengono da Amazon.</p>
       </div>
 
@@ -4287,7 +4360,7 @@
     "quote": "65 W su una porta USB-C, con PD 3.0/2.0, PPS e QC 4+.",
     "darkStage": false,
     "icon": "gan65",
-    "image": "images/p1.jpg",
+    "image": "",
     "chips": [
       "65W PD/PPS",
       "2×USB-C + 1×USB-A"
@@ -4331,7 +4404,7 @@
     "quote": "Riscalda 50 ml d'acqua da 25 °C a 92 °C in 200 secondi ed estrae a 20 bar.",
     "darkStage": false,
     "icon": "espresso",
-    "image": "images/p2.jpg",
+    "image": "",
     "chips": [
       "20 Bar Reali",
       "Polvere o Capsule"
@@ -4375,7 +4448,7 @@
     "quote": "Testina sicura sui capi delicati e contenitore removibile.",
     "darkStage": false,
     "icon": "lint",
-    "image": "images/p3.jpg",
+    "image": "",
     "chips": [
       "Autonomia 90 min",
       "Ricarica USB"
@@ -4419,7 +4492,7 @@
     "quote": "Luminosità e temperatura 3000K–6500K regolabili con touch o telecomando.",
     "darkStage": true,
     "icon": "lightbar",
-    "image": "images/p4.jpg",
+    "image": "",
     "chips": [
       "3000K–6500K",
       "Touch + Telecomando"
@@ -4463,7 +4536,7 @@
     "quote": "38 punte in acciaio S2 in scomparto magnetico.",
     "darkStage": true,
     "icon": "driver",
-    "image": "images/p5.jpg",
+    "image": "",
     "chips": [
       "38 Punte S2",
       "5 Coppie 0,05–0,2 N·m"
@@ -4507,7 +4580,7 @@
     "quote": "10,5 × 10,5 × 2 cm, 340 g: sta nel palmo della mano.",
     "darkStage": false,
     "icon": "coffeeScale",
-    "image": "images/p6.jpg",
+    "image": "",
     "chips": [
       "0,1 g / 2000 g",
       "Timer Automatico"
@@ -4551,7 +4624,7 @@
     "quote": "4 livelli DPI: 1000 / 1600 / 2000 / 4000.",
     "darkStage": false,
     "icon": "verticalMouse",
-    "image": "images/p7.jpg",
+    "image": "",
     "chips": [
       "Inclinazione 57°",
       "Bluetooth + 2,4 GHz"
@@ -4595,7 +4668,7 @@
     "quote": "Ciotola in vetro trasparente: vedi la doratura senza aprire il cestello.",
     "darkStage": false,
     "icon": "airfryer",
-    "image": "images/p8.jpg",
+    "image": "",
     "chips": [
       "Vetro 5,5 L",
       "1200 W • 8 Programmi"
@@ -4639,7 +4712,7 @@
     "quote": "Capacità 10.000 mAh: fino a 1,7 ricariche di un iPhone 17 Pro secondo UGREEN.",
     "darkStage": true,
     "icon": "powerbank",
-    "image": "images/p9.jpg",
+    "image": "",
     "chips": [
       "Qi2 15W",
       "10000 mAh • PD 20W"
@@ -4683,7 +4756,7 @@
     "quote": "3 clip da 3,5 mm e 3 clip da 4,5 mm, con adesivo senza foratura.",
     "darkStage": false,
     "icon": "cableClips",
-    "image": "images/p10.jpg",
+    "image": "",
     "chips": [
       "6 Clip Magnetiche",
       "3,5 e 4,5 mm"
@@ -4727,7 +4800,7 @@
     "quote": "Fino a 5,5 ore di luce continuativa a bassa intensità.",
     "darkStage": false,
     "icon": "flashlight",
-    "image": "images/p11.jpg",
+    "image": "",
     "chips": [
       "3 Modalità",
       "IPX6 • USB-C"
@@ -4771,7 +4844,7 @@
     "quote": "6 gradi di macinatura, dal caffè turco alla French press.",
     "darkStage": false,
     "icon": "grinder",
-    "image": "images/p12.jpg",
+    "image": "",
     "chips": [
       "6 Gradi Macinatura",
       "Contenitore Vetro 40 g"
@@ -4815,7 +4888,7 @@
     "quote": "Etichette con simboli per riconoscere subito il contenuto di ogni cubo.",
     "darkStage": false,
     "icon": "cubes",
-    "image": "images/p13.jpg",
+    "image": "",
     "chips": [
       "Set 8 Pezzi",
       "Oxford 300D Impermeabile"
@@ -4859,7 +4932,7 @@
     "quote": "Fino a 240 minuti di autonomia alla velocità minima, 200 g di peso.",
     "darkStage": true,
     "icon": "blower",
-    "image": "images/p14.jpg",
+    "image": "",
     "chips": [
       "110.000 RPM Brushless",
       "3 Velocità • 200 g"
@@ -4903,7 +4976,7 @@
     "quote": "Range da -50 °C a +300 °C con precisione ±0,5 °C.",
     "darkStage": false,
     "icon": "thermo",
-    "image": "images/p15.jpg",
+    "image": "",
     "chips": [
       "-50 °C / +300 °C",
       "Lettura 1–3 s"
@@ -4947,7 +5020,7 @@
     "quote": "2 USB-C PD 45 W + 2 USB-A + 2 prese AC in 150 g.",
     "darkStage": false,
     "icon": "adapter",
-    "image": "images/p16.jpg",
+    "image": "",
     "chips": [
       "Oltre 200 Paesi",
       "PD 45W • 6 in 1"
@@ -4991,7 +5064,7 @@
     "quote": "Lavabile con un panno umido, con base in gomma naturale antiscivolo.",
     "darkStage": true,
     "icon": "deskmat",
-    "image": "images/p17.jpg",
+    "image": "",
     "chips": [
       "Tessuto Idrorepellente",
       "Base Gomma Antiscivolo"
@@ -5035,7 +5108,7 @@
     "quote": "Lama a 45 gradi tagliabile per restare sempre affilata.",
     "darkStage": false,
     "icon": "boxcutter",
-    "image": "images/p18.jpg",
+    "image": "",
     "chips": [
       "2 Taglierini + 20 Lame",
       "Lame SK5 18 e 9 mm"
@@ -5079,7 +5152,7 @@
     "quote": "150 ml per il cappuccino e 300 ml per il latte caldo.",
     "darkStage": false,
     "icon": "frother",
-    "image": "images/p19.jpg",
+    "image": "",
     "chips": [
       "150 ml Cappuccino",
       "300 ml Latte Caldo"
@@ -5123,7 +5196,7 @@
     "quote": "Risoluzione di 10 g e blocco automatico della lettura.",
     "darkStage": true,
     "icon": "luggageScale",
-    "image": "images/p20.jpg",
+    "image": "",
     "chips": [
       "Fino a 50 kg",
       "Solo 83 g • LCD"
@@ -5163,20 +5236,20 @@
     "isRare": true,
     "shortTitle": "Soundcore di Anker Q20i",
     "fullTitle": "Soundcore di Anker Q20i, Cuffie Bluetooth Over-Ear con Cancellazione Rumore",
-    "hook": "Scheda demo · Tech · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Tech · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Soundcore di Anker Q20i.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p21.jpg",
+    "image": "",
     "chips": [
       "Tech",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Soundcore di Anker Q20i è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Soundcore di Anker Q20i è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Tech",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5187,11 +5260,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5207,20 +5280,20 @@
     "isRare": false,
     "shortTitle": "Sony SRS-XB100 Speaker Bluetooth…",
     "fullTitle": "Sony SRS-XB100 Speaker Bluetooth portatile wireless",
-    "hook": "Scheda demo · Tech · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Tech · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Sony SRS-XB100 Speaker Bluetooth….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p22.jpg",
+    "image": "",
     "chips": [
       "Tech",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Sony SRS-XB100 Speaker Bluetooth… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Sony SRS-XB100 Speaker Bluetooth… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Tech",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5231,11 +5304,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5251,20 +5324,20 @@
     "isRare": false,
     "shortTitle": "EMEET Full HD Webcam",
     "fullTitle": "EMEET Full HD Webcam - C960 1080P Webcam con doppio microfono, 90° streaming videocamera con correzione automatica della luce, plug & play, per Linux, Win10, Mac OS X, YouTube, Skype, per conferenze",
-    "hook": "Scheda demo · Tech · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Tech · dati API simulati",
     "quote": "Contenuto editoriale di esempio per EMEET Full HD Webcam.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p23.jpg",
+    "image": "",
     "chips": [
       "Tech",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "EMEET Full HD Webcam è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "EMEET Full HD Webcam è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Tech",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5275,11 +5348,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5295,20 +5368,20 @@
     "isRare": false,
     "shortTitle": "Samsung T7 Resurrected MU-PD1T0G/WW",
     "fullTitle": "Samsung T7 Resurrected MU-PD1T0G/WW, SSD Esterno Portatile da 1TB, Memoria USB 3.2 Gen.2, Compatibile con Android, iPhone15, Mac, PC, e Console di Gioco, Colore: Argento",
-    "hook": "Scheda demo · Tech · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Tech · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Samsung T7 Resurrected MU-PD1T0G/WW.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p24.jpg",
+    "image": "",
     "chips": [
       "Tech",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Samsung T7 Resurrected MU-PD1T0G/WW è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Samsung T7 Resurrected MU-PD1T0G/WW è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Tech",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5319,11 +5392,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5339,20 +5412,20 @@
     "isRare": false,
     "shortTitle": "UGREEN Revodok 105 Hub USB C 5 in 1…",
     "fullTitle": "UGREEN Revodok 105 Hub USB C 5 in 1 Adattatore da USB-C a HDMI",
-    "hook": "Scheda demo · Tech · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Tech · dati API simulati",
     "quote": "Contenuto editoriale di esempio per UGREEN Revodok 105 Hub USB C 5 in 1….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p25.jpg",
+    "image": "",
     "chips": [
       "Tech",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "UGREEN Revodok 105 Hub USB C 5 in 1… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "UGREEN Revodok 105 Hub USB C 5 in 1… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Tech",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5363,11 +5436,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5383,20 +5456,20 @@
     "isRare": false,
     "shortTitle": "GRIFEMA Supporto PC Portatile e Laptop…",
     "fullTitle": "GRIFEMA Supporto PC Portatile e Laptop Regolabile, Rialzo Pieghevole",
-    "hook": "Scheda demo · Scrivania · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Scrivania · dati API simulati",
     "quote": "Contenuto editoriale di esempio per GRIFEMA Supporto PC Portatile e Laptop….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p26.jpg",
+    "image": "",
     "chips": [
       "Scrivania",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "GRIFEMA Supporto PC Portatile e Laptop… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "GRIFEMA Supporto PC Portatile e Laptop… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Scrivania",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5407,11 +5480,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5427,20 +5500,20 @@
     "isRare": false,
     "shortTitle": "Logitech G G413 SE Tastiera Meccanica…",
     "fullTitle": "Logitech G G413 SE Tastiera Meccanica Gaming Full Size ITA QWERTY",
-    "hook": "Scheda demo · Scrivania · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Scrivania · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Logitech G G413 SE Tastiera Meccanica….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p27.jpg",
+    "image": "",
     "chips": [
       "Scrivania",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Logitech G G413 SE Tastiera Meccanica… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Logitech G G413 SE Tastiera Meccanica… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Scrivania",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5451,11 +5524,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5471,20 +5544,20 @@
     "isRare": false,
     "shortTitle": "Lampada da Scrivania LED Protezione…",
     "fullTitle": "Lampada da Scrivania LED Protezione Degli Occhi, lampada Touch Control Pieghevole per cameretta,ufficio, con porta di ricarica USB, 10 livelli di luminosità 5 modalità di illuminazione (T13)",
-    "hook": "Scheda demo · Scrivania · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Scrivania · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Lampada da Scrivania LED Protezione….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p28.jpg",
+    "image": "",
     "chips": [
       "Scrivania",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Lampada da Scrivania LED Protezione… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Lampada da Scrivania LED Protezione… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Scrivania",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5495,11 +5568,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5515,20 +5588,20 @@
     "isRare": false,
     "shortTitle": "Extrastar Multipresa Ciabatta Elettrica…",
     "fullTitle": "Extrastar Multipresa Ciabatta Elettrica con 6 Prese Universali ITA 10/16A e Schuko, Interruttore Luminoso, Cavo 3 m con Spina Italiana 16A, Bianco, bipasso",
-    "hook": "Scheda demo · Scrivania · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Scrivania · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Extrastar Multipresa Ciabatta Elettrica….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p29.jpg",
+    "image": "",
     "chips": [
       "Scrivania",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Extrastar Multipresa Ciabatta Elettrica… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Extrastar Multipresa Ciabatta Elettrica… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Scrivania",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5539,11 +5612,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5559,20 +5632,20 @@
     "isRare": true,
     "shortTitle": "Amazon Basics Bilancia digitale da…",
     "fullTitle": "Amazon Basics Bilancia digitale da cucina con display LCD, priva di bisfenolo A (pile incluse), Pesa fino a 11 libbre, Nero e acciaio inossidabile",
-    "hook": "Scheda demo · Cucina · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Cucina · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Amazon Basics Bilancia digitale da….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p30.jpg",
+    "image": "",
     "chips": [
       "Cucina",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Amazon Basics Bilancia digitale da… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Amazon Basics Bilancia digitale da… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Cucina",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5583,11 +5656,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5603,20 +5676,20 @@
     "isRare": false,
     "shortTitle": "H.Koenig Mini frullatore portatile…",
     "fullTitle": "H.Koenig Mini frullatore portatile SMOO16,Compatto 570ml,Senza BPA,4 Lame Inox,300W,2 Bottiglie Portatili,2 Coperchi da Viaggio,Mixer per Smoothie",
-    "hook": "Scheda demo · Cucina · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Cucina · dati API simulati",
     "quote": "Contenuto editoriale di esempio per H.Koenig Mini frullatore portatile….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p31.jpg",
+    "image": "",
     "chips": [
       "Cucina",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "H.Koenig Mini frullatore portatile… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "H.Koenig Mini frullatore portatile… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Cucina",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5627,11 +5700,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5647,20 +5720,20 @@
     "isRare": false,
     "shortTitle": "Philips Bollitore Elettrico Daily",
     "fullTitle": "Philips Bollitore Elettrico Daily, 1,7 L, Ebollizione rapida, Acciaio Inox",
-    "hook": "Scheda demo · Cucina · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Cucina · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Philips Bollitore Elettrico Daily.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p32.jpg",
+    "image": "",
     "chips": [
       "Cucina",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Philips Bollitore Elettrico Daily è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Philips Bollitore Elettrico Daily è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Cucina",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5671,11 +5744,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5691,20 +5764,20 @@
     "isRare": false,
     "shortTitle": "Philips Daily Collection Tostapane 2…",
     "fullTitle": "Philips Daily Collection Tostapane 2 Fette, 8 Impostazioni, 830W, Nero",
-    "hook": "Scheda demo · Cucina · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Cucina · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Philips Daily Collection Tostapane 2….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p33.jpg",
+    "image": "",
     "chips": [
       "Cucina",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Philips Daily Collection Tostapane 2… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Philips Daily Collection Tostapane 2… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Cucina",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5715,11 +5788,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5735,20 +5808,20 @@
     "isRare": false,
     "shortTitle": "NESCAFÉ DOLCE GUSTO Genio S by KRUPS",
     "fullTitle": "NESCAFÉ DOLCE GUSTO Genio S by KRUPS - Macchina automatica per capsule di caffè, colore: antracite",
-    "hook": "Scheda demo · Caffè · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Caffè · dati API simulati",
     "quote": "Contenuto editoriale di esempio per NESCAFÉ DOLCE GUSTO Genio S by KRUPS.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p34.jpg",
+    "image": "",
     "chips": [
       "Caffè",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "NESCAFÉ DOLCE GUSTO Genio S by KRUPS è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "NESCAFÉ DOLCE GUSTO Genio S by KRUPS è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Caffè",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5759,11 +5832,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5779,20 +5852,20 @@
     "isRare": false,
     "shortTitle": "hecef Set Coltelli da Cucina 5 Pezzi",
     "fullTitle": "hecef Set Coltelli da Cucina 5 Pezzi, Tutti in Acciaio Inox, Argento",
-    "hook": "Scheda demo · Cucina · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Cucina · dati API simulati",
     "quote": "Contenuto editoriale di esempio per hecef Set Coltelli da Cucina 5 Pezzi.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p35.jpg",
+    "image": "",
     "chips": [
       "Cucina",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "hecef Set Coltelli da Cucina 5 Pezzi è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "hecef Set Coltelli da Cucina 5 Pezzi è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Cucina",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5803,11 +5876,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5823,20 +5896,20 @@
     "isRare": false,
     "shortTitle": "Axer 4x Tagliere da Cucina plastica…",
     "fullTitle": "Axer 4x Tagliere da Cucina plastica senza BPA - flessibile grande 38x30 cm",
-    "hook": "Scheda demo · Cucina · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Cucina · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Axer 4x Tagliere da Cucina plastica….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p36.jpg",
+    "image": "",
     "chips": [
       "Cucina",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Axer 4x Tagliere da Cucina plastica… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Axer 4x Tagliere da Cucina plastica… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Cucina",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5847,11 +5920,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5867,20 +5940,20 @@
     "isRare": true,
     "shortTitle": "KICHLY Set di contenitori in vetro per…",
     "fullTitle": "KICHLY Set di contenitori in vetro per la conservazione degli alimenti - 24 pezzi (12 contenitori e 12 coperchi) - A tenuta d'aria, a prova di perdite - Senza BPA",
-    "hook": "Scheda demo · Cucina · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Cucina · dati API simulati",
     "quote": "Contenuto editoriale di esempio per KICHLY Set di contenitori in vetro per….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p37.jpg",
+    "image": "",
     "chips": [
       "Cucina",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "KICHLY Set di contenitori in vetro per… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "KICHLY Set di contenitori in vetro per… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Cucina",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5891,11 +5964,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5911,20 +5984,20 @@
     "isRare": false,
     "shortTitle": "Zaino Uomo Antifurto Zaini per PC…",
     "fullTitle": "Zaino Uomo Antifurto Zaini per PC Portatile, 15.6 Pollici Zaino Porta PC con Caricatore USB",
-    "hook": "Scheda demo · Viaggio · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Viaggio · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Zaino Uomo Antifurto Zaini per PC….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p38.jpg",
+    "image": "",
     "chips": [
       "Viaggio",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Zaino Uomo Antifurto Zaini per PC… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Zaino Uomo Antifurto Zaini per PC… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Viaggio",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5935,11 +6008,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5955,20 +6028,20 @@
     "isRare": false,
     "shortTitle": "Valigetta Bagaglio a Mano 40x30x20 cm…",
     "fullTitle": "Valigetta Bagaglio a Mano 40x30x20 cm Uomo Donna Ragazzo Ragazza Bambini Rigido 2 Ruote Maniglia Telescopica Valigia Compatta Piccola da Cabina Ryanair EasyJet Multicolore Offerta Mod:1203 (Nero)",
-    "hook": "Scheda demo · Viaggio · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Viaggio · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Valigetta Bagaglio a Mano 40x30x20 cm….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p39.jpg",
+    "image": "",
     "chips": [
       "Viaggio",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Valigetta Bagaglio a Mano 40x30x20 cm… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Valigetta Bagaglio a Mano 40x30x20 cm… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Viaggio",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -5979,11 +6052,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -5999,20 +6072,20 @@
     "isRare": false,
     "shortTitle": "Tagliacapelli Uomo Professionale",
     "fullTitle": "Tagliacapelli Uomo Professionale, Regolabarba Uomo Rasoio Elettrico Barba con Display LED Kit Rifinitore Capelli e Barba Senza Fili Ricaricabile USB C Batteria Potente Regalo Uomo",
-    "hook": "Scheda demo · Beauty · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Beauty · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Tagliacapelli Uomo Professionale.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p40.jpg",
+    "image": "",
     "chips": [
       "Beauty",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Tagliacapelli Uomo Professionale è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Tagliacapelli Uomo Professionale è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Beauty",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6023,11 +6096,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6043,20 +6116,20 @@
     "isRare": false,
     "shortTitle": "Rowenta CV5830 Studio Dry Glow…",
     "fullTitle": "Rowenta CV5830 Studio Dry Glow Asciugacapelli con Booster Ionico, Phon per Capelli 2100W, Tecnologia Effiwatts, Thermo Control, 1 Diffusore e 1 Concentratore, 6 Combinazioni di Velocità/Temperatura",
-    "hook": "Scheda demo · Beauty · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Beauty · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Rowenta CV5830 Studio Dry Glow….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p41.jpg",
+    "image": "",
     "chips": [
       "Beauty",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Rowenta CV5830 Studio Dry Glow… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Rowenta CV5830 Studio Dry Glow… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Beauty",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6067,11 +6140,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6087,20 +6160,20 @@
     "isRare": false,
     "shortTitle": "Oral-B Spazzolino Elettrico Vitality Pro",
     "fullTitle": "Oral-B Spazzolino Elettrico Vitality Pro, Nero, 1 Testina",
-    "hook": "Scheda demo · Beauty · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Beauty · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Oral-B Spazzolino Elettrico Vitality Pro.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p42.jpg",
+    "image": "",
     "chips": [
       "Beauty",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Oral-B Spazzolino Elettrico Vitality Pro è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Oral-B Spazzolino Elettrico Vitality Pro è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Beauty",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6111,11 +6184,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6131,20 +6204,20 @@
     "isRare": false,
     "shortTitle": "RENPHO Bilancia Pesapersone Digitale",
     "fullTitle": "RENPHO Bilancia Pesapersone Digitale, Bilancia Impedenziometrica, 180 kg",
-    "hook": "Scheda demo · Salute · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Salute · dati API simulati",
     "quote": "Contenuto editoriale di esempio per RENPHO Bilancia Pesapersone Digitale.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p43.jpg",
+    "image": "",
     "chips": [
       "Salute",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "RENPHO Bilancia Pesapersone Digitale è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "RENPHO Bilancia Pesapersone Digitale è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Salute",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6155,11 +6228,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6175,20 +6248,20 @@
     "isRare": false,
     "shortTitle": "FORTEM Compressore Aria Portatile Auto…",
     "fullTitle": "FORTEM Compressore Aria Portatile Auto 12V, Gonfia Gomme e Pneumatici",
-    "hook": "Scheda demo · Auto · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Auto · dati API simulati",
     "quote": "Contenuto editoriale di esempio per FORTEM Compressore Aria Portatile Auto….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p44.jpg",
+    "image": "",
     "chips": [
       "Auto",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "FORTEM Compressore Aria Portatile Auto… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "FORTEM Compressore Aria Portatile Auto… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Auto",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6199,11 +6272,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6219,20 +6292,20 @@
     "isRare": false,
     "shortTitle": "YOSH Porta Cellulare Auto Magnetico…",
     "fullTitle": "YOSH Porta Cellulare Auto Magnetico Universale, Supporto Telefono Auto",
-    "hook": "Scheda demo · Auto · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Auto · dati API simulati",
     "quote": "Contenuto editoriale di esempio per YOSH Porta Cellulare Auto Magnetico….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p45.jpg",
+    "image": "",
     "chips": [
       "Auto",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "YOSH Porta Cellulare Auto Magnetico… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "YOSH Porta Cellulare Auto Magnetico… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Auto",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6243,11 +6316,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6263,20 +6336,20 @@
     "isRare": false,
     "shortTitle": "TT&C Aspirapolvere Portatile Senza Fili",
     "fullTitle": "TT&C Aspirapolvere Portatile Senza Fili, 23000Pa Mini Aspirapolvere Portatile Per Auto,Potenti Funzionalità 4 in 1,per Tutti Gli Scenari in Ufficio,Auto,Casa,Capelli per Animali Domestici",
-    "hook": "Scheda demo · Auto · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Auto · dati API simulati",
     "quote": "Contenuto editoriale di esempio per TT&C Aspirapolvere Portatile Senza Fili.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p46.jpg",
+    "image": "",
     "chips": [
       "Auto",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "TT&C Aspirapolvere Portatile Senza Fili è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "TT&C Aspirapolvere Portatile Senza Fili è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Auto",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6287,11 +6360,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6307,20 +6380,20 @@
     "isRare": false,
     "shortTitle": "Tapo C200 FHD Telecamera WiFi Interno…",
     "fullTitle": "Tapo C200 FHD Telecamera WiFi Interno Videocamera Sorveglianza 360° PTZ",
-    "hook": "Scheda demo · Casa · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Casa · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Tapo C200 FHD Telecamera WiFi Interno….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p47.jpg",
+    "image": "",
     "chips": [
       "Casa",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Tapo C200 FHD Telecamera WiFi Interno… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Tapo C200 FHD Telecamera WiFi Interno… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Casa",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6331,11 +6404,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6351,20 +6424,20 @@
     "isRare": false,
     "shortTitle": "Lampadine Alexa Led E27 WiFi Lampadina…",
     "fullTitle": "Lampadine Alexa Led E27 WiFi Lampadina Smart,EXTRASTAR Lampadine Intelligenti 10W 1000Lm Luci Calde/Fredde e 16 Milioni di Colori, Compatibile Con Alexa, Google Home e con timing- Pacco da 2",
-    "hook": "Scheda demo · Casa · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Casa · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Lampadine Alexa Led E27 WiFi Lampadina….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p48.jpg",
+    "image": "",
     "chips": [
       "Casa",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Lampadine Alexa Led E27 WiFi Lampadina… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Lampadine Alexa Led E27 WiFi Lampadina… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Casa",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6375,11 +6448,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6395,20 +6468,20 @@
     "isRare": true,
     "shortTitle": "Tapo P100 Presa Smart WiFi 10A 2300W…",
     "fullTitle": "Tapo P100 Presa Smart WiFi 10A 2300W Timer Controllo App Alexa Google",
-    "hook": "Scheda demo · Casa · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Casa · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Tapo P100 Presa Smart WiFi 10A 2300W….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p49.jpg",
+    "image": "",
     "chips": [
       "Casa",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Tapo P100 Presa Smart WiFi 10A 2300W… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Tapo P100 Presa Smart WiFi 10A 2300W… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Casa",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6419,11 +6492,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6439,20 +6512,20 @@
     "isRare": false,
     "shortTitle": "TMEZON Videocitofono Wifi Smart 2 Fili…",
     "fullTitle": "TMEZON Videocitofono Wifi Smart 2 Fili Video Citofoni M790,1080P monitor e Campanello Esterno con Telecamera,APP/Carta RFID Unloc,Rilevamento del Movimento Umano",
-    "hook": "Scheda demo · Casa · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Casa · dati API simulati",
     "quote": "Contenuto editoriale di esempio per TMEZON Videocitofono Wifi Smart 2 Fili….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p50.jpg",
+    "image": "",
     "chips": [
       "Casa",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "TMEZON Videocitofono Wifi Smart 2 Fili… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "TMEZON Videocitofono Wifi Smart 2 Fili… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Casa",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6463,11 +6536,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6483,20 +6556,20 @@
     "isRare": false,
     "shortTitle": "Life360 Tile Pro",
     "fullTitle": "Life360 Tile Pro - Localizzatore, cerca oggetti e tracker Bluetooth per chiavi, borse e altro. Compatibile con iOS e Android. Trova telefono. Pacchetto da 1 (Nero)",
-    "hook": "Scheda demo · Tech · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Tech · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Life360 Tile Pro.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p51.jpg",
+    "image": "",
     "chips": [
       "Tech",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Life360 Tile Pro è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Life360 Tile Pro è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Tech",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6507,11 +6580,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6527,20 +6600,20 @@
     "isRare": false,
     "shortTitle": "Sparrow Borraccia Termica…",
     "fullTitle": "Sparrow Borraccia Termica 500ml/750ml/1L/1.2L Bottiglia con Cannuccia",
-    "hook": "Scheda demo · Viaggio · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Viaggio · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Sparrow Borraccia Termica….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p52.jpg",
+    "image": "",
     "chips": [
       "Viaggio",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Sparrow Borraccia Termica… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Sparrow Borraccia Termica… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Viaggio",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6551,11 +6624,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6571,20 +6644,20 @@
     "isRare": false,
     "shortTitle": "Lifewit Borsa Termica Porta Pranzo 9L/…",
     "fullTitle": "Lifewit Borsa Termica Porta Pranzo 9L/ 15L/ 24L/ 33L, Borse Frigo Piccola",
-    "hook": "Scheda demo · Viaggio · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Viaggio · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Lifewit Borsa Termica Porta Pranzo 9L/….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p53.jpg",
+    "image": "",
     "chips": [
       "Viaggio",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Lifewit Borsa Termica Porta Pranzo 9L/… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Lifewit Borsa Termica Porta Pranzo 9L/… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Viaggio",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6595,11 +6668,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6615,20 +6688,20 @@
     "isRare": false,
     "shortTitle": "TempPro TP49 2 Pezzi Igrometro Digitale…",
     "fullTitle": "TempPro TP49 2 Pezzi Igrometro Digitale Termometro Ambiente Interno",
-    "hook": "Scheda demo · Casa · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Casa · dati API simulati",
     "quote": "Contenuto editoriale di esempio per TempPro TP49 2 Pezzi Igrometro Digitale….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p54.jpg",
+    "image": "",
     "chips": [
       "Casa",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "TempPro TP49 2 Pezzi Igrometro Digitale… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "TempPro TP49 2 Pezzi Igrometro Digitale… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Casa",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6639,11 +6712,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6659,20 +6732,20 @@
     "isRare": false,
     "shortTitle": "Jsdoin - Mini ventilatore portatile…",
     "fullTitle": "Jsdoin - Mini ventilatore portatile, ricaricabile tramite USB, 5 velocità, a batteria, pieghevole, da scrivania, con display LED, per casa, ufficio, camera da letto, viaggi e all’aperto（Blu scuro）",
-    "hook": "Scheda demo · Casa · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Casa · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Jsdoin - Mini ventilatore portatile….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p55.jpg",
+    "image": "",
     "chips": [
       "Casa",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Jsdoin - Mini ventilatore portatile… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Jsdoin - Mini ventilatore portatile… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Casa",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6683,11 +6756,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6703,20 +6776,20 @@
     "isRare": false,
     "shortTitle": "Cecotec Umidificatore e Diffusore di…",
     "fullTitle": "Cecotec Umidificatore e Diffusore di Aromi ad Ultrasuoni con Timer Pure Aroma 300 Yang 10 W, 300 ml, Timer fino a 6 ore, 7 colori LED, funzione aromaterapia, ultra silenzioso",
-    "hook": "Scheda demo · Casa · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Casa · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Cecotec Umidificatore e Diffusore di….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p56.jpg",
+    "image": "",
     "chips": [
       "Casa",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Cecotec Umidificatore e Diffusore di… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Cecotec Umidificatore e Diffusore di… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Casa",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6727,11 +6800,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6747,20 +6820,20 @@
     "isRare": false,
     "shortTitle": "Tappetino Palestra Antiscivolo 8mm",
     "fullTitle": "Tappetino Palestra Antiscivolo 8mm – Tappetino Yoga Antiscivolo e Pilates 183x60 cm con Tracolla, Tappetino Fitness per Ginnastica a Casa, Tappeto Yoga Spesso e Comfortevole",
-    "hook": "Scheda demo · Sport · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Sport · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Tappetino Palestra Antiscivolo 8mm.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p57.jpg",
+    "image": "",
     "chips": [
       "Sport",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Tappetino Palestra Antiscivolo 8mm è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Tappetino Palestra Antiscivolo 8mm è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Sport",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6771,11 +6844,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6791,20 +6864,20 @@
     "isRare": false,
     "shortTitle": "COOSPO Fascia toracica con…",
     "fullTitle": "COOSPO Fascia toracica con cardiofrequenzimetro H6, Bluetooth ANT+ HRM, per corsa, ciclismo, palestra e sport",
-    "hook": "Scheda demo · Sport · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Sport · dati API simulati",
     "quote": "Contenuto editoriale di esempio per COOSPO Fascia toracica con….",
     "darkStage": false,
     "icon": "",
-    "image": "images/p58.jpg",
+    "image": "",
     "chips": [
       "Sport",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "COOSPO Fascia toracica con… è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "COOSPO Fascia toracica con… è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Sport",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6815,11 +6888,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6835,20 +6908,20 @@
     "isRare": false,
     "shortTitle": "Corda per saltare",
     "fullTitle": "Corda per saltare, maniglia appesantita digitale allenamento corda per saltare con contatore di calorie per l'allenamento fitness, velocità di esercizio regolabile saltando la corda per tutti",
-    "hook": "Scheda demo · Sport · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Sport · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Corda per saltare.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p59.jpg",
+    "image": "",
     "chips": [
       "Sport",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Corda per saltare è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Corda per saltare è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Sport",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6859,11 +6932,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6879,20 +6952,20 @@
     "isRare": false,
     "shortTitle": "Metro laser 50M",
     "fullTitle": "Metro laser 50M,RockSeed Distanziometro Laser Digitale con 2 Livelle a Bolla,Telemetro Laser Portatile con unità M/in/Ft Commutazione LCD Retroilluminato e Misurazione Distanza/Area/Volume/Pitagorico",
-    "hook": "Scheda demo · Fai da te · contenuti editoriali di esempio",
+    "hook": "Scheda demo · Fai da te · dati API simulati",
     "quote": "Contenuto editoriale di esempio per Metro laser 50M.",
     "darkStage": false,
     "icon": "",
-    "image": "images/p60.jpg",
+    "image": "",
     "chips": [
       "Fai da te",
-      "Scheda demo"
+      "API simulata"
     ],
-    "verdict": "Metro laser 50M è una scheda dimostrativa di KINETIC REEL. In questa versione non mostriamo prezzi, valutazioni, recensioni né immagini Amazon: il verdetto verificato sarà pubblicato solo dopo un controllo editoriale.",
+    "verdict": "Metro laser 50M è una scheda dimostrativa di KINETIC REEL: i prezzi, le valutazioni e le recensioni mostrati sono dati API simulati e inventati. Il verdetto editoriale verificato sarà pubblicato solo dopo un controllo.",
     "pros": [
       "Categoria: Fai da te",
-      "Placeholder grafico originale e nessuna foto Amazon",
-      "Nessun prezzo, rating o recensione statica mostrata"
+      "Scheda demo con dati API simulati e placeholder originale",
+      "Contenuti editoriali in attesa di verifica"
     ],
     "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
     "idealFor": "Chi vuole esplorare il muro e la scheda prodotto di questa demo.",
@@ -6903,11 +6976,11 @@
       ],
       [
         "Stato",
-        "Scheda demo"
+        "Simulazione API"
       ],
       [
-        "Contenuti",
-        "Editoriali di esempio"
+        "Prezzi e rating",
+        "Inventati (demo)"
       ],
       [
         "Immagini",
@@ -6944,7 +7017,6 @@
         const bg = pair[0], accent = pair[1];
         const words = String(p.shortTitle || "Demo").split(/\s+/).filter(Boolean);
         const initials = escapeXmlText((words[0] ? words[0].charAt(0) : "K") + (words[1] ? words[1].charAt(0) : String(p.category || "D").charAt(0)));
-        const label = escapeXmlText(String(p.category || "Demo").toUpperCase());
         const num = String(index + 1).padStart(2, "0");
         const svg =
           '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">' +
@@ -6953,18 +7025,66 @@
           '<rect width="320" height="320" fill="url(#g)"/>' +
           '<circle cx="256" cy="64" r="92" fill="none" stroke="' + accent + '" stroke-opacity="0.28" stroke-width="2"/>' +
           '<circle cx="256" cy="64" r="62" fill="none" stroke="' + accent + '" stroke-opacity="0.18" stroke-width="2"/>' +
-          '<rect x="28" y="28" width="86" height="24" rx="12" fill="#0B0D12" fill-opacity="0.55" stroke="' + accent + '" stroke-opacity="0.45"/>' +
-          '<text x="71" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="' + accent + '">' + label + '</text>' +
           '<text x="160" y="194" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="800" fill="#FFFFFF" fill-opacity="0.92">' + initials + '</text>' +
           '<line x1="112" y1="224" x2="208" y2="224" stroke="' + accent + '" stroke-width="2" stroke-opacity="0.55"/>' +
-          '<text x="160" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#C6CCD9">SCHEDA DEMO ' + num + '</text>' +
+          '<text x="160" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#C6CCD9">API SIMULATA ' + num + '</text>' +
           '</svg>';
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
+      /* =========================================================================
+         2b. ADATTATORE DATI API (VERSIONE SIMULATA)
+         Questa sezione simula la risposta di PA-API / Creators API.
+         In produzione va sostituita con i dati reali restituiti dal backend:
+         prezzi, disponibilità, rating e recensioni non devono mai essere hardcoded.
+         ========================================================================= */
+      const API_SIM_UPDATED = "17/12/2026 15:42";
+      const API_SIM_PRICE_BASE = {
+        "Tech": 29.9, "Caffè": 49.9, "Casa": 24.9, "Scrivania": 39.9,
+        "EDC": 18.9, "Viaggio": 27.9, "Cucina": 22.9, "Beauty": 34.9,
+        "Salute": 29.9, "Auto": 32.9, "Sport": 21.9, "Fai da te": 26.9
+      };
+      const API_SIM_DISCOUNT_RATES = [0.14, 0, 0.22, 0.18, 0, 0.27, 0.12, 0, 0.2, 0.16];
+
+      function formatNumberIt(n) {
+        return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
       PRODUCTS.forEach(function (p, idx) {
         p.image = buildProductPlaceholder(p, idx);
+        const base = API_SIM_PRICE_BASE[p.category] || 29.9;
+        const variant = ((idx * 37) % 11) / 10;
+        let price = Math.round(base * (0.72 + variant * 0.85) * 100) / 100;
+        if (price < 6.9) price = 6.9;
+        const rate = API_SIM_DISCOUNT_RATES[idx % API_SIM_DISCOUNT_RATES.length];
+        const oldPrice = rate > 0 ? Math.round(price * (1 + rate) * 100) / 100 : null;
+        const rating = (4.1 + ((idx * 13) % 8) * 0.1).toFixed(1);
+        const reviewsCount = 900 + ((idx * 7919) % 85000);
+        p.api = {
+          asin: p.asin,
+          price: price,
+          oldPrice: oldPrice,
+          rating: rating,
+          reviews: formatNumberIt(reviewsCount),
+          available: true,
+          updatedAt: API_SIM_UPDATED
+        };
       });
+
+      function getApiData(p) {
+        return (p && p.api) ? p.api : null;
+      }
+
+      function getDiscountPct(p) {
+        const a = getApiData(p);
+        if (!a || !a.oldPrice || a.oldPrice <= a.price) return 0;
+        return Math.round(((a.oldPrice - a.price) / a.oldPrice) * 100);
+      }
+
+      function getDiscountBadge(p) {
+        const pct = getDiscountPct(p);
+        return pct > 0 ? ("-" + pct + "%") : null;
+      }
 
       const PROD_BY_ID = {};
       for (let i = 0; i < PRODUCTS.length; i++) {
@@ -7045,15 +7165,17 @@
         return ((n % MATRIX_SIZE) + MATRIX_SIZE) % MATRIX_SIZE;
       }
 
-      // Muri tematici: raggruppamenti editoriali della demo (nessun dato di prezzo o rating)
+      // Muri tematici: raggruppamenti editoriali e filtri sui dati API correnti (simulati)
       const WALL_THEMES = [
         { key: "all", icon: "🔥", label: "Tutti", filter: null },
         { key: "new", icon: "🆕", label: "Aggiunti di recente", filter: function (p) { return isNewProduct(p); } },
         { key: "watchlist", icon: "❤️", label: "Preferiti", filter: function (p) { return isProductWatched(p); } },
         { key: "rare", icon: "★", label: "Scelte rare", filter: function (p) { return Boolean(p.isRare); } },
+        { key: "gift", icon: "🎁", label: "Regali < 25€ che fanno figura", filter: function (p) { return getApiData(p) && getApiData(p).price < 25; } },
         { key: "desk", icon: "💻", label: "Svolta Scrivania", filter: function (p) { return p.category === "Scrivania"; } },
         { key: "coffee", icon: "☕", label: "Angolo Caffè Serio", filter: function (p) { return p.category === "Caffè"; } },
-        { key: "backpack", icon: "🎒", label: "Mai più senza in zaino", filter: function (p) { return p.category === "Viaggio" || p.category === "EDC" || p.category === "Sport"; } }
+        { key: "backpack", icon: "🎒", label: "Mai più senza in zaino", filter: function (p) { return p.category === "Viaggio" || p.category === "EDC" || p.category === "Sport"; } },
+        { key: "deals", icon: "💎", label: "Sconti vs prezzo di riferimento", filter: function (p) { return getDiscountPct(p) > 0; } }
       ];
 
       function getThemeProducts(theme) {
@@ -7069,19 +7191,30 @@
       // Ordinamento del muro: ciclabile dall'indicatore asse in basso a sinistra
       const WALL_SORT_OPTIONS = [
         { key: "default", short: "Consigliati" },
-        { key: "titleAsc", short: "Nome A → Z" },
-        { key: "categoryAsc", short: "Categoria A → Z" }
+        { key: "priceDesc", short: "Prezzo ↓" },
+        { key: "priceAsc", short: "Prezzo ↑" },
+        { key: "discountDesc", short: "Sconto ↓" },
+        { key: "ratingDesc", short: "Valutazione ↓" },
+        { key: "titleAsc", short: "Nome A → Z" }
       ];
       let wallSortKey = "default";
 
       function sortWallProductList(list, key) {
         if (!key || key === "default") return list;
         const arr = list.slice();
+        function metric(p) {
+          const a = getApiData(p);
+          if (!a) return 0;
+          if (key === "priceDesc") return a.price;
+          if (key === "priceAsc") return -a.price;
+          if (key === "discountDesc") return getDiscountPct(p);
+          if (key === "ratingDesc") return parseFloat(a.rating) || 0;
+          return 0;
+        }
         arr.sort(function (a, b) {
-          let cmp = 0;
-          if (key === "titleAsc") cmp = String(a.shortTitle).localeCompare(String(b.shortTitle), "it");
-          else if (key === "categoryAsc") cmp = String(a.category).localeCompare(String(b.category), "it") || String(a.shortTitle).localeCompare(String(b.shortTitle), "it");
-          return cmp || String(a.id).localeCompare(String(b.id));
+          if (key === "titleAsc") return String(a.shortTitle).localeCompare(String(b.shortTitle), "it") || String(a.id).localeCompare(String(b.id));
+          const d = metric(b) - metric(a);
+          return Math.abs(d) > 1e-9 ? d : String(a.id).localeCompare(String(b.id));
         });
         return arr;
       }
@@ -9345,6 +9478,8 @@
       }
 
       function drawStageOverlays(x, y, w, h, p, lodMid, lodNear) {
+        const api = getApiData(p);
+        const disc = getDiscountBadge(p);
         const isFar = state.zoom < 0.58;
 
         // Alto Sinistra: Scelta Rara o Categoria
@@ -9378,44 +9513,83 @@
           ctx.restore();
         }
 
-        // Basso Sinistra: etichetta editoriale (nessun prezzo, rating o disponibilità)
-        if (lodNear > 0.12) {
+        // Alto Destra: badge sconto (calcolato dal prezzo di riferimento API corrente)
+        if (disc) {
+          const badgeTxt = disc + " vs rif.";
+          const bh = isFar ? 26 : 22;
+          ctx.font = (isFar ? "900 11.2px" : "850 10.2px") + " -apple-system, BlinkMacSystemFont, sans-serif";
+          const bw = Math.max(isFar ? 58 : 48, Math.ceil(ctx.measureText(badgeTxt).width) + 14);
+          const bx = x + w - 8 - bw;
+          const by = y + 8;
+          ctx.fillStyle = p.isRare ? "#D98A3C" : "#2E6F54";
+          drawRoundedRect(ctx, bx, by, bw, bh, 7);
+          ctx.fill();
+          ctx.fillStyle = p.isRare ? "#151311" : "#FFFFFF";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badgeTxt, bx + bw * 0.5, by + bh * 0.5 + 0.5);
+        }
+
+        // Basso Sinistra: rating + disponibilità (dati API simulati)
+        if (lodNear > 0.12 && api) {
           ctx.save();
           ctx.globalAlpha *= lodNear;
           ctx.fillStyle = "rgba(20, 23, 30, 0.9)";
-          drawRoundedRect(ctx, x + 8, y + h - 26, 112, 19, 6);
+          drawRoundedRect(ctx, x + 8, y + h - 26, 132, 19, 6);
           ctx.fill();
           ctx.font = "800 9.4px -apple-system, BlinkMacSystemFont, sans-serif";
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
-          ctx.fillStyle = "#C6CCD9";
-          ctx.fillText("Scheda demo", x + 14, y + h - 16);
+          ctx.fillStyle = "#F2B456";
+          ctx.fillText("★ " + api.rating, x + 13, y + h - 16);
+          ctx.fillStyle = api.available ? "#5BB4F7" : "#F2B778";
+          ctx.fillText(api.available ? "✓ Su Amazon.it" : "Non disponibile", x + 48, y + h - 16);
           ctx.restore();
         }
       }
 
-      // Footer editoriale delle card: categoria + segnale "3 Pro • 1 Difetto" (nessun prezzo)
+      // Footer card: prezzo API + riferimento + segnale editoriale "3 Pro • 1 Difetto"
       function drawCardPriceFooter(x, bottomY, maxW, p, lodMid, lodNear, isFocused, lodFocus) {
+        const api = getApiData(p);
+        if (!api) return;
         ctx.save();
         ctx.textBaseline = "alphabetic";
         ctx.textAlign = "left";
 
         const farFactor = 1 - lodMid;
-        const labelPx = Math.round(13 + farFactor * 4);
-        const labelStr = String(p.category || "Demo").toUpperCase();
+        const pricePx = Math.round(19 + farFactor * 7);
+        const priceStr = formatEuro(api.price);
 
-        ctx.font = "850 " + labelPx + "px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillStyle = "#F4BC82";
-        fitText(ctx, labelStr, x, bottomY, maxW * (lodNear > 0.12 ? 0.52 : 1));
+        ctx.font = "850 " + pricePx + "px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText(priceStr, x, bottomY);
+        const pw = ctx.measureText(priceStr).width;
+
+        if (api.oldPrice && api.oldPrice > api.price && lodMid > 0.15) {
+          ctx.save();
+          ctx.globalAlpha *= lodMid;
+          const oldStr = formatEuro(api.oldPrice);
+          const ox = x + pw + 6;
+          ctx.font = "500 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#7F8798";
+          ctx.fillText(oldStr, ox, bottomY - 1);
+          const ow = ctx.measureText(oldStr).width;
+          ctx.strokeStyle = "#8C94A6";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(ox - 1, bottomY - 5);
+          ctx.lineTo(ox + ow + 1, bottomY - 5);
+          ctx.stroke();
+          ctx.restore();
+        }
 
         if (lodNear > 0.12) {
           ctx.save();
           ctx.globalAlpha *= lodNear;
-
           const communityBadge = getCommunityBadge(p);
-          const freshLabel = communityBadge ? communityBadge.text : (isNewProduct(p) ? "🆕 Scheda recente" : "Scheda editoriale demo");
+          const freshLabel = communityBadge ? communityBadge.text : "API simulata · 15:42";
           ctx.font = "700 9.8px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillStyle = communityBadge ? (communityBadge.kind === "expired" ? "#F2B778" : "#8FE4BA") : (isNewProduct(p) ? "#8FE4BA" : "#9AA2B3");
+          ctx.fillStyle = communityBadge ? (communityBadge.kind === "expired" ? "#F2B778" : "#8FE4BA") : "#8FE4BA";
           ctx.textAlign = "left";
           fitText(ctx, freshLabel, x, bottomY - 22, isFocused ? maxW * 0.56 : maxW);
 
@@ -9429,10 +9603,9 @@
           ctx.font = "800 9.6px -apple-system, BlinkMacSystemFont, sans-serif";
           ctx.fillStyle = "#8FE4BA";
           ctx.textAlign = "right";
-          fitText(ctx, "3 Pro • 1 Difetto →", x + maxW, bottomY - 2, maxW * 0.48);
+          fitText(ctx, "3 Pro • 1 Difetto →", x + maxW, bottomY - 2, maxW * 0.55);
           ctx.restore();
         }
-
         ctx.restore();
       }
 
@@ -9501,6 +9674,18 @@
           const thumb = Math.round(h - 20);
           drawPhotoStage(x + 10, y + 10, thumb, thumb, 12, p, false, 0.88);
 
+          const discB = getDiscountBadge(p);
+          if (discB) {
+            ctx.fillStyle = "#2E6F54";
+            drawRoundedRect(ctx, x + 14, y + 14, 44, 19, 5);
+            ctx.fill();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "850 10px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(discB, x + 36, y + 24);
+          }
+
           const tx = x + thumb + 16;
           const availW = w - thumb - 26;
 
@@ -9513,9 +9698,16 @@
             ctx.fillStyle = "#F5F6F8";
             fitText(ctx, p.shortTitle, tx, y + 27, availW);
 
-            ctx.font = "700 9.6px -apple-system, BlinkMacSystemFont, sans-serif";
-            ctx.fillStyle = p.isRare ? "#F6BE82" : "#9EA6B7";
-            ctx.fillText(p.isRare ? "★ Scelta rara" : "Scheda demo", tx, y + 43);
+            const apiB = getApiData(p);
+            if (apiB) {
+              ctx.font = "700 9.4px -apple-system, BlinkMacSystemFont, sans-serif";
+              ctx.fillStyle = apiB.available ? "#5BB4F7" : "#F2B778";
+              ctx.textAlign = "left";
+              ctx.fillText(apiB.available ? "✓ Disponibile" : "Non disp.", tx, y + 43);
+              ctx.textAlign = "right";
+              ctx.fillStyle = "#F2B456";
+              ctx.fillText("★ " + apiB.rating, tx + availW, y + 43);
+            }
             ctx.restore();
 
             if (lodNear > 0.08) {
@@ -9531,12 +9723,32 @@
           }
 
           const py = lodMid < 0.2 ? (y + h - 10) : (y + h - 12);
-          const pSize = Math.round(11 + (1 - lodMid) * 4);
-          ctx.font = "850 " + pSize + "px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillStyle = "#F4BC82";
-          ctx.textAlign = "left";
-          ctx.textBaseline = "alphabetic";
-          fitText(ctx, String(p.category || "Demo").toUpperCase(), tx, py, availW * 0.62);
+          const pSize = Math.round(15 + (1 - lodMid) * 5);
+          const apiB2 = getApiData(p);
+          if (apiB2) {
+            const pStr = formatEuro(apiB2.price);
+            ctx.font = "850 " + pSize + "px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = "#FFFFFF";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "alphabetic";
+            fitText(ctx, pStr, tx, py, availW * (apiB2.oldPrice ? 0.50 : 0.72));
+            const pw = ctx.measureText(pStr).width;
+
+            if (apiB2.oldPrice && apiB2.oldPrice > apiB2.price && lodMid > 0.2 && !(subFocused && lodFocus > 0.5)) {
+              const ox = tx + pw + 5;
+              const oStr = formatEuro(apiB2.oldPrice);
+              ctx.font = "500 9.6px -apple-system, BlinkMacSystemFont, sans-serif";
+              ctx.fillStyle = "#7F8798";
+              ctx.fillText(oStr, ox, py - 1);
+              const ow = ctx.measureText(oStr).width;
+              ctx.strokeStyle = "#7F8798";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(ox, py - 4);
+              ctx.lineTo(ox + ow, py - 4);
+              ctx.stroke();
+            }
+          }
 
           if (subFocused && lodFocus > 0.45 && lodNear > 0.3) {
             ctx.font = "750 9.4px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -9664,9 +9876,12 @@
         if (lodNear > 0.08) {
           ctx.save();
           ctx.globalAlpha *= lodNear;
-          ctx.font = "750 10px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillStyle = "#F4BC82";
-          ctx.fillText(String(p.category || "Demo").toUpperCase(), padX, y + sq + 53);
+          const apiD = getApiData(p);
+          if (apiD) {
+            ctx.font = "750 10px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillStyle = apiD.available ? "#5BB4F7" : "#F2B778";
+            fitText(ctx, (apiD.available ? "✓ Disponibile su Amazon.it" : "Non disponibile") + "  •  ★ " + apiD.rating, padX, y + sq + 53, innerW);
+          }
 
           ctx.font = "550 11px -apple-system, BlinkMacSystemFont, sans-serif";
           ctx.fillStyle = "#B8C0CF";
@@ -9824,7 +10039,21 @@
       const sheetCatBadge = document.getElementById("sheetCatBadge");
       const sheetRareOrDealBadge = document.getElementById("sheetRareOrDealBadge");
       const sheetTitle = document.getElementById("sheetTitle");
+      const sheetStars = document.getElementById("sheetStars");
+      const sheetReviews = document.getElementById("sheetReviews");
+      const sheetAvailability = document.getElementById("sheetAvailability");
       const sheetCounter = document.getElementById("sheetCounter");
+
+      const pdSubtitle = document.getElementById("pdSubtitle");
+      const pdNow = document.getElementById("pdNow");
+      const pdOld = document.getElementById("pdOld");
+      const pdSaveBadge = document.getElementById("pdSaveBadge");
+      const pdPromoTime = document.getElementById("pdPromoTime");
+      const pdUpdated = document.getElementById("pdUpdated");
+      const pdApiNote = document.getElementById("pdApiNote");
+
+      const simToast = document.getElementById("simToast");
+      let simToastTimer = null;
 
       const tabButtons = document.querySelectorAll(".sheet-tab-btn");
       const tabPanes = {
@@ -9996,23 +10225,34 @@
         }
       }
 
+      function compareReviewsCount(p) {
+        const a = getApiData(p);
+        return a ? (parseInt(String(a.reviews).replace(/\./g, ""), 10) || 0) : 0;
+      }
+
       function compareProductsByKey(a, b, key) {
-        if (key === "rareFirst") {
-          if (Boolean(a.isRare) !== Boolean(b.isRare)) return a.isRare ? -1 : 1;
-          return String(a.shortTitle).localeCompare(String(b.shortTitle), "it");
-        }
+        const A = getApiData(a) || { price: 0, rating: "0" };
+        const B = getApiData(b) || { price: 0, rating: "0" };
+        if (key === "priceAsc") return A.price - B.price;
+        if (key === "priceDesc") return B.price - A.price;
+        if (key === "discountDesc") return getDiscountPct(b) - getDiscountPct(a);
+        if (key === "ratingDesc") return (parseFloat(B.rating) || 0) - (parseFloat(A.rating) || 0);
+        if (key === "reviewsDesc") return compareReviewsCount(b) - compareReviewsCount(a);
         if (key === "titleAsc") return String(a.shortTitle).localeCompare(String(b.shortTitle), "it");
         if (key === "categoryAsc") return String(a.category).localeCompare(String(b.category), "it") || String(a.shortTitle).localeCompare(String(b.shortTitle), "it");
         return 0;
       }
 
       const COMPARE_SORT_LABELS = {
-        categoryAsc: "Categoria A → Z",
-        titleAsc: "Nome A → Z",
-        rareFirst: "Scelte rare prima"
+        priceAsc: "Prezzo ↑ (più basso)",
+        priceDesc: "Prezzo ↓ (più alto)",
+        discountDesc: "Sconto ↓",
+        ratingDesc: "Valutazione ↓",
+        reviewsDesc: "Recensioni ↓",
+        titleAsc: "Nome A → Z"
       };
-      // Scala verticale dei criteri editoriali del confronto
-      const COMPARE_LADDER = ["categoryAsc", "titleAsc", "rareFirst"];
+      // Scala verticale dei criteri del confronto (dati API correnti)
+      const COMPARE_LADDER = ["priceAsc", "priceDesc", "discountDesc", "ratingDesc", "reviewsDesc", "titleAsc"];
       let compareDragPointerId = null;
       let compareDragStartY = 0;
       let compareDragDy = 0;
@@ -10050,7 +10290,7 @@
       }
 
       function getSortedCompareProducts() {
-        const key = compareSortSelect ? compareSortSelect.value : "categoryAsc";
+        const key = compareSortSelect ? compareSortSelect.value : "priceAsc";
         const products = state.selectedIds.map(function (id) { return PROD_BY_ID[id]; }).filter(Boolean);
         return products.sort(function (a, b) {
           return compareProductsByKey(a, b, key) || String(a.id).localeCompare(String(b.id));
@@ -10074,18 +10314,30 @@
         title.className = "compare-tile-title";
         title.textContent = p.shortTitle;
 
+        const api = getApiData(p);
+        const price = document.createElement("div");
+        price.className = "compare-tile-price";
+        price.textContent = api ? formatEuro(api.price) : "—";
+
         const meta = document.createElement("div");
         meta.className = "compare-tile-meta";
+        if (api) {
+          const ratingTag = document.createElement("span");
+          ratingTag.className = "compare-tag";
+          ratingTag.textContent = "★ " + api.rating;
+          meta.appendChild(ratingTag);
+          const disc = getDiscountBadge(p);
+          if (disc) {
+            const discTag = document.createElement("span");
+            discTag.className = "compare-tag is-disc";
+            discTag.textContent = disc + " vs rif.";
+            meta.appendChild(discTag);
+          }
+        }
         const catTag = document.createElement("span");
         catTag.className = "compare-tag";
         catTag.textContent = p.category;
         meta.appendChild(catTag);
-        if (p.isRare) {
-          const rareTag = document.createElement("span");
-          rareTag.className = "compare-tag is-disc";
-          rareTag.textContent = "★ Rara";
-          meta.appendChild(rareTag);
-        }
 
         const removeBtn = document.createElement("button");
         removeBtn.type = "button";
@@ -10105,6 +10357,7 @@
 
         tile.appendChild(img);
         tile.appendChild(title);
+        tile.appendChild(price);
         tile.appendChild(meta);
         tile.appendChild(removeBtn);
         return tile;
@@ -10119,11 +10372,13 @@
         if (!compareTable) return;
         compareTable.innerHTML = "";
         const rows = [
+          ["Prezzo oggi", function (p) { const a = getApiData(p); return a ? formatEuro(a.price) : "—"; }],
+          ["Riferimento", function (p) { const a = getApiData(p); return (a && a.oldPrice && a.oldPrice > a.price) ? formatEuro(a.oldPrice) : "—"; }],
+          ["Sconto", function (p) { const d = getDiscountBadge(p); return d ? (d + " sul riferimento") : "—"; }],
+          ["Valutazione", function (p) { const a = getApiData(p); return a ? ("★ " + a.rating + " (" + a.reviews + ")") : "—"; }],
           ["Categoria", function (p) { return p.category; }],
-          ["In evidenza", function (p) { return p.isRare ? "★ Scelta rara" : "Scheda demo"; }],
           ["Punto di forza", function (p) { return truncateForCompare((p.pros && p.pros[0]) ? p.pros[0] : "—", 150); }],
-          ["Difetto onesto", function (p) { return truncateForCompare(p.con || "—", 150); }],
-          ["Ideale per chi", function (p) { return truncateForCompare(p.idealFor || "—", 150); }]
+          ["Difetto onesto", function (p) { return truncateForCompare(p.con || "—", 150); }]
         ];
         const thead = document.createElement("thead");
         const headTr = document.createElement("tr");
@@ -10672,7 +10927,7 @@
       function updateStatusPill() {
         if (!statusPillText) return;
         const total = PRODUCTS.length;
-        statusPillText.textContent = total + "/" + total + " schede demo";
+        statusPillText.textContent = total + "/" + total + " · API simulata 15:42";
       }
 
       function setCatalogInfoOpen(open) {
@@ -10737,15 +10992,15 @@
         for (let i = 0; i < counts.length; i++) counts[i].textContent = String(PRODUCTS.length);
         updateStatusPill();
 
-        // Mini-box info catalogo della demo
+        // Mini-box info catalogo della simulazione API
         if (catalogInfoBox) {
           catalogInfoBox.innerHTML = "";
           const lines = [
-            "Questa è una demo: sul muro vivono " + PRODUCTS.length + " schede editoriali. Non mostriamo prezzi, sconti, valutazioni, recensioni o foto Amazon.",
-            "Le immagini sono placeholder grafici originali generati al volo; nessun dato di prodotto viene aggiornato in tempo reale.",
+            "Simulazione API: sul muro vivono " + PRODUCTS.length + " schede con prezzi, sconti, valutazioni, recensioni e disponibilità inventati. Servono a mostrare il layout conforme alle linee guida quando arriveranno i dati reali da PA-API / Creators API.",
+            "Le immagini sono placeholder grafici originali generati al volo; nessuna foto Amazon è salvata nel repository.",
             "Ogni scheda dichiara almeno un difetto onesto, così sai cosa aspettarti prima di approfondire.",
-            "Nessun link affiliato è attivo in questa versione: i pulsanti verso Amazon.it aprono la scheda prodotto senza tag.",
-            "Legenda: «★ Scelta rara» = selezione editoriale; «🆕 Aggiunto di recente» = entrato nell'ultimo ampliamento; «3 Pro • 1 Difetto» = sintesi della scheda."
+            "Nessun link affiliato è attivo in questa versione: il CTA mostra solo come funzionerà con il tag reale; restano vietati alert prezzo, storico prezzi e confronto multi-store.",
+            "Legenda: «vs rif.» = confronto con il prezzo di riferimento API corrente; «★ Scelta rara» = selezione editoriale; «🆕 Aggiunto di recente» = entrato nell'ultimo ampliamento; «3 Pro • 1 Difetto» = sintesi della scheda."
           ];
           for (let i = 0; i < lines.length; i++) {
             const p = document.createElement("p");
@@ -10839,7 +11094,7 @@
         try { alreadySeen = localStorage.getItem(FIRST_VISIT_KEY) === "1"; } catch (_) {}
         if (alreadySeen) return;
         try { localStorage.setItem(FIRST_VISIT_KEY, "1"); } catch (_) {}
-        firstVisitToast.textContent = "Trascina o lancia il muro. " + PRODUCTS.length + " schede demo con contenuti editoriali originali e il difetto onesto dichiarato.";
+        firstVisitToast.textContent = "Simulazione API: " + PRODUCTS.length + " schede con prezzi, sconti, rating e recensioni inventati per mostrare il layout conforme.";
         firstVisitToast.hidden = false;
         requestAnimationFrame(function () {
           firstVisitToast.classList.add("is-visible");
@@ -10941,13 +11196,21 @@
 
       function sortProductRows() {
         const key = productSortSelect ? productSortSelect.value : "default";
+        function apiOf(item) { return getApiData(item.product) || { price: 0, rating: "0" }; }
         for (let g = 0; g < categoryGroups.length; g++) {
           const grp = categoryGroups[g];
           const sorted = grp.items.slice().sort(function (a, b) {
             if (key === "default") return a.order - b.order;
             if (key === "titleAsc") return String(a.product.shortTitle).localeCompare(String(b.product.shortTitle), "it") || a.order - b.order;
             if (key === "categoryAsc") return String(a.product.category).localeCompare(String(b.product.category), "it") || a.order - b.order;
-            return a.order - b.order;
+            const A = apiOf(a), B = apiOf(b);
+            let d = 0;
+            if (key === "priceAsc") d = A.price - B.price;
+            else if (key === "priceDesc") d = B.price - A.price;
+            else if (key === "discountDesc") d = getDiscountPct(b.product) - getDiscountPct(a.product);
+            else if (key === "ratingDesc") d = (parseFloat(B.rating) || 0) - (parseFloat(A.rating) || 0);
+            else if (key === "reviewsDesc") d = compareReviewsCount(b.product) - compareReviewsCount(a.product);
+            return Math.abs(d) > 1e-9 ? d : a.order - b.order;
           });
           grp.items = sorted;
           for (let i = 0; i < sorted.length; i++) grp.bodyUl.appendChild(sorted[i].li);
@@ -11364,8 +11627,9 @@
             btn.type = "button";
             btn.className = "product-row" + (p.isRare ? " is-rare" : "");
             btn.setAttribute("data-product-id", p.id);
+            const rowApi = getApiData(p);
             btn.setAttribute("aria-label",
-              p.shortTitle + (p.isRare ? ", scelta rara" : "") + ". Apri la scheda prodotto.");
+              p.shortTitle + (rowApi ? ", " + formatEuro(rowApi.price) : "") + (p.isRare ? ", scelta rara" : "") + ". Apri la scheda prodotto.");
 
             const thumb = document.createElement("img");
             thumb.className = "product-row-thumb" + (p.darkStage ? " is-dark" : "");
@@ -11419,15 +11683,30 @@
             const bottom = document.createElement("div");
             bottom.className = "product-row-bottom";
 
-            const demoTag = document.createElement("span");
-            demoTag.className = "product-row-price";
-            demoTag.textContent = "Scheda demo";
-            bottom.appendChild(demoTag);
+            if (rowApi) {
+              const priceEl = document.createElement("span");
+              priceEl.className = "product-row-price";
+              priceEl.textContent = formatEuro(rowApi.price);
+              bottom.appendChild(priceEl);
 
-            const editorialTag = document.createElement("span");
-            editorialTag.className = "product-row-rating";
-            editorialTag.textContent = "3 Pro · 1 Difetto";
-            bottom.appendChild(editorialTag);
+              if (rowApi.oldPrice && rowApi.oldPrice > rowApi.price) {
+                const oldEl = document.createElement("span");
+                oldEl.className = "product-row-old";
+                oldEl.textContent = formatEuro(rowApi.oldPrice);
+                bottom.appendChild(oldEl);
+              }
+              const discStr = getDiscountBadge(p);
+              if (discStr) {
+                const saveEl = document.createElement("span");
+                saveEl.className = "product-row-save";
+                saveEl.textContent = discStr + " vs rif.";
+                bottom.appendChild(saveEl);
+              }
+              const ratingEl = document.createElement("span");
+              ratingEl.className = "product-row-rating";
+              ratingEl.textContent = "★ " + rowApi.rating + " (" + rowApi.reviews + ")";
+              bottom.appendChild(ratingEl);
+            }
 
             info.appendChild(top);
             info.appendChild(title);
@@ -11596,6 +11875,43 @@
         }
       }
 
+      function showSimToast(msg) {
+        if (!simToast) return;
+        simToast.textContent = msg;
+        simToast.classList.add("is-visible");
+        clearTimeout(simToastTimer);
+        simToastTimer = setTimeout(function () { simToast.classList.remove("is-visible"); }, 3400);
+      }
+
+      function updateSheetPriceUI(p) {
+        const api = getApiData(p);
+        if (!api) return;
+        const disc = getDiscountPct(p);
+        if (pdNow) pdNow.textContent = formatEuro(api.price);
+        if (pdSubtitle) {
+          pdSubtitle.textContent = api.available
+            ? "Prezzo attuale e disponibilità forniti da API simulata. Il prezzo può variare: controlla sempre la scheda Amazon aggiornata."
+            : "Prodotto non disponibile nell'ultimo aggiornamento API simulato: in produzione verrebbe nascosto o mostrato senza link d'acquisto.";
+        }
+        if (pdOld) {
+          if (api.oldPrice && api.oldPrice > api.price) {
+            pdOld.textContent = formatEuro(api.oldPrice);
+            pdOld.style.display = "inline";
+          } else {
+            pdOld.textContent = "";
+            pdOld.style.display = "none";
+          }
+        }
+        if (pdSaveBadge) {
+          pdSaveBadge.textContent = disc > 0 ? ("-" + disc + "% sul riferimento") : "Dato API simulato";
+        }
+        if (pdPromoTime) pdPromoTime.textContent = api.available ? "✓ Disponibile su Amazon.it" : "Non disponibile ora";
+        if (pdUpdated) pdUpdated.textContent = "Aggiornato " + api.updatedAt;
+        if (pdApiNote) {
+          pdApiNote.textContent = "Dati aggiornati via API il " + api.updatedAt + " (simulazione) · il prezzo valido è sempre quello mostrato su Amazon.it al momento dell'acquisto.";
+        }
+      }
+
       function openProductSheet(p, fromHistory) {
         if (!p) return;
         if (!state.sheetOpen) lastFocusedBeforeSheet = document.activeElement;
@@ -11608,14 +11924,22 @@
         sheetCatBadge.textContent = p.category.toUpperCase();
 
         if (p.isRare) {
-          sheetRareOrDealBadge.textContent = "★ Scelta rara";
+          sheetRareOrDealBadge.textContent = "★ Scelta rara · API simulata";
           sheetRareOrDealBadge.className = "meta-pill meta-pill-rare";
         } else {
-          sheetRareOrDealBadge.textContent = "Scheda demo";
+          sheetRareOrDealBadge.textContent = "Dati API simulati";
           sheetRareOrDealBadge.className = "meta-pill meta-pill-deal";
         }
 
         sheetTitle.textContent = p.fullTitle;
+        const apiForSheet = getApiData(p);
+        if (apiForSheet) {
+          if (sheetStars) sheetStars.textContent = "★ " + apiForSheet.rating;
+          if (sheetReviews) sheetReviews.textContent = "(" + apiForSheet.reviews + " recensioni)";
+          if (sheetAvailability) {
+            sheetAvailability.innerHTML = apiForSheet.available ? "<b>✓</b> Disponibile su Amazon.it" : "<b>!</b> Non disponibile ora";
+          }
+        }
         const productPos = getProductIndex(p);
         if (sheetCounter) sheetCounter.textContent = productPos >= 0 ? ((productPos + 1) + "/" + PRODUCTS.length) : "";
 
@@ -11701,7 +12025,8 @@
         boxContents.appendChild(st);
         boxContents.appendChild(document.createTextNode(p.inBox));
 
-        if (ctaAmazonLabel) ctaAmazonLabel.textContent = "Vedi la scheda su Amazon.it ↗";
+        updateSheetPriceUI(p);
+        if (ctaAmazonLabel) ctaAmazonLabel.textContent = (apiForSheet && !apiForSheet.available) ? "Non disponibile ora" : "Vedi su Amazon.it ↗";
 
         // Verdetto + 3 Pro + 1 Difetto Onesto + Ideale per chi
         verdictText.textContent = p.verdict;
@@ -11734,7 +12059,7 @@
         renderCommunityUI(p);
         renderWatchUI(p);
 
-        if (ctaAmazonBtn) ctaAmazonBtn.href = buildAmazonProductUrl(p);
+        if (ctaAmazonBtn) ctaAmazonBtn.href = "#";
 
         updateSheetSwipeHint();
         activateTab("studio");
@@ -12334,18 +12659,22 @@
         if (document.visibilityState === "hidden") resetTransientInputState();
       });
 
-      /* CTA Amazon: link diretto senza tag affiliato (demo) */
-      function buildAmazonProductUrl(p) {
-        return "https://www.amazon.it/dp/" + p.asin;
+      /* CTA Amazon: struttura pronta per il link affiliato reale (disattivato in simulazione) */
+      function buildAmazonAffiliateUrlSim(p) {
+        return "https://www.amazon.it/dp/" + encodeURIComponent(p.asin) + "?tag=IL-TUO-TAG-21";
       }
 
       ctaAmazonBtn.addEventListener("click", function (e) {
-        if (!currentProduct) {
-          e.preventDefault();
-          return;
-        }
+        e.preventDefault();
+        if (!currentProduct) return;
         safeVibrate(10);
         soundEngine.tick(0.5);
+        const api = getApiData(currentProduct);
+        if (api && !api.available) {
+          showSimToast("Simulazione: prodotto non disponibile, il CTA verrebbe rimosso.");
+          return;
+        }
+        showSimToast("Simulazione API: con le chiavi reali questo CTA aprirebbe " + buildAmazonAffiliateUrlSim(currentProduct) + " con rel=\"sponsored noopener noreferrer\" e tag affiliato, senza copia link.");
       });
 
       function copyWithExecCommand(url) {
