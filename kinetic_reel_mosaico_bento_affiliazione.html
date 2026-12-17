@@ -415,11 +415,34 @@
       color: #FFFFFF;
     }
 
+    .wall-hero-info-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 13px;
+      margin-top: 18px;
+      font-size: 10.8px;
+      font-weight: 650;
+    }
+
+    .wall-hero-info-links a {
+      color: #A7AEBD;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+    }
+
+    .wall-hero-info-links a:hover {
+      color: #F4BC82;
+      border-bottom-color: rgba(244, 180, 106, 0.5);
+    }
+
     .wall-hero.is-active .wall-hero-kicker,
     .wall-hero.is-active .wall-hero-title,
     .wall-hero.is-active .wall-hero-sub,
     .wall-hero.is-active .wall-hero-suggestions,
-    .wall-hero.is-active .wall-hero-skip {
+    .wall-hero.is-active .wall-hero-skip,
+    .wall-hero.is-active .wall-hero-info-links {
       display: none;
     }
 
@@ -1089,6 +1112,27 @@
       font-size: 12.5px;
       color: var(--text-secondary);
       padding: 26px 12px;
+    }
+
+    .list-info-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .list-info-links a {
+      color: #A7AEBD;
+      text-decoration: none;
+    }
+
+    .list-info-links a:hover {
+      color: #F4BC82;
     }
 
     .product-list li[hidden] {
@@ -2506,6 +2550,19 @@
 
     .legal-panel-text strong {
       color: #F5F6F8;
+    }
+
+    .legal-page-links a {
+      display: inline-block;
+      margin: 0 12px 6px 0;
+      color: #F4BC82;
+      font-weight: 750;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(244, 180, 106, 0.35);
+    }
+
+    .legal-page-links a:hover {
+      border-bottom-color: #F4BC82;
     }
 
     .affiliate-disclosure-bar.is-sim {
@@ -4139,6 +4196,15 @@
         <button class="wall-hero-sug" data-query="altro negozio" type="button">🏬 altro negozio</button>
       </div>
       <button id="wallHeroSkip" class="wall-hero-skip" type="button">Esplora il muro senza cercare ↓</button>
+      <nav class="wall-hero-info-links" aria-label="Pagine informative">
+        <a href="chi-siamo.html">Chi siamo</a>
+        <a href="metodo-editoriale.html">Metodo editoriale</a>
+        <a href="contatti.html">Contatti</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="cookie-policy.html">Cookie</a>
+        <a href="termini.html">Termini</a>
+        <a href="affiliazione.html">Affiliazione</a>
+      </nav>
     </div>
   </section>
 
@@ -4187,6 +4253,15 @@
       <p id="productSearchStatus" class="list-search-status" role="status" aria-live="polite"></p>
       <div id="productGroups" class="product-groups"></div>
       <p id="productSearchEmpty" class="list-empty" hidden>Nessun prodotto trovato. Prova con un altro termine.</p>
+      <nav class="list-info-links" aria-label="Pagine informative">
+        <a href="chi-siamo.html">Chi siamo</a>
+        <a href="metodo-editoriale.html">Metodo editoriale</a>
+        <a href="contatti.html">Contatti</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="cookie-policy.html">Cookie</a>
+        <a href="termini.html">Termini</a>
+        <a href="affiliazione.html">Affiliazione</a>
+      </nav>
     </div>
   </section>
 
@@ -4483,6 +4558,19 @@
       <div class="profile-card">
         <div class="profile-card-title">Contenuti e marchi</div>
         <p class="legal-panel-text">Amazon e i marchi dei prodotti citati appartengono ai rispettivi titolari. KINETIC REEL è una demo indipendente e non è un sito ufficiale Amazon.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-title">Pagine informative</div>
+        <p class="legal-panel-text legal-page-links">
+          <a href="chi-siamo.html">Chi siamo</a>
+          <a href="metodo-editoriale.html">Metodo editoriale</a>
+          <a href="contatti.html">Contatti</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="cookie-policy.html">Cookie policy</a>
+          <a href="termini.html">Termini e condizioni</a>
+          <a href="affiliazione.html">Informativa affiliazione</a>
+        </p>
       </div>
     </div>
   </section>
