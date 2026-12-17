@@ -4176,10 +4176,10 @@
     <div class="wall-hero-inner">
       <div class="wall-hero-kicker">MIRA · il muro vivo · multi-store demo</div>
       <h1 class="wall-hero-title">Trova il punto.</h1>
-      <p class="wall-hero-sub">MIRA è il muro vivo dove cercare tra prodotti e negozi diversi. Cerca o filtra: il muro si sposta sulle schede trovate. Da 60 a centinaia di prodotti, ogni scheda resta ordinata, con store dichiarato e difetto onesto.</p>
+      <p class="wall-hero-sub">MIRA è il muro vivo dove cercare tra prodotti e negozi diversi. Scrivi come parli: «lampada per scrivania sotto 40€», «cuffie tech», «solo Amazon». Il muro si sposta sulle schede trovate.</p>
       <div class="wall-hero-search">
         <span class="wall-hero-search-icon" aria-hidden="true">⌕</span>
-        <input id="wallHeroInput" class="wall-hero-input" type="search" placeholder="Cerca prodotto, categoria o negozio…" aria-label="Cerca sul muro" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+        <input id="wallHeroInput" class="wall-hero-input" type="search" placeholder="Scrivi come parli: lampada sotto 40€, cuffie tech…" aria-label="Cerca sul muro" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
         <button id="wallHeroClear" class="wall-hero-clear" type="button" aria-label="Cancella ricerca" hidden>✕</button>
       </div>
       <div class="wall-hero-filters" role="group" aria-label="Filtra per negozio">
@@ -12136,19 +12136,174 @@
         return p._wallSearchText;
       }
 
+      // Ricerca in linguaggio naturale: stopword, sinonimi, prezzo, valutazione
+      const WALL_STOPWORDS = new Set([
+        "vorrei", "voglio", "cerco", "cercando", "trovare", "trova", "serve", "servirebbe", "mi",
+        "qualcosa", "qualche", "cosa", "cose", "roba", "oggetto", "oggetti", "prodotto", "prodotti",
+        "per", "da", "di", "con", "che", "un", "una", "uno", "il", "lo", "la", "i", "gli", "le",
+        "e", "o", "ma", "in", "su", "al", "alla", "della", "del", "dei", "delle", "te", "a",
+        "molto", "piu", "meno", "buono", "buona", "bello", "bella", "utile", "ideale", "migliore",
+        "consiglio", "consigli", "sarebbe", "euro", "eur", "circa", "sotto", "sopra", "entro", "fino",
+        "max", "massimo", "min", "minimo", "oltre", "tra", "fra", "almeno", "stelle", "star",
+        "solo", "soltanto", "amazon", "altro", "altri", "negozio", "negozi"
+      ]);
+
+      const WALL_SYNONYMS = {
+        "pc": ["scrivania", "supporto", "laptop", "tech"],
+        "laptop": ["scrivania", "supporto", "pc"],
+        "ufficio": ["scrivania", "lampada", "tastiera", "mouse"],
+        "lavoro": ["scrivania", "tech"],
+        "caffe": ["caffe", "espresso", "moka", "macinacaffe", "colazione"],
+        "espresso": ["caffe", "macchina", "moka"],
+        "colazione": ["caffe", "cucina", "bollitore"],
+        "palestra": ["sport", "tappetino", "manubri", "allenamento"],
+        "allenamento": ["sport", "tappetino", "manubri", "palestra"],
+        "valigia": ["viaggio", "organizer", "zaino", "valigetta"],
+        "viaggio": ["viaggio", "zaino", "valigia", "borraccia", "organizer"],
+        "cucina": ["cucina", "padella", "bilancia", "contenitori", "frullatore"],
+        "bellezza": ["beauty", "cura", "specchio", "rasoio", "spazzolino"],
+        "casa": ["casa", "lampada", "diffusore", "umidificatore", "zerbino"],
+        "auto": ["auto", "compressore", "supporto", "aspirapolvere", "caricatore"],
+        "bricolage": ["fai", "toolbox", "cacciavite", "metro laser", "livella"],
+        "attrezzi": ["fai", "toolbox", "cacciavite", "metro laser", "livella"],
+        "elettronica": ["tech", "cuffie", "speaker", "power bank", "webcam", "hub"],
+        "cuffie": ["cuffie", "headphone", "auricolari"],
+        "musica": ["speaker", "cuffie"],
+        "lampada": ["lampada"],
+        "luce": ["lampada", "luce"],
+        "lettura": ["lampada", "scrivania"],
+        "letto": ["lampada", "casa"],
+        "scrivania": ["scrivania", "supporto", "lampada", "tastiera", "mouse", "tappetino"],
+        "salute": ["salute", "bilancia", "termometro", "massaggiatore", "igrometro"],
+        "benessere": ["salute", "massaggiatore", "relax", "lampada"],
+        "umidita": ["casa", "umidificatore", "termometro", "igrometro"]
+      };
+
+      function parseNaturalQuery(raw) {
+        const lower = String(raw || "").toLowerCase().replace(/,/g, ".");
+        let work = " " + lower + " ";
+        let maxPrice = null;
+        let minPrice = null;
+        let minRating = null;
+        let storeIntent = null;
+        if (/\bamazon(?:\.it)?\b/.test(lower)) storeIntent = "amazon";
+        else if (/\b(?:altro|altri)\s+negoz(?:io|i)\b/.test(lower)) storeIntent = "other";
+
+        const rangeRe = /(?:tra|fra|da)\s*(\d+(?:\.\d+)?)\s*(?:e|a|-)\s*(\d+(?:\.\d+)?)\s*(?:€|euro)?/;
+        const rm = work.match(rangeRe);
+        if (rm) {
+          let a = parseFloat(rm[1]), b = parseFloat(rm[2]);
+          if (isFinite(a) && isFinite(b)) {
+            if (a > b) { const tmp = a; a = b; b = tmp; }
+            minPrice = a;
+            maxPrice = b;
+          }
+          work = work.replace(rangeRe, " ");
+        }
+
+        const maxRe = /(?:sotto(?:\s+i)?|meno\s+di|sotto\s+a|max|massimo|entro|fino\s+a|non\s+oltre)\s*(\d+(?:\.\d+)?)\s*(?:€|euro)?/;
+        const mm = work.match(maxRe);
+        if (mm && maxPrice === null) {
+          const v = parseFloat(mm[1]);
+          if (isFinite(v)) maxPrice = v;
+          work = work.replace(maxRe, " ");
+        }
+
+        const minRe = /(?:sopra(?:\s+i)?|più\s+di|piu\s+di|oltre|min|minimo|almeno|da)\s*(\d+(?:\.\d+)?)\s*(?:€|euro)/;
+        const mn = work.match(minRe);
+        if (mn && minPrice === null) {
+          const v = parseFloat(mn[1]);
+          if (isFinite(v)) minPrice = v;
+          work = work.replace(minRe, " ");
+        }
+
+        const ratingRe = /(?:almeno\s*)?(\d(?:\.\d)?)\s*(?:stelle|star|\/5)/;
+        const mr = work.match(ratingRe);
+        if (mr) {
+          const r = parseFloat(mr[1]);
+          if (isFinite(r) && r >= 1 && r <= 5) minRating = r;
+          work = work.replace(ratingRe, " ");
+        }
+
+        const rawTokens = normalizeSearchText(work).split(/\s+/).filter(Boolean);
+        const groups = [];
+        const seen = new Set();
+        rawTokens.forEach(function (tok) {
+          if (tok.length < 2) return;
+          if (/^\d+$/.test(tok)) return;
+          if (WALL_STOPWORDS.has(tok)) return;
+          if (seen.has(tok)) return;
+          const syn = WALL_SYNONYMS[tok] || [];
+          const group = [tok].concat(syn);
+          group.forEach(function (g) { seen.add(g); });
+          groups.push(group);
+        });
+
+        const constraints = [];
+        if (minPrice !== null && maxPrice !== null) constraints.push("tra " + formatEuro(minPrice) + " e " + formatEuro(maxPrice));
+        else if (maxPrice !== null) constraints.push("max " + formatEuro(maxPrice));
+        else if (minPrice !== null) constraints.push("min " + formatEuro(minPrice));
+        if (minRating !== null) constraints.push("★ " + String(minRating).replace(".", ",") + "+");
+
+        return { groups: groups, maxPrice: maxPrice, minPrice: minPrice, minRating: minRating, storeIntent: storeIntent, constraintText: constraints.join(" · ") };
+      }
+
       function getWallHeroMatches() {
         const raw = wallHeroInput ? wallHeroInput.value.trim() : "";
-        const tokens = normalizeSearchText(raw).split(/\s+/).filter(Boolean);
-        return PRODUCTS.filter(function (p) {
-          if (heroStoreFilter === "amazon" && isOtherStore(p)) return false;
-          if (heroStoreFilter === "other" && !isOtherStore(p)) return false;
-          if (!tokens.length) return true;
+        const parsed = parseNaturalQuery(raw);
+        const storeFilter = parsed.storeIntent || heroStoreFilter;
+        const candidates = [];
+        const groupHits = new Array(parsed.groups.length).fill(0);
+
+        for (let i = 0; i < PRODUCTS.length; i++) {
+          const p = PRODUCTS[i];
+          if (storeFilter === "amazon" && isOtherStore(p)) continue;
+          if (storeFilter === "other" && !isOtherStore(p)) continue;
+          const api = getApiData(p);
+          if (parsed.maxPrice !== null && (!api || api.price > parsed.maxPrice)) continue;
+          if (parsed.minPrice !== null && (!api || api.price < parsed.minPrice)) continue;
+          if (parsed.minRating !== null && (!api || (parseFloat(api.rating) || 0) < parsed.minRating)) continue;
+          if (!parsed.groups.length) {
+            candidates.push({ p: p, hits: [], score: 0 });
+            continue;
+          }
           const hay = getWallSearchText(p);
-          for (let i = 0; i < tokens.length; i++) {
-            if (hay.indexOf(tokens[i]) === -1) return false;
+          const hits = [];
+          for (let g = 0; g < parsed.groups.length; g++) {
+            const group = parsed.groups[g];
+            let hit = false;
+            for (let k = 0; k < group.length; k++) {
+              const alt = group[k];
+              if (alt && alt.length >= 2 && hay.indexOf(alt) !== -1) { hit = true; break; }
+            }
+            if (hit) { hits.push(g); groupHits[g]++; }
+          }
+          if (hits.length > 0) candidates.push({ p: p, hits: hits, score: hits.length });
+        }
+
+        if (!parsed.groups.length) {
+          return candidates.map(function (c) { return c.p; });
+        }
+
+        // Un gruppo che non trova nessun prodotto viene ignorato (es. "lavorare" in "cuffie per lavorare").
+        const activeGroups = [];
+        for (let g = 0; g < groupHits.length; g++) {
+          if (groupHits[g] > 0) activeGroups.push(g);
+        }
+        if (!activeGroups.length) return [];
+
+        const filtered = candidates.filter(function (c) {
+          for (let i = 0; i < activeGroups.length; i++) {
+            if (c.hits.indexOf(activeGroups[i]) === -1) return false;
           }
           return true;
         });
+
+        filtered.sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          return String(a.p.id).localeCompare(String(b.p.id));
+        });
+        return filtered.map(function (c) { return c.p; });
       }
 
       function applyWallProducts(list) {
@@ -12226,11 +12381,14 @@
         }
 
         const matches = getWallHeroMatches();
-        const storeSuffix = heroStoreFilter === "other" ? " · Altro negozio demo" : (heroStoreFilter === "amazon" ? " · Solo Amazon" : "");
+        const parsedStatus = parseNaturalQuery(rawQuery);
+        const effectiveStore = parsedStatus.storeIntent || heroStoreFilter;
+        const storeSuffix = effectiveStore === "other" ? " · Altro negozio demo" : (effectiveStore === "amazon" ? " · Solo Amazon" : "");
+        const constraintSuffix = parsedStatus.constraintText ? (" · " + parsedStatus.constraintText) : "";
 
         if (!matches.length) {
           if (wallHeroStatus) {
-            wallHeroStatus.textContent = "Nessun risultato sul muro per \u201c" + rawQuery + "\u201d" + storeSuffix + ". Prova un'altra parola o cambia filtro.";
+            wallHeroStatus.textContent = "Nessun risultato sul muro per \u201c" + rawQuery + "\u201d" + storeSuffix + constraintSuffix + ". Prova un'altra frase o cambia filtro.";
           }
           restoreWallFromHeroSearch();
           return;
@@ -12238,7 +12396,7 @@
 
         const idsKey = matches.map(function (p) { return p.id; }).join(",");
         if (wallHeroStatus) {
-          wallHeroStatus.textContent = matches.length + (matches.length === 1 ? " risultato sul muro" : " risultati sul muro") + storeSuffix + " · il muro si muove tra i risultati";
+          wallHeroStatus.textContent = matches.length + (matches.length === 1 ? " risultato sul muro" : " risultati sul muro") + storeSuffix + constraintSuffix + " · il muro si muove tra i risultati";
         }
         if (idsKey !== heroLastMatchesKey) {
           heroLastMatchesKey = idsKey;
