@@ -1845,8 +1845,7 @@
     .sheet-tab-btn:focus-visible,
     .sheet-close-btn:focus-visible,
     .hud-pill-btn:focus-visible,
-    .cta-amazon-btn:focus-visible,
-    .at-copy-btn:focus-visible {
+    .cta-amazon-btn:focus-visible {
       outline: 2px solid #8FE4BA;
       outline-offset: 2px;
     }
@@ -2077,6 +2076,7 @@
 
     .cta-amazon-btn {
       width: 100%;
+      box-sizing: border-box;
       border: none;
       border-radius: 13px;
       padding: 14px 16px;
@@ -2090,6 +2090,7 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
+      text-decoration: none;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
       transition: transform 0.12s ease;
     }
@@ -2104,63 +2105,6 @@
       line-height: 1.35;
       color: #9EA6B7;
       text-align: center;
-    }
-
-    .affiliate-toast {
-      margin-top: 9px;
-      padding: 9px 11px;
-      border-radius: 11px;
-      background: #1B1F28;
-      border: 1px solid rgba(217, 138, 60, 0.5);
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .affiliate-toast.is-visible {
-      display: flex;
-    }
-
-    .at-title {
-      font-size: 11.2px;
-      font-weight: 750;
-      color: #F4BC82;
-    }
-
-    .at-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .at-url {
-      flex: 1;
-      min-width: 0;
-      background: #111319;
-      border: 1px solid #2B313E;
-      border-radius: 7px;
-      padding: 6px 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.6px;
-      color: #D2D8E6;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      user-select: all;
-      -webkit-user-select: all;
-    }
-
-    .at-copy-btn {
-      border: 1px solid #3D4557;
-      background: #272D3A;
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 11.2px;
-      font-weight: 750;
-      padding: 6px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
     .amazon-disclaimer {
@@ -3949,18 +3893,10 @@
         <button id="sheetShowOnWallBtn" class="sheet-sec-btn sheet-wall-btn" type="button" aria-label="Vedi sul muro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Vedi sul muro</span></button>
         <button id="sheetShareBtn" class="sheet-sec-btn sheet-share-btn" type="button" aria-label="Condividi questo prodotto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M5 20h14"></path></svg><span>Condividi</span></button>
       </div>
-      <button id="ctaAmazonBtn" class="cta-amazon-btn" type="button">
+      <a id="ctaAmazonBtn" class="cta-amazon-btn" href="#" target="_blank" rel="sponsored noopener noreferrer">
         <span id="ctaAmazonLabel">Vedi offerta su Amazon ↗</span>
-      </button>
+      </a>
       <p id="ctaMicroNote" class="cta-micro-note">Prezzo rilevato il 16/12/2026 su Amazon.it • Nessun sovrapprezzo per te.</p>
-
-      <div id="affiliateToast" class="affiliate-toast" role="status" aria-live="polite">
-        <div id="atTitle" class="at-title">Link affiliato Amazon.it pronto:</div>
-        <div class="at-row">
-          <div id="atUrl" class="at-url">https://www.amazon.it/dp/...</div>
-          <button id="atCopyBtn" class="at-copy-btn" type="button">Copia link</button>
-        </div>
-      </div>
 
       <p class="amazon-disclaimer">
         In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.
@@ -10723,10 +10659,6 @@
 
       const ctaAmazonBtn = document.getElementById("ctaAmazonBtn");
       const ctaAmazonLabel = document.getElementById("ctaAmazonLabel");
-      const affiliateToast = document.getElementById("affiliateToast");
-      const atTitle = document.getElementById("atTitle");
-      const atUrl = document.getElementById("atUrl");
-      const atCopyBtn = document.getElementById("atCopyBtn");
 
       const viewToggleBtn = document.getElementById("viewToggleBtn");
       const viewToggleIcon = document.getElementById("viewToggleIcon");
@@ -12899,8 +12831,7 @@
         renderCommunityUI(p);
         renderWatchUI(p);
 
-        affiliateToast.classList.remove("is-visible");
-        atCopyBtn.textContent = "Copia link";
+        if (ctaAmazonBtn) ctaAmazonBtn.href = buildAmazonAffiliateUrl(p);
 
         updateSheetSwipeHint();
         activateTab("studio");
@@ -13512,44 +13443,19 @@
         }
       });
 
-      /* CTA Amazon con Toast Affiliato sicuro in try/catch + Copia Link */
+      /* CTA Amazon: link diretto cliccato dall'utente sul sito (niente copia link) */
       function buildAmazonAffiliateUrl(p) {
         return "https://www.amazon.it/dp/" + p.asin + "?tag=kineticreel-21";
       }
 
-      ctaAmazonBtn.addEventListener("click", function () {
-        if (!currentProduct) return;
-        const url = buildAmazonAffiliateUrl(currentProduct);
-        atUrl.textContent = url;
-        affiliateToast.classList.add("is-visible");
+      ctaAmazonBtn.addEventListener("click", function (e) {
+        if (!currentProduct) {
+          e.preventDefault();
+          return;
+        }
         safeVibrate(10);
-
-        // Apertura in nuova scheda tramite <a> con rel noopener/noreferrer:
-        // a differenza di window.open(..., "noopener") non apre popup e non
-        // restituisce un riferimento null che renderebbe inaffidabile l'esito.
-        try {
-          const link = document.createElement("a");
-          link.href = url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.style.display = "none";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        } catch (_) {}
-
-        atTitle.textContent = "Link affiliato Amazon.it pronto:";
+        soundEngine.tick(0.5);
       });
-
-      let copyFeedbackTimer = null;
-      function showCopyFeedback(ok) {
-        atCopyBtn.textContent = ok ? "Copiato ✓" : "Seleziona e copia";
-        safeVibrate(8);
-        clearTimeout(copyFeedbackTimer);
-        copyFeedbackTimer = setTimeout(function () {
-          atCopyBtn.textContent = "Copia link";
-        }, 2200);
-      }
 
       function copyWithExecCommand(url) {
         try {
@@ -13567,26 +13473,6 @@
           return false;
         }
       }
-
-      atCopyBtn.addEventListener("click", function () {
-        if (!currentProduct) return;
-        const url = buildAmazonAffiliateUrl(currentProduct);
-
-        // 1) API Clipboard moderna (asincrona: feedback solo dopo l'esito reale)
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(url).then(
-            function () { showCopyFeedback(true); },
-            function () {
-              // 2) Fallback sincrono se il permesso viene negato
-              showCopyFeedback(copyWithExecCommand(url));
-            }
-          );
-          return;
-        }
-
-        // 3) Fallback sincrono per contesti senza Clipboard API
-        showCopyFeedback(copyWithExecCommand(url));
-      });
 
       /* =========================================================================
          11. AVVIO IMMEDIATO & LOOP PRINCIPALE A PROVA DI IFRAME 0x0
