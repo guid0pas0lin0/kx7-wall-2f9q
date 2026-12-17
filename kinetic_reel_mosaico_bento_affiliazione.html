@@ -9478,6 +9478,7 @@
       }
 
       function drawStageOverlays(x, y, w, h, p, lodMid, lodNear) {
+        ctx.save();
         const api = getApiData(p);
         const disc = getDiscountBadge(p);
         const isFar = state.zoom < 0.58;
@@ -9546,6 +9547,7 @@
           ctx.fillText(api.available ? "✓ Su Amazon.it" : "Non disponibile", x + 48, y + h - 16);
           ctx.restore();
         }
+        ctx.restore();
       }
 
       // Footer card: prezzo API + riferimento + segnale editoriale "3 Pro • 1 Difetto"
@@ -9859,6 +9861,8 @@
 
         ctx.font = "600 10.2px -apple-system, BlinkMacSystemFont, sans-serif";
         ctx.fillStyle = "#E4E8F2";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
         wrapTwoLines(ctx, p.quote || p.hook, bx + 10, y + 62, bw - 18, 13.4);
 
         const padX = x + 14;
@@ -9877,6 +9881,8 @@
           ctx.save();
           ctx.globalAlpha *= lodNear;
           const apiD = getApiData(p);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
           if (apiD) {
             ctx.font = "750 10px -apple-system, BlinkMacSystemFont, sans-serif";
             ctx.fillStyle = apiD.available ? "#5BB4F7" : "#F2B778";
@@ -9949,6 +9955,8 @@
             ctx.globalAlpha *= lodNear;
             ctx.font = "550 10.9px -apple-system, BlinkMacSystemFont, sans-serif";
             ctx.fillStyle = "#B5BDCC";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "alphabetic";
             fitText(ctx, "✦ " + p.hook, padX, y + stageH + 72, innerW);
             ctx.restore();
           }
