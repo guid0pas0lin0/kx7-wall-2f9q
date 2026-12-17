@@ -4361,6 +4361,12 @@
         </div>
       </div>
 
+      <!-- Descrizione editoriale (contenuto nostro) -->
+      <div class="verdict-box">
+        <div class="block-kicker">Descrizione editoriale</div>
+        <p id="descriptionText" class="verdict-text"></p>
+      </div>
+
       <!-- Il Verdetto Sincero -->
       <div class="verdict-box">
         <div class="block-kicker">Il Verdetto Sincero</div>
@@ -7814,6 +7820,21 @@
         "Fai da te": ["Metro Laser", "Cacciavite", "Toolbox", "Livella", "Taglierino", "Set Punte"]
       };
 
+      const DEMO_CATEGORY_DESC = {
+        "Tech": "accessorio tech per l'uso quotidiano",
+        "Caffè": "soluzione caffè per casa o pausa veloce",
+        "Casa": "prodotto casa per comfort e organizzazione",
+        "Scrivania": "accessorio per organizzare la scrivania",
+        "EDC": "oggetto pratico da portare sempre con sé",
+        "Viaggio": "accessorio pratico per valigia e zaino",
+        "Cucina": "utensile per la cucina di ogni giorno",
+        "Beauty": "prodotto per la cura personale quotidiana",
+        "Salute": "accessorio per il benessere a casa",
+        "Auto": "accessorio utile per l'auto",
+        "Sport": "accessorio per allenamento e attività fisica",
+        "Fai da te": "strumento pratico per piccoli lavori"
+      };
+
       const DEMO_TITLES_USED = new Set(PRODUCTS.map(function (p) { return String(p.shortTitle || "").toLowerCase(); }));
 
       function demoHashInt(v) {
@@ -7829,6 +7850,7 @@
         const cat = cats[idx % cats.length];
         const types = DEMO_TYPES[cat];
         let shortTitle = "";
+        let chosenType = types[0];
         let attempt = 0;
         while (attempt < 80) {
           const seed = (idx + 1) * 2654435 + attempt * 40503 + n * 97 + cat.length * 131;
@@ -7838,6 +7860,7 @@
           const h4 = demoHashInt(seed + 101);
           const brand = DEMO_BRANDS[h1 % DEMO_BRANDS.length];
           const type = types[h2 % types.length];
+          chosenType = type;
           let modifier = DEMO_MODIFIERS[h3 % DEMO_MODIFIERS.length];
           if (type.toLowerCase().indexOf(modifier.toLowerCase()) !== -1) {
             modifier = DEMO_MODIFIERS[(h3 + 7) % DEMO_MODIFIERS.length];
@@ -7852,6 +7875,11 @@
         }
         DEMO_TITLES_USED.add(shortTitle.toLowerCase());
         const fullTitle = shortTitle + " — scheda demo " + cat + " (dati simulati)";
+        const catDesc = DEMO_CATEGORY_DESC[cat] || "prodotto demo per l'uso quotidiano";
+        const lowerType = chosenType.toLowerCase();
+        const demoHook = chosenType + " demo: " + catDesc + ".";
+        const demoQuote = "Scheda demo: " + lowerType + " per " + catDesc + ".";
+        const demoDescription = "Scheda demo di " + lowerType + ": " + catDesc + ". Descrizione editoriale originale e simulata, in attesa di verifica.";
         const isOther = store === "other";
         const id = isOther ? ("o" + (6 + n)) : ("p" + (60 + n));
         const asin = isOther ? ("DEMO-O" + String(n).padStart(3, "0")) : ("DEMO-A" + String(n).padStart(4, "0"));
@@ -7863,8 +7891,9 @@
           isRare: false,
           shortTitle: shortTitle,
           fullTitle: fullTitle,
-          hook: "Scheda demo · " + cat + " · dati API simulati",
-          quote: "Scheda demo: dettagli editoriali in arrivo.",
+          hook: demoHook,
+          quote: demoQuote,
+          description: demoDescription,
           darkStage: false,
           icon: "",
           image: "",
@@ -10539,7 +10568,7 @@
           fitText(ctx, p.shortTitle, padX, y + stageH + 31, innerW);
           ctx.restore();
 
-          if (lodNear > 0.08 && !p.isGenerated) {
+          if (lodNear > 0.08) {
             ctx.save();
             ctx.globalAlpha *= lodNear;
             ctx.font = "550 11.2px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -10614,7 +10643,7 @@
             }
             ctx.restore();
 
-            if (lodNear > 0.08 && !p.isGenerated) {
+            if (lodNear > 0.08) {
               ctx.save();
               ctx.globalAlpha *= lodNear;
               ctx.font = "550 10.3px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -10691,7 +10720,7 @@
           fitText(ctx, p.shortTitle, padX, y + stageH + 29, innerW);
           ctx.restore();
 
-          if (lodNear > 0.08 && !p.isGenerated) {
+          if (lodNear > 0.08) {
             ctx.save();
             ctx.globalAlpha *= lodNear;
             const qY = y + stageH + 38;
@@ -10803,11 +10832,9 @@
             fitText(ctx, availTxt + "  •  ★ " + apiD.rating, padX, y + sq + 53, innerW);
           }
 
-          if (!p.isGenerated) {
-            ctx.font = "550 11px -apple-system, BlinkMacSystemFont, sans-serif";
-            ctx.fillStyle = "#B8C0CF";
-            wrapTwoLines(ctx, p.hook, padX, y + sq + 70, innerW, 14);
-          }
+          ctx.font = "550 11px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = "#B8C0CF";
+          wrapTwoLines(ctx, p.hook, padX, y + sq + 70, innerW, 14);
           ctx.restore();
         }
 
@@ -10866,14 +10893,14 @@
           fitText(ctx, p.shortTitle, padX, titleY, innerW);
           ctx.restore();
 
-          if (lodNear > 0.08 && !p.isGenerated) {
+          if (lodNear > 0.08) {
             ctx.save();
             ctx.globalAlpha *= lodNear;
             ctx.font = "550 10.9px -apple-system, BlinkMacSystemFont, sans-serif";
             ctx.fillStyle = "#B5BDCC";
             ctx.textAlign = "left";
             ctx.textBaseline = "alphabetic";
-            fitText(ctx, "✦ " + p.hook, padX, y + stageH + 72, innerW);
+            fitText(ctx, "✦ " + p.hook, padX, y + stageH + (p.isGenerated ? 49 : 72), innerW);
             ctx.restore();
           }
         }
@@ -11000,6 +11027,7 @@
       const specsGrid = document.getElementById("specsGrid");
       const boxContents = document.getElementById("boxContents");
 
+      const descriptionText = document.getElementById("descriptionText");
       const verdictText = document.getElementById("verdictText");
       const pcList = document.getElementById("pcList");
       const idealText = document.getElementById("idealText");
@@ -13463,7 +13491,8 @@
             : "In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.";
         }
 
-        // Verdetto + 3 Pro + 1 Difetto Onesto + Ideale per chi
+        // Descrizione editoriale + Verdetto + 3 Pro + 1 Difetto Onesto + Ideale per chi
+        if (descriptionText) descriptionText.textContent = p.description || p.quote || p.hook || "";
         verdictText.textContent = p.verdict;
         pcList.innerHTML = "";
 
