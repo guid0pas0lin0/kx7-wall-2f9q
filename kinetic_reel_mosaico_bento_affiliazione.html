@@ -12174,7 +12174,10 @@
         "molto", "piu", "meno", "buono", "buona", "bello", "bella", "utile", "ideale", "migliore",
         "consiglio", "consigli", "sarebbe", "euro", "eur", "circa", "sotto", "sopra", "entro", "fino",
         "max", "massimo", "min", "minimo", "oltre", "tra", "fra", "almeno", "stelle", "star",
-        "solo", "soltanto", "amazon", "altro", "altri", "negozio", "negozi"
+        "solo", "soltanto", "amazon", "altro", "altri", "negozio", "negozi",
+        "regalo", "regali", "regalare", "idea", "idee", "carino", "carina", "bello", "bella",
+        "chi", "ama", "amante", "appassionato", "appassionata", "perfetto", "perfetta", "adatto", "adatta",
+        "consigliato", "consigliata", "migliori", "buon", "ottimo", "ottima", "cerco", "cercavo"
       ]);
 
       const WALL_SYNONYMS = {
@@ -12205,12 +12208,26 @@
         "scrivania": ["scrivania", "supporto", "lampada", "tastiera", "mouse", "tappetino"],
         "salute": ["salute", "bilancia", "termometro", "massaggiatore", "igrometro"],
         "benessere": ["salute", "massaggiatore", "relax", "lampada"],
-        "umidita": ["casa", "umidificatore", "termometro", "igrometro"]
+        "umidita": ["casa", "umidificatore", "termometro", "igrometro"],
+        "home": ["casa"],
+        "kitchen": ["cucina"],
+        "travel": ["viaggio"],
+        "gym": ["sport", "palestra"],
+        "skincare": ["beauty", "cura"],
+        "audio": ["cuffie", "speaker"],
+        "computer": ["scrivania", "supporto", "tech"],
+        "telefono": ["supporto", "power bank", "tech"],
+        "phone": ["supporto", "power bank", "tech"],
+        "studiare": ["scrivania", "lampada"],
+        "campeggio": ["viaggio", "edc", "torcia"],
+        "spiaggia": ["viaggio", "sport", "borraccia"]
       };
 
       function parseNaturalQuery(raw) {
         const lower = String(raw || "").toLowerCase().replace(/,/g, ".");
-        let work = " " + lower + " ";
+        const numberWords = { dieci: "10", venti: "20", trenta: "30", quaranta: "40", cinquanta: "50", sessanta: "60", settanta: "70", ottanta: "80", novanta: "90", cento: "100" };
+        const withNumbers = lower.replace(/\b(dieci|venti|trenta|quaranta|cinquanta|sessanta|settanta|ottanta|novanta|cento)\b/g, function (m) { return numberWords[m]; });
+        let work = " " + withNumbers + " ";
         let maxPrice = null;
         let minPrice = null;
         let minRating = null;
