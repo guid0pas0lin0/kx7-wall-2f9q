@@ -1241,84 +1241,6 @@
       background: #2A2119;
     }
 
-    /* Avviso di prezzo (demo locale) */
-    .watch-target-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .watch-target-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #C6CCD9;
-    }
-
-    .watch-target-field {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .watch-euro {
-      font-size: 12px;
-      font-weight: 800;
-      color: #9EA6B7;
-    }
-
-    .watch-target-input {
-      width: 78px;
-      min-height: 36px;
-      padding: 7px 8px;
-      border-radius: 9px;
-      background: #111319;
-      border: 1px solid #2B313E;
-      color: #F5F6F8;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .watch-target-input:focus {
-      border-color: #8FE4BA;
-    }
-
-    .watch-save-btn {
-      min-height: 36px;
-      padding: 7px 11px;
-      border-radius: 9px;
-      border: 1px solid #3D4557;
-      background: #272D3A;
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 11.2px;
-      font-weight: 750;
-      cursor: pointer;
-    }
-
-    .watch-save-btn:focus-visible {
-      outline: 2px solid #8FE4BA;
-      outline-offset: 2px;
-    }
-
-    .watch-target-status {
-      margin-top: 5px;
-      font-size: 11.2px;
-      line-height: 1.35;
-      color: #8FE4BA;
-      min-height: 0;
-    }
-
-    .watch-target-status:empty {
-      display: none;
-    }
-
     /* Community demo: reazioni e commenti locali */
     .community-box {
       margin-top: 13px;
@@ -2332,22 +2254,11 @@
       font-size: 10.6px;
     }
 
-    .watch-target-row {
-      margin-top: 7px;
-      padding-top: 7px;
-    }
-
-    .watch-target-input,
     .comm-input {
       font-size: 16px;
       min-height: 44px;
     }
 
-    .watch-target-input {
-      width: 92px;
-    }
-
-    .watch-save-btn,
     .comm-submit {
       min-height: 44px;
       padding-left: 13px;
@@ -2629,26 +2540,6 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-    }
-
-    @media (max-width: 380px) {
-      .watch-target-row {
-        align-items: stretch;
-      }
-
-      .watch-target-field {
-        width: 100%;
-      }
-
-      .watch-target-input {
-        flex: 1;
-        width: auto;
-        min-width: 0;
-      }
-
-      .watch-save-btn {
-        flex-shrink: 0;
-      }
     }
 
     /* =========================================================================
@@ -3566,11 +3457,6 @@
       line-height: 1.35;
     }
 
-    .profile-item-sub.is-alert {
-      color: #9AF3C5;
-      font-weight: 750;
-    }
-
     .profile-item-btn {
       min-height: 36px;
       padding: 6px 9px;
@@ -3933,15 +3819,6 @@
           <span id="pdPromoTime" class="pd-promo-time">✓ Disponibile su Amazon.it</span>
           <span>Scheda ufficiale Amazon.it</span>
         </div>
-        <div class="watch-target-row">
-          <label for="watchTargetInput" class="watch-target-label">Avvisami se scende sotto</label>
-          <div class="watch-target-field">
-            <span class="watch-euro" aria-hidden="true">€</span>
-            <input id="watchTargetInput" class="watch-target-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Soglia" aria-label="Prezzo soglia per l'avviso" />
-            <button id="watchTargetSave" class="watch-save-btn" type="button">Salva</button>
-          </div>
-        </div>
-        <p id="watchTargetStatus" class="watch-target-status" role="status" aria-live="polite"></p>
         <button id="couponInteractive" class="coupon-interactive" type="button" aria-pressed="false">
           <span id="couponBoxIcon" class="coupon-box-icon" aria-hidden="true">✓</span>
           <span id="couponLabelText" class="coupon-label-text">Applica Coupon Amazon -4,00€</span>
@@ -4068,7 +3945,7 @@
 
     <div class="sheet-footer">
       <div class="sheet-secondary-row">
-        <button id="sheetWatchBtn" class="sheet-sec-btn sheet-watch-btn" type="button" aria-pressed="false" aria-label="Aggiungi ai preferiti e osservati"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.5 12C19 16.5 12 21 12 21z"></path></svg><span>Osserva</span></button>
+        <button id="sheetWatchBtn" class="sheet-sec-btn sheet-watch-btn" type="button" aria-pressed="false" aria-label="Aggiungi ai preferiti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.5 12C19 16.5 12 21 12 21z"></path></svg><span>Preferito</span></button>
         <button id="sheetShowOnWallBtn" class="sheet-sec-btn sheet-wall-btn" type="button" aria-label="Vedi sul muro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Vedi sul muro</span></button>
         <button id="sheetShareBtn" class="sheet-sec-btn sheet-share-btn" type="button" aria-label="Condividi questo prodotto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M5 20h14"></path></svg><span>Condividi</span></button>
       </div>
@@ -4167,8 +4044,8 @@
     </div>
   </section>
 
-  <!-- Profilo locale: le mie canvas, preferiti e avvisi di prezzo -->
-  <section id="profilePanel" class="profile-panel" hidden aria-label="Profilo, le mie canvas e avvisi di prezzo">
+  <!-- Profilo locale: le mie canvas e preferiti -->
+  <section id="profilePanel" class="profile-panel" hidden aria-label="Profilo, le mie canvas e preferiti">
     <div class="profile-inner">
       <div class="compare-head">
         <div>
@@ -4180,7 +4057,7 @@
 
       <div id="profileLoginBox" class="profile-card">
         <div class="profile-card-title">Accedi (demo locale)</div>
-        <p class="profile-hint">Scegli un nome per salvare le tue canvas, i preferiti e gli avvisi di prezzo su questo dispositivo.</p>
+        <p class="profile-hint">Scegli un nome per salvare le tue canvas e i preferiti su questo dispositivo.</p>
         <div class="profile-login-row">
           <input id="profileNameInput" class="comm-input" type="text" maxlength="24" placeholder="Il tuo nome" aria-label="Nome profilo" autocomplete="nickname" />
           <button id="profileLoginBtn" class="comm-submit" type="button">Entra</button>
@@ -4210,7 +4087,7 @@
         </div>
 
         <div class="profile-section">
-          <div class="profile-section-title">Preferiti e avvisi di prezzo</div>
+          <div class="profile-section-title">I miei preferiti</div>
           <ul id="profileWatchList" class="profile-list"></ul>
         </div>
       </div>
@@ -4225,9 +4102,8 @@
 
   <!-- Azioni rapide sul muro -->
   <div id="wallFabs" class="wall-fabs">
-    <button id="profileFab" class="wall-fab" type="button" aria-label="Profilo, le mie canvas e avvisi prezzo" title="Profilo, le mie canvas e avvisi prezzo">
+    <button id="profileFab" class="wall-fab" type="button" aria-label="Profilo, le mie canvas e preferiti" title="Profilo, le mie canvas e preferiti">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-3.5 4.5-5.5 8-5.5s6.5 2 8 5.5"></path></svg>
-      <span id="profileFabBadge" class="fab-badge" hidden></span>
     </button>
     <button id="heatmapFab" class="wall-fab is-heat" type="button" aria-pressed="false" aria-label="Attiva heatmap sconti" title="Heatmap sconti: verde → arancio in base allo sconto sul riferimento">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.2 3 4 4.6 4 8a4 4 0 0 1-8 0c0-1.5.7-2.6 1.6-3.6.9 1 1.4 2 1.9 2.1-.4-2.3-.6-4.5.5-6.5z"></path></svg>
@@ -7807,7 +7683,7 @@
         { key: "all", icon: "🔥", label: "Tutti", filter: null },
         { key: "quadrant", icon: "🧭", label: "Mappa quadranti", filter: null },
         { key: "new", icon: "🆕", label: "Aggiunti di recente", filter: function (p) { return isNewProduct(p); } },
-        { key: "watchlist", icon: "❤️", label: "Preferiti e osservati", filter: function (p) { return isProductWatched(p); } },
+        { key: "watchlist", icon: "❤️", label: "Preferiti", filter: function (p) { return isProductWatched(p); } },
         { key: "gift", icon: "🎁", label: "Regali < 25€ che fanno figura", filter: function (p) { return p.price < 25; } },
         { key: "desk", icon: "💻", label: "Svolta Scrivania", filter: function (p) { return p.category === "Scrivania"; } },
         { key: "coffee", icon: "☕", label: "Angolo Caffè Serio", filter: function (p) { return p.category === "Caffè"; } },
@@ -10731,9 +10607,6 @@
       const criticalReviewsLink = document.getElementById("criticalReviewsLink");
       const sheetWatchBtn = document.getElementById("sheetWatchBtn");
       const sheetShareBtn = document.getElementById("sheetShareBtn");
-      const watchTargetInput = document.getElementById("watchTargetInput");
-      const watchTargetSave = document.getElementById("watchTargetSave");
-      const watchTargetStatus = document.getElementById("watchTargetStatus");
       const commConfirmBtn = document.getElementById("commConfirmBtn");
       const commBoughtBtn = document.getElementById("commBoughtBtn");
       const commExpiredBtn = document.getElementById("commExpiredBtn");
@@ -10776,9 +10649,6 @@
       }
       function isProductWatched(p) {
         return Boolean(p && watchlistData && Object.prototype.hasOwnProperty.call(watchlistData, p.id));
-      }
-      function getWatchEntry(p) {
-        return (p && watchlistData[p.id]) ? watchlistData[p.id] : null;
       }
       function ensureCommunityEntry(p) {
         if (!p) return null;
@@ -11329,14 +11199,13 @@
       window.addEventListener("pointercancel", endCompareDrag);
 
       /* =========================================================================
-         PROFILO LOCALE (demo), LE MIE CANVAS, PREFERITI E AVVISI DI PREZZO
+         PROFILO LOCALE (demo), LE MIE CANVAS E PREFERITI
          ========================================================================= */
       const PROFILE_STORAGE_KEY = "kinetic_reel_profile_v1";
       const CANVASES_STORAGE_KEY = "kinetic_reel_canvases_v1";
       const profilePanel = document.getElementById("profilePanel");
       const profileCloseBtn = document.getElementById("profileCloseBtn");
       const profileFab = document.getElementById("profileFab");
-      const profileFabBadge = document.getElementById("profileFabBadge");
       const profileLoginBox = document.getElementById("profileLoginBox");
       const profileLoggedBox = document.getElementById("profileLoggedBox");
       const profileNameInput = document.getElementById("profileNameInput");
@@ -11381,20 +11250,6 @@
         try {
           return new Date(ts).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit" });
         } catch (_) { return ""; }
-      }
-
-      function updateProfileFabBadge() {
-        if (!profileFabBadge) return;
-        let alerts = 0;
-        for (const id in watchlistData) {
-          if (!Object.prototype.hasOwnProperty.call(watchlistData, id)) continue;
-          const p = PROD_BY_ID[id];
-          const entry = watchlistData[id];
-          if (!p || !entry) continue;
-          if (entry.target && getEffectivePrice(p) <= entry.target) alerts++;
-        }
-        profileFabBadge.hidden = alerts === 0;
-        profileFabBadge.textContent = alerts > 0 ? String(alerts) : "";
       }
 
       function renderProfileCanvases() {
@@ -11461,21 +11316,16 @@
         for (const id in watchlistData) {
           if (!Object.prototype.hasOwnProperty.call(watchlistData, id)) continue;
           const p = PROD_BY_ID[id];
-          const entry = watchlistData[id];
-          if (p && entry) entries.push({ p: p, entry: entry });
+          if (p) entries.push(p);
         }
         if (!entries.length) {
           const li = document.createElement("li");
           li.className = "profile-empty";
-          li.textContent = "Nessun preferito o avviso: apri una scheda prodotto e tocca ♡ Osserva.";
+          li.textContent = "Nessun preferito: apri una scheda prodotto e tocca ♡ Preferito.";
           profileWatchList.appendChild(li);
           return;
         }
-        entries.forEach(function (item) {
-          const p = item.p;
-          const cur = getEffectivePrice(p);
-          const target = item.entry.target;
-          let reached = false;
+        entries.forEach(function (p) {
           const li = document.createElement("li");
           li.className = "profile-item";
           const main = document.createElement("div");
@@ -11485,17 +11335,7 @@
           title.textContent = p.shortTitle;
           const sub = document.createElement("span");
           sub.className = "profile-item-sub";
-          if (target) {
-            if (cur <= target) {
-              reached = true;
-              sub.textContent = "🔔 Soglia raggiunta! Oggi " + formatEuro(cur) + " ≤ " + formatEuro(target) + " (demo locale)";
-              sub.classList.add("is-alert");
-            } else {
-              sub.textContent = "Avviso attivo: sotto " + formatEuro(target) + " · oggi " + formatEuro(cur);
-            }
-          } else {
-            sub.textContent = "Osservato · oggi " + formatEuro(cur);
-          }
+          sub.textContent = "Nei preferiti";
           main.appendChild(title);
           main.appendChild(sub);
           const openBtn = document.createElement("button");
@@ -11526,9 +11366,8 @@
           renderProfileWatchlist();
         }
         if (profileLoginStatus) profileLoginStatus.textContent = "";
-        if (profileFab) profileFab.setAttribute("aria-label", logged ? "Profilo di " + userProfile.name + ", canvas e avvisi prezzo" : "Accedi, le mie canvas e avvisi prezzo");
+        if (profileFab) profileFab.setAttribute("aria-label", logged ? "Profilo di " + userProfile.name + ", canvas e preferiti" : "Accedi, le mie canvas e preferiti");
         if (compareSaveCanvasBtn) compareSaveCanvasBtn.hidden = !(logged && state.selectedIds.length > 0);
-        updateProfileFabBadge();
       }
 
       function openProfilePanel() {
@@ -11546,7 +11385,6 @@
         profilePanel.hidden = true;
         state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 800);
         updateSelectionPill();
-        updateProfileFabBadge();
         needsRedraw = true;
       }
 
@@ -11984,7 +11822,7 @@
           const th = WALL_THEMES[i];
           if (th.key === "quadrant") continue; // la mappa quadranti non è un filtro elenco
           const list = getThemeProducts(th);
-          // "Preferiti e osservati" resta sempre selezionabile per mostrare l'empty state
+          // "Preferiti" resta sempre selezionabile per mostrare l'empty state
           if (!list.length && th.key !== "watchlist") continue;
           const opt = document.createElement("option");
           opt.value = th.key;
@@ -12104,7 +11942,7 @@
         }
         // Messaggio dedicato quando la watchlist è vuota
         productSearchEmpty.textContent = (visibleCount === 0 && !hasTokens && themeKey === "watchlist")
-          ? "Non hai ancora osservato nessun prodotto: apri una scheda e tocca ♡ Osserva."
+          ? "Non hai ancora aggiunto preferiti: apri una scheda e tocca ♡ Preferito."
           : "Nessun prodotto trovato. Prova con un altro termine.";
         productSearchClear.hidden = query.length === 0;
       }
@@ -12452,26 +12290,8 @@
         const watched = isProductWatched(p);
         if (sheetWatchBtn) {
           sheetWatchBtn.setAttribute("aria-pressed", watched ? "true" : "false");
-          sheetWatchBtn.innerHTML = (watched ? ICON_HEART_FILLED : ICON_HEART) + "<span>" + (watched ? "Osservato" : "Osserva") + "</span>";
-          sheetWatchBtn.setAttribute("aria-label", watched ? "Rimuovi da preferiti e osservati" : "Aggiungi ai preferiti e osservati");
-        }
-        const entry = getWatchEntry(p);
-        if (watchTargetInput && document.activeElement !== watchTargetInput) {
-          watchTargetInput.value = (entry && entry.target) ? String(entry.target) : "";
-        }
-        if (watchTargetStatus) {
-          const cur = getEffectivePrice(p);
-          if (watched && entry && entry.target) {
-            if (entry.target >= cur) {
-              watchTargetStatus.textContent = "Il prezzo attuale (" + formatEuro(cur) + ") è già sotto la soglia " + formatEuro(entry.target) + ". Avviso demo salvato in locale.";
-            } else {
-              watchTargetStatus.textContent = "Avviso demo salvato in locale: ti segnaleremo se scende sotto " + formatEuro(entry.target) + ".";
-            }
-          } else if (watched) {
-            watchTargetStatus.textContent = "Osservato (nessuna soglia impostata, demo locale).";
-          } else {
-            watchTargetStatus.textContent = "";
-          }
+          sheetWatchBtn.innerHTML = (watched ? ICON_HEART_FILLED : ICON_HEART) + "<span>Preferito</span>";
+          sheetWatchBtn.setAttribute("aria-label", watched ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti");
         }
       }
 
@@ -12485,7 +12305,6 @@
         }
         refreshListThemeOptions();
         if (state.listViewOpen) applyProductFilter(productSearchInput ? productSearchInput.value : "");
-        updateProfileFabBadge();
         if (profilePanel && !profilePanel.hidden) {
           updateProfileUI();
         }
@@ -12557,37 +12376,12 @@
         if (!currentProduct) return;
         const p = currentProduct;
         if (isProductWatched(p)) delete watchlistData[p.id];
-        else watchlistData[p.id] = { target: null };
+        else watchlistData[p.id] = {};
         saveWatchlistData();
         renderWatchUI(p);
         afterWatchlistChange();
         safeVibrate(6);
         soundEngine.tick(0.45);
-      });
-      if (watchTargetSave) watchTargetSave.addEventListener("click", function () {
-        if (!currentProduct) return;
-        const p = currentProduct;
-        const raw = watchTargetInput ? watchTargetInput.value.trim().replace(",", ".") : "";
-        const val = parseFloat(raw);
-        if (!isFinite(val) || val <= 0) {
-          if (watchTargetStatus) watchTargetStatus.textContent = "Inserisci una soglia valida in euro (es. 19,90).";
-          if (watchTargetInput) watchTargetInput.focus();
-          return;
-        }
-        const target = Math.round(val * 100) / 100;
-        if (!watchlistData[p.id]) watchlistData[p.id] = { target: null };
-        watchlistData[p.id].target = target;
-        saveWatchlistData();
-        renderWatchUI(p);
-        afterWatchlistChange();
-        safeVibrate(6);
-        soundEngine.tick(0.45);
-      });
-      if (watchTargetInput) watchTargetInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          if (watchTargetSave) watchTargetSave.click();
-        }
       });
 
       /* Vista Elenco accessibile: catalogo DOM con ricerca, chip categorie e accordion per categoria */
@@ -12749,7 +12543,7 @@
             communityPills[p.id] = commPill;
             const watchPill = document.createElement("span");
             watchPill.className = "product-row-pill is-watch";
-            watchPill.textContent = "❤️ Osservato";
+            watchPill.textContent = "❤️ Preferito";
             watchPill.hidden = !isProductWatched(p);
             top.appendChild(watchPill);
             watchPills[p.id] = watchPill;
