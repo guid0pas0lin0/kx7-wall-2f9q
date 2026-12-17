@@ -2750,8 +2750,145 @@
     .sheet-backdrop.is-open ~ .wall-fabs,
     .list-view.is-open ~ .wall-fabs,
     .compare-panel:not([hidden]) ~ .wall-fabs,
-    .profile-panel:not([hidden]) ~ .wall-fabs {
+    .profile-panel:not([hidden]) ~ .wall-fabs,
+    .quadrant-panel:not([hidden]) ~ .wall-fabs {
       display: none;
+    }
+
+    .axis-indicator {
+      position: fixed;
+      left: 12px;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      z-index: 16;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(20, 23, 29, 0.92);
+      border: 1px solid #353C4B;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 10.8px;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .axis-indicator:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .axis-indicator:active {
+      transform: scale(0.97);
+    }
+
+    .sheet-backdrop.is-open ~ .axis-indicator,
+    .list-view.is-open ~ .axis-indicator,
+    .compare-panel:not([hidden]) ~ .axis-indicator,
+    .profile-panel:not([hidden]) ~ .axis-indicator,
+    .quadrant-panel:not([hidden]) ~ .axis-indicator {
+      display: none;
+    }
+
+    .axis-arrows {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 0.72;
+      font-size: 8px;
+      color: #F4B46A;
+    }
+
+    .axis-arrows .up {
+      animation: axisUpPulse 1.5s ease-in-out infinite;
+    }
+
+    .axis-arrows .down {
+      animation: axisDownPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes axisUpPulse {
+      0%, 100% { transform: translateY(0); opacity: 0.45; }
+      50% { transform: translateY(-2px); opacity: 1; }
+    }
+
+    @keyframes axisDownPulse {
+      0%, 100% { transform: translateY(0); opacity: 0.45; }
+      50% { transform: translateY(2px); opacity: 1; }
+    }
+
+    /* Coach gesti al primo utilizzo */
+    .gesture-hint.is-coach {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px 10px;
+      white-space: normal;
+      border-radius: 16px;
+      padding: 8px 14px;
+      max-width: min(520px, calc(100vw - 24px));
+    }
+
+    .hint-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .hint-sep {
+      opacity: 0.45;
+    }
+
+    .pinch-dots {
+      position: relative;
+      display: inline-block;
+      width: 22px;
+      height: 14px;
+    }
+
+    .pinch-dots i {
+      position: absolute;
+      top: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.6px solid #F4B46A;
+      background: rgba(244, 180, 106, 0.25);
+      animation: pinchAnim 1.8s ease-in-out infinite;
+    }
+
+    .pinch-dots i:first-child {
+      left: 4px;
+    }
+
+    .pinch-dots i:last-child {
+      right: 4px;
+      animation-direction: reverse;
+    }
+
+    @keyframes pinchAnim {
+      0%, 100% { transform: translateX(3px); }
+      50% { transform: translateX(-3px); }
+    }
+
+    .swipe-arrows {
+      display: inline-flex;
+      gap: 2px;
+      color: #8FE4BA;
+      font-weight: 850;
+      font-size: 12px;
+      animation: swipeHintPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes swipeHintPulse {
+      0%, 100% { transform: translateX(-2px); opacity: 0.65; }
+      50% { transform: translateX(2px); opacity: 1; }
     }
 
     .selection-pill {
@@ -2883,12 +3020,54 @@
       display: none;
     }
 
+    .tensor-axis-indicator {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #12151B;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #D6DCE8;
+    }
+
+    .tensor-axis-indicator .tensor-hint {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #8C95A8;
+    }
+
     .compare-tiles {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 16px;
       align-items: flex-start;
+      perspective: 900px;
+      transform-style: preserve-3d;
+    }
+
+    .compare-tiles.tensor-flip-up {
+      animation: tensorFlipUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .compare-tiles.tensor-flip-down {
+      animation: tensorFlipDown 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes tensorFlipUp {
+      0% { transform: perspective(900px) rotateX(38deg) translateY(16px) scale(0.97); opacity: 0.35; }
+      100% { transform: perspective(900px) rotateX(0) translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes tensorFlipDown {
+      0% { transform: perspective(900px) rotateX(-38deg) translateY(-16px) scale(0.97); opacity: 0.35; }
+      100% { transform: perspective(900px) rotateX(0) translateY(0) scale(1); opacity: 1; }
     }
 
     .compare-tile {
@@ -3049,7 +3228,8 @@
       display: none;
     }
 
-    .profile-panel {
+    .profile-panel,
+    .quadrant-panel {
       position: fixed;
       inset: 0;
       z-index: 46;
@@ -3061,8 +3241,182 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .profile-panel[hidden] {
+    .profile-panel[hidden],
+    .quadrant-panel[hidden] {
       display: none;
+    }
+
+    .quadrant-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .quadrant-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .quadrant-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.8px;
+      font-weight: 650;
+      color: #C6CCD9;
+    }
+
+    .quadrant-legend-item i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .quadrant-chart {
+      display: flex;
+      gap: 6px;
+      background: #101217;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 12px 12px 10px;
+    }
+
+    .quadrant-y-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 10.5px;
+      font-weight: 750;
+      color: #8C95A8;
+      text-align: center;
+      flex-shrink: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .quadrant-plot-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quadrant-plot {
+      position: relative;
+      height: 340px;
+      border-radius: 12px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(46, 111, 84, 0.16), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(224, 102, 43, 0.12), transparent 55%),
+        #0C0E13;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      touch-action: manipulation;
+    }
+
+    .quadrant-grid-h,
+    .quadrant-grid-v {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .quadrant-grid-h {
+      left: 0;
+      right: 0;
+      height: 1px;
+    }
+
+    .quadrant-grid-v {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+    }
+
+    .quadrant-q-label {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      max-width: 46%;
+    }
+
+    .q-tl { top: 8px; left: 10px; color: rgba(143, 228, 186, 0.78); }
+    .q-tr { top: 8px; right: 10px; text-align: right; color: rgba(91, 180, 247, 0.78); }
+    .q-bl { bottom: 8px; left: 10px; color: rgba(160, 150, 135, 0.82); }
+    .q-br { bottom: 8px; right: 10px; text-align: right; color: rgba(240, 150, 90, 0.88); }
+
+    .quadrant-dot {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 2px solid #3A4254;
+      transform: translate(-50%, 50%);
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease;
+      z-index: 2;
+    }
+
+    .quadrant-dot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .quadrant-dot:hover,
+    .quadrant-dot:focus-visible {
+      transform: translate(-50%, 50%) scale(1.24);
+      z-index: 6;
+      outline: none;
+    }
+
+    .quadrant-dot:focus-visible {
+      box-shadow: 0 0 0 2px #8FE4BA, 0 3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .quadrant-x-axis {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding: 0 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #8C95A8;
+    }
+
+    .quadrant-x-title {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 750;
+      color: #8C95A8;
+      margin-top: 2px;
+    }
+
+    .quadrant-note {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #8C95A8;
+    }
+
+    @media (max-width: 480px) {
+      .quadrant-plot {
+        height: 300px;
+      }
+
+      .quadrant-dot {
+        width: 24px;
+        height: 24px;
+      }
     }
 
     .profile-inner {
@@ -3516,6 +3870,7 @@
           <select id="productSortSelect" class="list-select" aria-label="Ordina prodotti">
             <option value="default">Consigliati</option>
             <option value="priceAsc">Prezzo: più basso</option>
+            <option value="priceDesc">Prezzo: più alto</option>
             <option value="discountDesc">Sconto: maggiore</option>
             <option value="heatDesc">Opportunità (heatmap)</option>
             <option value="ratingDesc">Valutazione: più alta</option>
@@ -3749,6 +4104,7 @@
         <label class="compare-sort-label" for="compareSortSelect">Ordina per</label>
         <select id="compareSortSelect" class="list-select">
           <option value="priceAsc">Prezzo: più basso</option>
+          <option value="priceDesc">Prezzo: più alto</option>
           <option value="discountDesc">Sconto: maggiore</option>
           <option value="heatDesc">Opportunità (heatmap)</option>
           <option value="ratingDesc">Valutazione: più alta</option>
@@ -3756,6 +4112,11 @@
         </select>
         <button id="compareSaveCanvasBtn" class="compare-clear" type="button" hidden>Salva canvas</button>
         <button id="compareClearBtn" class="compare-clear" type="button">Svuota</button>
+      </div>
+      <div id="tensorAxisIndicator" class="tensor-axis-indicator">
+        <span class="axis-arrows" aria-hidden="true"><span class="up">▲</span><span class="down">▼</span></span>
+        <span id="tensorAxisText">Asse: Prezzo ↑</span>
+        <span class="tensor-hint">Trascina su/giù sulle tile per ruotare i criteri</span>
       </div>
       <div id="compareTiles" class="compare-tiles"></div>
       <div class="compare-table-wrap">
@@ -3765,6 +4126,45 @@
   </section>
 
   <button id="selectionPill" class="selection-pill" type="button" hidden></button>
+
+  <!-- Mappa quadranti: prezzo × valutazione (heatmap interattiva) -->
+  <section id="quadrantPanel" class="quadrant-panel" hidden aria-label="Mappa quadranti prezzo per valutazione">
+    <div class="quadrant-inner">
+      <div class="compare-head">
+        <div>
+          <div class="compare-title">Mappa quadranti</div>
+          <div class="compare-sub">Prezzo × Valutazione · split sulla mediana · tocca un prodotto per aprirlo</div>
+        </div>
+        <button id="quadrantCloseBtn" class="compare-close" type="button" aria-label="Chiudi mappa quadranti">✕</button>
+      </div>
+      <div class="quadrant-legend">
+        <span class="quadrant-legend-item"><i style="background:#2E6F54"></i> Qualità conveniente</span>
+        <span class="quadrant-legend-item"><i style="background:#5B8DB8"></i> Premium</span>
+        <span class="quadrant-legend-item"><i style="background:#7A6A58"></i> Economici</span>
+        <span class="quadrant-legend-item"><i style="background:#E0662B"></i> Caro e deludente</span>
+      </div>
+      <div class="quadrant-chart">
+        <div class="quadrant-y-label">Valutazione ★ →</div>
+        <div class="quadrant-plot-wrap">
+          <div id="quadrantPlot" class="quadrant-plot">
+            <div id="quadrantLineH" class="quadrant-grid-h"></div>
+            <div id="quadrantLineV" class="quadrant-grid-v"></div>
+            <div id="quadTL" class="quadrant-q-label q-tl"></div>
+            <div id="quadTR" class="quadrant-q-label q-tr"></div>
+            <div id="quadBL" class="quadrant-q-label q-bl"></div>
+            <div id="quadBR" class="quadrant-q-label q-br"></div>
+          </div>
+          <div class="quadrant-x-axis">
+            <span id="quadXMin">—</span>
+            <span id="quadXMed">—</span>
+            <span id="quadXMax">—</span>
+          </div>
+          <div class="quadrant-x-title">Prezzo € →</div>
+        </div>
+      </div>
+      <p class="quadrant-note">I colori dei punti seguono la heatmap sconti (verde = sconto contenuto, arancio = sconto alto rispetto al riferimento). Mediana prezzo e valutazione dividono i quattro quadranti.</p>
+    </div>
+  </section>
 
   <!-- Profilo locale: le mie canvas, preferiti e avvisi di prezzo -->
   <section id="profilePanel" class="profile-panel" hidden aria-label="Profilo, le mie canvas e avvisi di prezzo">
@@ -3815,6 +4215,12 @@
       </div>
     </div>
   </section>
+
+  <!-- Indicatore asse/ordinamento del muro (cliccabile per ruotare i criteri) -->
+  <button id="axisIndicatorBtn" class="axis-indicator" type="button" title="Tocca per cambiare l'ordinamento del muro">
+    <span class="axis-arrows" aria-hidden="true"><span class="up">▲</span><span class="down">▼</span></span>
+    <span id="axisIndicatorText">Ordinamento: Consigliati</span>
+  </button>
 
   <!-- Azioni rapide sul muro -->
   <div id="wallFabs" class="wall-fabs">
@@ -7387,6 +7793,7 @@
       // Muri tematici: stessi prodotti reali, raggruppati per desiderio (niente categorie fredde)
       const WALL_THEMES = [
         { key: "all", icon: "🔥", label: "Tutti", filter: null },
+        { key: "quadrant", icon: "🧭", label: "Mappa quadranti", filter: null },
         { key: "new", icon: "🆕", label: "Aggiunti di recente", filter: function (p) { return isNewProduct(p); } },
         { key: "watchlist", icon: "❤️", label: "Preferiti e osservati", filter: function (p) { return isProductWatched(p); } },
         { key: "gift", icon: "🎁", label: "Regali < 25€ che fanno figura", filter: function (p) { return p.price < 25; } },
@@ -7404,6 +7811,35 @@
       function formatThemeLabel(theme, count) {
         if (theme.key === "all") return "🔥 Tutti i " + count;
         return theme.icon + " " + theme.label + " (" + count + ")";
+      }
+
+      // Ordinamento del muro: ciclabile dall'indicatore asse in basso a sinistra
+      const WALL_SORT_OPTIONS = [
+        { key: "default", short: "Consigliati" },
+        { key: "priceDesc", short: "Prezzo ↓" },
+        { key: "priceAsc", short: "Prezzo ↑" },
+        { key: "discountDesc", short: "Sconto ↓" },
+        { key: "ratingDesc", short: "Valutazione ↓" },
+        { key: "heatDesc", short: "Opportunità ↓" }
+      ];
+      let wallSortKey = "default";
+
+      function sortWallProductList(list, key) {
+        if (!key || key === "default") return list;
+        const arr = list.slice();
+        function metric(p) {
+          if (key === "priceDesc") return p.price;
+          if (key === "priceAsc") return -p.price;
+          if (key === "discountDesc") return (p.oldPrice && p.oldPrice > p.price) ? (p.oldPrice - p.price) / p.oldPrice : -1;
+          if (key === "ratingDesc") return parseFloat(p.rating) || 0;
+          if (key === "heatDesc") return getProductHeat(p);
+          return 0;
+        }
+        arr.sort(function (a, b) {
+          const d = metric(b) - metric(a);
+          return Math.abs(d) > 1e-9 ? d : String(a.id).localeCompare(String(b.id));
+        });
+        return arr;
       }
 
       function getSlotAt(col, row) {
@@ -8218,12 +8654,26 @@
         }
       }
 
-      // Suggerimento adattivo: testo diverso per touch, mouse o dispositivi ibridi
+      // Suggerimento adattivo: al primo utilizzo mostra cue visivi animati (pinch + swipe)
       (function setupAdaptiveHint() {
         const mqCoarse = window.matchMedia ? window.matchMedia("(pointer: coarse)") : null;
         const mqFine = window.matchMedia ? window.matchMedia("(pointer: fine)") : null;
         const coarse = Boolean(mqCoarse && mqCoarse.matches);
         const fine = Boolean(mqFine && mqFine.matches);
+        const COACH_KEY = "kinetic_reel_gesture_coach_v1";
+        let coachSeen = false;
+        try { coachSeen = localStorage.getItem(COACH_KEY) === "1"; } catch (_) {}
+        if (!coachSeen) {
+          try { localStorage.setItem(COACH_KEY, "1"); } catch (_) {}
+          const pinchCue = (coarse && !fine)
+            ? '<span class="hint-cue"><span class="pinch-dots" aria-hidden="true"><i></i><i></i></span>Pinch per zoom</span>'
+            : '<span class="hint-cue"><span class="pinch-dots" aria-hidden="true"><i></i><i></i></span>Pizzica o +/− per zoom</span>';
+          const swipeCue = '<span class="hint-cue"><span class="swipe-arrows" aria-hidden="true"><span>←</span><span>→</span></span>Swipe prodotti</span>';
+          const tapCue = '<span class="hint-cue">Tocca una scheda</span>';
+          gestureHint.classList.add("is-coach");
+          gestureHint.innerHTML = pinchCue + '<span class="hint-sep" aria-hidden="true">•</span>' + swipeCue + '<span class="hint-sep" aria-hidden="true">•</span>' + tapCue;
+          return;
+        }
         let text;
         if (coarse && !fine) {
           text = "Scorri su o giù (di lato se vuoi) • Pizzica con 2 dita per lo zoom • Tocca una scheda";
@@ -10375,6 +10825,8 @@
       const compareSortSelect = document.getElementById("compareSortSelect");
       const compareTiles = document.getElementById("compareTiles");
       const compareTable = document.getElementById("compareTable");
+      const tensorAxisText = document.getElementById("tensorAxisText");
+      const tensorAxisIndicator = document.getElementById("tensorAxisIndicator");
       const selectionPill = document.getElementById("selectionPill");
       const heatmapFab = document.getElementById("heatmapFab");
       const selectFab = document.getElementById("selectFab");
@@ -10520,7 +10972,54 @@
         if (key === "ratingDesc") return parseFloat(p.rating) || 0;
         if (key === "reviewsDesc") return parseInt(String(p.reviews).replace(/\./g, ""), 10) || 0;
         if (key === "priceAsc") return -p.price;
+        if (key === "priceDesc") return p.price;
         return 0;
+      }
+
+      const COMPARE_SORT_LABELS = {
+        priceAsc: "Prezzo ↑ (più basso)",
+        priceDesc: "Prezzo ↓ (più alto)",
+        discountDesc: "Sconto ↓",
+        heatDesc: "Opportunità (heatmap) ↓",
+        ratingDesc: "Valutazione ↓",
+        reviewsDesc: "Recensioni ↓"
+      };
+      // Scala verticale dei criteri: giù = prezzo più basso, su = prezzo più alto / altri criteri
+      const COMPARE_LADDER = ["priceAsc", "priceDesc", "discountDesc", "heatDesc", "ratingDesc", "reviewsDesc"];
+      let compareDragPointerId = null;
+      let compareDragStartY = 0;
+      let compareDragDy = 0;
+      let compareDragActive = false;
+
+      function updateTensorAxisLabel() {
+        if (!tensorAxisText || !compareSortSelect) return;
+        const key = compareSortSelect.value;
+        tensorAxisText.textContent = "Asse: " + (COMPARE_SORT_LABELS[key] || key);
+      }
+
+      function stepCompareCriterion(dir) {
+        if (!compareSortSelect) return;
+        const cur = compareSortSelect.value;
+        let idx = COMPARE_LADDER.indexOf(cur);
+        if (idx === -1) idx = 0;
+        const nextIdx = Math.max(0, Math.min(COMPARE_LADDER.length - 1, idx + dir));
+        if (nextIdx === idx) {
+          safeVibrate(4);
+          return;
+        }
+        compareSortSelect.value = COMPARE_LADDER[nextIdx];
+        updateTensorAxisLabel();
+        if (compareTiles) {
+          compareTiles.classList.remove("tensor-flip-up", "tensor-flip-down");
+          void compareTiles.offsetWidth;
+          compareTiles.classList.add(dir > 0 ? "tensor-flip-up" : "tensor-flip-down");
+          setTimeout(function () {
+            if (compareTiles) compareTiles.classList.remove("tensor-flip-up", "tensor-flip-down");
+          }, 440);
+        }
+        renderComparePanel(true);
+        safeVibrate(8);
+        soundEngine.clack(0.8, false);
       }
 
       function getSortedCompareProducts() {
@@ -10684,6 +11183,7 @@
         }
 
         renderCompareTable(products);
+        updateTensorAxisLabel();
         if (compareCount) {
           const sortText = (compareSortSelect && compareSortSelect.options[compareSortSelect.selectedIndex])
             ? compareSortSelect.options[compareSortSelect.selectedIndex].textContent : "";
@@ -10726,6 +11226,47 @@
       if (compareSortSelect) compareSortSelect.addEventListener("change", function () {
         renderComparePanel(true);
       });
+
+      // Gesto verticale nel Confronto (vista Tensore): su/giù cambia criterio con rotazione 3D
+      if (comparePanel) {
+        comparePanel.addEventListener("pointerdown", function (e) {
+          if (!state.compareOpen) return;
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          const t = e.target;
+          if (!t || !t.closest) return;
+          if (t.closest("button, select, input, a, .compare-controls, .compare-head, .compare-table-wrap, .tensor-axis-indicator")) return;
+          compareDragPointerId = e.pointerId;
+          compareDragStartY = e.clientY;
+          compareDragDy = 0;
+          compareDragActive = true;
+        });
+      }
+      window.addEventListener("pointermove", function (e) {
+        if (!compareDragActive || e.pointerId !== compareDragPointerId) return;
+        const dy = e.clientY - compareDragStartY;
+        compareDragDy = dy;
+        if (compareTiles) {
+          compareTiles.style.transition = "none";
+          const deg = Math.max(-26, Math.min(26, dy * 0.14));
+          compareTiles.style.transform = "perspective(900px) rotateX(" + deg + "deg)";
+        }
+      });
+      function endCompareDrag(e) {
+        if (!compareDragActive || (e && e.pointerId !== undefined && e.pointerId !== compareDragPointerId)) return;
+        compareDragActive = false;
+        const dy = compareDragDy;
+        compareDragPointerId = null;
+        if (compareTiles) {
+          compareTiles.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
+          compareTiles.style.transform = "";
+          setTimeout(function () { if (compareTiles) compareTiles.style.transition = ""; }, 260);
+        }
+        if (e && e.type === "pointercancel") return;
+        if (Math.abs(dy) < 42) return;
+        stepCompareCriterion(dy < 0 ? 1 : -1);
+      }
+      window.addEventListener("pointerup", endCompareDrag);
+      window.addEventListener("pointercancel", endCompareDrag);
 
       /* =========================================================================
          PROFILO LOCALE (demo), LE MIE CANVAS, PREFERITI E AVVISI DI PREZZO
@@ -11013,6 +11554,140 @@
         }
       });
 
+      /* Mappa quadranti: prezzo × valutazione (heatmap interattiva) */
+      const quadrantPanel = document.getElementById("quadrantPanel");
+      const quadrantCloseBtn = document.getElementById("quadrantCloseBtn");
+      const quadrantPlot = document.getElementById("quadrantPlot");
+      const quadrantLineH = document.getElementById("quadrantLineH");
+      const quadrantLineV = document.getElementById("quadrantLineV");
+      const quadTL = document.getElementById("quadTL");
+      const quadTR = document.getElementById("quadTR");
+      const quadBL = document.getElementById("quadBL");
+      const quadBR = document.getElementById("quadBR");
+      const quadXMin = document.getElementById("quadXMin");
+      const quadXMed = document.getElementById("quadXMed");
+      const quadXMax = document.getElementById("quadXMax");
+
+      function medianOf(arr) {
+        const a = arr.slice().sort(function (x, y) { return x - y; });
+        const m = a.length >> 1;
+        return a.length % 2 ? a[m] : (a[m - 1] + a[m]) * 0.5;
+      }
+
+      function openQuadrantMap() {
+        if (!quadrantPanel) return;
+        if (state.sheetOpen) closeProductSheet(false);
+        if (state.listViewOpen) setListViewOpen(false);
+        if (comparePanel && !comparePanel.hidden) closeComparePanel();
+        if (profilePanel && !profilePanel.hidden) closeProfilePanel();
+        renderQuadrantMap();
+        quadrantPanel.hidden = false;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 2000);
+        needsRedraw = true;
+        safeVibrate(6);
+        soundEngine.tick(0.45);
+      }
+
+      function closeQuadrantMap() {
+        if (!quadrantPanel || quadrantPanel.hidden) return;
+        quadrantPanel.hidden = true;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 800);
+        needsRedraw = true;
+      }
+
+      function renderQuadrantMap() {
+        if (!quadrantPlot) return;
+        const oldDots = quadrantPlot.querySelectorAll(".quadrant-dot");
+        for (let i = 0; i < oldDots.length; i++) oldDots[i].remove();
+        const prices = PRODUCTS.map(function (p) { return p.price; });
+        const ratings = PRODUCTS.map(function (p) { return parseFloat(p.rating) || 0; });
+        const minP = Math.min.apply(null, prices);
+        const maxP = Math.max.apply(null, prices);
+        const medP = medianOf(prices);
+        const minR = Math.max(0, Math.min.apply(null, ratings) - 0.1);
+        const maxR = Math.min(5, Math.max.apply(null, ratings) + 0.1);
+        const medR = medianOf(ratings);
+        const logMin = Math.log(Math.max(1, minP));
+        const logMax = Math.log(Math.max(minP + 1, maxP));
+        function xPct(price) {
+          const t = (Math.log(Math.max(1, price)) - logMin) / Math.max(0.0001, logMax - logMin);
+          return Math.max(3, Math.min(97, t * 100));
+        }
+        function yPct(rating) {
+          const t = (rating - minR) / Math.max(0.0001, maxR - minR);
+          return Math.max(3, Math.min(97, t * 100));
+        }
+        if (quadrantLineV) quadrantLineV.style.left = xPct(medP).toFixed(2) + "%";
+        if (quadrantLineH) quadrantLineH.style.bottom = yPct(medR).toFixed(2) + "%";
+        if (quadXMin) quadXMin.textContent = formatEuro(minP);
+        if (quadXMed) quadXMed.textContent = "mediana " + formatEuro(medP);
+        if (quadXMax) quadXMax.textContent = formatEuro(maxP);
+        let tl = 0, tr = 0, bl = 0, br = 0;
+        const frag = document.createDocumentFragment();
+        PRODUCTS.forEach(function (p) {
+          const rating = parseFloat(p.rating) || 0;
+          const lowPrice = p.price <= medP;
+          const highRating = rating >= medR;
+          if (lowPrice && highRating) tl++;
+          else if (!lowPrice && highRating) tr++;
+          else if (lowPrice && !highRating) bl++;
+          else br++;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quadrant-dot";
+          btn.style.left = xPct(p.price).toFixed(2) + "%";
+          btn.style.bottom = yPct(rating).toFixed(2) + "%";
+          btn.style.borderColor = getHeatColor(getProductHeat(p));
+          btn.title = p.shortTitle + " · " + formatEuro(p.price) + " · ★ " + p.rating;
+          btn.setAttribute("aria-label", p.shortTitle + ", " + formatEuro(p.price) + ", valutazione " + p.rating + ". Apri scheda.");
+          const img = document.createElement("img");
+          img.src = p.image;
+          img.alt = "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          btn.appendChild(img);
+          btn.addEventListener("click", function () {
+            closeQuadrantMap();
+            if (state.selectMode) setSelectMode(false);
+            if (findProductSnap(p) === null) applyTheme("all");
+            focusCameraOnProduct(p, true);
+            openProductSheet(p);
+          });
+          frag.appendChild(btn);
+        });
+        quadrantPlot.appendChild(frag);
+        if (quadTL) quadTL.textContent = "Qualità conveniente · " + tl;
+        if (quadTR) quadTR.textContent = "Premium · " + tr;
+        if (quadBL) quadBL.textContent = "Economici · " + bl;
+        if (quadBR) quadBR.textContent = "Caro e deludente · " + br;
+      }
+      if (quadrantCloseBtn) quadrantCloseBtn.addEventListener("click", closeQuadrantMap);
+
+      /* Indicatore asse/ordinamento del muro */
+      const axisIndicatorBtn = document.getElementById("axisIndicatorBtn");
+      const axisIndicatorText = document.getElementById("axisIndicatorText");
+      function updateAxisIndicatorUI() {
+        const opt = WALL_SORT_OPTIONS.filter(function (o) { return o.key === wallSortKey; })[0] || WALL_SORT_OPTIONS[0];
+        if (axisIndicatorText) axisIndicatorText.textContent = "Ordinamento: " + opt.short;
+        if (axisIndicatorBtn) axisIndicatorBtn.title = "Ordinamento muro: " + opt.short + " · tocca per cambiare";
+      }
+      if (axisIndicatorBtn) {
+        axisIndicatorBtn.addEventListener("click", function () {
+          let idx = -1;
+          for (let i = 0; i < WALL_SORT_OPTIONS.length; i++) {
+            if (WALL_SORT_OPTIONS[i].key === wallSortKey) { idx = i; break; }
+          }
+          if (idx === -1) idx = 0;
+          wallSortKey = WALL_SORT_OPTIONS[(idx + 1) % WALL_SORT_OPTIONS.length].key;
+          updateAxisIndicatorUI();
+          if (activeThemeKey && WALL_THEMES.some(function (t) { return t.key === activeThemeKey; })) {
+            applyTheme(activeThemeKey, true);
+          }
+          safeVibrate(6);
+          soundEngine.clack(0.75, false);
+        });
+      }
+
       const statusPillBtn = document.getElementById("statusPillBtn");
       const statusPillText = document.getElementById("statusPillText");
       const motionToggleBtn = document.getElementById("motionToggleBtn");
@@ -11131,7 +11806,7 @@
       // Cambio "muro tematico": ricostruisce slot e matrice 16x16 con il sottoinsieme scelto
       function applyTheme(themeKey, fromHistory) {
         const theme = WALL_THEMES.filter(function (t) { return t.key === themeKey; })[0] || WALL_THEMES[0];
-        const list = getThemeProducts(theme);
+        const list = sortWallProductList(getThemeProducts(theme), wallSortKey);
         if (!list.length) return;
         activeThemeKey = theme.key;
         BENTO_SLOTS = buildBentoSlots(list);
@@ -11231,7 +11906,10 @@
           btn.setAttribute("data-theme", theme.key);
           btn.setAttribute("aria-pressed", theme.key === activeThemeKey ? "true" : "false");
           btn.textContent = formatThemeLabel(theme, list.length);
-          btn.addEventListener("click", function () { applyTheme(theme.key); });
+          btn.addEventListener("click", function () {
+            if (theme.key === "quadrant") openQuadrantMap();
+            else applyTheme(theme.key);
+          });
           themePillsHost.appendChild(btn);
           themePillButtons.push(btn);
         }
@@ -11244,6 +11922,7 @@
         productThemeFilter.innerHTML = "";
         for (let i = 0; i < WALL_THEMES.length; i++) {
           const th = WALL_THEMES[i];
+          if (th.key === "quadrant") continue; // la mappa quadranti non è un filtro elenco
           const list = getThemeProducts(th);
           // "Preferiti e osservati" resta sempre selezionabile per mostrare l'empty state
           if (!list.length && th.key !== "watchlist") continue;
@@ -11374,6 +12053,7 @@
         const key = productSortSelect ? productSortSelect.value : "default";
         function metric(p) {
           if (key === "discountDesc") return (p.oldPrice && p.oldPrice > p.price) ? (p.oldPrice - p.price) / p.oldPrice : -1;
+          if (key === "priceDesc") return p.price;
           if (key === "heatDesc") return getProductHeat(p);
           if (key === "ratingDesc") return parseFloat(p.rating) || 0;
           if (key === "reviewsDesc") return parseInt(String(p.reviews).replace(/\./g, ""), 10) || 0;
@@ -12484,7 +13164,7 @@
           if (!part) continue;
           if (part.indexOf("tema=") === 0) {
             const tk = part.slice(5);
-            if (WALL_THEMES.some(function (t) { return t.key === tk; })) stateObj.themeKey = tk;
+            if (tk !== "quadrant" && WALL_THEMES.some(function (t) { return t.key === tk; })) stateObj.themeKey = tk;
           } else {
             const id = part.replace(/^p=/, "");
             if (Object.prototype.hasOwnProperty.call(PROD_BY_ID, id)) stateObj.productId = id;
@@ -12663,6 +13343,11 @@
         if (e.key === "Escape" && profilePanel && !profilePanel.hidden) {
           e.preventDefault();
           closeProfilePanel();
+          return;
+        }
+        if (e.key === "Escape" && quadrantPanel && !quadrantPanel.hidden) {
+          e.preventDefault();
+          closeQuadrantMap();
           return;
         }
         if (e.key === "Escape") {
@@ -13059,6 +13744,7 @@
       updateHeatmapUI();
       updateSelectFabUI();
       updateProfileUI();
+      updateAxisIndicatorUI();
       buildProductList();
       applyInitialRoute();
       drawFrame();
