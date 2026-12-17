@@ -7909,8 +7909,9 @@
          2a. GENERATORE CATALOGO DEMO: da 66 a 1.000 prodotti finti (900 Amazon + 100 altro negozio demo)
          Tutti i contenuti sono inventati e servono a testare ricerca, muro e scala.
          ========================================================================= */
-      const DEMO_BRANDS = ["Nova", "Aster", "Kite", "Lumen", "Vela", "Orbit", "Pico", "Terra", "Moka", "Nido", "Flux", "Rivo", "Sfera", "Tono", "Zeta", "Alba", "Brio", "Cima", "Dado", "Eco", "Filo", "Giro", "Iride", "Lago"];
-      const DEMO_SUFFIXES = ["", " Pro", " Mini", " Air", " Plus", " 2", " 3", " Lite", " One", " Max", " Compact", " Go"];
+      const DEMO_BRANDS = ["Nova", "Aster", "Kite", "Lumen", "Vela", "Orbit", "Pico", "Terra", "Moka", "Nido", "Flux", "Rivo", "Sfera", "Tono", "Zeta", "Alba", "Brio", "Cima", "Dado", "Eco", "Filo", "Giro", "Iride", "Lago", "Nube", "Riva", "Sole", "Vento", "Onda", "Prisma", "Quarzo", "Saggio"];
+      const DEMO_MODIFIERS = ["Studio", "Pro", "Mini", "Air", "Plus", "Lite", "One", "Max", "Compact", "Go", "Daily", "Prime", "Eco", "Urban", "Soft", "Easy", "Pure", "Neo", "Flex", "Slim", "Young", "Bright"];
+      const DEMO_SUFFIXES = ["", " 2", " 3", " 4", " 5", " X", " S", " SE"];
       const DEMO_TYPES = {
         "Tech": ["Cuffie", "Speaker", "Power Bank", "Webcam", "Hub USB-C", "Tastiera", "Mouse", "Lampada Smart"],
         "Caffè": ["Macchina Espresso", "Moka", "Macinacaffè", "Bollitore", "Montalatte", "Caffettiera"],
@@ -7926,15 +7927,43 @@
         "Fai da te": ["Metro Laser", "Cacciavite", "Toolbox", "Livella", "Taglierino", "Set Punte"]
       };
 
+      const DEMO_TITLES_USED = new Set(PRODUCTS.map(function (p) { return String(p.shortTitle || "").toLowerCase(); }));
+
+      function demoHashInt(v) {
+        let x = (v | 0) ^ 0x9E3779B9;
+        x = Math.imul(x ^ (x >>> 16), 0x85EBCA6B);
+        x = Math.imul(x ^ (x >>> 13), 0xC2B2AE35);
+        x ^= x >>> 16;
+        return x >>> 0;
+      }
+
       function buildDemoProduct(store, n, idx) {
         const cats = Object.keys(DEMO_TYPES);
         const cat = cats[idx % cats.length];
         const types = DEMO_TYPES[cat];
-        const brand = DEMO_BRANDS[(idx * 5 + n) % DEMO_BRANDS.length];
-        const type = types[(idx * 3 + Math.floor(idx / cats.length)) % types.length];
-        const suffix = DEMO_SUFFIXES[(idx * 7 + n) % DEMO_SUFFIXES.length];
-        const model = 100 + ((idx * 17) % 900);
-        const shortTitle = brand + " " + type + suffix + " " + model;
+        let shortTitle = "";
+        let attempt = 0;
+        while (attempt < 80) {
+          const seed = (idx + 1) * 2654435 + attempt * 40503 + n * 97 + cat.length * 131;
+          const h1 = demoHashInt(seed);
+          const h2 = demoHashInt(seed + 17);
+          const h3 = demoHashInt(seed + 53);
+          const h4 = demoHashInt(seed + 101);
+          const brand = DEMO_BRANDS[h1 % DEMO_BRANDS.length];
+          const type = types[h2 % types.length];
+          let modifier = DEMO_MODIFIERS[h3 % DEMO_MODIFIERS.length];
+          if (type.toLowerCase().indexOf(modifier.toLowerCase()) !== -1) {
+            modifier = DEMO_MODIFIERS[(h3 + 7) % DEMO_MODIFIERS.length];
+          }
+          const suffix = DEMO_SUFFIXES[h4 % DEMO_SUFFIXES.length];
+          shortTitle = brand + " " + type + " " + modifier + suffix;
+          if (!DEMO_TITLES_USED.has(shortTitle.toLowerCase())) break;
+          attempt++;
+        }
+        if (DEMO_TITLES_USED.has(shortTitle.toLowerCase())) {
+          shortTitle = shortTitle + " " + (100 + n + idx);
+        }
+        DEMO_TITLES_USED.add(shortTitle.toLowerCase());
         const fullTitle = shortTitle + " — scheda demo " + cat + " (dati simulati)";
         const isOther = store === "other";
         const id = isOther ? ("o" + (6 + n)) : ("p" + (60 + n));
