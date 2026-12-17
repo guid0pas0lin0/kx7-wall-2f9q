@@ -151,6 +151,315 @@
       }
     }
 
+    /* Hero di ricerca sul muro: all'avvio muro sfumato e in movimento, poi ricerca attiva */
+    .wall-hero {
+      position: fixed;
+      inset: 0;
+      z-index: 19;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: calc(var(--hud-bottom, 136px) + clamp(18px, 9vh, 110px)) 16px 24px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      background:
+        radial-gradient(900px 520px at 50% 24%, rgba(244, 180, 106, 0.12), transparent 64%),
+        linear-gradient(180deg, rgba(11, 13, 18, 0.64) 0%, rgba(11, 13, 18, 0.36) 46%, rgba(11, 13, 18, 0.8) 100%);
+      backdrop-filter: blur(5px) saturate(0.9);
+      -webkit-backdrop-filter: blur(5px) saturate(0.9);
+      transition: background 0.25s ease;
+    }
+
+    .wall-hero[hidden] {
+      display: none;
+    }
+
+    .wall-hero.is-active {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      pointer-events: none;
+      overflow: visible;
+      padding: 0;
+    }
+
+    .wall-hero-inner {
+      width: min(92vw, 720px);
+      text-align: center;
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .wall-hero.is-active .wall-hero-inner {
+      position: fixed;
+      left: 50%;
+      top: calc(var(--hud-bottom, 136px) + 8px);
+      transform: translateX(-50%);
+      width: min(92vw, 700px);
+      z-index: 36;
+      text-align: left;
+      background: rgba(16, 18, 24, 0.96);
+      border: 1px solid #363E4E;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52);
+    }
+
+    .wall-hero-kicker {
+      font-size: 10.5px;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F4BC82;
+      margin-bottom: 10px;
+    }
+
+    .wall-hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4.2vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #F5F6F8;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .wall-hero-sub {
+      margin: 0 auto 18px;
+      max-width: 580px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #C6CCD9;
+    }
+
+    .wall-hero-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 6px 10px 6px 16px;
+      border-radius: 16px;
+      background: rgba(21, 24, 31, 0.97);
+      border: 1px solid #3B4355;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, min-height 0.16s ease;
+    }
+
+    .wall-hero-search:focus-within {
+      border-color: rgba(244, 180, 106, 0.78);
+      box-shadow: 0 0 0 2px rgba(244, 180, 106, 0.14), 0 16px 42px rgba(0, 0, 0, 0.5);
+    }
+
+    .wall-hero.is-active .wall-hero-search {
+      min-height: 44px;
+      padding: 4px 8px 4px 12px;
+      border-radius: 12px;
+      box-shadow: none;
+    }
+
+    .wall-hero-search-icon {
+      font-size: 22px;
+      line-height: 1;
+      color: #9EA6B7;
+      flex-shrink: 0;
+    }
+
+    .wall-hero.is-active .wall-hero-search-icon {
+      font-size: 18px;
+    }
+
+    .wall-hero-input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #F5F6F8;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .wall-hero.is-active .wall-hero-input {
+      height: 34px;
+    }
+
+    .wall-hero-input::placeholder {
+      color: #8C95A8;
+      font-weight: 500;
+    }
+
+    .wall-hero-clear {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #353C4D;
+      background: #242A36;
+      color: #E3E7F0;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .wall-hero.is-active .wall-hero-clear {
+      width: 32px;
+      height: 32px;
+    }
+
+    .wall-hero-clear[hidden] {
+      display: none;
+    }
+
+    .wall-hero-filters {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .wall-hero.is-active .wall-hero-filters {
+      justify-content: flex-start;
+      margin-top: 8px;
+    }
+
+    .wall-hero-chip {
+      border: 1px solid #3A4254;
+      background: rgba(24, 28, 36, 0.92);
+      color: #C6CCD9;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 770;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .wall-hero-chip:hover {
+      background: #262C39;
+      color: #F5F6F8;
+    }
+
+    .wall-hero-chip.is-active {
+      background: #F4B46A;
+      border-color: #F4B46A;
+      color: #111215;
+    }
+
+    .wall-hero.is-active .wall-hero-chip {
+      padding: 5px 10px;
+      font-size: 10.5px;
+    }
+
+    .wall-hero-status {
+      min-height: 0;
+      margin-top: 9px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #8FE4BA;
+      font-weight: 700;
+    }
+
+    .wall-hero-status:empty {
+      display: none;
+    }
+
+    .wall-hero.is-active .wall-hero-status {
+      margin-top: 7px;
+      padding: 0 2px 1px;
+    }
+
+    .wall-hero-suggestions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .wall-hero-sug {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(22, 25, 32, 0.78);
+      color: #C6CCD9;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wall-hero-sug:hover {
+      border-color: rgba(244, 180, 106, 0.5);
+      color: #F4BC82;
+    }
+
+    .wall-hero-skip {
+      margin-top: 18px;
+      border: 1px solid #3A4254;
+      background: rgba(20, 23, 30, 0.82);
+      color: #D6DCE8;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 760;
+      cursor: pointer;
+    }
+
+    .wall-hero-skip:hover {
+      background: #252B37;
+      color: #FFFFFF;
+    }
+
+    .wall-hero.is-active .wall-hero-kicker,
+    .wall-hero.is-active .wall-hero-title,
+    .wall-hero.is-active .wall-hero-sub,
+    .wall-hero.is-active .wall-hero-suggestions,
+    .wall-hero.is-active .wall-hero-skip {
+      display: none;
+    }
+
+    .wall-hero button:focus-visible,
+    .wall-hero input:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 520px) {
+      .wall-hero {
+        padding-left: 11px;
+        padding-right: 11px;
+      }
+
+      .wall-hero-search {
+        min-height: 52px;
+        padding-left: 12px;
+      }
+
+      .wall-hero-title {
+        font-size: clamp(24px, 8vw, 32px);
+      }
+
+      .wall-hero-sub {
+        font-size: 12px;
+        margin-bottom: 14px;
+      }
+
+      .wall-hero-skip {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .wall-hero.is-active .wall-hero-inner {
+        top: calc(var(--hud-bottom, 136px) + 6px);
+        padding: 8px;
+      }
+    }
+
     .status-pill {
       flex-shrink: 0;
       display: inline-flex;
@@ -3804,6 +4113,34 @@
     <div id="catalogInfoBox" class="catalog-info-box" role="region" aria-label="Informazioni sul catalogo" hidden></div>
     <div id="guideBox" class="catalog-info-box guide-box" role="region" aria-label="Guida e scorciatoie" hidden></div>
   </header>
+
+  <!-- Hero di ricerca sul muro: all'avvio il muro è sfumato e si muove dietro -->
+  <section id="wallHero" class="wall-hero" aria-label="Cerca sul muro" hidden>
+    <div class="wall-hero-inner">
+      <div class="wall-hero-kicker">Ricerca sul muro · multi-store demo</div>
+      <h1 class="wall-hero-title">Cerca tra le schede del muro</h1>
+      <p class="wall-hero-sub">Il muro si muove sullo sfondo. Scrivi e la vista si sposta sulle schede trovate: Amazon.it e Altro negozio demo restano separati.</p>
+      <div class="wall-hero-search">
+        <span class="wall-hero-search-icon" aria-hidden="true">⌕</span>
+        <input id="wallHeroInput" class="wall-hero-input" type="search" placeholder="Cerca prodotto, categoria o negozio…" aria-label="Cerca sul muro" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+        <button id="wallHeroClear" class="wall-hero-clear" type="button" aria-label="Cancella ricerca" hidden>✕</button>
+      </div>
+      <div class="wall-hero-filters" role="group" aria-label="Filtra per negozio">
+        <button class="wall-hero-chip is-active" data-store-filter="all" type="button" aria-pressed="true">Tutti i 66</button>
+        <button class="wall-hero-chip" data-store-filter="amazon" type="button" aria-pressed="false">Solo Amazon (60)</button>
+        <button class="wall-hero-chip" data-store-filter="other" type="button" aria-pressed="false">Altri negozi demo (6)</button>
+      </div>
+      <div id="wallHeroStatus" class="wall-hero-status" role="status" aria-live="polite"></div>
+      <div class="wall-hero-suggestions" aria-label="Suggerimenti di ricerca">
+        <button class="wall-hero-sug" data-query="caffè" type="button">☕ caffè</button>
+        <button class="wall-hero-sug" data-query="scrivania" type="button">💻 scrivania</button>
+        <button class="wall-hero-sug" data-query="viaggio" type="button">🎒 viaggio</button>
+        <button class="wall-hero-sug" data-query="tech" type="button">🎧 tech</button>
+        <button class="wall-hero-sug" data-query="altro negozio" type="button">🏬 altro negozio</button>
+      </div>
+      <button id="wallHeroSkip" class="wall-hero-skip" type="button">Esplora il muro senza cercare ↓</button>
+    </div>
+  </section>
 
   <!-- Suggerimento Gesti Inferiore -->
   <div id="gestureHint" class="gesture-hint">
@@ -11229,6 +11566,7 @@
           if (idx === -1) idx = 0;
           wallSortKey = WALL_SORT_OPTIONS[(idx + 1) % WALL_SORT_OPTIONS.length].key;
           updateAxisIndicatorUI();
+          if (heroSearchOpen) closeWallHeroSearch(true);
           if (activeThemeKey && WALL_THEMES.some(function (t) { return t.key === activeThemeKey; })) {
             applyTheme(activeThemeKey, true);
           }
@@ -11247,6 +11585,19 @@
       const themePillsHost = document.getElementById("themePillsHost");
       const firstVisitToast = document.getElementById("firstVisitToast");
       const sheetSwipeHint = document.getElementById("sheetSwipeHint");
+      const wallHero = document.getElementById("wallHero");
+      const wallHeroInput = document.getElementById("wallHeroInput");
+      const wallHeroClear = document.getElementById("wallHeroClear");
+      const wallHeroStatus = document.getElementById("wallHeroStatus");
+      const wallHeroSkip = document.getElementById("wallHeroSkip");
+      const wallHeroChips = wallHero ? Array.prototype.slice.call(wallHero.querySelectorAll(".wall-hero-chip")) : [];
+      const wallHeroSugs = wallHero ? Array.prototype.slice.call(wallHero.querySelectorAll(".wall-hero-sug")) : [];
+      const topHudEl = document.getElementById("topHud");
+      let heroSearchOpen = false;
+      let heroSearchActive = false;
+      let heroStoreFilter = "all";
+      let heroWallFiltered = false;
+      let heroLastMatchesKey = "";
       const themePillButtons = [];
       let activeThemeKey = "all";
       const AUTO_SCROLL_PREF_KEY = "kinetic_reel_auto_scroll_v1";
@@ -11280,7 +11631,7 @@
           '<li><strong>Muro:</strong> trascina su/giù sul binario; di lato o in diagonale per muoverti in 2D. Lo scorrimento automatico si mette in pausa con <strong>⏸ Pausa auto</strong>.</li>' +
           '<li><strong>Zoom:</strong> pizzica con due dita, <kbd>Ctrl</kbd>+rotella, pulsanti <kbd>+</kbd>/<kbd>−</kbd> o tasti <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd>.</li>' +
           '<li><strong>Scheda prodotto:</strong> tocca una card; scorri a sinistra/destra (o frecce <kbd>←</kbd> <kbd>→</kbd>) per cambiare prodotto; giù dall\'header, <kbd>Esc</kbd> o tocco fuori per chiudere.</li>' +
-          '<li><strong>Elenco e ricerca:</strong> pulsante <strong>☰ Elenco</strong> o tasto <kbd>/</kbd>; filtri Tema, Categoria e Ordinamento.</li>' +
+          '<li><strong>Ricerca sul muro:</strong> scrivi nel campo in alto (o tasto <kbd>/</kbd>): il muro si muove tra i risultati. <strong>☰ Elenco</strong> apre l’elenco completo con filtri Tema, Categoria e Ordinamento.</li>' +
           '<li><strong>Community demo:</strong> ✅ utile, 👍 lo consiglio, ⚠️ non fa per me; i feedback restano solo su questo dispositivo.</li>' +
           '</ul>';
         const closeBtn = document.createElement("button");
@@ -11456,6 +11807,7 @@
           btn.setAttribute("aria-pressed", theme.key === activeThemeKey ? "true" : "false");
           btn.textContent = formatThemeLabel(theme, list.length);
           btn.addEventListener("click", function () {
+            if (heroSearchOpen) closeWallHeroSearch(true);
             applyTheme(theme.key);
           });
           themePillsHost.appendChild(btn);
@@ -11480,6 +11832,242 @@
         }
         const stillExists = Array.prototype.some.call(productThemeFilter.options, function (o) { return o.value === previous; });
         productThemeFilter.value = stillExists ? previous : "all";
+      }
+
+      /* =========================================================================
+         RICERCA SUL MURO: hero iniziale con muro sfumato in movimento e ricerca live
+         ========================================================================= */
+      function updateHudBottomVar() {
+        if (!topHudEl) return;
+        const rect = topHudEl.getBoundingClientRect();
+        if (rect && rect.bottom > 0) {
+          document.documentElement.style.setProperty("--hud-bottom", Math.round(rect.bottom) + "px");
+        }
+      }
+
+      function getWallSearchText(p) {
+        if (!p) return "";
+        if (p._wallSearchText) return p._wallSearchText;
+        const parts = [
+          p.shortTitle, p.fullTitle, p.category, p.hook, p.quote,
+          (p.chips || []).join(" "), p.verdict, p.idealFor,
+          (p.pros || []).join(" "), p.con, p.asin, getStoreLabel(p)
+        ];
+        p._wallSearchText = normalizeSearchText(parts.join(" "));
+        return p._wallSearchText;
+      }
+
+      function getWallHeroMatches() {
+        const raw = wallHeroInput ? wallHeroInput.value.trim() : "";
+        const tokens = normalizeSearchText(raw).split(/\s+/).filter(Boolean);
+        return PRODUCTS.filter(function (p) {
+          if (heroStoreFilter === "amazon" && isOtherStore(p)) return false;
+          if (heroStoreFilter === "other" && !isOtherStore(p)) return false;
+          if (!tokens.length) return true;
+          const hay = getWallSearchText(p);
+          for (let i = 0; i < tokens.length; i++) {
+            if (hay.indexOf(tokens[i]) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function applyWallProducts(list) {
+        if (!list || !list.length) return false;
+        BENTO_SLOTS = buildBentoSlots(list);
+        rebuildWallMatrix();
+        if (state.reels && state.reels.size) state.reels.clear();
+        state.vx = 0;
+        state.vy = 0;
+        state.mode = "IDLE";
+        state.smoothSpeed = 0;
+        state.zoomSpring = false;
+        state.autoScrollRamp = 0;
+        const near = resolveNearestSnap(0, 0);
+        state.camX = near.targetX;
+        state.camY = near.targetY;
+        state.snapX = near.targetX;
+        state.snapY = near.targetY;
+        state.focusCol = near.col;
+        state.focusRow = near.row;
+        state.focusSub = near.subIndex;
+        state.autoResumeAt = performance.now() + 350;
+        needsRedraw = true;
+        return true;
+      }
+
+      function restoreWallFromHeroSearch() {
+        if (!heroWallFiltered) return;
+        heroWallFiltered = false;
+        heroLastMatchesKey = "";
+        applyTheme(activeThemeKey, true);
+      }
+
+      function updateWallHeroFilterChipsUI() {
+        wallHeroChips.forEach(function (btn) {
+          const active = btn.getAttribute("data-store-filter") === heroStoreFilter;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function updateWallHeroCounts() {
+        const amazonCount = PRODUCTS.filter(function (p) { return !isOtherStore(p); }).length;
+        const otherCount = PRODUCTS.filter(function (p) { return isOtherStore(p); }).length;
+        wallHeroChips.forEach(function (btn) {
+          const f = btn.getAttribute("data-store-filter");
+          if (f === "all") btn.textContent = "Tutti i " + PRODUCTS.length;
+          else if (f === "amazon") btn.textContent = "Solo Amazon (" + amazonCount + ")";
+          else btn.textContent = "Altri negozi demo (" + otherCount + ")";
+        });
+      }
+
+      function performWallHeroSearch() {
+        if (!wallHero || !wallHeroInput) return;
+        const rawQuery = wallHeroInput.value.trim();
+        const hasQuery = rawQuery.length > 0;
+        const hasFilter = heroStoreFilter !== "all";
+        if (wallHeroClear) wallHeroClear.hidden = !hasQuery;
+        const shouldBeActive = hasQuery || hasFilter;
+
+        if (!shouldBeActive) {
+          if (wallHeroStatus) wallHeroStatus.textContent = "";
+          if (heroSearchActive) {
+            heroSearchActive = false;
+            wallHero.classList.remove("is-active");
+            restoreWallFromHeroSearch();
+          }
+          needsRedraw = true;
+          return;
+        }
+
+        if (!heroSearchActive) {
+          heroSearchActive = true;
+          wallHero.classList.add("is-active");
+        }
+
+        const matches = getWallHeroMatches();
+        const storeSuffix = heroStoreFilter === "other" ? " · Altro negozio demo" : (heroStoreFilter === "amazon" ? " · Solo Amazon" : "");
+
+        if (!matches.length) {
+          if (wallHeroStatus) {
+            wallHeroStatus.textContent = "Nessun risultato sul muro per \u201c" + rawQuery + "\u201d" + storeSuffix + ". Prova un'altra parola o cambia filtro.";
+          }
+          restoreWallFromHeroSearch();
+          return;
+        }
+
+        const idsKey = matches.map(function (p) { return p.id; }).join(",");
+        if (wallHeroStatus) {
+          wallHeroStatus.textContent = matches.length + (matches.length === 1 ? " risultato sul muro" : " risultati sul muro") + storeSuffix + " · il muro si muove tra i risultati";
+        }
+        if (idsKey !== heroLastMatchesKey) {
+          heroLastMatchesKey = idsKey;
+          heroWallFiltered = true;
+          applyWallProducts(matches);
+        }
+      }
+
+      function openWallHeroSearch(focusInput) {
+        if (!wallHero) return;
+        if (state.sheetOpen) closeProductSheet(false);
+        if (state.listViewOpen) setListViewOpen(false);
+        if (state.compareOpen) closeComparePanel();
+        if (profilePanel && !profilePanel.hidden) closeProfilePanel();
+        if (legalPanel && !legalPanel.hidden) closeLegalPanel();
+        wallHero.hidden = false;
+        heroSearchOpen = true;
+        updateHudBottomVar();
+        if (focusInput && wallHeroInput) {
+          requestAnimationFrame(function () {
+            try { wallHeroInput.focus({ preventScroll: true }); } catch (_) {}
+          });
+        }
+        needsRedraw = true;
+      }
+
+      function closeWallHeroSearch(clearInput) {
+        if (!wallHero) return;
+        if (clearInput && wallHeroInput) wallHeroInput.value = "";
+        if (wallHeroSkip) wallHeroSkip.blur();
+        if (wallHeroInput) wallHeroInput.blur();
+        heroStoreFilter = "all";
+        updateWallHeroFilterChipsUI();
+        if (wallHeroClear) wallHeroClear.hidden = true;
+        if (wallHeroStatus) wallHeroStatus.textContent = "";
+        heroSearchActive = false;
+        heroSearchOpen = false;
+        wallHero.classList.remove("is-active");
+        wallHero.hidden = true;
+        restoreWallFromHeroSearch();
+        needsRedraw = true;
+      }
+
+      function initWallHeroSearch() {
+        if (!wallHero) return;
+        updateHudBottomVar();
+        updateWallHeroCounts();
+        updateWallHeroFilterChipsUI();
+
+        if (wallHeroInput) {
+          wallHeroInput.addEventListener("input", performWallHeroSearch);
+          wallHeroInput.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              e.stopPropagation();
+              closeWallHeroSearch(true);
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              performWallHeroSearch();
+            }
+          });
+        }
+        if (wallHeroClear) {
+          wallHeroClear.addEventListener("click", function () {
+            if (wallHeroInput) wallHeroInput.value = "";
+            heroStoreFilter = "all";
+            updateWallHeroFilterChipsUI();
+            if (wallHeroClear) wallHeroClear.hidden = true;
+            performWallHeroSearch();
+            if (wallHeroInput) {
+              try { wallHeroInput.focus({ preventScroll: true }); } catch (_) {}
+            }
+          });
+        }
+        wallHeroChips.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            heroStoreFilter = btn.getAttribute("data-store-filter") || "all";
+            updateWallHeroFilterChipsUI();
+            performWallHeroSearch();
+          });
+        });
+        wallHeroSugs.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!wallHeroInput) return;
+            wallHeroInput.value = btn.getAttribute("data-query") || "";
+            performWallHeroSearch();
+            try { wallHeroInput.focus({ preventScroll: true }); } catch (_) {}
+          });
+        });
+        if (wallHeroSkip) {
+          wallHeroSkip.addEventListener("click", function () {
+            closeWallHeroSearch(false);
+          });
+        }
+        window.addEventListener("resize", updateHudBottomVar);
+        window.addEventListener("orientationchange", function () {
+          setTimeout(updateHudBottomVar, 140);
+        });
+
+        const hs = parseHashState();
+        const hasRoute = Boolean(hs.productId) || hs.themeKey !== "all";
+        if (!hasRoute) {
+          wallHero.hidden = false;
+          heroSearchOpen = true;
+        } else {
+          wallHero.hidden = true;
+          heroSearchOpen = false;
+        }
       }
 
       const FIRST_VISIT_KEY = "kinetic_reel_first_visit_toast_v1";
@@ -12207,6 +12795,7 @@
 
       function setListViewOpen(open) {
         if (state.listViewOpen === open) return;
+        if (open && heroSearchOpen) closeWallHeroSearch(true);
         if (open) {
           if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
           saveWallPosition();
@@ -12235,10 +12824,8 @@
         setListViewOpen(!state.listViewOpen);
       });
 
-      // Ricerca raggiungibile dal muro: pulsante HUD, tasto "/" o Ctrl/Cmd+K
-      function openSearchFromWall() {
-        if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
-        if (!state.listViewOpen) setListViewOpen(true);
+      // Ricerca raggiungibile dal muro: apre la ricerca sul wall (con muro in movimento)
+      function focusListSearchInput() {
         if (!productSearchInput) return;
         try {
           productSearchInput.focus({ preventScroll: true });
@@ -12247,7 +12834,17 @@
           try { productSearchInput.focus(); } catch (_) {}
         }
       }
-      if (searchHudBtn) searchHudBtn.addEventListener("click", openSearchFromWall);
+
+      function openSearchFromWall() {
+        if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
+        openWallHeroSearch(true);
+      }
+      if (searchHudBtn) {
+        searchHudBtn.addEventListener("click", function () {
+          if (state.listViewOpen) focusListSearchInput();
+          else openSearchFromWall();
+        });
+      }
 
       // Riga Pro/Difetto espandibile: testo completo, clamp a 3 righe con "Mostra tutto"
       function appendExpandablePcRow(container, iconClass, iconText, text, extraClass) {
@@ -12794,6 +13391,20 @@
           closeLegalPanel();
           return;
         }
+        if (heroSearchOpen) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeWallHeroSearch(true);
+            return;
+          }
+          if (e.target !== wallHeroInput) {
+            if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+              e.preventDefault();
+              try { wallHeroInput.focus({ preventScroll: true }); } catch (_) {}
+            }
+            return;
+          }
+        }
         if (e.key === "Escape" && state.compareOpen) {
           e.preventDefault();
           closeComparePanel();
@@ -13146,6 +13757,7 @@
       buildThemeBar();
       initMotionToggle();
       initGuide();
+      initWallHeroSearch();
       updateSelectFabUI();
       updateProfileUI();
       updateAxisIndicatorUI();
