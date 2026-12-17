@@ -9848,6 +9848,7 @@
         if (state.mode === "SLOT_RUN") {
           drawSlotReels(halfW, halfH, lodMid, lodNear, lodFocus);
         } else {
+          if (state.heatmapOn) drawHeatmapBackdrop(halfW, halfH);
           drawInfiniteWall(halfW, halfH, lodMid, lodNear, lodFocus);
         }
 
@@ -10017,52 +10018,99 @@
         return "#" + [mix(0), mix(1), mix(2)].map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
       }
 
+      // Heatmap di sfondo sull'intera griglia: zone di calore dietro le card
+      function drawHeatZone(cx, cy, w, h, p, extraH) {
+        const heat = getProductHeat(p);
+        const col = getHeatColor(heat);
+        const alpha = 0.12 + heat * 0.46;
+        const zw = w + GAP * 0.92;
+        const zh = h + (extraH || GAP * 0.92);
+        const zx = cx - zw * 0.5;
+        const zy = cy - zh * 0.5;
+        const grad = ctx.createRadialGradient(cx, cy, Math.min(w, h) * 0.12, cx, cy, Math.max(w, h) * 0.74);
+        grad.addColorStop(0, hexToRgba(col, Math.min(0.82, alpha)));
+        grad.addColorStop(0.6, hexToRgba(col, Math.min(0.55, alpha * 0.55)));
+        grad.addColorStop(1, hexToRgba(col, alpha * 0.22));
+        ctx.fillStyle = grad;
+        drawRoundedRect(ctx, zx, zy, zw, zh, 24);
+        ctx.fill();
+      }
+
+      function drawHeatmapBackdrop(halfW, halfH) {
+        const minC = Math.floor((state.camX - halfW) / STEP_X);
+        const maxC = Math.ceil((state.camX + halfW) / STEP_X);
+        const minR = Math.floor((state.camY - halfH) / STEP_Y);
+        const maxR = Math.ceil((state.camY + halfH) / STEP_Y);
+        const bm = getLayoutBMetrics();
+        for (let r = minR; r <= maxR; r++) {
+          for (let c = minC; c <= maxC; c++) {
+            const slot = getSlotAt(c, r);
+            if (!slot) continue;
+            const cx = c * STEP_X - state.camX;
+            const cy = r * STEP_Y - state.camY;
+            if (slot.layout === "B") {
+              drawHeatZone(cx, cy + bm.offsets[0], CARD_W, bm.heights[0], slot.primary, bm.subGap * 0.95);
+              drawHeatZone(cx, cy + bm.offsets[1], CARD_W, bm.heights[1], slot.secondary, bm.subGap * 0.95);
+            } else {
+              drawHeatZone(cx, cy, CARD_W, CARD_H, slot.primary, 0);
+            }
+          }
+        }
+      }
+
       function drawTactileCardBase(x, y, w, h, r, bgHex, isRare, isFocused, lodFocus, p) {
         const heatOn = state.heatmapOn && p;
-        const heat = heatOn ? getProductHeat(p) : 0;
-        const heatCol = heatOn ? getHeatColor(heat) : null;
-        if (state.zoom > 0.52 || heatOn) {
-          ctx.shadowColor = heatOn ? hexToRgba(heatCol, 0.22 + heat * 0.42) : (isRare ? "rgba(217, 138, 60, 0.24)" : "rgba(0, 0, 0, 0.46)");
-          ctx.shadowBlur = heatOn ? (12 + heat * 14 + (isFocused ? 6 : 0)) : (isFocused ? 24 : 12);
-          ctx.shadowOffsetY = heatOn ? 4 : (isFocused ? 9 : 5);
-        }
-
-        if (isRare) {
-          const rg = ctx.createLinearGradient(x, y, x, y + h);
-          rg.addColorStop(0, "#241F1A");
-          rg.addColorStop(1, "#181716");
-          ctx.fillStyle = rg;
-        } else {
-          ctx.fillStyle = bgHex;
-        }
-        drawRoundedRect(ctx, x, y, w, h, r);
-        ctx.fill();
-
         if (heatOn) {
+          // Card trasparente/vetro: lascia vedere la heatmap di sfondo della griglia
+          ctx.shadowColor = "rgba(0, 0, 0, 0.32)";
+          ctx.shadowBlur = isFocused ? 18 : 8;
+          ctx.shadowOffsetY = 4;
+          ctx.fillStyle = isRare ? "rgba(30, 23, 18, 0.50)" : "rgba(13, 15, 21, 0.50)";
+          drawRoundedRect(ctx, x, y, w, h, r);
+          ctx.fill();
+
           ctx.shadowColor = "transparent";
           ctx.shadowBlur = 0;
           ctx.shadowOffsetY = 0;
-          const hg = ctx.createLinearGradient(x, y, x, y + h);
-          hg.addColorStop(0, hexToRgba(heatCol, 0.10 + heat * 0.16));
-          hg.addColorStop(1, hexToRgba(heatCol, 0.02));
-          ctx.fillStyle = hg;
+          const glass = ctx.createLinearGradient(x, y, x, y + h);
+          glass.addColorStop(0, "rgba(255, 255, 255, 0.10)");
+          glass.addColorStop(0.42, "rgba(255, 255, 255, 0.015)");
+          glass.addColorStop(1, "rgba(0, 0, 0, 0.12)");
+          ctx.fillStyle = glass;
           drawRoundedRect(ctx, x, y, w, h, r);
           ctx.fill();
-        }
 
-        ctx.shadowColor = "transparent";
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetY = 0;
-
-        if (heatOn) {
-          ctx.lineWidth = 1.3 + heat * 1.6;
-          ctx.strokeStyle = heatCol;
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = isRare ? "rgba(217, 138, 60, 0.62)" : "rgba(255, 255, 255, 0.17)";
+          drawRoundedRect(ctx, x, y, w, h, r);
+          ctx.stroke();
         } else {
+          if (state.zoom > 0.52) {
+            ctx.shadowColor = isRare ? "rgba(217, 138, 60, 0.24)" : "rgba(0, 0, 0, 0.46)";
+            ctx.shadowBlur = isFocused ? 24 : 12;
+            ctx.shadowOffsetY = isFocused ? 9 : 5;
+          }
+
+          if (isRare) {
+            const rg = ctx.createLinearGradient(x, y, x, y + h);
+            rg.addColorStop(0, "#241F1A");
+            rg.addColorStop(1, "#181716");
+            ctx.fillStyle = rg;
+          } else {
+            ctx.fillStyle = bgHex;
+          }
+          drawRoundedRect(ctx, x, y, w, h, r);
+          ctx.fill();
+
+          ctx.shadowColor = "transparent";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
           ctx.lineWidth = isRare ? (state.zoom < 0.58 ? 2.8 : 2.0) : (isFocused && lodFocus > 0.35 ? 1.5 : 1.1);
           ctx.strokeStyle = isRare ? "#D98A3C" : (isFocused && lodFocus > 0.35 ? "#4C566A" : "#2B303C");
+          drawRoundedRect(ctx, x, y, w, h, r);
+          ctx.stroke();
         }
-        drawRoundedRect(ctx, x, y, w, h, r);
-        ctx.stroke();
 
         // Evidenzia i prodotti selezionati con marquee
         if (state.selectedIds && state.selectedIds.indexOf(p && p.id) !== -1) {
