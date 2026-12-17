@@ -4361,9 +4361,9 @@
         </div>
       </div>
 
-      <!-- Descrizione editoriale (contenuto nostro) -->
+      <!-- Descrizione editoriale (contenuto nostro; per i prodotti generati è simulata) -->
       <div class="verdict-box">
-        <div class="block-kicker">Descrizione editoriale</div>
+        <div id="descriptionKicker" class="block-kicker">Descrizione editoriale</div>
         <p id="descriptionText" class="verdict-text"></p>
       </div>
 
@@ -7879,7 +7879,12 @@
         const lowerType = chosenType.toLowerCase();
         const demoHook = chosenType + " demo: " + catDesc + ".";
         const demoQuote = "Scheda demo: " + lowerType + " per " + catDesc + ".";
-        const demoDescription = "Scheda demo di " + lowerType + ": " + catDesc + ". Descrizione editoriale originale e simulata, in attesa di verifica.";
+        const demoDescTemplates = [
+          "Scheda demo di " + lowerType + ": " + catDesc + ". Descrizione editoriale originale e simulata, in attesa di verifica.",
+          "Descrizione simulata per " + shortTitle + ": " + lowerType + " pensato per " + catDesc + ". Tutti i contenuti sono inventati per la demo MIRA.",
+          "Prova editoriale: " + lowerType + " di categoria " + cat + " per " + catDesc + ". Scheda dimostrativa con dati finti, in attesa di verifica."
+        ];
+        const demoDescription = demoDescTemplates[idx % demoDescTemplates.length];
         const isOther = store === "other";
         const id = isOther ? ("o" + (6 + n)) : ("p" + (60 + n));
         const asin = isOther ? ("DEMO-O" + String(n).padStart(3, "0")) : ("DEMO-A" + String(n).padStart(4, "0"));
@@ -11027,6 +11032,7 @@
       const specsGrid = document.getElementById("specsGrid");
       const boxContents = document.getElementById("boxContents");
 
+      const descriptionKicker = document.getElementById("descriptionKicker");
       const descriptionText = document.getElementById("descriptionText");
       const verdictText = document.getElementById("verdictText");
       const pcList = document.getElementById("pcList");
@@ -12103,7 +12109,7 @@
         if (!p) return "";
         if (p._wallSearchText) return p._wallSearchText;
         const parts = [
-          p.shortTitle, p.fullTitle, p.category, p.hook, p.quote,
+          p.shortTitle, p.fullTitle, p.category, p.hook, p.quote, p.description || "",
           (p.chips || []).join(" "), p.verdict, p.idealFor,
           (p.pros || []).join(" "), p.con, p.asin, getStoreLabel(p)
         ];
@@ -13492,6 +13498,7 @@
         }
 
         // Descrizione editoriale + Verdetto + 3 Pro + 1 Difetto Onesto + Ideale per chi
+        if (descriptionKicker) descriptionKicker.textContent = p.isGenerated ? "Descrizione demo (simulata)" : "Descrizione editoriale";
         if (descriptionText) descriptionText.textContent = p.description || p.quote || p.hook || "";
         verdictText.textContent = p.verdict;
         pcList.innerHTML = "";
