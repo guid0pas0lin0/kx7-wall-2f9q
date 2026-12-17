@@ -7651,6 +7651,54 @@
         }
       ];
 
+      // Placeholder grafici originali (nessuna foto Amazon ospitata nel repo):
+      // SVG generati al volo con iniziali, categoria e indice della scheda demo.
+      const PLACEHOLDER_PALETTE = {
+        "Tech": ["#16283C", "#5BB4F7"],
+        "Caffè": ["#2C1E16", "#E0A060"],
+        "Casa": ["#1D2A24", "#8FE4BA"],
+        "Scrivania": ["#20243A", "#9EA8FF"],
+        "EDC": ["#26222B", "#D6B4FF"],
+        "Viaggio": ["#18303A", "#6AD5E8"],
+        "Cucina": ["#32231A", "#F4B46A"],
+        "Beauty": ["#33202B", "#F2A6C8"],
+        "Salute": ["#1C2D2B", "#74E0C8"],
+        "Auto": ["#222831", "#F0B475"],
+        "Sport": ["#1C2F1F", "#9BE37A"],
+        "Fai da te": ["#2E261B", "#F2C94C"]
+      };
+
+      function escapeXmlText(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function buildProductPlaceholder(p, index) {
+        const pair = PLACEHOLDER_PALETTE[p.category] || ["#1F2430", "#F4B46A"];
+        const bg = pair[0], accent = pair[1];
+        const words = String(p.shortTitle || "Demo").split(/\s+/).filter(Boolean);
+        const initials = escapeXmlText((words[0] ? words[0].charAt(0) : "K") + (words[1] ? words[1].charAt(0) : String(p.category || "D").charAt(0)));
+        const label = escapeXmlText(String(p.category || "Demo").toUpperCase());
+        const num = String(index + 1).padStart(2, "0");
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">' +
+          '<defs><radialGradient id="g" cx="30%" cy="22%" r="90%"><stop offset="0%" stop-color="' + accent + '" stop-opacity="0.42"/>' +
+          '<stop offset="55%" stop-color="' + bg + '" stop-opacity="1"/><stop offset="100%" stop-color="#0B0D12"/></radialGradient></defs>' +
+          '<rect width="320" height="320" fill="url(#g)"/>' +
+          '<circle cx="256" cy="64" r="92" fill="none" stroke="' + accent + '" stroke-opacity="0.28" stroke-width="2"/>' +
+          '<circle cx="256" cy="64" r="62" fill="none" stroke="' + accent + '" stroke-opacity="0.18" stroke-width="2"/>' +
+          '<rect x="28" y="28" width="86" height="24" rx="12" fill="#0B0D12" fill-opacity="0.55" stroke="' + accent + '" stroke-opacity="0.45"/>' +
+          '<text x="71" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="' + accent + '">' + label + '</text>' +
+          '<text x="160" y="194" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="800" fill="#FFFFFF" fill-opacity="0.92">' + initials + '</text>' +
+          '<line x1="112" y1="224" x2="208" y2="224" stroke="' + accent + '" stroke-width="2" stroke-opacity="0.55"/>' +
+          '<text x="160" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#C6CCD9">SCHEDA DEMO ' + num + '</text>' +
+          '</svg>';
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      PRODUCTS.forEach(function (p, idx) {
+        p.image = buildProductPlaceholder(p, idx);
+      });
+
       const PROD_BY_ID = {};
       for (let i = 0; i < PRODUCTS.length; i++) {
         PROD_BY_ID[PRODUCTS[i].id] = PRODUCTS[i];
