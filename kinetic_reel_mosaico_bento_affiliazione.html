@@ -12398,7 +12398,7 @@
         const base = (location.origin && location.origin !== "null") ? (location.origin + location.pathname) : location.href.split("#")[0];
         const url = base + composeHash(p.id, activeThemeKey);
         const title = p.shortTitle + " — KINETIC REEL";
-        const text = p.shortTitle + " a " + formatEuro(getEffectivePrice(p)) + " su Amazon.it (prezzo rilevato il " + PRICE_SNAPSHOT_DATE + ")";
+        const text = p.shortTitle + " - scheda prodotto su KINETIC REEL";
         function copyUrl() {
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             navigator.clipboard.writeText(url).then(function () { shareFeedback(true); }, function () { shareFeedback(copyWithExecCommand(url)); });
