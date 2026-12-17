@@ -2650,6 +2650,381 @@
       }
     }
 
+    /* =========================================================================
+       HEATMAP, SELEZIONE MULTIPLA (MARQUEE) E PANNELLO CONFRONTO
+       ========================================================================= */
+    .heatmap-toggle {
+      grid-column: 1 / -1;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(217, 138, 60, 0.4);
+      background: #221B16;
+      color: #F0B47A;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .heatmap-toggle:hover {
+      background: #2B2119;
+    }
+
+    .heatmap-toggle:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .heatmap-toggle[aria-pressed="true"] {
+      background: linear-gradient(180deg, #E0662B 0%, #B94A1B 100%);
+      border-color: #E0662B;
+      color: #FFFFFF;
+    }
+
+    .list-view.heatmap-on .product-row {
+      border-left: 4px solid var(--heat, #2A2F3B);
+    }
+
+    #reelCanvas.select-mode {
+      cursor: crosshair;
+    }
+
+    .wall-fabs {
+      position: fixed;
+      right: 12px;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wall-fab {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #1C2029;
+      border: 1px solid #3A4254;
+      color: #D6DCE8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      transition: transform 0.12s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .wall-fab svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .wall-fab:hover {
+      background: #252A35;
+    }
+
+    .wall-fab:active {
+      transform: scale(0.94);
+    }
+
+    .wall-fab:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .wall-fab[aria-pressed="true"] {
+      background: linear-gradient(180deg, #F4B46A 0%, #DF8D38 100%);
+      color: #111215;
+      border-color: #F4B46A;
+    }
+
+    .wall-fab.is-heat[aria-pressed="true"] {
+      background: linear-gradient(180deg, #E0662B 0%, #B94A1B 100%);
+      color: #FFFFFF;
+      border-color: #E0662B;
+    }
+
+    .sheet-backdrop.is-open ~ .wall-fabs,
+    .list-view.is-open ~ .wall-fabs,
+    .compare-panel:not([hidden]) ~ .wall-fabs,
+    .profile-panel:not([hidden]) ~ .wall-fabs {
+      display: none;
+    }
+
+    .selection-pill {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      z-index: 30;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #E9A857;
+      color: #111215;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 850;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .selection-pill[hidden] {
+      display: none;
+    }
+
+    .list-view.is-open ~ .selection-pill,
+    .sheet-backdrop.is-open ~ .selection-pill {
+      display: none;
+    }
+
+    .compare-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 46;
+      background: rgba(9, 10, 14, 0.97);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-panel[hidden] {
+      display: none;
+    }
+
+    .compare-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .compare-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .compare-title {
+      font-size: 20px;
+      font-weight: 850;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .compare-sub {
+      font-size: 12px;
+      color: #A7AEBD;
+      margin-top: 2px;
+    }
+
+    .compare-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1C1F27;
+      border: 1px solid #2F3542;
+      color: #D6DCE8;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .compare-close:focus-visible,
+    .compare-clear:focus-visible,
+    .compare-tile-remove:focus-visible,
+    .selection-pill:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .compare-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .compare-sort-label {
+      font-size: 11px;
+      font-weight: 750;
+      color: #8C95A8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .compare-controls .list-select {
+      width: auto;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .compare-clear {
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #353C4B;
+      background: #1E222B;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .compare-clear[hidden] {
+      display: none;
+    }
+
+    .compare-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .compare-tile {
+      position: relative;
+      width: 152px;
+      background: #16191F;
+      border: 1px solid #2A2F3B;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      will-change: transform;
+    }
+
+    .compare-tile.is-new {
+      animation: compareTileIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes compareTileIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .compare-tile-img {
+      width: 100%;
+      height: 92px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .compare-tile-title {
+      font-size: 11.5px;
+      font-weight: 750;
+      color: #F5F6F8;
+      line-height: 1.28;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 29px;
+      margin-bottom: 5px;
+    }
+
+    .compare-tile-price {
+      font-size: 14.5px;
+      font-weight: 850;
+      color: #FFFFFF;
+    }
+
+    .compare-tile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .compare-tag {
+      font-size: 9.8px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #222732;
+      color: #C6CCD9;
+    }
+
+    .compare-tag.is-disc {
+      background: rgba(46, 111, 84, 0.28);
+      border: 1px solid rgba(143, 228, 186, 0.3);
+      color: #9AF3C5;
+    }
+
+    .compare-tile-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #3A4254;
+      background: rgba(20, 23, 29, 0.86);
+      color: #C6CCD9;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #262B36;
+      border-radius: 14px;
+      background: #12141A;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table {
+      border-collapse: collapse;
+      width: max-content;
+      min-width: 100%;
+      font-size: 11.8px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: left;
+      vertical-align: top;
+      min-width: 132px;
+      max-width: 190px;
+      color: #E3E7F0;
+      font-weight: 500;
+    }
+
+    .compare-table thead th {
+      background: #191C24;
+      color: #F5F6F8;
+      font-weight: 750;
+      font-size: 11px;
+    }
+
+    .compare-table tbody th {
+      background: #15181F;
+      color: #8C95A8;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 92px;
+      max-width: 110px;
+    }
+
+    .compare-table tr:last-child th,
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
     @media (max-width: 600px) {
       .sheet-body {
         padding: 10px 14px 14px;
@@ -2770,10 +3145,12 @@
             <option value="default">Consigliati</option>
             <option value="priceAsc">Prezzo: più basso</option>
             <option value="discountDesc">Sconto: maggiore</option>
+            <option value="heatDesc">Opportunità (heatmap)</option>
             <option value="ratingDesc">Valutazione: più alta</option>
             <option value="reviewsDesc">Recensioni: più numerose</option>
           </select>
         </label>
+        <button id="heatmapToggle" class="heatmap-toggle" type="button" aria-pressed="false">🔥 Heatmap sconti: OFF</button>
       </div>
       <div id="categoryChips" class="category-chips" role="group" aria-label="Filtra per categoria"></div>
       <p id="productSearchStatus" class="list-search-status" role="status" aria-live="polite"></p>
@@ -2962,6 +3339,47 @@
       </p>
     </div>
   </aside>
+
+  <!-- Pannello confronto prodotti selezionati (riordino animato + tabella) -->
+  <section id="comparePanel" class="compare-panel" hidden aria-label="Confronto prodotti selezionati">
+    <div class="compare-inner">
+      <div class="compare-head">
+        <div>
+          <div class="compare-title">Confronto</div>
+          <div id="compareCount" class="compare-sub">0 prodotti selezionati</div>
+        </div>
+        <button id="compareCloseBtn" class="compare-close" type="button" aria-label="Chiudi confronto">✕</button>
+      </div>
+      <div class="compare-controls">
+        <label class="compare-sort-label" for="compareSortSelect">Ordina per</label>
+        <select id="compareSortSelect" class="list-select">
+          <option value="priceAsc">Prezzo: più basso</option>
+          <option value="discountDesc">Sconto: maggiore</option>
+          <option value="heatDesc">Opportunità (heatmap)</option>
+          <option value="ratingDesc">Valutazione: più alta</option>
+          <option value="reviewsDesc">Recensioni: più numerose</option>
+        </select>
+        <button id="compareSaveCanvasBtn" class="compare-clear" type="button" hidden>Salva canvas</button>
+        <button id="compareClearBtn" class="compare-clear" type="button">Svuota</button>
+      </div>
+      <div id="compareTiles" class="compare-tiles"></div>
+      <div class="compare-table-wrap">
+        <table id="compareTable" class="compare-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <button id="selectionPill" class="selection-pill" type="button" hidden></button>
+
+  <!-- Azioni rapide sul muro -->
+  <div id="wallFabs" class="wall-fabs">
+    <button id="heatmapFab" class="wall-fab is-heat" type="button" aria-pressed="false" aria-label="Attiva heatmap sconti" title="Heatmap sconti: verde → arancio in base allo sconto sul riferimento">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.2 3 4 4.6 4 8a4 4 0 0 1-8 0c0-1.5.7-2.6 1.6-3.6.9 1 1.4 2 1.9 2.1-.4-2.3-.6-4.5.5-6.5z"></path></svg>
+    </button>
+    <button id="selectFab" class="wall-fab" type="button" aria-pressed="false" aria-label="Seleziona più prodotti con un rettangolo" title="Seleziona più prodotti: attiva e trascina un rettangolo sul muro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" stroke-dasharray="4 3"></rect></svg>
+    </button>
+  </div>
 
   <script>
     (function () {
@@ -7334,6 +7752,11 @@
         autoResumeAt: performance.now() + 1200,
         autoScrollRamp: 0,
         autoScrollEnabled: true,
+        selectMode: false,
+        marquee: null,
+        selectedIds: [],
+        compareOpen: false,
+        heatmapOn: false,
         lastTime: performance.now()
       };
 
@@ -7715,6 +8138,18 @@
         state.samples = [];
         pushSample(x, y);
 
+        // Modalità selezione: il trascinamento disegna un rettangolo invece di muovere il muro
+        if (state.selectMode && !state.sheetOpen && !state.listViewOpen) {
+          state.mode = "MARQUEE";
+          state.isDragging = false;
+          state.caughtInFlight = false;
+          state.vx = 0;
+          state.vy = 0;
+          state.marquee = { x0: x, y0: y, x1: x, y1: y };
+          dismissHint();
+          return;
+        }
+
         if (isMovingFastForCatch()) {
           state.caughtInFlight = true;
           state.isDragging = false;
@@ -7735,6 +8170,22 @@
 
       function moveOneFinger(x, y) {
         needsRedraw = true;
+        if (state.mode === "MARQUEE" && state.marquee) {
+          const mdx = x - state.prevX;
+          const mdy = y - state.prevY;
+          state.prevX = x;
+          state.prevY = y;
+          state.lastMoveAt = performance.now();
+          state.dragDist += Math.hypot(mdx, mdy);
+          state.netDx = x - state.downX;
+          state.netDy = y - state.downY;
+          if (!state.hasMoved && (Math.hypot(state.netDx, state.netDy) >= 7 || state.dragDist >= 7)) {
+            state.hasMoved = true;
+          }
+          state.marquee.x1 = x;
+          state.marquee.y1 = y;
+          return;
+        }
         const dx = x - state.prevX;
         const dy = y - state.prevY;
         state.prevX = x;
@@ -7807,6 +8258,16 @@
 
       function endOneFinger(clientX, clientY, suppressFlick) {
         state.isDragging = false;
+
+        if (state.mode === "MARQUEE") {
+          const m = state.marquee;
+          state.marquee = null;
+          state.mode = "IDLE";
+          needsRedraw = true;
+          if (!m || suppressFlick) return;
+          finalizeMarqueeSelection(m);
+          return;
+        }
 
         if (suppressFlick) {
           stopFreeOnWall();
@@ -8364,6 +8825,8 @@
         // riparte da solo lungo il binario verticale con una rampa morbida, proponendo sempre i 60 prodotti del catalogo.
         if (!prefersReducedMotion &&
             state.autoScrollEnabled &&
+            !state.selectMode &&
+            !state.compareOpen &&
             state.mode === "IDLE" &&
             !state.sheetOpen &&
             !state.listViewOpen &&
@@ -8448,8 +8911,27 @@
         ctx.save();
         ctx.scale(dpr, dpr);
 
-        ctx.fillStyle = "#111215";
-        ctx.fillRect(0, 0, viewW, viewH);
+        if (state.heatmapOn) {
+          const bg = ctx.createLinearGradient(0, 0, viewW, viewH);
+          bg.addColorStop(0, "#1B1310");
+          bg.addColorStop(0.5, "#10131A");
+          bg.addColorStop(1, "#0E1916");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, viewW, viewH);
+          const g1 = ctx.createRadialGradient(viewW * 0.12, viewH * 0.15, 0, viewW * 0.12, viewH * 0.15, Math.max(viewW, viewH) * 0.7);
+          g1.addColorStop(0, "rgba(224, 102, 43, 0.18)");
+          g1.addColorStop(1, "rgba(224, 102, 43, 0)");
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, viewW, viewH);
+          const g2 = ctx.createRadialGradient(viewW * 0.88, viewH * 0.85, 0, viewW * 0.88, viewH * 0.85, Math.max(viewW, viewH) * 0.7);
+          g2.addColorStop(0, "rgba(46, 111, 84, 0.20)");
+          g2.addColorStop(1, "rgba(46, 111, 84, 0)");
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, viewW, viewH);
+        } else {
+          ctx.fillStyle = "#111215";
+          ctx.fillRect(0, 0, viewW, viewH);
+        }
 
         const z = Math.max(0.28, state.zoom);
         const lodMid = Math.max(0, Math.min(1, (z - 0.55) / 0.07));  // attivo da ~0.58x
@@ -8474,8 +8956,27 @@
         ctx.save();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         drawRailIndicator();
+        drawMarqueeOverlay();
         ctx.restore();
 
+        ctx.restore();
+      }
+
+      // Rettangolo di selezione (marquee) in coordinate schermo
+      function drawMarqueeOverlay() {
+        if (state.mode !== "MARQUEE" || !state.marquee) return;
+        const m = state.marquee;
+        const x = Math.min(m.x0, m.x1);
+        const y = Math.min(m.y0, m.y1);
+        const w = Math.abs(m.x1 - m.x0);
+        const h = Math.abs(m.y1 - m.y0);
+        ctx.save();
+        ctx.fillStyle = "rgba(244, 180, 106, 0.14)";
+        ctx.strokeStyle = "#F4B46A";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([6, 4]);
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
         ctx.restore();
       }
 
@@ -8590,11 +9091,41 @@
         }
       }
 
-      function drawTactileCardBase(x, y, w, h, r, bgHex, isRare, isFocused, lodFocus) {
-        if (state.zoom > 0.52) {
-          ctx.shadowColor = isRare ? "rgba(217, 138, 60, 0.24)" : "rgba(0, 0, 0, 0.46)";
-          ctx.shadowBlur = isFocused ? 24 : 12;
-          ctx.shadowOffsetY = isFocused ? 9 : 5;
+      // Heatmap: intensità basata sulla profondità dello sconto rispetto al riferimento
+      function getProductHeat(p) {
+        if (!p || !p.oldPrice || p.oldPrice <= p.price) return 0;
+        const disc = (p.oldPrice - p.price) / p.oldPrice;
+        return Math.max(0, Math.min(1, disc / 0.45));
+      }
+
+      function hexToRgba(hex, alpha) {
+        const h = String(hex || "#000000").replace("#", "");
+        const full = h.length === 3 ? h.split("").map(function (c) { return c + c; }).join("") : h;
+        const num = parseInt(full, 16);
+        const r = (num >> 16) & 255;
+        const g = (num >> 8) & 255;
+        const b = num & 255;
+        return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+      }
+
+      function getHeatColor(heat) {
+        if (!(heat > 0)) return "#3A4254";
+        const t = Math.max(0, Math.min(1, heat));
+        const c0 = t < 0.5 ? [0x2E, 0x6F, 0x54] : [0xD9, 0xA1, 0x3C];
+        const c1 = t < 0.5 ? [0xD9, 0xA1, 0x3C] : [0xE0, 0x66, 0x2B];
+        const k = t < 0.5 ? t / 0.5 : (t - 0.5) / 0.5;
+        const mix = function (i) { return Math.round(c0[i] + (c1[i] - c0[i]) * k); };
+        return "#" + [mix(0), mix(1), mix(2)].map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
+      }
+
+      function drawTactileCardBase(x, y, w, h, r, bgHex, isRare, isFocused, lodFocus, p) {
+        const heatOn = state.heatmapOn && p;
+        const heat = heatOn ? getProductHeat(p) : 0;
+        const heatCol = heatOn ? getHeatColor(heat) : null;
+        if (state.zoom > 0.52 || heatOn) {
+          ctx.shadowColor = heatOn ? hexToRgba(heatCol, 0.22 + heat * 0.42) : (isRare ? "rgba(217, 138, 60, 0.24)" : "rgba(0, 0, 0, 0.46)");
+          ctx.shadowBlur = heatOn ? (12 + heat * 14 + (isFocused ? 6 : 0)) : (isFocused ? 24 : 12);
+          ctx.shadowOffsetY = heatOn ? 4 : (isFocused ? 9 : 5);
         }
 
         if (isRare) {
@@ -8608,14 +9139,43 @@
         drawRoundedRect(ctx, x, y, w, h, r);
         ctx.fill();
 
+        if (heatOn) {
+          ctx.shadowColor = "transparent";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          const hg = ctx.createLinearGradient(x, y, x, y + h);
+          hg.addColorStop(0, hexToRgba(heatCol, 0.10 + heat * 0.16));
+          hg.addColorStop(1, hexToRgba(heatCol, 0.02));
+          ctx.fillStyle = hg;
+          drawRoundedRect(ctx, x, y, w, h, r);
+          ctx.fill();
+        }
+
         ctx.shadowColor = "transparent";
         ctx.shadowBlur = 0;
         ctx.shadowOffsetY = 0;
 
-        ctx.lineWidth = isRare ? (state.zoom < 0.58 ? 2.8 : 2.0) : (isFocused && lodFocus > 0.35 ? 1.5 : 1.1);
-        ctx.strokeStyle = isRare ? "#D98A3C" : (isFocused && lodFocus > 0.35 ? "#4C566A" : "#2B303C");
+        if (heatOn) {
+          ctx.lineWidth = 1.3 + heat * 1.6;
+          ctx.strokeStyle = heatCol;
+        } else {
+          ctx.lineWidth = isRare ? (state.zoom < 0.58 ? 2.8 : 2.0) : (isFocused && lodFocus > 0.35 ? 1.5 : 1.1);
+          ctx.strokeStyle = isRare ? "#D98A3C" : (isFocused && lodFocus > 0.35 ? "#4C566A" : "#2B303C");
+        }
         drawRoundedRect(ctx, x, y, w, h, r);
         ctx.stroke();
+
+        // Evidenzia i prodotti selezionati con marquee
+        if (state.selectedIds && state.selectedIds.indexOf(p && p.id) !== -1) {
+          ctx.save();
+          ctx.shadowColor = "rgba(143, 228, 186, 0.55)";
+          ctx.shadowBlur = 18;
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = "#8FE4BA";
+          drawRoundedRect(ctx, x - 1.5, y - 1.5, w + 3, h + 3, r + 2);
+          ctx.stroke();
+          ctx.restore();
+        }
       }
 
       // Cache immagini reali dei prodotti (scaricate in /images) con fallback sull'illustrazione vettoriale
@@ -8843,7 +9403,7 @@
         applyCardFocusTransform(isFocused, lodFocus, dimSide);
 
         const w = CARD_W, h = CARD_H, x = -w * 0.5, y = -h * 0.5;
-        drawTactileCardBase(x, y, w, h, 20, "#181A1F", p.isRare, isFocused, lodFocus);
+        drawTactileCardBase(x, y, w, h, 20, "#181A1F", p.isRare, isFocused, lodFocus, p);
 
         const stageH = Math.round(h * (0.46 + (1 - lodMid) * 0.25));
         drawPhotoStage(x + 11, y + 11, w - 22, stageH, 14, p, false, 0.88);
@@ -8896,7 +9456,7 @@
           applyCardFocusTransform(subFocused, lodFocus, dimSide);
 
           const w = CARD_W, h = item.subH, x = -w * 0.5, y = -h * 0.5;
-          drawTactileCardBase(x, y, w, h, 18, "#1D2026", p.isRare, subFocused, lodFocus);
+          drawTactileCardBase(x, y, w, h, 18, "#1D2026", p.isRare, subFocused, lodFocus, p);
 
           const thumb = Math.round(h - 20);
           drawPhotoStage(x + 10, y + 10, thumb, thumb, 12, p, false, 0.88);
@@ -8987,7 +9547,7 @@
         applyCardFocusTransform(isFocused, lodFocus, dimSide);
 
         const w = CARD_W, h = CARD_H, x = -w * 0.5, y = -h * 0.5;
-        drawTactileCardBase(x, y, w, h, 21, "#1D2026", p.isRare, isFocused, lodFocus);
+        drawTactileCardBase(x, y, w, h, 21, "#1D2026", p.isRare, isFocused, lodFocus, p);
 
         const stageH = Math.round(h * (0.43 + (1 - lodMid) * 0.28));
         drawPhotoStage(x + 11, y + 11, w - 22, stageH, 14, p, false, 0.9);
@@ -9037,7 +9597,7 @@
         applyCardFocusTransform(isFocused, lodFocus, dimSide);
 
         const w = CARD_W, h = CARD_H, x = -w * 0.5, y = -h * 0.5;
-        drawTactileCardBase(x, y, w, h, 20, "#181A1F", p.isRare, isFocused, lodFocus);
+        drawTactileCardBase(x, y, w, h, 20, "#181A1F", p.isRare, isFocused, lodFocus, p);
 
         if (lodMid < 0.15) {
           const farH = Math.round(h * 0.70);
@@ -9143,7 +9703,7 @@
         applyCardFocusTransform(isFocused, lodFocus, dimSide);
 
         const w = CARD_W, h = CARD_H, x = -w * 0.5, y = -h * 0.5;
-        drawTactileCardBase(x, y, w, h, 20, "#1D2026", p.isRare, isFocused, lodFocus);
+        drawTactileCardBase(x, y, w, h, 20, "#1D2026", p.isRare, isFocused, lodFocus, p);
 
         const stageH = Math.round(h * (0.43 + (1 - lodMid) * 0.28));
         drawPhotoStage(x + 11, y + 11, w - 22, stageH, 14, p, true, 0.88);
@@ -9350,6 +9910,367 @@
       const categoryChipButtons = [];
       let activeCategory = null;
       let searchHadTokens = false;
+
+      /* =========================================================================
+         HEATMAP SCONTI, SELEZIONE MULTIPLA (MARQUEE) E PANNELLO CONFRONTO
+         ========================================================================= */
+      const comparePanel = document.getElementById("comparePanel");
+      const compareCount = document.getElementById("compareCount");
+      const compareCloseBtn = document.getElementById("compareCloseBtn");
+      const compareClearBtn = document.getElementById("compareClearBtn");
+      const compareSortSelect = document.getElementById("compareSortSelect");
+      const compareTiles = document.getElementById("compareTiles");
+      const compareTable = document.getElementById("compareTable");
+      const selectionPill = document.getElementById("selectionPill");
+      const heatmapFab = document.getElementById("heatmapFab");
+      const selectFab = document.getElementById("selectFab");
+      const heatmapToggle = document.getElementById("heatmapToggle");
+      const HEATMAP_PREF_KEY = "kinetic_reel_heatmap_v1";
+      try { state.heatmapOn = localStorage.getItem(HEATMAP_PREF_KEY) === "1"; } catch (_) {}
+
+      function updateHeatmapUI() {
+        const on = Boolean(state.heatmapOn);
+        if (heatmapFab) heatmapFab.setAttribute("aria-pressed", on ? "true" : "false");
+        if (heatmapToggle) {
+          heatmapToggle.setAttribute("aria-pressed", on ? "true" : "false");
+          heatmapToggle.textContent = "🔥 Heatmap sconti: " + (on ? "ON" : "OFF");
+        }
+        if (listView) listView.classList.toggle("heatmap-on", on);
+      }
+
+      function setHeatmap(on, silent) {
+        state.heatmapOn = Boolean(on);
+        try { localStorage.setItem(HEATMAP_PREF_KEY, state.heatmapOn ? "1" : "0"); } catch (_) {}
+        updateHeatmapUI();
+        needsRedraw = true;
+        if (!silent) {
+          safeVibrate(6);
+          soundEngine.tick(0.45);
+        }
+      }
+
+      function updateSelectFabUI() {
+        if (selectFab) selectFab.setAttribute("aria-pressed", state.selectMode ? "true" : "false");
+        if (canvas) canvas.classList.toggle("select-mode", Boolean(state.selectMode));
+      }
+
+      function updateSelectionPill() {
+        if (!selectionPill) return;
+        const n = state.selectedIds.length;
+        const show = n > 0 && comparePanel && comparePanel.hidden && !state.sheetOpen && !state.listViewOpen;
+        selectionPill.hidden = !show;
+        if (show) selectionPill.textContent = "Confronta " + n + (n === 1 ? " selezionato" : " selezionati") + " →";
+      }
+
+      function setSelectMode(on) {
+        on = Boolean(on);
+        if (state.selectMode === on) return;
+        if (on) {
+          if (state.sheetOpen) closeProductSheet(false);
+          if (state.listViewOpen) setListViewOpen(false);
+          if (comparePanel && !comparePanel.hidden) closeComparePanel();
+          state.selectedIds = [];
+          state.marquee = null;
+          state.selectMode = true;
+          state.mode = "IDLE";
+          state.vx = 0;
+          state.vy = 0;
+          state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 8000);
+          state.hintDismissed = true;
+          gestureHint.classList.add("is-hidden");
+        } else {
+          state.selectMode = false;
+          state.marquee = null;
+          state.selectedIds = [];
+          state.mode = "IDLE";
+          if (comparePanel && !comparePanel.hidden) closeComparePanel();
+        }
+        updateSelectFabUI();
+        updateSelectionPill();
+        needsRedraw = true;
+        safeVibrate(6);
+        soundEngine.tick(0.45);
+      }
+
+      function getWorldFromScreen(sx, sy) {
+        const z = Math.max(0.28, state.zoom);
+        return {
+          x: state.camX + (sx - viewW * 0.5) / z,
+          y: state.camY + (sy - viewH * 0.5) / z
+        };
+      }
+
+      function finalizeMarqueeSelection(m) {
+        const w = Math.abs(m.x1 - m.x0);
+        const h = Math.abs(m.y1 - m.y0);
+        const isTap = w < 8 && h < 8;
+        if (isTap) {
+          const wp = getWorldFromScreen(m.x0, m.y0);
+          const col = Math.round(wp.x / STEP_X);
+          const row = Math.round(wp.y / STEP_Y);
+          const slot = getSlotAt(col, row);
+          if (!slot) return;
+          const localX = wp.x - col * STEP_X;
+          const localY = wp.y - row * STEP_Y;
+          if (Math.abs(localX) > CARD_W * 0.5 + 8 || Math.abs(localY) > CARD_H * 0.5 + 8) return;
+          let product = slot.primary;
+          if (slot.layout === "B") {
+            const bm = getLayoutBMetrics();
+            product = localY <= bm.splitLocalY ? slot.primary : slot.secondary;
+          }
+          const id = product.id;
+          const idx = state.selectedIds.indexOf(id);
+          if (idx === -1) state.selectedIds.push(id);
+          else state.selectedIds.splice(idx, 1);
+        } else {
+          const a = getWorldFromScreen(Math.min(m.x0, m.x1), Math.min(m.y0, m.y1));
+          const b = getWorldFromScreen(Math.max(m.x0, m.x1), Math.max(m.y0, m.y1));
+          const rect = { x0: a.x, y0: a.y, x1: b.x, y1: b.y };
+          const cMin = Math.floor((rect.x0 - CARD_W) / STEP_X);
+          const cMax = Math.ceil((rect.x1 + CARD_W) / STEP_X);
+          const rMin = Math.floor((rect.y0 - CARD_H) / STEP_Y);
+          const rMax = Math.ceil((rect.y1 + CARD_H) / STEP_Y);
+          const found = [];
+          const bm = getLayoutBMetrics();
+          function intersects(cx, cy, rw, rh) {
+            return rect.x0 <= cx + rw / 2 && rect.x1 >= cx - rw / 2 && rect.y0 <= cy + rh / 2 && rect.y1 >= cy - rh / 2;
+          }
+          for (let r = rMin; r <= rMax; r++) {
+            for (let c = cMin; c <= cMax; c++) {
+              const slot = getSlotAt(c, r);
+              if (!slot) continue;
+              const cx = c * STEP_X;
+              const cy = r * STEP_Y;
+              if (slot.layout === "B") {
+                if (intersects(cx, cy + bm.offsets[0], CARD_W, bm.heights[0])) found.push(slot.primary.id);
+                if (intersects(cx, cy + bm.offsets[1], CARD_W, bm.heights[1])) found.push(slot.secondary.id);
+              } else if (intersects(cx, cy, CARD_W, CARD_H)) {
+                found.push(slot.primary.id);
+              }
+            }
+          }
+          state.selectedIds = found;
+        }
+        needsRedraw = true;
+        updateSelectionPill();
+        if (!isTap && state.selectedIds.length > 0) {
+          openComparePanel();
+        } else {
+          safeVibrate(4);
+        }
+      }
+
+      function compareMetric(p, key) {
+        if (key === "discountDesc") return (p.oldPrice && p.oldPrice > p.price) ? (p.oldPrice - p.price) / p.oldPrice : -1;
+        if (key === "heatDesc") return getProductHeat(p);
+        if (key === "ratingDesc") return parseFloat(p.rating) || 0;
+        if (key === "reviewsDesc") return parseInt(String(p.reviews).replace(/\./g, ""), 10) || 0;
+        if (key === "priceAsc") return -p.price;
+        return 0;
+      }
+
+      function getSortedCompareProducts() {
+        const key = compareSortSelect ? compareSortSelect.value : "priceAsc";
+        const products = state.selectedIds.map(function (id) { return PROD_BY_ID[id]; }).filter(Boolean);
+        return products.sort(function (a, b) {
+          const d = compareMetric(b, key) - compareMetric(a, key);
+          return Math.abs(d) > 1e-9 ? d : String(a.id).localeCompare(String(b.id));
+        });
+      }
+
+      function createCompareTile(p, delayMs, animateNew) {
+        const tile = document.createElement("div");
+        tile.className = "compare-tile" + (animateNew ? " is-new" : "");
+        tile.setAttribute("data-id", p.id);
+        if (animateNew && delayMs) tile.style.animationDelay = delayMs + "ms";
+
+        const img = document.createElement("img");
+        img.className = "compare-tile-img";
+        img.src = p.image;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const title = document.createElement("div");
+        title.className = "compare-tile-title";
+        title.textContent = p.shortTitle;
+
+        const price = document.createElement("div");
+        price.className = "compare-tile-price";
+        price.textContent = formatEuro(getEffectivePrice(p));
+
+        const meta = document.createElement("div");
+        meta.className = "compare-tile-meta";
+        const ratingTag = document.createElement("span");
+        ratingTag.className = "compare-tag";
+        ratingTag.textContent = "★ " + p.rating;
+        meta.appendChild(ratingTag);
+        const disc = getDiscountBadge(p);
+        if (disc) {
+          const discTag = document.createElement("span");
+          discTag.className = "compare-tag is-disc";
+          discTag.textContent = disc + " vs rif.";
+          meta.appendChild(discTag);
+        }
+        const heat = getProductHeat(p);
+        const heatTag = document.createElement("span");
+        heatTag.className = "compare-tag";
+        heatTag.textContent = heat > 0 ? ("🔥 " + Math.round(heat * 100) + "%") : "❄ freddo";
+        heatTag.style.border = "1px solid " + getHeatColor(heat);
+        heatTag.style.color = getHeatColor(heat);
+        meta.appendChild(heatTag);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "compare-tile-remove";
+        removeBtn.setAttribute("aria-label", "Rimuovi " + p.shortTitle + " dal confronto");
+        removeBtn.textContent = "✕";
+        removeBtn.addEventListener("click", function () {
+          state.selectedIds = state.selectedIds.filter(function (id) { return id !== p.id; });
+          needsRedraw = true;
+          updateSelectionPill();
+          if (state.selectedIds.length > 0) {
+            renderComparePanel(true);
+          } else {
+            closeComparePanel();
+          }
+        });
+
+        tile.appendChild(img);
+        tile.appendChild(title);
+        tile.appendChild(price);
+        tile.appendChild(meta);
+        tile.appendChild(removeBtn);
+        return tile;
+      }
+
+      function truncateForCompare(text, maxLen) {
+        const s = String(text || "—");
+        return s.length > maxLen ? (s.slice(0, maxLen - 1) + "…") : s;
+      }
+
+      function renderCompareTable(products) {
+        if (!compareTable) return;
+        compareTable.innerHTML = "";
+        const rows = [
+          ["Prezzo oggi", function (p) { return formatEuro(getEffectivePrice(p)); }],
+          ["Riferimento", function (p) { return (p.oldPrice && p.oldPrice > p.price) ? formatEuro(p.oldPrice) : "—"; }],
+          ["Sconto", function (p) { const d = getDiscountBadge(p); return d ? (d + " sul riferimento") : "—"; }],
+          ["Heatmap", function (p) { const h = getProductHeat(p); return h > 0 ? (Math.round(h * 100) + "% di calore") : "—"; }],
+          ["Valutazione", function (p) { return "★ " + p.rating + " (" + p.reviews + ")"; }],
+          ["Categoria", function (p) { return p.category; }],
+          ["Punto di forza", function (p) { return truncateForCompare((p.pros && p.pros[0]) ? p.pros[0] : "—", 150); }],
+          ["Difetto onesto", function (p) { return truncateForCompare(p.con || "—", 150); }]
+        ];
+        const thead = document.createElement("thead");
+        const headTr = document.createElement("tr");
+        const corner = document.createElement("th");
+        corner.textContent = "";
+        headTr.appendChild(corner);
+        products.forEach(function (p) {
+          const th = document.createElement("th");
+          th.textContent = p.shortTitle;
+          headTr.appendChild(th);
+        });
+        thead.appendChild(headTr);
+        compareTable.appendChild(thead);
+        const tbody = document.createElement("tbody");
+        rows.forEach(function (row) {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.textContent = row[0];
+          tr.appendChild(th);
+          products.forEach(function (p) {
+            const td = document.createElement("td");
+            td.textContent = row[1](p);
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        compareTable.appendChild(tbody);
+      }
+
+      function renderComparePanel(animateFromOld) {
+        if (!comparePanel || !compareTiles) return;
+        const products = getSortedCompareProducts();
+        if (!products.length) {
+          closeComparePanel();
+          return;
+        }
+        const oldRects = {};
+        if (animateFromOld) {
+          Array.prototype.forEach.call(compareTiles.children, function (el) {
+            oldRects[el.getAttribute("data-id")] = el.getBoundingClientRect();
+          });
+        }
+        compareTiles.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < products.length; i++) {
+          frag.appendChild(createCompareTile(products[i], i * 28, !animateFromOld));
+        }
+        compareTiles.appendChild(frag);
+
+        // Riordino animato FLIP: le tile esistenti scivolano nella nuova posizione ordinata
+        if (animateFromOld) {
+          Array.prototype.forEach.call(compareTiles.children, function (el) {
+            const old = oldRects[el.getAttribute("data-id")];
+            if (!old) return;
+            const nw = el.getBoundingClientRect();
+            const dx = old.left - nw.left;
+            const dy = old.top - nw.top;
+            if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+              el.style.transition = "none";
+              el.style.transform = "translate(" + dx + "px," + dy + "px)";
+              requestAnimationFrame(function () {
+                el.style.transition = "transform 0.40s cubic-bezier(0.22, 1, 0.36, 1)";
+                el.style.transform = "";
+              });
+            }
+          });
+        }
+
+        renderCompareTable(products);
+        if (compareCount) {
+          const sortText = (compareSortSelect && compareSortSelect.options[compareSortSelect.selectedIndex])
+            ? compareSortSelect.options[compareSortSelect.selectedIndex].textContent : "";
+          compareCount.textContent = products.length + (products.length === 1 ? " prodotto selezionato" : " prodotti selezionati") + (sortText ? " · " + sortText : "");
+        }
+      }
+
+      function openComparePanel() {
+        if (!comparePanel || !state.selectedIds.length) return;
+        state.compareOpen = true;
+        comparePanel.hidden = false;
+        updateSelectionPill();
+        renderComparePanel(false);
+        safeVibrate(8);
+        soundEngine.tick(0.5);
+      }
+
+      function closeComparePanel() {
+        if (!comparePanel || comparePanel.hidden) return;
+        comparePanel.hidden = true;
+        state.compareOpen = false;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 1200);
+        updateSelectionPill();
+        needsRedraw = true;
+      }
+
+      if (heatmapFab) heatmapFab.addEventListener("click", function () { setHeatmap(!state.heatmapOn); });
+      if (heatmapToggle) heatmapToggle.addEventListener("click", function () { setHeatmap(!state.heatmapOn); });
+      if (selectFab) selectFab.addEventListener("click", function () { setSelectMode(!state.selectMode); });
+      if (selectionPill) selectionPill.addEventListener("click", function () { openComparePanel(); });
+      if (compareCloseBtn) compareCloseBtn.addEventListener("click", function () { closeComparePanel(); });
+      if (compareClearBtn) compareClearBtn.addEventListener("click", function () {
+        state.selectedIds = [];
+        closeComparePanel();
+        updateSelectionPill();
+        needsRedraw = true;
+        safeVibrate(6);
+      });
+      if (compareSortSelect) compareSortSelect.addEventListener("change", function () {
+        renderComparePanel(true);
+      });
 
       const statusPillBtn = document.getElementById("statusPillBtn");
       const statusPillText = document.getElementById("statusPillText");
@@ -9712,6 +10633,7 @@
         const key = productSortSelect ? productSortSelect.value : "default";
         function metric(p) {
           if (key === "discountDesc") return (p.oldPrice && p.oldPrice > p.price) ? (p.oldPrice - p.price) / p.oldPrice : -1;
+          if (key === "heatDesc") return getProductHeat(p);
           if (key === "ratingDesc") return parseFloat(p.rating) || 0;
           if (key === "reviewsDesc") return parseInt(String(p.reviews).replace(/\./g, ""), 10) || 0;
           return 0;
@@ -10286,6 +11208,7 @@
             btn.type = "button";
             btn.className = "product-row" + (p.isRare ? " is-rare" : "");
             btn.setAttribute("data-product-id", p.id);
+            btn.style.setProperty("--heat", getHeatColor(getProductHeat(p)));
             btn.setAttribute("aria-label",
               p.shortTitle + ", " + formatEuro(p.price) + (p.isRare ? ", scelta rara" : "") + ". Apri la scheda prodotto.");
 
@@ -10961,6 +11884,11 @@
         if (e.target === sheetBackdrop) closeProductSheet(false);
       });
       window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && state.compareOpen) {
+          e.preventDefault();
+          closeComparePanel();
+          return;
+        }
         if (e.key === "Escape") {
           if (catalogInfoBox && !catalogInfoBox.hidden) {
             setCatalogInfoOpen(false);
@@ -11352,6 +12280,8 @@
       buildThemeBar();
       initMotionToggle();
       initGuide();
+      updateHeatmapUI();
+      updateSelectFabUI();
       buildProductList();
       applyInitialRoute();
       drawFrame();
@@ -11370,7 +12300,7 @@
           stepPhysics(now);
           // Con la bottom-sheet o la vista elenco aperta il canvas resta congelato sotto.
           // A muro fermo e zoom assestato non si ridisegna: si risparmia GPU/batteria.
-          if (!state.sheetOpen && !state.listViewOpen && (needsRedraw || !isCameraSettled())) {
+          if (!state.sheetOpen && !state.listViewOpen && !state.compareOpen && (needsRedraw || !isCameraSettled())) {
             needsRedraw = false;
             drawFrame();
           }
