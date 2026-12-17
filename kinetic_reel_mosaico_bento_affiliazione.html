@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>KINETIC REEL — Solo 60 scelte vere. Zero fuffa.</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111215'/%3E%3Crect x='14' y='14' width='36' height='36' rx='11' fill='%23E39A4D'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23111215'/%3E%3C/svg%3E" />
-  <meta name="description" content="Simulazione API del muro KINETIC REEL: 60 schede demo con prezzi, sconti, rating e recensioni inventati per mostrare il layout conforme alle linee guida. Nessun link affiliato attivo." />
+  <meta name="description" content="Simulazione API multi-store del muro KINETIC REEL: 60 schede Amazon + 6 di altro negozio demo, con dati inventati e contenuti separati per store. Nessun link affiliato attivo." />
   <style>
     :root {
       --bg-anthracite: #111215;
@@ -1041,6 +1041,12 @@
       color: #F6BE80;
     }
 
+    .product-row-pill.is-other {
+      background: rgba(75, 90, 158, 0.22);
+      border: 1px solid rgba(158, 168, 255, 0.45);
+      color: #B9C4FF;
+    }
+
     .product-row-pill[hidden] {
       display: none;
     }
@@ -1558,6 +1564,12 @@
       background: rgba(46, 111, 84, 0.28);
       border: 1px solid rgba(143, 228, 186, 0.35);
       color: #9AF3C5;
+    }
+
+    .meta-pill-other {
+      background: rgba(75, 90, 158, 0.28);
+      border: 1px solid rgba(158, 168, 255, 0.5);
+      color: #B9C4FF;
     }
 
     .sheet-title {
@@ -3784,8 +3796,8 @@
       <span id="themePillsHost" style="display:contents"></span>
     </div>
 
-    <div class="affiliate-disclosure-bar is-sim" role="note" aria-label="Informativa simulazione API">
-      <span><strong>SIMULAZIONE API · DATI FINTI</strong> — prezzi, sconti, rating e recensioni sono inventati; nessun link affiliato attivo.</span>
+    <div class="affiliate-disclosure-bar is-sim" role="note" aria-label="Informativa simulazione API multi-store">
+      <span><strong>SIMULAZIONE API · DATI FINTI</strong> — 60 schede Amazon + 6 di altro negozio demo: dati inventati, contenuti separati, nessun confronto prezzi tra store e nessun link affiliato attivo.</span>
       <button id="legalInfoBtn" class="legal-link-btn" type="button" aria-label="Apri informativa privacy e cookie">Privacy e cookie</button>
     </div>
 
@@ -3808,7 +3820,7 @@
   <section id="listView" class="list-view" hidden aria-label="Elenco prodotti">
     <div class="list-view-inner">
       <h2 class="list-title">Tutti i prodotti</h2>
-      <p class="list-sub">Simulazione API: 60 schede con prezzi, sconti, valutazioni e recensioni inventati per mostrare il layout conforme alle linee guida. Nessun link affiliato attivo.</p>
+      <p class="list-sub">Simulazione API multi-store: 60 schede Amazon + 6 schede di altro negozio demo, con prezzi e valutazioni inventati. Ogni scheda usa solo i dati del proprio store; nessun link affiliato attivo.</p>
       <div id="listSearchSticky" class="list-search-sticky">
         <div class="list-search-box" role="search">
           <span class="list-search-icon" aria-hidden="true">⌕</span>
@@ -3999,7 +4011,8 @@
       <p id="ctaMicroNote" class="cta-micro-note">Simulazione API: prezzi e dati sono finti · con le chiavi reali il CTA apre Amazon.it con il tuo tag affiliato.</p>
 
       <p class="amazon-disclaimer">
-        In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei. <span style="opacity:.75">(simulazione: nessun link attivo)</span>
+        <span id="sheetDisclaimerText">In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.</span>
+        <span style="opacity:.75">(simulazione: nessun link attivo)</span>
         <button id="sheetLegalLink" class="legal-inline-link" type="button">Privacy e cookie</button>
       </p>
     </div>
@@ -4106,6 +4119,12 @@
       <div class="profile-card">
         <div class="profile-card-title">Simulazione API e affiliazione</div>
         <p class="legal-panel-text"><strong>Questa è una simulazione: nessun link affiliato è attivo e non ricevo commissioni.</strong> Prezzi, sconti, valutazioni, recensioni e disponibilità sono dati inventati per mostrare come funzionerà il sito quando sarà collegato a PA-API / Creators API. Con le chiavi reali, il CTA aprirà Amazon.it con il tag affiliato e la disclosure &laquo;In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.&raquo; resterà visibile qui e in header.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-title">Muro multi-store demo</div>
+        <p class="legal-panel-text">Nel muro convivono 60 schede Amazon e 6 schede di un &laquo;altro negozio demo&raquo;. Ogni card usa esclusivamente i dati del proprio store: le schede di altro negozio non contengono dati, immagini o link Amazon e non promuovono Amazon. Le schede Amazon non promuovono altri negozi.</p>
+        <p class="legal-panel-text">Il confronto è consentito solo tra prodotti dello stesso negozio: nessun confronto prezzi Amazon contro altri store. I filtri &laquo;Solo Amazon&raquo; e &laquo;Altri negozi demo&raquo; permettono di separare le due viste.</p>
       </div>
 
       <div class="profile-card">
@@ -4391,7 +4410,8 @@
         "Sovratensione, sovracorrente, cortocircuito"
       ]
     ],
-    "inBox": "Caricatore UGREEN Nexode 65W (Nero). Dettagli non disponibili in questa demo."
+    "inBox": "Caricatore UGREEN Nexode 65W (Nero). Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p2",
@@ -4435,7 +4455,8 @@
         "Caffè macinato e capsule"
       ]
     ],
-    "inBox": "Macchina espresso portatile OutIn Nano (Space Gray). Dettagli non disponibili in questa demo."
+    "inBox": "Macchina espresso portatile OutIn Nano (Space Gray). Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p3",
@@ -4479,7 +4500,8 @@
         "Contenitore removibile"
       ]
     ],
-    "inBox": "Levapelucchi Philips 1000 ricaricabile USB. Dettagli non disponibili in questa demo."
+    "inBox": "Levapelucchi Philips 1000 ricaricabile USB. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p4",
@@ -4523,7 +4545,8 @@
         "Schermi curvi 1000R–1800R, spessore max 9 cm"
       ]
     ],
-    "inBox": "Barra LED Quntis 40 cm con clip, telecomando e cavo USB. Dettagli non disponibili in questa demo."
+    "inBox": "Barra LED Quntis 40 cm con clip, telecomando e cavo USB. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p5",
@@ -4567,7 +4590,8 @@
         "Lega di alluminio, 60 g"
       ]
     ],
-    "inBox": "Mini cacciavite elettrico JOREST, set da 38 punte, cavo di ricarica USB. Dettagli non disponibili in questa demo."
+    "inBox": "Mini cacciavite elettrico JOREST, set da 38 punte, cavo di ricarica USB. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p6",
@@ -4611,7 +4635,8 @@
         "500 mAh, ricarica USB-C"
       ]
     ],
-    "inBox": "Bilancia Maestri House, cavo USB-C. Dettagli non disponibili in questa demo."
+    "inBox": "Bilancia Maestri House, cavo USB-C. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p7",
@@ -4655,7 +4680,8 @@
         "Silenziosi"
       ]
     ],
-    "inBox": "Mouse verticale UGREEN, ricevitore USB 2,4 GHz. Dettagli non disponibili in questa demo."
+    "inBox": "Mouse verticale UGREEN, ricevitore USB 2,4 GHz. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p8",
@@ -4699,7 +4725,8 @@
         "8 preimpostati, timer 60 min"
       ]
     ],
-    "inBox": "Friggitrice ad aria NutriChef con ciotola in vetro e cestello. Dettagli non disponibili in questa demo."
+    "inBox": "Friggitrice ad aria NutriChef con ciotola in vetro e cestello. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p9",
@@ -4743,7 +4770,8 @@
         "10,5 × 6,9 × 2,0 cm • 220 g"
       ]
     ],
-    "inBox": "Power bank UGREEN Zapix Qi2, cavo USB-C. Dettagli non disponibili in questa demo."
+    "inBox": "Power bank UGREEN Zapix Qi2, cavo USB-C. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p10",
@@ -4787,7 +4815,8 @@
         "Adesivo senza foratura"
       ]
     ],
-    "inBox": "6 clip fermacavi magnetiche UGREEN. Dettagli non disponibili in questa demo."
+    "inBox": "6 clip fermacavi magnetiche UGREEN. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p11",
@@ -4831,7 +4860,8 @@
         "IPX6"
       ]
     ],
-    "inBox": "Mini torcia Blukar, cavo USB-C, portachiavi. Dettagli non disponibili in questa demo."
+    "inBox": "Mini torcia Blukar, cavo USB-C, portachiavi. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p12",
@@ -4875,7 +4905,8 @@
         "Manuale, nessuna batteria"
       ]
     ],
-    "inBox": "Macinacaffè manuale SILBERTHAL, contenitore in vetro, pennello. Dettagli non disponibili in questa demo."
+    "inBox": "Macinacaffè manuale SILBERTHAL, contenitore in vetro, pennello. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p13",
@@ -4919,7 +4950,8 @@
         "Simboli abbigliamento"
       ]
     ],
-    "inBox": "Set di 8 organizer da valigia a compressione. Dettagli non disponibili in questa demo."
+    "inBox": "Set di 8 organizer da valigia a compressione. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p14",
@@ -4963,7 +4995,8 @@
         "200 g • 4 ugelli inclusi"
       ]
     ],
-    "inBox": "Soffiatore WOLFBOX MF50, 4 ugelli. Dettagli non disponibili in questa demo."
+    "inBox": "Soffiatore WOLFBOX MF50, 4 ugelli. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p15",
@@ -5007,7 +5040,8 @@
         "Acciaio inox, 5,35 pollici"
       ]
     ],
-    "inBox": "Termometro TempPro TP02S con custodia protettiva. Dettagli non disponibili in questa demo."
+    "inBox": "Termometro TempPro TP02S con custodia protettiva. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p16",
@@ -5051,7 +5085,8 @@
         "4,5 × 8,9 × 2,5 cm • 150 g"
       ]
     ],
-    "inBox": "Adattatore universale UGREEN 6 in 1. Dettagli non disponibili in questa demo."
+    "inBox": "Adattatore universale UGREEN 6 in 1. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p17",
@@ -5095,7 +5130,8 @@
         "Poliestere riciclato"
       ]
     ],
-    "inBox": "Tappetino Logitech Desk Mat Studio Series. Dettagli non disponibili in questa demo."
+    "inBox": "Tappetino Logitech Desk Mat Studio Series. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p18",
@@ -5139,7 +5175,8 @@
         "Autobloccante"
       ]
     ],
-    "inBox": "2 taglierini Amazon Basics, 20 lame SK5 di ricambio. Dettagli non disponibili in questa demo."
+    "inBox": "2 taglierini Amazon Basics, 20 lame SK5 di ricambio. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p19",
@@ -5183,7 +5220,8 @@
         "Fredda indipendente"
       ]
     ],
-    "inBox": "Montalatte Bialetti Milk Frother (Rosso). Dettagli non disponibili in questa demo."
+    "inBox": "Montalatte Bialetti Milk Frother (Rosso). Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p20",
@@ -5227,7 +5265,8 @@
         "154 × 31 × 55 mm • 83 g"
       ]
     ],
-    "inBox": "Bilancia bagaglio MYCARBON. Dettagli non disponibili in questa demo."
+    "inBox": "Bilancia bagaglio MYCARBON. Dettagli non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p21",
@@ -5271,7 +5310,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p22",
@@ -5315,7 +5355,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p23",
@@ -5359,7 +5400,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p24",
@@ -5403,7 +5445,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p25",
@@ -5447,7 +5490,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p26",
@@ -5491,7 +5535,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p27",
@@ -5535,7 +5580,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p28",
@@ -5579,7 +5625,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p29",
@@ -5623,7 +5670,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p30",
@@ -5667,7 +5715,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p31",
@@ -5711,7 +5760,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p32",
@@ -5755,7 +5805,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p33",
@@ -5799,7 +5850,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p34",
@@ -5843,7 +5895,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p35",
@@ -5887,7 +5940,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p36",
@@ -5931,7 +5985,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p37",
@@ -5975,7 +6030,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p38",
@@ -6019,7 +6075,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p39",
@@ -6063,7 +6120,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p40",
@@ -6107,7 +6165,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p41",
@@ -6151,7 +6210,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p42",
@@ -6195,7 +6255,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p43",
@@ -6239,7 +6300,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p44",
@@ -6283,7 +6345,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p45",
@@ -6327,7 +6390,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p46",
@@ -6371,7 +6435,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p47",
@@ -6415,7 +6480,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p48",
@@ -6459,7 +6525,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p49",
@@ -6503,7 +6570,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p50",
@@ -6547,7 +6615,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p51",
@@ -6591,7 +6660,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p52",
@@ -6635,7 +6705,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p53",
@@ -6679,7 +6750,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p54",
@@ -6723,7 +6795,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p55",
@@ -6767,7 +6840,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p56",
@@ -6811,7 +6885,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p57",
@@ -6855,7 +6930,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p58",
@@ -6899,7 +6975,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p59",
@@ -6943,7 +7020,8 @@
         "Placeholder originale"
       ]
     ],
-    "inBox": "Dettagli della confezione non disponibili in questa demo."
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
   },
   {
     "id": "p60",
@@ -6981,6 +7059,277 @@
       [
         "Prezzi e rating",
         "Inventati (demo)"
+      ],
+      [
+        "Immagini",
+        "Placeholder originale"
+      ]
+    ],
+    "inBox": "Dettagli della confezione non disponibili in questa demo.",
+    "store": "amazon"
+  },
+  {
+    "id": "o1",
+    "asin": "DEMO-ALTRO-01",
+    "store": "other",
+    "category": "Tech",
+    "isRare": false,
+    "shortTitle": "Speaker Bluetooth Mini Demo",
+    "fullTitle": "Speaker Bluetooth Mini Demo — scheda di esempio di un altro negozio (dati simulati)",
+    "hook": "Scheda demo di un altro negozio: speaker compatto per musica e chiamate.",
+    "quote": "Contenuto editoriale di esempio per uno speaker portatile di un altro negozio.",
+    "darkStage": false,
+    "icon": "",
+    "image": "",
+    "chips": [
+      "Tech",
+      "Altro negozio demo"
+    ],
+    "verdict": "Scheda dimostrativa di un altro negozio: il prodotto e i dati mostrati sono inventati per mostrare come convivono più store nello stesso muro senza mischiare contenuti Amazon.",
+    "pros": [
+      "Categoria: Tech",
+      "Scheda demo di altro negozio con dati simulati",
+      "Nessun contenuto o link Amazon su questa scheda"
+    ],
+    "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
+    "idealFor": "Chi vuole vedere come apparirebbe un prodotto di un altro negozio nel muro misto.",
+    "specs": [
+      [
+        "Categoria",
+        "Tech"
+      ],
+      [
+        "Negozio",
+        "Altro negozio demo"
+      ],
+      [
+        "Dati",
+        "Inventati (simulazione)"
+      ],
+      [
+        "Immagini",
+        "Placeholder originale"
+      ]
+    ],
+    "inBox": "Dettagli della confezione non disponibili in questa demo."
+  },
+  {
+    "id": "o2",
+    "asin": "DEMO-ALTRO-02",
+    "store": "other",
+    "category": "Casa",
+    "isRare": false,
+    "shortTitle": "Lampada da Terra Demo",
+    "fullTitle": "Lampada da Terra Demo — scheda di esempio di un altro negozio (dati simulati)",
+    "hook": "Scheda demo di un altro negozio: luce calda e braccio regolabile per il salotto.",
+    "quote": "Contenuto editoriale di esempio per una lampada da terra di un altro negozio.",
+    "darkStage": false,
+    "icon": "",
+    "image": "",
+    "chips": [
+      "Casa",
+      "Altro negozio demo"
+    ],
+    "verdict": "Scheda dimostrativa di un altro negozio: prezzo, valutazione e recensioni sono dati simulati e restano separati dalle schede Amazon.",
+    "pros": [
+      "Categoria: Casa",
+      "Scheda demo di altro negozio con dati simulati",
+      "Nessun contenuto o link Amazon su questa scheda"
+    ],
+    "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
+    "idealFor": "Chi vuole vedere un esempio di card di un altro negozio nel muro completo.",
+    "specs": [
+      [
+        "Categoria",
+        "Casa"
+      ],
+      [
+        "Negozio",
+        "Altro negozio demo"
+      ],
+      [
+        "Dati",
+        "Inventati (simulazione)"
+      ],
+      [
+        "Immagini",
+        "Placeholder originale"
+      ]
+    ],
+    "inBox": "Dettagli della confezione non disponibili in questa demo."
+  },
+  {
+    "id": "o3",
+    "asin": "DEMO-ALTRO-03",
+    "store": "other",
+    "category": "Cucina",
+    "isRare": false,
+    "shortTitle": "Set Posate Demo",
+    "fullTitle": "Set Posate Demo — scheda di esempio di un altro negozio (dati simulati)",
+    "hook": "Scheda demo di un altro negozio: set essenziale per la tavola di tutti i giorni.",
+    "quote": "Contenuto editoriale di esempio per un set di posate di un altro negozio.",
+    "darkStage": false,
+    "icon": "",
+    "image": "",
+    "chips": [
+      "Cucina",
+      "Altro negozio demo"
+    ],
+    "verdict": "Scheda dimostrativa di un altro negozio: i dati mostrati sono inventati e questa scheda non usa contenuti né link affiliati Amazon.",
+    "pros": [
+      "Categoria: Cucina",
+      "Scheda demo di altro negozio con dati simulati",
+      "Nessun contenuto o link Amazon su questa scheda"
+    ],
+    "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
+    "idealFor": "Chi vuole esplorare il muro misto con prodotti di negozi diversi.",
+    "specs": [
+      [
+        "Categoria",
+        "Cucina"
+      ],
+      [
+        "Negozio",
+        "Altro negozio demo"
+      ],
+      [
+        "Dati",
+        "Inventati (simulazione)"
+      ],
+      [
+        "Immagini",
+        "Placeholder originale"
+      ]
+    ],
+    "inBox": "Dettagli della confezione non disponibili in questa demo."
+  },
+  {
+    "id": "o4",
+    "asin": "DEMO-ALTRO-04",
+    "store": "other",
+    "category": "Viaggio",
+    "isRare": false,
+    "shortTitle": "Organizer da Viaggio Demo",
+    "fullTitle": "Organizer da Viaggio Demo — scheda di esempio di un altro negozio (dati simulati)",
+    "hook": "Scheda demo di un altro negozio: organizer compatto per valigia e zaino.",
+    "quote": "Contenuto editoriale di esempio per un organizer da viaggio di un altro negozio.",
+    "darkStage": false,
+    "icon": "",
+    "image": "",
+    "chips": [
+      "Viaggio",
+      "Altro negozio demo"
+    ],
+    "verdict": "Scheda dimostrativa di un altro negozio: il confronto prezzi con Amazon non viene mostrato e i dati restano confinati a questa card.",
+    "pros": [
+      "Categoria: Viaggio",
+      "Scheda demo di altro negozio con dati simulati",
+      "Nessun contenuto o link Amazon su questa scheda"
+    ],
+    "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
+    "idealFor": "Chi vuole vedere la separazione tra store diversi nello stesso muro.",
+    "specs": [
+      [
+        "Categoria",
+        "Viaggio"
+      ],
+      [
+        "Negozio",
+        "Altro negozio demo"
+      ],
+      [
+        "Dati",
+        "Inventati (simulazione)"
+      ],
+      [
+        "Immagini",
+        "Placeholder originale"
+      ]
+    ],
+    "inBox": "Dettagli della confezione non disponibili in questa demo."
+  },
+  {
+    "id": "o5",
+    "asin": "DEMO-ALTRO-05",
+    "store": "other",
+    "category": "Sport",
+    "isRare": false,
+    "shortTitle": "Borraccia Sportiva Demo",
+    "fullTitle": "Borraccia Sportiva Demo — scheda di esempio di un altro negozio (dati simulati)",
+    "hook": "Scheda demo di un altro negozio: borraccia leggera per allenamento e cammino.",
+    "quote": "Contenuto editoriale di esempio per una borraccia sportiva di un altro negozio.",
+    "darkStage": false,
+    "icon": "",
+    "image": "",
+    "chips": [
+      "Sport",
+      "Altro negozio demo"
+    ],
+    "verdict": "Scheda dimostrativa di un altro negozio: prezzo e valutazione sono inventati e non derivano da Amazon.",
+    "pros": [
+      "Categoria: Sport",
+      "Scheda demo di altro negozio con dati simulati",
+      "Nessun contenuto o link Amazon su questa scheda"
+    ],
+    "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
+    "idealFor": "Chi vuole vedere come convivono prodotti Amazon e altri negozi nello stesso muro.",
+    "specs": [
+      [
+        "Categoria",
+        "Sport"
+      ],
+      [
+        "Negozio",
+        "Altro negozio demo"
+      ],
+      [
+        "Dati",
+        "Inventati (simulazione)"
+      ],
+      [
+        "Immagini",
+        "Placeholder originale"
+      ]
+    ],
+    "inBox": "Dettagli della confezione non disponibili in questa demo."
+  },
+  {
+    "id": "o6",
+    "asin": "DEMO-ALTRO-06",
+    "store": "other",
+    "category": "Scrivania",
+    "isRare": false,
+    "shortTitle": "Supporto Laptop Demo",
+    "fullTitle": "Supporto Laptop Demo — scheda di esempio di un altro negozio (dati simulati)",
+    "hook": "Scheda demo di un altro negozio: supporto inclinato per laptop fino a 15 pollici.",
+    "quote": "Contenuto editoriale di esempio per un supporto laptop di un altro negozio.",
+    "darkStage": false,
+    "icon": "",
+    "image": "",
+    "chips": [
+      "Scrivania",
+      "Altro negozio demo"
+    ],
+    "verdict": "Scheda dimostrativa di un altro negozio: nessun dato Amazon viene usato per promuovere questa scheda o confrontarla con Amazon.",
+    "pros": [
+      "Categoria: Scrivania",
+      "Scheda demo di altro negozio con dati simulati",
+      "Nessun contenuto o link Amazon su questa scheda"
+    ],
+    "con": "Contenuti e specifiche non ancora verificati: questa scheda è un segnaposto dimostrativo.",
+    "idealFor": "Chi vuole esplorare la demo di muro multi-store conforme alle linee guida.",
+    "specs": [
+      [
+        "Categoria",
+        "Scrivania"
+      ],
+      [
+        "Negozio",
+        "Altro negozio demo"
+      ],
+      [
+        "Dati",
+        "Inventati (simulazione)"
       ],
       [
         "Immagini",
@@ -7086,6 +7435,14 @@
         return pct > 0 ? ("-" + pct + "%") : null;
       }
 
+      function isOtherStore(p) {
+        return Boolean(p && p.store === "other");
+      }
+
+      function getStoreLabel(p) {
+        return isOtherStore(p) ? "Altro negozio demo" : "Amazon.it";
+      }
+
       const PROD_BY_ID = {};
       for (let i = 0; i < PRODUCTS.length; i++) {
         PROD_BY_ID[PRODUCTS[i].id] = PRODUCTS[i];
@@ -7168,6 +7525,8 @@
       // Muri tematici: raggruppamenti editoriali e filtri sui dati API correnti (simulati)
       const WALL_THEMES = [
         { key: "all", icon: "🔥", label: "Tutti", filter: null },
+        { key: "amazon", icon: "🛒", label: "Solo Amazon", filter: function (p) { return !isOtherStore(p); } },
+        { key: "other", icon: "🏬", label: "Altri negozi demo", filter: function (p) { return isOtherStore(p); } },
         { key: "new", icon: "🆕", label: "Aggiunti di recente", filter: function (p) { return isNewProduct(p); } },
         { key: "watchlist", icon: "❤️", label: "Preferiti", filter: function (p) { return isProductWatched(p); } },
         { key: "rare", icon: "★", label: "Scelte rare", filter: function (p) { return Boolean(p.isRare); } },
@@ -9501,7 +9860,7 @@
         } else if (lodMid > 0.15) {
           ctx.save();
           ctx.globalAlpha *= lodMid;
-          const catTxt = p.category.toUpperCase();
+          const catTxt = (isOtherStore(p) ? "ALTRO · " : "AMAZON.IT · ") + p.category.toUpperCase();
           ctx.font = "750 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
           const cw = ctx.measureText(catTxt).width + 14;
           ctx.fillStyle = "rgba(22, 25, 31, 0.86)";
@@ -9522,10 +9881,10 @@
           const bw = Math.max(isFar ? 58 : 48, Math.ceil(ctx.measureText(badgeTxt).width) + 14);
           const bx = x + w - 8 - bw;
           const by = y + 8;
-          ctx.fillStyle = p.isRare ? "#D98A3C" : "#2E6F54";
+          ctx.fillStyle = isOtherStore(p) ? "#4B5A9E" : (p.isRare ? "#D98A3C" : "#2E6F54");
           drawRoundedRect(ctx, bx, by, bw, bh, 7);
           ctx.fill();
-          ctx.fillStyle = p.isRare ? "#151311" : "#FFFFFF";
+          ctx.fillStyle = p.isRare && !isOtherStore(p) ? "#151311" : "#FFFFFF";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(badgeTxt, bx + bw * 0.5, by + bh * 0.5 + 0.5);
@@ -9543,8 +9902,8 @@
           ctx.textBaseline = "middle";
           ctx.fillStyle = "#F2B456";
           ctx.fillText("★ " + api.rating, x + 13, y + h - 16);
-          ctx.fillStyle = api.available ? "#5BB4F7" : "#F2B778";
-          ctx.fillText(api.available ? "✓ Su Amazon.it" : "Non disponibile", x + 48, y + h - 16);
+          ctx.fillStyle = !api.available ? "#F2B778" : (isOtherStore(p) ? "#B9C4FF" : "#5BB4F7");
+          ctx.fillText(!api.available ? "Non disponibile" : (isOtherStore(p) ? "✓ Altro negozio" : "✓ Su Amazon.it"), x + 48, y + h - 16);
           ctx.restore();
         }
         ctx.restore();
@@ -9589,9 +9948,9 @@
           ctx.save();
           ctx.globalAlpha *= lodNear;
           const communityBadge = getCommunityBadge(p);
-          const freshLabel = communityBadge ? communityBadge.text : "API simulata · 15:42";
+          const freshLabel = communityBadge ? communityBadge.text : ((isOtherStore(p) ? "Altro negozio demo" : "Amazon.it") + " · API 15:42");
           ctx.font = "700 9.8px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillStyle = communityBadge ? (communityBadge.kind === "expired" ? "#F2B778" : "#8FE4BA") : "#8FE4BA";
+          ctx.fillStyle = communityBadge ? (communityBadge.kind === "expired" ? "#F2B778" : "#8FE4BA") : (isOtherStore(p) ? "#B9C4FF" : "#8FE4BA");
           ctx.textAlign = "left";
           fitText(ctx, freshLabel, x, bottomY - 22, isFocused ? maxW * 0.56 : maxW);
 
@@ -9678,7 +10037,7 @@
 
           const discB = getDiscountBadge(p);
           if (discB) {
-            ctx.fillStyle = "#2E6F54";
+            ctx.fillStyle = isOtherStore(p) ? "#4B5A9E" : "#2E6F54";
             drawRoundedRect(ctx, x + 14, y + 14, 44, 19, 5);
             ctx.fill();
             ctx.fillStyle = "#FFFFFF";
@@ -9703,9 +10062,9 @@
             const apiB = getApiData(p);
             if (apiB) {
               ctx.font = "700 9.4px -apple-system, BlinkMacSystemFont, sans-serif";
-              ctx.fillStyle = apiB.available ? "#5BB4F7" : "#F2B778";
+              ctx.fillStyle = isOtherStore(p) ? "#B9C4FF" : (apiB.available ? "#5BB4F7" : "#F2B778");
               ctx.textAlign = "left";
-              ctx.fillText(apiB.available ? "✓ Disponibile" : "Non disp.", tx, y + 43);
+              ctx.fillText(isOtherStore(p) ? "Altro negozio" : "Amazon.it", tx, y + 43);
               ctx.textAlign = "right";
               ctx.fillStyle = "#F2B456";
               ctx.fillText("★ " + apiB.rating, tx + availW, y + 43);
@@ -9885,8 +10244,9 @@
           ctx.textBaseline = "alphabetic";
           if (apiD) {
             ctx.font = "750 10px -apple-system, BlinkMacSystemFont, sans-serif";
-            ctx.fillStyle = apiD.available ? "#5BB4F7" : "#F2B778";
-            fitText(ctx, (apiD.available ? "✓ Disponibile su Amazon.it" : "Non disponibile") + "  •  ★ " + apiD.rating, padX, y + sq + 53, innerW);
+            const availTxt = isOtherStore(p) ? "Altro negozio demo" : (apiD.available ? "✓ Disponibile su Amazon.it" : "Non disponibile");
+            ctx.fillStyle = isOtherStore(p) ? "#B9C4FF" : (apiD.available ? "#5BB4F7" : "#F2B778");
+            fitText(ctx, availTxt + "  •  ★ " + apiD.rating, padX, y + sq + 53, innerW);
           }
 
           ctx.font = "550 11px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -10050,6 +10410,7 @@
       const sheetStars = document.getElementById("sheetStars");
       const sheetReviews = document.getElementById("sheetReviews");
       const sheetAvailability = document.getElementById("sheetAvailability");
+      const sheetDisclaimerText = document.getElementById("sheetDisclaimerText");
       const sheetCounter = document.getElementById("sheetCounter");
 
       const pdSubtitle = document.getElementById("pdSubtitle");
@@ -10089,6 +10450,7 @@
 
       const ctaAmazonBtn = document.getElementById("ctaAmazonBtn");
       const ctaAmazonLabel = document.getElementById("ctaAmazonLabel");
+      const ctaMicroNote = document.getElementById("ctaMicroNote");
 
       const viewToggleBtn = document.getElementById("viewToggleBtn");
       const viewToggleIcon = document.getElementById("viewToggleIcon");
@@ -10193,6 +10555,13 @@
           }
           const id = product.id;
           const idx = state.selectedIds.indexOf(id);
+          if (idx === -1 && state.selectedIds.length > 0) {
+            const firstSel = PROD_BY_ID[state.selectedIds[0]];
+            if (firstSel && firstSel.store !== product.store) {
+              showSimToast("Confronto solo tra prodotti dello stesso negozio: seleziona solo Amazon oppure solo Altro negozio demo.");
+              return;
+            }
+          }
           if (idx === -1) state.selectedIds.push(id);
           else state.selectedIds.splice(idx, 1);
         } else {
@@ -10222,7 +10591,20 @@
               }
             }
           }
-          state.selectedIds = found;
+          let sameStoreFound = found;
+          if (found.length > 1) {
+            const firstProd = PROD_BY_ID[found[0]];
+            const storeKey = firstProd ? firstProd.store : "amazon";
+            const filtered = found.filter(function (id) {
+              const pp = PROD_BY_ID[id];
+              return pp && pp.store === storeKey;
+            });
+            if (filtered.length < found.length) {
+              showSimToast("Selezione mista: confronto limitato ai prodotti dello stesso negozio.");
+            }
+            sameStoreFound = filtered;
+          }
+          state.selectedIds = sameStoreFound;
         }
         needsRedraw = true;
         updateSelectionPill();
@@ -10466,6 +10848,18 @@
 
       function openComparePanel() {
         if (!comparePanel || !state.selectedIds.length) return;
+        const firstStoreProd = PROD_BY_ID[state.selectedIds[0]];
+        if (firstStoreProd) {
+          const filtered = state.selectedIds.filter(function (id) {
+            const pp = PROD_BY_ID[id];
+            return pp && pp.store === firstStoreProd.store;
+          });
+          if (filtered.length !== state.selectedIds.length) {
+            state.selectedIds = filtered;
+            showSimToast("Confronto limitato ai prodotti dello stesso negozio.");
+          }
+        }
+        if (!state.selectedIds.length) return;
         state.compareOpen = true;
         comparePanel.hidden = false;
         if (compareSaveCanvasBtn) compareSaveCanvasBtn.hidden = !(userProfile && userProfile.name && state.selectedIds.length > 0);
@@ -11004,11 +11398,11 @@
         if (catalogInfoBox) {
           catalogInfoBox.innerHTML = "";
           const lines = [
-            "Simulazione API: sul muro vivono " + PRODUCTS.length + " schede con prezzi, sconti, valutazioni, recensioni e disponibilità inventati. Servono a mostrare il layout conforme alle linee guida quando arriveranno i dati reali da PA-API / Creators API.",
+            "Simulazione API multi-store: sul muro convivono 60 schede Amazon e 6 schede di un altro negozio demo, con prezzi, sconti, valutazioni e recensioni inventati. Servono a mostrare il layout conforme quando arriveranno i dati reali da API.",
+            "Ogni card usa solo i dati del proprio store: le schede di altro negozio non contengono dati, immagini o link Amazon e non promuovono Amazon; le schede Amazon non promuovono altri negozi.",
             "Le immagini sono placeholder grafici originali generati al volo; nessuna foto Amazon è salvata nel repository.",
-            "Ogni scheda dichiara almeno un difetto onesto, così sai cosa aspettarti prima di approfondire.",
-            "Nessun link affiliato è attivo in questa versione: il CTA mostra solo come funzionerà con il tag reale; restano vietati alert prezzo, storico prezzi e confronto multi-store.",
-            "Legenda: «vs rif.» = confronto con il prezzo di riferimento API corrente; «★ Scelta rara» = selezione editoriale; «🆕 Aggiunto di recente» = entrato nell'ultimo ampliamento; «3 Pro • 1 Difetto» = sintesi della scheda."
+            "Nessun link affiliato è attivo in questa versione: il CTA mostra solo come funzionerà con il tag reale. Il confronto è consentito solo tra prodotti dello stesso negozio e restano vietati alert prezzo e storico prezzi.",
+            "Legenda: «vs rif.» = confronto con il prezzo di riferimento API corrente; «★ Scelta rara» = selezione editoriale; «3 Pro • 1 Difetto» = sintesi della scheda."
           ];
           for (let i = 0; i < lines.length; i++) {
             const p = document.createElement("p");
@@ -11102,7 +11496,7 @@
         try { alreadySeen = localStorage.getItem(FIRST_VISIT_KEY) === "1"; } catch (_) {}
         if (alreadySeen) return;
         try { localStorage.setItem(FIRST_VISIT_KEY, "1"); } catch (_) {}
-        firstVisitToast.textContent = "Simulazione API: " + PRODUCTS.length + " schede con prezzi, sconti, rating e recensioni inventati per mostrare il layout conforme.";
+        firstVisitToast.textContent = "Simulazione API multi-store: " + PRODUCTS.length + " schede (60 Amazon + 6 altro negozio demo) con dati inventati e contenuti separati per store.";
         firstVisitToast.hidden = false;
         requestAnimationFrame(function () {
           firstVisitToast.classList.add("is-visible");
@@ -11657,6 +12051,10 @@
 
             const top = document.createElement("div");
             top.className = "product-row-top";
+            const storePill = document.createElement("span");
+            storePill.className = "product-row-pill" + (isOtherStore(p) ? " is-other" : "");
+            storePill.textContent = getStoreLabel(p);
+            top.appendChild(storePill);
             const catPill = document.createElement("span");
             catPill.className = "product-row-pill";
             catPill.textContent = p.category;
@@ -11742,7 +12140,8 @@
                 (p.chips || []).join(" "),
                 p.verdict,
                 p.idealFor,
-                p.asin
+                p.asin,
+                getStoreLabel(p)
               ].join(" "))
             });
           }
@@ -11895,11 +12294,16 @@
         const api = getApiData(p);
         if (!api) return;
         const disc = getDiscountPct(p);
+        const other = isOtherStore(p);
         if (pdNow) pdNow.textContent = formatEuro(api.price);
         if (pdSubtitle) {
-          pdSubtitle.textContent = api.available
-            ? "Prezzo attuale e disponibilità forniti da API simulata. Il prezzo può variare: controlla sempre la scheda Amazon aggiornata."
-            : "Prodotto non disponibile nell'ultimo aggiornamento API simulato: in produzione verrebbe nascosto o mostrato senza link d'acquisto.";
+          if (!api.available) {
+            pdSubtitle.textContent = "Prodotto non disponibile nell'ultimo aggiornamento API simulato: in produzione verrebbe nascosto o mostrato senza link d'acquisto.";
+          } else {
+            pdSubtitle.textContent = other
+              ? "Prezzo attuale e disponibilità forniti dal feed simulato dell'altro negozio demo. Questa scheda non usa dati Amazon."
+              : "Prezzo attuale e disponibilità forniti da API simulata. Il prezzo può variare: controlla sempre la scheda Amazon aggiornata.";
+          }
         }
         if (pdOld) {
           if (api.oldPrice && api.oldPrice > api.price) {
@@ -11911,12 +12315,14 @@
           }
         }
         if (pdSaveBadge) {
-          pdSaveBadge.textContent = disc > 0 ? ("-" + disc + "% sul riferimento") : "Dato API simulato";
+          pdSaveBadge.textContent = disc > 0 ? ("-" + disc + "% sul riferimento") : (other ? "Dato negozio demo simulato" : "Dato API simulato");
         }
-        if (pdPromoTime) pdPromoTime.textContent = api.available ? "✓ Disponibile su Amazon.it" : "Non disponibile ora";
+        if (pdPromoTime) pdPromoTime.textContent = !api.available ? "Non disponibile ora" : (other ? "✓ Disponibile su Altro negozio demo" : "✓ Disponibile su Amazon.it");
         if (pdUpdated) pdUpdated.textContent = "Aggiornato " + api.updatedAt;
         if (pdApiNote) {
-          pdApiNote.textContent = "Dati aggiornati via API il " + api.updatedAt + " (simulazione) · il prezzo valido è sempre quello mostrato su Amazon.it al momento dell'acquisto.";
+          pdApiNote.textContent = other
+            ? "Dati aggiornati dal feed simulato il " + api.updatedAt + " · scheda di altro negozio demo, nessun contenuto o link Amazon."
+            : "Dati aggiornati via API il " + api.updatedAt + " (simulazione) · il prezzo valido è sempre quello mostrato su Amazon.it al momento dell'acquisto.";
         }
       }
 
@@ -11931,7 +12337,10 @@
         productSheet.classList.toggle("is-rare", Boolean(p.isRare));
         sheetCatBadge.textContent = p.category.toUpperCase();
 
-        if (p.isRare) {
+        if (isOtherStore(p)) {
+          sheetRareOrDealBadge.textContent = "Altro negozio demo";
+          sheetRareOrDealBadge.className = "meta-pill meta-pill-other";
+        } else if (p.isRare) {
           sheetRareOrDealBadge.textContent = "★ Scelta rara · API simulata";
           sheetRareOrDealBadge.className = "meta-pill meta-pill-rare";
         } else {
@@ -11945,7 +12354,11 @@
           if (sheetStars) sheetStars.textContent = "★ " + apiForSheet.rating;
           if (sheetReviews) sheetReviews.textContent = "(" + apiForSheet.reviews + " recensioni)";
           if (sheetAvailability) {
-            sheetAvailability.innerHTML = apiForSheet.available ? "<b>✓</b> Disponibile su Amazon.it" : "<b>!</b> Non disponibile ora";
+            if (isOtherStore(p)) {
+              sheetAvailability.innerHTML = apiForSheet.available ? "<b>✓</b> Disponibile su Altro negozio demo" : "<b>!</b> Non disponibile ora";
+            } else {
+              sheetAvailability.innerHTML = apiForSheet.available ? "<b>✓</b> Disponibile su Amazon.it" : "<b>!</b> Non disponibile ora";
+            }
           }
         }
         const productPos = getProductIndex(p);
@@ -12034,7 +12447,21 @@
         boxContents.appendChild(document.createTextNode(p.inBox));
 
         updateSheetPriceUI(p);
-        if (ctaAmazonLabel) ctaAmazonLabel.textContent = (apiForSheet && !apiForSheet.available) ? "Non disponibile ora" : "Vedi su Amazon.it ↗";
+        if (ctaAmazonLabel) {
+          ctaAmazonLabel.textContent = (apiForSheet && !apiForSheet.available)
+            ? "Non disponibile ora"
+            : (isOtherStore(p) ? "Vedi su Altro negozio demo ↗" : "Vedi su Amazon.it ↗");
+        }
+        if (ctaMicroNote) {
+          ctaMicroNote.textContent = isOtherStore(p)
+            ? "Simulazione API: scheda di altro negozio demo, nessun dato o link Amazon."
+            : "Simulazione API: prezzi e dati sono finti · con le chiavi reali il CTA apre Amazon.it con il tuo tag affiliato.";
+        }
+        if (sheetDisclaimerText) {
+          sheetDisclaimerText.textContent = isOtherStore(p)
+            ? "Scheda demo di un altro negozio: nessun contenuto o link affiliato Amazon."
+            : "In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.";
+        }
 
         // Verdetto + 3 Pro + 1 Difetto Onesto + Ideale per chi
         verdictText.textContent = p.verdict;
@@ -12057,7 +12484,13 @@
         appendExpandablePcRow(pcList, "con", "!", p.con, "is-defect");
 
         if (criticalReviewsLink) {
-          criticalReviewsLink.href = "https://www.amazon.it/product-reviews/" + encodeURIComponent(p.asin) + "/?filterByStar=critical";
+          if (isOtherStore(p)) {
+            criticalReviewsLink.style.display = "none";
+            criticalReviewsLink.removeAttribute("href");
+          } else {
+            criticalReviewsLink.style.display = "";
+            criticalReviewsLink.href = "https://www.amazon.it/product-reviews/" + encodeURIComponent(p.asin) + "/?filterByStar=critical";
+          }
         }
 
         idealText.textContent = p.idealFor;
@@ -12680,6 +13113,10 @@
         const api = getApiData(currentProduct);
         if (api && !api.available) {
           showSimToast("Simulazione: prodotto non disponibile, il CTA verrebbe rimosso.");
+          return;
+        }
+        if (isOtherStore(currentProduct)) {
+          showSimToast("Simulazione multi-store: con il feed reale questo CTA aprirebbe il link del negozio demo, senza contenuti né link Amazon.");
           return;
         }
         showSimToast("Simulazione API: con le chiavi reali questo CTA aprirebbe " + buildAmazonAffiliateUrlSim(currentProduct) + " con rel=\"sponsored noopener noreferrer\" e tag affiliato, senza copia link.");
