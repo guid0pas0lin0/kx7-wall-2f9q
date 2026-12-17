@@ -3739,8 +3739,8 @@
       <span id="themePillsHost" style="display:contents"></span>
     </div>
 
-    <div class="affiliate-disclosure-bar" role="note" aria-label="Informativa affiliazione Amazon">
-      <span>In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.</span>
+    <div class="affiliate-disclosure-bar" role="note" aria-label="Informativa sul sito demo">
+      <span>Demo dimostrativa: nessun link affiliato Amazon attivo.</span>
       <button id="legalInfoBtn" class="legal-link-btn" type="button" aria-label="Apri informativa privacy e cookie">Privacy e cookie</button>
     </div>
 
@@ -3924,7 +3924,7 @@
       <div id="pcList" class="pc-list"></div>
 
       <!-- Approfondimento recensioni critiche reali su Amazon.it (link diretto, nessuno scraping) -->
-      <a id="criticalReviewsLink" class="critical-reviews-link" href="#" target="_blank" rel="noopener noreferrer sponsored">Leggi le recensioni critiche su Amazon (1–2★) ↗</a>
+      <a id="criticalReviewsLink" class="critical-reviews-link" href="#" target="_blank" rel="noopener noreferrer">Leggi le recensioni critiche su Amazon (1–2★) ↗</a>
 
       <!-- Ideale per chi... -->
       <div class="ideal-box">
@@ -3970,13 +3970,13 @@
         <button id="sheetShowOnWallBtn" class="sheet-sec-btn sheet-wall-btn" type="button" aria-label="Vedi sul muro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Vedi sul muro</span></button>
         <button id="sheetShareBtn" class="sheet-sec-btn sheet-share-btn" type="button" aria-label="Condividi questo prodotto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M5 20h14"></path></svg><span>Condividi</span></button>
       </div>
-      <a id="ctaAmazonBtn" class="cta-amazon-btn" href="#" target="_blank" rel="sponsored noopener noreferrer">
+      <a id="ctaAmazonBtn" class="cta-amazon-btn" href="#" target="_blank" rel="noopener noreferrer">
         <span id="ctaAmazonLabel">Vedi offerta su Amazon ↗</span>
       </a>
-      <p id="ctaMicroNote" class="cta-micro-note">Prezzo rilevato il 16/12/2026 su Amazon.it • Nessun sovrapprezzo per te.</p>
+      <p id="ctaMicroNote" class="cta-micro-note">Demo senza link affiliati attivi • Prezzi e disponibilità si verificano su Amazon.it.</p>
 
       <p class="amazon-disclaimer">
-        In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.
+        Demo dimostrativa: nessun link affiliato Amazon attivo.
         <button id="sheetLegalLink" class="legal-inline-link" type="button">Privacy e cookie</button>
       </p>
     </div>
@@ -4120,14 +4120,14 @@
       </div>
 
       <div class="profile-card">
-        <div class="profile-card-title">Affiliazione Amazon</div>
-        <p class="legal-panel-text"><strong>In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.</strong> I link ai prodotti sono link affiliati: se acquisti su Amazon.it dopo averli cliccati, posso ricevere una commissione senza alcun costo aggiuntivo per te. Il prezzo e la disponibilità definitivi sono sempre quelli mostrati su Amazon.it al momento dell'acquisto.</p>
+        <div class="profile-card-title">Link e affiliazione</div>
+        <p class="legal-panel-text"><strong>Questa demo non utilizza link affiliati e non genera commissioni.</strong> I pulsanti verso Amazon.it aprono la scheda prodotto senza tag affiliato. Se in futuro verranno attivati link affiliati, qui troverai l'informativa completa.</p>
       </div>
 
       <div class="profile-card">
-        <div class="profile-card-title">Dati prodotto e prezzi</div>
-        <p class="legal-panel-text">Questa è una demo: prezzi, valutazioni, numero di recensioni, disponibilità e immagini dei prodotti sono stati rilevati il 16/12/2026 e non vengono aggiornati in tempo reale. Possono variare o non essere più attuali.</p>
-        <p class="legal-panel-text">Il verdetto, il &laquo;difetto onesto&raquo; e le altre opinioni sono contenuti editoriali originali di KINETIC REEL e non provengono da Amazon.</p>
+        <div class="profile-card-title">Dati prodotto e contenuti</div>
+        <p class="legal-panel-text">Questa è una demo: prezzi, valutazioni, recensioni, disponibilità e immagini Amazon non vengono mostrati e non sono aggiornati in tempo reale. Le immagini dei prodotti sono placeholder grafici originali.</p>
+        <p class="legal-panel-text">Il verdetto, il &laquo;difetto onesto&raquo;, i pro e le altre opinioni sono contenuti editoriali originali di KINETIC REEL e non provengono da Amazon.</p>
       </div>
 
       <div class="profile-card">
@@ -13011,7 +13011,7 @@
         appendExpandablePcRow(pcList, "con", "!", p.con, "is-defect");
 
         if (criticalReviewsLink) {
-          criticalReviewsLink.href = "https://www.amazon.it/product-reviews/" + encodeURIComponent(p.asin) + "/?filterByStar=critical&tag=kineticreel-21";
+          criticalReviewsLink.href = "https://www.amazon.it/product-reviews/" + encodeURIComponent(p.asin) + "/?filterByStar=critical";
         }
 
         idealText.textContent = p.idealFor;
@@ -13021,7 +13021,7 @@
         renderCommunityUI(p);
         renderWatchUI(p);
 
-        if (ctaAmazonBtn) ctaAmazonBtn.href = buildAmazonAffiliateUrl(p);
+        if (ctaAmazonBtn) ctaAmazonBtn.href = buildAmazonProductUrl(p);
 
         updateSheetSwipeHint();
         activateTab("studio");
@@ -13638,9 +13638,9 @@
         }
       });
 
-      /* CTA Amazon: link diretto cliccato dall'utente sul sito (niente copia link) */
-      function buildAmazonAffiliateUrl(p) {
-        return "https://www.amazon.it/dp/" + p.asin + "?tag=kineticreel-21";
+      /* CTA Amazon: link diretto senza tag affiliato (demo) */
+      function buildAmazonProductUrl(p) {
+        return "https://www.amazon.it/dp/" + p.asin;
       }
 
       ctaAmazonBtn.addEventListener("click", function (e) {
