@@ -107,6 +107,50 @@
       display: none;
     }
 
+    .affiliate-disclosure-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(24, 27, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #C6CCD9;
+      font-size: 10.5px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .legal-link-btn {
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      color: #F4BC82;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .legal-link-btn:focus-visible,
+    .legal-inline-link:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 430px) {
+      .affiliate-disclosure-bar,
+      .legal-link-btn {
+        font-size: 9.8px;
+      }
+    }
+
     .status-pill {
       flex-shrink: 0;
       display: inline-flex;
@@ -561,7 +605,7 @@
       overscroll-behavior: contain;
       touch-action: pan-y;
       -webkit-overflow-scrolling: touch;
-      padding: calc(118px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+      padding: calc(150px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
       user-select: text;
       -webkit-user-select: text;
     }
@@ -2113,6 +2157,34 @@
       line-height: 1.35;
       color: #8A92A3;
       text-align: center;
+    }
+
+    .legal-inline-link {
+      border: none;
+      background: transparent;
+      padding: 0 2px;
+      color: #F4BC82;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 750;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .legal-panel-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #C6CCD9;
+      margin: 0 0 10px;
+    }
+
+    .legal-panel-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-panel-text strong {
+      color: #F5F6F8;
     }
 
     /* =========================================================================
@@ -3667,6 +3739,11 @@
       <span id="themePillsHost" style="display:contents"></span>
     </div>
 
+    <div class="affiliate-disclosure-bar" role="note" aria-label="Informativa affiliazione Amazon">
+      <span>In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.</span>
+      <button id="legalInfoBtn" class="legal-link-btn" type="button" aria-label="Apri informativa privacy e cookie">Privacy e cookie</button>
+    </div>
+
     <div id="catalogInfoBox" class="catalog-info-box" role="region" aria-label="Informazioni sul catalogo" hidden></div>
     <div id="guideBox" class="catalog-info-box guide-box" role="region" aria-label="Guida e scorciatoie" hidden></div>
   </header>
@@ -3900,6 +3977,7 @@
 
       <p class="amazon-disclaimer">
         In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.
+        <button id="sheetLegalLink" class="legal-inline-link" type="button">Privacy e cookie</button>
       </p>
     </div>
   </aside>
@@ -4026,6 +4104,45 @@
           <div class="profile-section-title">I miei preferiti</div>
           <ul id="profileWatchList" class="profile-list"></ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Note legali, informativa affiliazione e privacy/cookie -->
+  <section id="legalPanel" class="profile-panel" hidden aria-label="Note legali, affiliazione e privacy">
+    <div class="profile-inner">
+      <div class="compare-head">
+        <div>
+          <div class="compare-title">Note legali e privacy</div>
+          <div class="compare-sub">Informativa trasparente su affiliazione, dati e cookie</div>
+        </div>
+        <button id="legalCloseBtn" class="compare-close" type="button" aria-label="Chiudi note legali">✕</button>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-title">Affiliazione Amazon</div>
+        <p class="legal-panel-text"><strong>In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.</strong> I link ai prodotti sono link affiliati: se acquisti su Amazon.it dopo averli cliccati, posso ricevere una commissione senza alcun costo aggiuntivo per te. Il prezzo e la disponibilità definitivi sono sempre quelli mostrati su Amazon.it al momento dell'acquisto.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-title">Dati prodotto e prezzi</div>
+        <p class="legal-panel-text">Questa è una demo: prezzi, valutazioni, numero di recensioni, disponibilità e immagini dei prodotti sono stati rilevati il 16/12/2026 e non vengono aggiornati in tempo reale. Possono variare o non essere più attuali.</p>
+        <p class="legal-panel-text">Il verdetto, il &laquo;difetto onesto&raquo; e le altre opinioni sono contenuti editoriali originali di KINETIC REEL e non provengono da Amazon.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-title">Privacy</div>
+        <p class="legal-panel-text">Il sito non ha server propri né account reali. Profilo demo, preferiti, canvas salvate, reazioni e commenti restano esclusivamente nella memoria locale (<code>localStorage</code>) del tuo browser e non vengono inviati a noi. Puoi cancellarli in qualsiasi momento con il pulsante &laquo;Esci&raquo; del profilo oppure svuotando i dati del sito dal browser.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-title">Cookie</div>
+        <p class="legal-panel-text">Il sito non imposta cookie propri né usa strumenti di tracciamento di terze parti. Dopo che clicchi un link verso Amazon.it, Amazon può impostare cookie propri secondo la sua informativa privacy e cookie, indipendente da questo sito.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-title">Contenuti e marchi</div>
+        <p class="legal-panel-text">Amazon e i marchi dei prodotti citati appartengono ai rispettivi titolari. KINETIC REEL è una demo indipendente e non è un sito ufficiale Amazon.</p>
       </div>
     </div>
   </section>
@@ -11138,6 +11255,10 @@
       const profilePanel = document.getElementById("profilePanel");
       const profileCloseBtn = document.getElementById("profileCloseBtn");
       const profileFab = document.getElementById("profileFab");
+      const legalPanel = document.getElementById("legalPanel");
+      const legalInfoBtn = document.getElementById("legalInfoBtn");
+      const sheetLegalLink = document.getElementById("sheetLegalLink");
+      const legalCloseBtn = document.getElementById("legalCloseBtn");
       const profileLoginBox = document.getElementById("profileLoginBox");
       const profileLoggedBox = document.getElementById("profileLoggedBox");
       const profileNameInput = document.getElementById("profileNameInput");
@@ -11319,6 +11440,27 @@
         updateSelectionPill();
         needsRedraw = true;
       }
+
+      function openLegalPanel() {
+        if (!legalPanel) return;
+        legalPanel.hidden = false;
+        requestAnimationFrame(function () {
+          if (legalCloseBtn) {
+            try { legalCloseBtn.focus({ preventScroll: true }); } catch (_) {}
+          }
+        });
+      }
+
+      function closeLegalPanel() {
+        if (!legalPanel || legalPanel.hidden) return;
+        legalPanel.hidden = true;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 800);
+        needsRedraw = true;
+      }
+
+      if (legalInfoBtn) legalInfoBtn.addEventListener("click", openLegalPanel);
+      if (sheetLegalLink) sheetLegalLink.addEventListener("click", openLegalPanel);
+      if (legalCloseBtn) legalCloseBtn.addEventListener("click", closeLegalPanel);
 
       function loginLocalProfile() {
         if (!profileNameInput) return;
@@ -13120,6 +13262,11 @@
         if (e.target === sheetBackdrop) closeProductSheet(false);
       });
       window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && legalPanel && !legalPanel.hidden) {
+          e.preventDefault();
+          closeLegalPanel();
+          return;
+        }
         if (e.key === "Escape" && state.compareOpen) {
           e.preventDefault();
           closeComparePanel();
