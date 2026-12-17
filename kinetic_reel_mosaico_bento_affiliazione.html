@@ -2702,6 +2702,7 @@
     }
 
     .wall-fab {
+      position: relative;
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -3025,6 +3026,377 @@
       border-bottom: none;
     }
 
+    .fab-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #E0662B;
+      color: #FFFFFF;
+      border: 2px solid #111215;
+      font-size: 10px;
+      font-weight: 850;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .fab-badge[hidden] {
+      display: none;
+    }
+
+    .profile-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 46;
+      background: rgba(9, 10, 14, 0.97);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .profile-panel[hidden] {
+      display: none;
+    }
+
+    .profile-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .profile-card {
+      background: #101217;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .profile-card[hidden] {
+      display: none;
+    }
+
+    .profile-card-title {
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #F4BC82;
+      margin-bottom: 8px;
+    }
+
+    .profile-hint {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #A7AEBD;
+      margin-bottom: 10px;
+    }
+
+    .profile-login-row,
+    .profile-canvas-save {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .profile-status {
+      margin-top: 6px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #8FE4BA;
+    }
+
+    .profile-status:empty {
+      display: none;
+    }
+
+    .profile-user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #F4B46A 0%, #DF8D38 100%);
+      color: #111215;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 850;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .profile-user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-user-info strong {
+      font-size: 14px;
+      color: #F5F6F8;
+    }
+
+    .profile-user-info span {
+      font-size: 11px;
+      color: #8C95A8;
+    }
+
+    .profile-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .profile-section-title {
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #9EA6B7;
+      margin-bottom: 8px;
+    }
+
+    .profile-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .profile-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #171A20;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+
+    .profile-item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-item-title {
+      display: block;
+      font-size: 12px;
+      font-weight: 750;
+      color: #F5F6F8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-item-sub {
+      display: block;
+      font-size: 10.8px;
+      color: #A7AEBD;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .profile-item-sub.is-alert {
+      color: #9AF3C5;
+      font-weight: 750;
+    }
+
+    .profile-item-btn {
+      min-height: 36px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid #353C4B;
+      background: #1E222B;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 10.8px;
+      font-weight: 750;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .profile-item-btn:focus-visible,
+    .profile-card button:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .profile-empty {
+      font-size: 11.5px;
+      color: #8C95A8;
+      line-height: 1.4;
+      padding: 4px 0;
+    }
+
+    /* Tile anteprime YouTube + editoriale nella tab Foto */
+    .preview-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .preview-tile {
+      display: flex;
+      flex-direction: column;
+      background: #101217;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      min-height: 156px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .preview-tile:hover {
+      border-color: #3A4254;
+    }
+
+    .preview-tile:active {
+      transform: scale(0.985);
+    }
+
+    .preview-tile:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .yt-thumb {
+      position: relative;
+      height: 86px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .yt-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .yt-play {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(20, 22, 28, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yt-play svg {
+      width: 15px;
+      height: 15px;
+      margin-left: 2px;
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 9.5px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(20, 22, 28, 0.82);
+      color: #F4BC82;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .preview-badge.editorial {
+      position: static;
+      background: rgba(46, 111, 84, 0.28);
+      color: #9AF3C5;
+      border-color: rgba(143, 228, 186, 0.35);
+    }
+
+    .preview-meta {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .preview-meta strong {
+      font-size: 12px;
+      font-weight: 800;
+      color: #F5F6F8;
+      line-height: 1.25;
+    }
+
+    .preview-meta span {
+      font-size: 10.5px;
+      font-weight: 650;
+      color: #A7AEBD;
+    }
+
+    .editorial-tile {
+      padding: 10px;
+      gap: 6px;
+    }
+
+    .editorial-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .editorial-stars {
+      font-size: 11px;
+      font-weight: 800;
+      color: #F2B456;
+      white-space: nowrap;
+    }
+
+    .editorial-text {
+      font-size: 11px;
+      line-height: 1.42;
+      color: #C6CCD9;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .editorial-link {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #8FE4BA;
+    }
+
+    .verdict-box.is-flash {
+      box-shadow: 0 0 0 2px rgba(143, 228, 186, 0.45);
+      transition: box-shadow 0.3s ease;
+    }
+
     @media (max-width: 600px) {
       .sheet-body {
         padding: 10px 14px 14px;
@@ -3234,6 +3606,29 @@
           <canvas id="studioMiniCanvas" width="164" height="164"></canvas>
           <div id="studioHighlightPill" class="studio-highlight-pill">✦ Highlight prodotto</div>
         </div>
+
+        <!-- Tile anteprime: video recensioni (YouTube) + recensione editoriale -->
+        <div class="preview-tiles">
+          <a id="youtubePreviewTile" class="preview-tile yt-tile" href="#" target="_blank" rel="noopener noreferrer">
+            <div class="yt-thumb">
+              <img id="youtubePreviewImg" alt="" loading="lazy" decoding="async" />
+              <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></span>
+              <span class="preview-badge">Video</span>
+            </div>
+            <div class="preview-meta">
+              <strong>Cerca recensioni video</strong>
+              <span>Anteprima su YouTube ↗</span>
+            </div>
+          </a>
+          <div id="editorialPreviewTile" class="preview-tile editorial-tile" role="button" tabindex="0" aria-label="Leggi la recensione editoriale">
+            <div class="editorial-top">
+              <span class="preview-badge editorial">Editoriale</span>
+              <span id="editorialStars" class="editorial-stars">★</span>
+            </div>
+            <div id="editorialExcerpt" class="editorial-text"></div>
+            <span class="editorial-link">Leggi il verdetto ↓</span>
+          </div>
+        </div>
       </div>
 
       <!-- Tab 2: Prezzo (confronto trasparente con il prezzo di riferimento Amazon) -->
@@ -3371,8 +3766,62 @@
 
   <button id="selectionPill" class="selection-pill" type="button" hidden></button>
 
+  <!-- Profilo locale: le mie canvas, preferiti e avvisi di prezzo -->
+  <section id="profilePanel" class="profile-panel" hidden aria-label="Profilo, le mie canvas e avvisi di prezzo">
+    <div class="profile-inner">
+      <div class="compare-head">
+        <div>
+          <div class="compare-title">Il mio profilo</div>
+          <div class="compare-sub">Demo locale: i dati restano solo su questo dispositivo</div>
+        </div>
+        <button id="profileCloseBtn" class="compare-close" type="button" aria-label="Chiudi profilo">✕</button>
+      </div>
+
+      <div id="profileLoginBox" class="profile-card">
+        <div class="profile-card-title">Accedi (demo locale)</div>
+        <p class="profile-hint">Scegli un nome per salvare le tue canvas, i preferiti e gli avvisi di prezzo su questo dispositivo.</p>
+        <div class="profile-login-row">
+          <input id="profileNameInput" class="comm-input" type="text" maxlength="24" placeholder="Il tuo nome" aria-label="Nome profilo" autocomplete="nickname" />
+          <button id="profileLoginBtn" class="comm-submit" type="button">Entra</button>
+        </div>
+        <p id="profileLoginStatus" class="profile-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="profileLoggedBox" class="profile-card" hidden>
+        <div class="profile-user-row">
+          <div class="profile-avatar" id="profileAvatar" aria-hidden="true">?</div>
+          <div class="profile-user-info">
+            <strong id="profileGreeting">Ciao</strong>
+            <span>Profilo demo locale</span>
+          </div>
+          <button id="profileLogoutBtn" class="compare-clear" type="button">Esci</button>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Le mie canvas</div>
+          <p class="profile-hint">Una canvas salva i prodotti selezionati sul muro: attiva ▢ Seleziona, trascina un rettangolo, poi salva qui.</p>
+          <div class="profile-canvas-save">
+            <input id="canvasNameInput" class="comm-input" type="text" maxlength="32" placeholder="Nome canvas (es. Scrivania nuova)" aria-label="Nome nuova canvas" />
+            <button id="canvasSaveBtn" class="comm-submit" type="button">Salva selezione</button>
+          </div>
+          <p id="canvasStatus" class="profile-status" role="status" aria-live="polite"></p>
+          <ul id="canvasList" class="profile-list"></ul>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Preferiti e avvisi di prezzo</div>
+          <ul id="profileWatchList" class="profile-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Azioni rapide sul muro -->
   <div id="wallFabs" class="wall-fabs">
+    <button id="profileFab" class="wall-fab" type="button" aria-label="Profilo, le mie canvas e avvisi prezzo" title="Profilo, le mie canvas e avvisi prezzo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-3.5 4.5-5.5 8-5.5s6.5 2 8 5.5"></path></svg>
+      <span id="profileFabBadge" class="fab-badge" hidden></span>
+    </button>
     <button id="heatmapFab" class="wall-fab is-heat" type="button" aria-pressed="false" aria-label="Attiva heatmap sconti" title="Heatmap sconti: verde → arancio in base allo sconto sul riferimento">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.2 3 4 4.6 4 8a4 4 0 0 1-8 0c0-1.5.7-2.6 1.6-3.6.9 1 1.4 2 1.9 2.1-.4-2.3-.6-4.5.5-6.5z"></path></svg>
     </button>
@@ -9861,6 +10310,11 @@
 
       const studioPreviewCard = document.getElementById("studioPreviewCard");
       const studioPreviewImg = document.getElementById("studioPreviewImg");
+      const youtubePreviewTile = document.getElementById("youtubePreviewTile");
+      const youtubePreviewImg = document.getElementById("youtubePreviewImg");
+      const editorialPreviewTile = document.getElementById("editorialPreviewTile");
+      const editorialStars = document.getElementById("editorialStars");
+      const editorialExcerpt = document.getElementById("editorialExcerpt");
       const studioMiniCanvas = document.getElementById("studioMiniCanvas");
       const studioMiniCtx = studioMiniCanvas.getContext("2d");
       const studioHighlightPill = document.getElementById("studioHighlightPill");
@@ -10241,6 +10695,7 @@
         if (!comparePanel || !state.selectedIds.length) return;
         state.compareOpen = true;
         comparePanel.hidden = false;
+        if (compareSaveCanvasBtn) compareSaveCanvasBtn.hidden = !(userProfile && userProfile.name && state.selectedIds.length > 0);
         updateSelectionPill();
         renderComparePanel(false);
         safeVibrate(8);
@@ -10270,6 +10725,292 @@
       });
       if (compareSortSelect) compareSortSelect.addEventListener("change", function () {
         renderComparePanel(true);
+      });
+
+      /* =========================================================================
+         PROFILO LOCALE (demo), LE MIE CANVAS, PREFERITI E AVVISI DI PREZZO
+         ========================================================================= */
+      const PROFILE_STORAGE_KEY = "kinetic_reel_profile_v1";
+      const CANVASES_STORAGE_KEY = "kinetic_reel_canvases_v1";
+      const profilePanel = document.getElementById("profilePanel");
+      const profileCloseBtn = document.getElementById("profileCloseBtn");
+      const profileFab = document.getElementById("profileFab");
+      const profileFabBadge = document.getElementById("profileFabBadge");
+      const profileLoginBox = document.getElementById("profileLoginBox");
+      const profileLoggedBox = document.getElementById("profileLoggedBox");
+      const profileNameInput = document.getElementById("profileNameInput");
+      const profileLoginBtn = document.getElementById("profileLoginBtn");
+      const profileLoginStatus = document.getElementById("profileLoginStatus");
+      const profileAvatar = document.getElementById("profileAvatar");
+      const profileGreeting = document.getElementById("profileGreeting");
+      const profileLogoutBtn = document.getElementById("profileLogoutBtn");
+      const canvasNameInput = document.getElementById("canvasNameInput");
+      const canvasSaveBtn = document.getElementById("canvasSaveBtn");
+      const canvasStatus = document.getElementById("canvasStatus");
+      const canvasItemsList = document.getElementById("canvasList");
+      const profileWatchList = document.getElementById("profileWatchList");
+      const compareSaveCanvasBtn = document.getElementById("compareSaveCanvasBtn");
+      let userProfile = null;
+      let savedCanvases = [];
+      try {
+        const rawP = localStorage.getItem(PROFILE_STORAGE_KEY);
+        const pObj = rawP ? JSON.parse(rawP) : null;
+        if (pObj && typeof pObj === "object" && typeof pObj.name === "string" && pObj.name.trim()) userProfile = pObj;
+      } catch (_) {}
+      try {
+        const rawC = localStorage.getItem(CANVASES_STORAGE_KEY);
+        const cObj = rawC ? JSON.parse(rawC) : [];
+        if (Array.isArray(cObj)) {
+          savedCanvases = cObj.filter(function (c) { return c && typeof c.name === "string" && Array.isArray(c.items); });
+        }
+      } catch (_) {}
+
+      function saveUserProfile() {
+        try {
+          if (userProfile) localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(userProfile));
+          else localStorage.removeItem(PROFILE_STORAGE_KEY);
+        } catch (_) {}
+      }
+
+      function saveCanvases() {
+        try { localStorage.setItem(CANVASES_STORAGE_KEY, JSON.stringify(savedCanvases)); } catch (_) {}
+      }
+
+      function formatCanvasDate(ts) {
+        try {
+          return new Date(ts).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit" });
+        } catch (_) { return ""; }
+      }
+
+      function updateProfileFabBadge() {
+        if (!profileFabBadge) return;
+        let alerts = 0;
+        for (const id in watchlistData) {
+          if (!Object.prototype.hasOwnProperty.call(watchlistData, id)) continue;
+          const p = PROD_BY_ID[id];
+          const entry = watchlistData[id];
+          if (!p || !entry) continue;
+          if (entry.target && getEffectivePrice(p) <= entry.target) alerts++;
+        }
+        profileFabBadge.hidden = alerts === 0;
+        profileFabBadge.textContent = alerts > 0 ? String(alerts) : "";
+      }
+
+      function renderProfileCanvases() {
+        if (!canvasItemsList) return;
+        canvasItemsList.innerHTML = "";
+        if (!savedCanvases.length) {
+          const li = document.createElement("li");
+          li.className = "profile-empty";
+          li.textContent = "Nessuna canvas salvata. Seleziona dei prodotti sul muro e salvali qui.";
+          canvasItemsList.appendChild(li);
+          return;
+        }
+        savedCanvases.forEach(function (canvas) {
+          const validIds = canvas.items.filter(function (id) { return Object.prototype.hasOwnProperty.call(PROD_BY_ID, id); });
+          const li = document.createElement("li");
+          li.className = "profile-item";
+          const main = document.createElement("div");
+          main.className = "profile-item-main";
+          const title = document.createElement("span");
+          title.className = "profile-item-title";
+          title.textContent = canvas.name;
+          const sub = document.createElement("span");
+          sub.className = "profile-item-sub";
+          sub.textContent = validIds.length + (validIds.length === 1 ? " prodotto" : " prodotti") + (canvas.createdAt ? " · " + formatCanvasDate(canvas.createdAt) : "");
+          main.appendChild(title);
+          main.appendChild(sub);
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "profile-item-btn";
+          openBtn.textContent = "Apri";
+          openBtn.disabled = validIds.length === 0;
+          openBtn.addEventListener("click", function () {
+            if (!validIds.length) return;
+            closeProfilePanel();
+            if (state.selectMode) setSelectMode(false);
+            setSelectMode(true);
+            state.selectedIds = validIds.slice();
+            updateSelectFabUI();
+            updateSelectionPill();
+            needsRedraw = true;
+            openComparePanel();
+          });
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "profile-item-btn";
+          delBtn.textContent = "Elimina";
+          delBtn.addEventListener("click", function () {
+            savedCanvases = savedCanvases.filter(function (c) { return c.id !== canvas.id; });
+            saveCanvases();
+            renderProfileCanvases();
+            if (canvasStatus) canvasStatus.textContent = "Canvas «" + canvas.name + "» eliminata.";
+          });
+          li.appendChild(main);
+          li.appendChild(openBtn);
+          li.appendChild(delBtn);
+          canvasItemsList.appendChild(li);
+        });
+      }
+
+      function renderProfileWatchlist() {
+        if (!profileWatchList) return;
+        profileWatchList.innerHTML = "";
+        const entries = [];
+        for (const id in watchlistData) {
+          if (!Object.prototype.hasOwnProperty.call(watchlistData, id)) continue;
+          const p = PROD_BY_ID[id];
+          const entry = watchlistData[id];
+          if (p && entry) entries.push({ p: p, entry: entry });
+        }
+        if (!entries.length) {
+          const li = document.createElement("li");
+          li.className = "profile-empty";
+          li.textContent = "Nessun preferito o avviso: apri una scheda prodotto e tocca ♡ Osserva.";
+          profileWatchList.appendChild(li);
+          return;
+        }
+        entries.forEach(function (item) {
+          const p = item.p;
+          const cur = getEffectivePrice(p);
+          const target = item.entry.target;
+          let reached = false;
+          const li = document.createElement("li");
+          li.className = "profile-item";
+          const main = document.createElement("div");
+          main.className = "profile-item-main";
+          const title = document.createElement("span");
+          title.className = "profile-item-title";
+          title.textContent = p.shortTitle;
+          const sub = document.createElement("span");
+          sub.className = "profile-item-sub";
+          if (target) {
+            if (cur <= target) {
+              reached = true;
+              sub.textContent = "🔔 Soglia raggiunta! Oggi " + formatEuro(cur) + " ≤ " + formatEuro(target) + " (demo locale)";
+              sub.classList.add("is-alert");
+            } else {
+              sub.textContent = "Avviso attivo: sotto " + formatEuro(target) + " · oggi " + formatEuro(cur);
+            }
+          } else {
+            sub.textContent = "Osservato · oggi " + formatEuro(cur);
+          }
+          main.appendChild(title);
+          main.appendChild(sub);
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "profile-item-btn";
+          openBtn.textContent = "Apri";
+          openBtn.addEventListener("click", function () {
+            closeProfilePanel();
+            if (state.selectMode) setSelectMode(false);
+            if (findProductSnap(p) === null) applyTheme("all");
+            focusCameraOnProduct(p, true);
+            openProductSheet(p);
+          });
+          li.appendChild(main);
+          li.appendChild(openBtn);
+          profileWatchList.appendChild(li);
+        });
+      }
+
+      function updateProfileUI() {
+        const logged = Boolean(userProfile && userProfile.name);
+        if (profileLoginBox) profileLoginBox.hidden = logged;
+        if (profileLoggedBox) profileLoggedBox.hidden = !logged;
+        if (logged) {
+          if (profileGreeting) profileGreeting.textContent = "Ciao, " + userProfile.name;
+          if (profileAvatar) profileAvatar.textContent = userProfile.name.trim().charAt(0).toUpperCase();
+          renderProfileCanvases();
+          renderProfileWatchlist();
+        }
+        if (profileLoginStatus) profileLoginStatus.textContent = "";
+        if (profileFab) profileFab.setAttribute("aria-label", logged ? "Profilo di " + userProfile.name + ", canvas e avvisi prezzo" : "Accedi, le mie canvas e avvisi prezzo");
+        if (compareSaveCanvasBtn) compareSaveCanvasBtn.hidden = !(logged && state.selectedIds.length > 0);
+        updateProfileFabBadge();
+      }
+
+      function openProfilePanel() {
+        if (!profilePanel) return;
+        if (state.sheetOpen) closeProductSheet(false);
+        if (state.listViewOpen) setListViewOpen(false);
+        if (comparePanel && !comparePanel.hidden) closeComparePanel();
+        updateProfileUI();
+        profilePanel.hidden = false;
+        needsRedraw = true;
+      }
+
+      function closeProfilePanel() {
+        if (!profilePanel || profilePanel.hidden) return;
+        profilePanel.hidden = true;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 800);
+        updateSelectionPill();
+        updateProfileFabBadge();
+        needsRedraw = true;
+      }
+
+      function loginLocalProfile() {
+        if (!profileNameInput) return;
+        const name = profileNameInput.value.trim();
+        if (name.length < 2) {
+          if (profileLoginStatus) profileLoginStatus.textContent = "Scrivi almeno 2 caratteri per il nome profilo.";
+          profileNameInput.focus();
+          return;
+        }
+        userProfile = { name: name.slice(0, 24), createdAt: Date.now() };
+        saveUserProfile();
+        profileNameInput.value = "";
+        updateProfileUI();
+        if (profileLoginStatus) profileLoginStatus.textContent = "Profilo locale attivo. I dati restano su questo dispositivo.";
+        safeVibrate(6);
+      }
+
+      if (profileFab) profileFab.addEventListener("click", function () {
+        if (profilePanel && profilePanel.hidden) openProfilePanel();
+        else closeProfilePanel();
+      });
+      if (profileCloseBtn) profileCloseBtn.addEventListener("click", closeProfilePanel);
+      if (profileLoginBtn) profileLoginBtn.addEventListener("click", loginLocalProfile);
+      if (profileNameInput) profileNameInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); loginLocalProfile(); }
+      });
+      if (profileLogoutBtn) profileLogoutBtn.addEventListener("click", function () {
+        userProfile = null;
+        saveUserProfile();
+        if (compareSaveCanvasBtn) compareSaveCanvasBtn.hidden = true;
+        updateProfileUI();
+        if (profileLoginStatus) profileLoginStatus.textContent = "Uscito dal profilo locale.";
+      });
+      if (canvasSaveBtn) canvasSaveBtn.addEventListener("click", function () {
+        if (!userProfile || !userProfile.name) {
+          if (canvasStatus) canvasStatus.textContent = "Accedi prima per salvare una canvas.";
+          return;
+        }
+        if (!state.selectedIds.length) {
+          if (canvasStatus) canvasStatus.textContent = "Nessuna selezione: attiva ▢ Seleziona sul muro e trascina un rettangolo.";
+          return;
+        }
+        const name = (canvasNameInput && canvasNameInput.value.trim()) || ("Canvas " + (savedCanvases.length + 1));
+        const canvas = {
+          id: "c" + Date.now(),
+          name: name.slice(0, 32),
+          items: state.selectedIds.slice(),
+          createdAt: Date.now()
+        };
+        savedCanvases.unshift(canvas);
+        saveCanvases();
+        if (canvasNameInput) canvasNameInput.value = "";
+        renderProfileCanvases();
+        if (canvasStatus) canvasStatus.textContent = "Canvas «" + canvas.name + "» salvata con " + canvas.items.length + (canvas.items.length === 1 ? " prodotto." : " prodotti.");
+        safeVibrate(6);
+        soundEngine.tick(0.5);
+      });
+      if (compareSaveCanvasBtn) compareSaveCanvasBtn.addEventListener("click", function () {
+        if (comparePanel && !comparePanel.hidden) closeComparePanel();
+        openProfilePanel();
+        if (userProfile && canvasNameInput) {
+          try { canvasNameInput.focus({ preventScroll: true }); } catch (_) {}
+        }
       });
 
       const statusPillBtn = document.getElementById("statusPillBtn");
@@ -11004,6 +11745,10 @@
         }
         refreshListThemeOptions();
         if (state.listViewOpen) applyProductFilter(productSearchInput ? productSearchInput.value : "");
+        updateProfileFabBadge();
+        if (profilePanel && !profilePanel.hidden) {
+          updateProfileUI();
+        }
       }
 
       function shareFeedback(ok) {
@@ -11038,6 +11783,23 @@
           return;
         }
         copyUrl();
+      }
+
+      function scrollToEditorialVerdict() {
+        const target = document.querySelector(".verdict-box");
+        if (!target) return;
+        try { target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" }); } catch (_) {}
+        target.classList.add("is-flash");
+        setTimeout(function () { target.classList.remove("is-flash"); }, 900);
+      }
+      if (editorialPreviewTile) {
+        editorialPreviewTile.addEventListener("click", scrollToEditorialVerdict);
+        editorialPreviewTile.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            scrollToEditorialVerdict();
+          }
+        });
       }
 
       if (commConfirmBtn) commConfirmBtn.addEventListener("click", function () { voteCommunity(currentProduct, "c"); });
@@ -11527,6 +12289,15 @@
           }
         }
 
+        // Tile anteprime: ricerca video YouTube + estratto editoriale
+        if (youtubePreviewTile) {
+          youtubePreviewTile.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(p.shortTitle + " recensione");
+          youtubePreviewTile.setAttribute("aria-label", "Cerca recensioni video su YouTube per " + p.shortTitle);
+        }
+        if (youtubePreviewImg) youtubePreviewImg.src = p.image;
+        if (editorialStars) editorialStars.textContent = "★ " + p.rating + " / 5";
+        if (editorialExcerpt) editorialExcerpt.textContent = p.verdict || "";
+
         // Precarica le foto dei prodotti adiacenti per rendere immediato lo swipe
         const prodIdxForPreload = getProductIndex(p);
         if (prodIdxForPreload !== -1) {
@@ -11887,6 +12658,11 @@
         if (e.key === "Escape" && state.compareOpen) {
           e.preventDefault();
           closeComparePanel();
+          return;
+        }
+        if (e.key === "Escape" && profilePanel && !profilePanel.hidden) {
+          e.preventDefault();
+          closeProfilePanel();
           return;
         }
         if (e.key === "Escape") {
@@ -12282,6 +13058,7 @@
       initGuide();
       updateHeatmapUI();
       updateSelectFabUI();
+      updateProfileUI();
       buildProductList();
       applyInitialRoute();
       drawFrame();
