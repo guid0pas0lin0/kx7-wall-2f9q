@@ -2248,6 +2248,334 @@
       text-align: center;
     }
 
+    /* =========================================================================
+       DESIGN REVIEW MOBILE — fix incrementali (non ribaltano la struttura)
+       Prezzo prima della foto, foto compatta, target 44px, input 16px anti-zoom
+       iOS, community collassabile, chrome ridotto.
+       ========================================================================= */
+    .sheet-header-drag {
+      padding: 8px 16px 10px;
+    }
+
+    .sheet-grab-row {
+      margin-bottom: 6px;
+    }
+
+    .sheet-meta-badges {
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      line-height: 1.24;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .sheet-rating-row {
+      font-size: 11.5px;
+      gap: 7px;
+    }
+
+    .sheet-body {
+      padding: 10px 16px 14px;
+    }
+
+    .sheet-swipe-hint {
+      margin-bottom: 8px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+    }
+
+    .price-deal-box {
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+
+    .pd-title {
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+
+    .pd-top-row {
+      margin-bottom: 4px;
+    }
+
+    .pd-now {
+      font-size: 27px;
+    }
+
+    .pd-subtitle {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #9EA6B7;
+      margin-bottom: 6px;
+    }
+
+    .pd-save-badge {
+      font-size: 10.6px;
+    }
+
+    .watch-target-row {
+      margin-top: 7px;
+      padding-top: 7px;
+    }
+
+    .watch-target-input,
+    .comm-input {
+      font-size: 16px;
+      min-height: 44px;
+    }
+
+    .watch-target-input {
+      width: 92px;
+    }
+
+    .watch-save-btn,
+    .comm-submit {
+      min-height: 44px;
+      padding-left: 13px;
+      padding-right: 13px;
+    }
+
+    .sheet-tabs {
+      margin-bottom: 10px;
+    }
+
+    .sheet-tab-btn {
+      min-height: 44px;
+      font-size: 12px;
+    }
+
+    .studio-preview-card {
+      height: 136px;
+      margin-bottom: 10px;
+    }
+
+    .studio-preview-img {
+      width: 120px;
+      height: 120px;
+    }
+
+    #studioMiniCanvas {
+      width: 120px !important;
+      height: 120px !important;
+    }
+
+    .studio-highlight-pill {
+      bottom: 7px;
+      left: 8px;
+      right: 8px;
+      padding: 5px 10px;
+      font-size: 10.4px;
+    }
+
+    .verdict-box {
+      margin-bottom: 10px;
+      padding: 9px 11px;
+    }
+
+    .block-kicker {
+      font-size: 10px;
+      margin-bottom: 3px;
+    }
+
+    .verdict-text {
+      font-size: 12.8px;
+      line-height: 1.42;
+    }
+
+    .pc-list {
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pc-item {
+      padding: 8px 10px;
+      font-size: 12.3px;
+    }
+
+    .pc-toggle {
+      min-height: 40px;
+      padding: 8px 0 2px;
+      font-size: 11px;
+    }
+
+    .critical-reviews-link {
+      min-height: 44px;
+      margin: -2px 0 10px;
+      padding: 9px 10px;
+      font-size: 11.3px;
+    }
+
+    .ideal-box {
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    .history-box,
+    .specs-box {
+      padding: 10px;
+    }
+
+    .community-box {
+      padding: 10px 11px;
+      margin-top: 0;
+    }
+
+    .community-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .community-toggle:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .community-toggle-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .community-toggle-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8F97A9;
+    }
+
+    .community-summary {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: #C6CCD9;
+    }
+
+    .community-chevron {
+      flex-shrink: 0;
+      color: #8C95A8;
+      font-size: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .community-toggle[aria-expanded="true"] .community-chevron {
+      transform: rotate(180deg);
+    }
+
+    .community-body {
+      margin-top: 9px;
+    }
+
+    .community-body[hidden] {
+      display: none;
+    }
+
+    .community-actions {
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .comm-btn {
+      min-height: 44px;
+      padding: 8px 9px;
+      font-size: 12px;
+    }
+
+    .comm-delete {
+      width: 44px;
+      height: 44px;
+    }
+
+    .sheet-close-btn {
+      width: 44px;
+      height: 44px;
+    }
+
+    .sheet-footer {
+      padding: 8px 16px calc(11px + env(safe-area-inset-bottom));
+    }
+
+    .sheet-secondary-row {
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-sec-btn {
+      min-height: 44px;
+      background: transparent;
+      border-color: transparent;
+      color: #9EA6B7;
+      font-size: 11.2px;
+      font-weight: 650;
+    }
+
+    .sheet-sec-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #E7EBF3;
+    }
+
+    .sheet-sec-btn:active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sheet-watch-btn[aria-pressed="true"] {
+      background: transparent;
+      border-color: transparent;
+      color: #F6BE82;
+    }
+
+    .cta-amazon-btn {
+      padding: 13px 16px;
+      font-size: 14.6px;
+    }
+
+    .cta-micro-note {
+      margin-top: 4px;
+      font-size: 10px;
+      line-height: 1.3;
+      color: #8C95A8;
+    }
+
+    .amazon-disclaimer {
+      margin-top: 3px;
+      font-size: 9.8px;
+      line-height: 1.3;
+      color: #7F8798;
+    }
+
+    @media (max-width: 600px) {
+      .sheet-body {
+        padding: 10px 14px 14px;
+      }
+
+      .sheet-header-drag {
+        padding: 8px 14px 10px;
+      }
+
+      .sheet-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -2397,51 +2725,6 @@
 
     <div id="sheetBody" class="sheet-body">
       <div id="sheetSwipeHint" class="sheet-swipe-hint" hidden>← Trascina o scorri la scheda per cambiare prodotto →</div>
-      <!-- 3 Tab Interattive -->
-      <div class="sheet-tabs" role="tablist" aria-label="Sezioni scheda prodotto">
-        <button id="tabBtnStudio" class="sheet-tab-btn is-active" data-tab="studio" type="button" role="tab" aria-selected="true" aria-controls="tabStudio">Foto Studio</button>
-        <button id="tabBtnHistory" class="sheet-tab-btn" data-tab="history" type="button" role="tab" aria-selected="false" aria-controls="tabHistory" tabindex="-1">Prezzo</button>
-        <button id="tabBtnSpecs" class="sheet-tab-btn" data-tab="specs" type="button" role="tab" aria-selected="false" aria-controls="tabSpecs" tabindex="-1">Scheda &amp; Box</button>
-      </div>
-
-      <!-- Tab 1: Foto Studio -->
-      <div id="tabStudio" class="tab-pane is-active" role="tabpanel" aria-labelledby="tabBtnStudio">
-        <div id="studioPreviewCard" class="studio-preview-card">
-          <img id="studioPreviewImg" class="studio-preview-img" alt="" />
-          <canvas id="studioMiniCanvas" width="164" height="164"></canvas>
-          <div id="studioHighlightPill" class="studio-highlight-pill">✦ Highlight prodotto</div>
-        </div>
-      </div>
-
-      <!-- Tab 2: Prezzo (confronto trasparente con il prezzo di riferimento Amazon) -->
-      <div id="tabHistory" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnHistory">
-        <div class="history-box">
-          <div class="history-kpis">
-            <div class="h-kpi">
-              <div class="h-kpi-label">Riferimento</div>
-              <div id="kpiMax" class="h-kpi-val">—</div>
-            </div>
-            <div class="h-kpi">
-              <div class="h-kpi-label">Risparmio</div>
-              <div id="kpiAvg" class="h-kpi-val">—</div>
-            </div>
-            <div class="h-kpi is-today">
-              <div class="h-kpi-label">Prezzo Oggi</div>
-              <div id="kpiToday" class="h-kpi-val">—</div>
-            </div>
-          </div>
-          <canvas id="historyMiniCanvas" width="440" height="114" aria-label="Confronto tra prezzo di oggi e prezzo di riferimento Amazon"></canvas>
-        </div>
-      </div>
-
-      <!-- Tab 3: Scheda & Box -->
-      <div id="tabSpecs" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnSpecs">
-        <div class="specs-box">
-          <div id="specsGrid" class="specs-grid"></div>
-          <div id="boxContents" class="box-contents"></div>
-        </div>
-      </div>
-
       <!-- Box Prezzo & Coupon Dinamico -->
       <div class="price-deal-box">
         <div class="pd-title">Trasparenza prezzo</div>
@@ -2470,6 +2753,51 @@
         </button>
       </div>
 
+      <!-- 3 Tab Interattive -->
+      <div class="sheet-tabs" role="tablist" aria-label="Sezioni scheda prodotto">
+        <button id="tabBtnStudio" class="sheet-tab-btn is-active" data-tab="studio" type="button" role="tab" aria-selected="true" aria-controls="tabStudio">Foto</button>
+        <button id="tabBtnHistory" class="sheet-tab-btn" data-tab="history" type="button" role="tab" aria-selected="false" aria-controls="tabHistory" tabindex="-1">Prezzo</button>
+        <button id="tabBtnSpecs" class="sheet-tab-btn" data-tab="specs" type="button" role="tab" aria-selected="false" aria-controls="tabSpecs" tabindex="-1">Scheda</button>
+      </div>
+
+      <!-- Tab 1: Foto Studio -->
+      <div id="tabStudio" class="tab-pane is-active" role="tabpanel" aria-labelledby="tabBtnStudio">
+        <div id="studioPreviewCard" class="studio-preview-card">
+          <img id="studioPreviewImg" class="studio-preview-img" alt="" />
+          <canvas id="studioMiniCanvas" width="164" height="164"></canvas>
+          <div id="studioHighlightPill" class="studio-highlight-pill">✦ Highlight prodotto</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Prezzo (confronto trasparente con il prezzo di riferimento Amazon) -->
+      <div id="tabHistory" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnHistory">
+        <div class="history-box">
+          <div class="history-kpis">
+            <div class="h-kpi">
+              <div class="h-kpi-label">Riferimento</div>
+              <div id="kpiMax" class="h-kpi-val">—</div>
+            </div>
+            <div class="h-kpi">
+              <div class="h-kpi-label">Risparmio (€)</div>
+              <div id="kpiAvg" class="h-kpi-val">—</div>
+            </div>
+            <div class="h-kpi is-today">
+              <div class="h-kpi-label">Prezzo Oggi</div>
+              <div id="kpiToday" class="h-kpi-val">—</div>
+            </div>
+          </div>
+          <canvas id="historyMiniCanvas" width="440" height="114" aria-label="Confronto tra prezzo di oggi e prezzo di riferimento Amazon"></canvas>
+        </div>
+      </div>
+
+      <!-- Tab 3: Scheda & Box -->
+      <div id="tabSpecs" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnSpecs">
+        <div class="specs-box">
+          <div id="specsGrid" class="specs-grid"></div>
+          <div id="boxContents" class="box-contents"></div>
+        </div>
+      </div>
+
       <!-- Il Verdetto Sincero -->
       <div class="verdict-box">
         <div class="block-kicker">Il Verdetto Sincero</div>
@@ -2490,25 +2818,33 @@
 
       <!-- Community demo: reazioni rapide e commento locale -->
       <div id="communityBox" class="community-box">
-        <div class="community-title">Community <span class="community-note">demo • salvata solo su questo dispositivo</span></div>
-        <div class="community-actions" role="group" aria-label="Feedback rapido della community">
-          <button id="commConfirmBtn" class="comm-btn" type="button" aria-pressed="false">
-            <span>✅ Prezzo confermato</span><span id="commConfirmCount" class="comm-count">0</span>
-          </button>
-          <button id="commBoughtBtn" class="comm-btn" type="button" aria-pressed="false">
-            <span>🛒 L'ho preso</span><span id="commBoughtCount" class="comm-count">0</span>
-          </button>
-          <button id="commExpiredBtn" class="comm-btn" type="button" aria-pressed="false">
-            <span>⚠️ Scaduto / non disponibile</span><span id="commExpiredCount" class="comm-count">0</span>
-          </button>
+        <button id="communityToggle" class="community-toggle" type="button" aria-expanded="false" aria-controls="communityBody">
+          <span class="community-toggle-left">
+            <span class="community-toggle-title">Community <span class="community-note">demo • salvata solo su questo dispositivo</span></span>
+            <span id="communitySummary" class="community-summary">0 conferme · 0 preso · 0 scaduto</span>
+          </span>
+          <span class="community-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="communityBody" class="community-body" hidden>
+          <div class="community-actions" role="group" aria-label="Feedback rapido della community">
+            <button id="commConfirmBtn" class="comm-btn" type="button" aria-pressed="false">
+              <span>✅ Prezzo confermato</span><span id="commConfirmCount" class="comm-count">0</span>
+            </button>
+            <button id="commBoughtBtn" class="comm-btn" type="button" aria-pressed="false">
+              <span>🛒 L'ho preso</span><span id="commBoughtCount" class="comm-count">0</span>
+            </button>
+            <button id="commExpiredBtn" class="comm-btn" type="button" aria-pressed="false">
+              <span>⚠️ Scaduto / non disponibile</span><span id="commExpiredCount" class="comm-count">0</span>
+            </button>
+          </div>
+          <div class="comm-comment-form">
+            <input id="commCommentInput" class="comm-input" type="text" maxlength="140" placeholder="Scrivi un feedback breve (max 140)…" aria-label="Scrivi un commento" autocomplete="off" />
+            <button id="commCommentSubmit" class="comm-submit" type="button">Pubblica</button>
+          </div>
+          <p id="commCommentStatus" class="comm-status" role="status" aria-live="polite"></p>
+          <ul id="commCommentList" class="comm-list"></ul>
+          <p id="commEmpty" class="comm-empty">Nessun feedback ancora: lascia il primo (resta solo sul tuo dispositivo).</p>
         </div>
-        <div class="comm-comment-form">
-          <input id="commCommentInput" class="comm-input" type="text" maxlength="140" placeholder="Scrivi un feedback breve (max 140)…" aria-label="Scrivi un commento" autocomplete="off" />
-          <button id="commCommentSubmit" class="comm-submit" type="button">Pubblica</button>
-        </div>
-        <p id="commCommentStatus" class="comm-status" role="status" aria-live="polite"></p>
-        <ul id="commCommentList" class="comm-list"></ul>
-        <p id="commEmpty" class="comm-empty">Nessun feedback ancora: lascia il primo (resta solo sul tuo dispositivo).</p>
       </div>
     </div>
 
@@ -8788,6 +9124,9 @@
       const commCommentStatus = document.getElementById("commCommentStatus");
       const commCommentList = document.getElementById("commCommentList");
       const commEmpty = document.getElementById("commEmpty");
+      const communityToggle = document.getElementById("communityToggle");
+      const communityBody = document.getElementById("communityBody");
+      const communitySummary = document.getElementById("communitySummary");
       const sheetBody = document.getElementById("sheetBody");
 
       /* Community demo, watchlist e preferiti: tutto salvato solo in localStorage */
@@ -9522,12 +9861,33 @@
         if (commEmpty) commEmpty.hidden = commCommentList.children.length > 0;
       }
 
+      function setCommunityOpen(open) {
+        if (!communityToggle || !communityBody) return;
+        communityToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        communityBody.hidden = !open;
+      }
+
+      if (communityToggle && communityBody) {
+        communityToggle.addEventListener("click", function () {
+          const willOpen = communityBody.hidden;
+          setCommunityOpen(willOpen);
+          safeVibrate(4);
+          soundEngine.tick(0.4);
+        });
+      }
+
       function renderCommunityUI(p) {
         if (!p) return;
         const e = communityData[p.id] || { c: 0, b: 0, e: 0, mine: null, comments: [] };
-        if (commConfirmCount) commConfirmCount.textContent = String(e.c | 0);
-        if (commBoughtCount) commBoughtCount.textContent = String(e.b | 0);
-        if (commExpiredCount) commExpiredCount.textContent = String(e.e | 0);
+        const cCount = e.c | 0;
+        const bCount = e.b | 0;
+        const exCount = e.e | 0;
+        if (commConfirmCount) commConfirmCount.textContent = String(cCount);
+        if (commBoughtCount) commBoughtCount.textContent = String(bCount);
+        if (commExpiredCount) commExpiredCount.textContent = String(exCount);
+        if (communitySummary) {
+          communitySummary.textContent = cCount + (cCount === 1 ? " conferma" : " conferme") + " · " + bCount + " preso · " + exCount + " scaduto";
+        }
         if (commConfirmBtn) commConfirmBtn.setAttribute("aria-pressed", e.mine === "c" ? "true" : "false");
         if (commBoughtBtn) commBoughtBtn.setAttribute("aria-pressed", e.mine === "b" ? "true" : "false");
         if (commExpiredBtn) commExpiredBtn.setAttribute("aria-pressed", e.mine === "e" ? "true" : "false");
@@ -10177,7 +10537,8 @@
 
         idealText.textContent = p.idealFor;
 
-        // Community demo e watchlist per il prodotto corrente
+        // Community demo (collassata all'apertura) e watchlist per il prodotto corrente
+        setCommunityOpen(false);
         renderCommunityUI(p);
         renderWatchUI(p);
 
