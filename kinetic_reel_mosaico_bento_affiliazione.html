@@ -5,6 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>KINETIC REEL — Solo 60 scelte vere. Zero fuffa.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111215'/%3E%3Crect x='14' y='14' width='36' height='36' rx='11' fill='%23E39A4D'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23111215'/%3E%3C/svg%3E" />
   <meta name="description" content="Muro interattivo di 60 prodotti reali Amazon.it: prezzo rilevato, prezzo di riferimento dichiarato e un difetto onesto per ogni scheda. Zero countdown finti." />
   <style>
     :root {
@@ -4277,11 +4278,22 @@
         return Number(num).toFixed(2).replace(".", ",") + "€";
       }
 
+      // Vibrazione solo dopo un vero gesto utente e solo su dispositivi touch:
+      // evita l'errore console "Blocked call to navigator.vibrate..." su desktop/preview.
+      let userGestureSeen = false;
+      try {
+        window.addEventListener("pointerdown", function () { userGestureSeen = true; }, { capture: true, passive: true });
+        window.addEventListener("touchstart", function () { userGestureSeen = true; }, { capture: true, passive: true });
+        window.addEventListener("keydown", function () { userGestureSeen = true; }, { capture: true });
+      } catch (_) {}
+      const VIBRATE_AVAILABLE = (typeof navigator !== "undefined") &&
+        (typeof navigator.vibrate === "function") &&
+        (("ontouchstart" in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0));
+
       function safeVibrate(pattern) {
         try {
-          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-            navigator.vibrate(pattern);
-          }
+          if (!userGestureSeen || !VIBRATE_AVAILABLE) return;
+          navigator.vibrate(pattern);
         } catch (_) {}
       }
 
