@@ -4224,6 +4224,44 @@
       outline-offset: 2px;
     }
 
+    .punto-store-filters {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .punto-store-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .punto-store-chip {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid #353C4B;
+      background: #161A22;
+      color: #C6CCD9;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .punto-store-chip.is-active {
+      background: #8FE4BA;
+      border-color: #8FE4BA;
+      color: #111215;
+    }
+
+    .punto-store-chip:focus-visible {
+      outline: 2px solid #F4BC82;
+      outline-offset: 2px;
+    }
+
     .punto-suggests {
       display: flex;
       flex-wrap: wrap;
@@ -5554,6 +5592,11 @@
         <input id="puntoQueryInput" class="brief-input" type="search" placeholder="Es. lampada da scrivania sotto 40€…" aria-label="Cosa cerchi per il tuo punto" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
         <button id="puntoSearchBtn" class="punto-search-btn" type="button">Trova il punto</button>
       </div>
+      <div id="puntoStoreFilters" class="punto-store-filters" role="group" aria-label="Filtra il punto per store">
+        <button class="punto-store-chip is-active" data-store="all" type="button" aria-pressed="true">Tutti gli store</button>
+        <button class="punto-store-chip" data-store="amazon" type="button" aria-pressed="false">Solo Amazon</button>
+        <button class="punto-store-chip" data-store="other" type="button" aria-pressed="false">Altri negozi demo</button>
+      </div>
       <div id="puntoSuggests" class="punto-suggests" aria-label="Esempi di ricerca">
         <button class="punto-suggest" data-query="lampada per scrivania sotto 40€" type="button">lampada scrivania sotto 40€</button>
         <button class="punto-suggest" data-query="cuffie per lavorare" type="button">cuffie per lavorare</button>
@@ -5561,7 +5604,7 @@
         <button class="punto-suggest" data-query="zaino per viaggio" type="button">zaino per viaggio</button>
         <button class="punto-suggest" data-query="tech sotto 30€" type="button">tech sotto 30€</button>
       </div>
-      <div id="puntoIntro" class="punto-intro">Dimmi cosa cerchi. MIRA sceglie <strong>un solo prodotto</strong> tra quelli trovati, con store, prezzo, motivo della scelta e lato B. Se non ti convince, puoi vedere alternative dello stesso store o cercare lo stesso bisogno in un altro store.</div>
+      <div id="puntoIntro" class="punto-intro">Dimmi cosa cerchi. MIRA sceglie <strong>un solo prodotto</strong> tra quelli trovati, con store, prezzo, motivo della scelta e lato B. Scegli anche lo store: tutti, solo Amazon o altri negozi demo. Se non ti convince, puoi vedere alternative dello stesso store o cercare lo stesso bisogno in un altro store.</div>
       <div id="puntoEmpty" class="punto-empty" hidden></div>
       <div id="puntoPriorities" class="punto-priorities" role="group" aria-label="Cambia priorità" hidden>
         <button class="punto-priority is-active" data-priority="best" type="button" aria-pressed="true">Scelta MIRA</button>
@@ -13276,7 +13319,16 @@
       const puntoAlternatives = document.getElementById("puntoAlternatives");
       const puntoSuggestBtns = Array.prototype.slice.call(document.querySelectorAll(".punto-suggest"));
       const puntoPriorityBtns = Array.prototype.slice.call(document.querySelectorAll(".punto-priority"));
-      const puntoState = { query: "", parsed: null, candidates: [], winner: null, priority: "best" };
+      const puntoStoreChips = Array.prototype.slice.call(document.querySelectorAll(".punto-store-chip"));
+      const puntoState = { query: "", parsed: null, candidates: [], winner: null, priority: "best", storeChoice: "all" };
+
+      function updatePuntoStoreUI() {
+        puntoStoreChips.forEach(function (btn) {
+          const active = btn.getAttribute("data-store") === puntoState.storeChoice;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
 
       function getPuntoReviews(p) {
         const a = getApiData(p);
@@ -13329,7 +13381,7 @@
 
       function parsePuntoQuery(rawQuery) {
         const parsed = parseNaturalQuery(rawQuery);
-        const storeFilter = parsed.storeIntent || "all";
+        const storeFilter = puntoState.storeChoice !== "all" ? puntoState.storeChoice : (parsed.storeIntent || "all");
         const candidates = [];
         const groupHits = new Array(parsed.groups.length).fill(0);
         for (let i = 0; i < PRODUCTS.length; i++) {
@@ -13698,6 +13750,7 @@
       function openPuntoMode() {
         if (!puntoPanel) return;
         const prefill = (heroSearchActive && wallHeroInput) ? wallHeroInput.value.trim() : "";
+        const prefillStore = (heroSearchActive && (heroStoreFilter === "amazon" || heroStoreFilter === "other")) ? heroStoreFilter : "all";
         if (state.sheetOpen) closeProductSheet(false);
         if (state.listViewOpen) setListViewOpen(false);
         if (state.compareOpen) closeComparePanel();
@@ -13713,6 +13766,8 @@
         state.puntoOpen = true;
         puntoPanel.hidden = false;
         puntoPanel.scrollTop = 0;
+        puntoState.storeChoice = prefillStore;
+        updatePuntoStoreUI();
         if (prefill) {
           if (puntoQueryInput) puntoQueryInput.value = prefill;
           runPuntoSearch(prefill);
@@ -13771,6 +13826,18 @@
           } else {
             updatePuntoPriorityUI();
           }
+          safeVibrate(6);
+          soundEngine.tick(0.45);
+        });
+      });
+      puntoStoreChips.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const store = btn.getAttribute("data-store") || "all";
+          if (puntoState.storeChoice === store) return;
+          puntoState.storeChoice = store;
+          updatePuntoStoreUI();
+          const current = puntoQueryInput ? puntoQueryInput.value.trim() : "";
+          if (current && !puntoResult.hidden) runPuntoSearch(current);
           safeVibrate(6);
           soundEngine.tick(0.45);
         });
