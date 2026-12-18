@@ -4583,6 +4583,180 @@
       }
     }
 
+    /* MIRA Remix: condividi il muro e remixalo */
+    .remix-hud-btn {
+      border-color: rgba(244, 180, 106, 0.55);
+      color: #F4BC82;
+      font-weight: 850;
+    }
+
+    .remix-card {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid #2F3542;
+      background: #12141A;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .remix-label {
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #F4BC82;
+    }
+
+    .remix-summary {
+      font-size: 15px;
+      font-weight: 850;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .remix-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .remix-chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #353C4B;
+      background: #1E222B;
+      color: #C6CCD9;
+      font-size: 10.5px;
+      font-weight: 750;
+    }
+
+    .remix-link-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .remix-link-row .remix-link-input {
+      flex: 1;
+      min-width: 0;
+      font-size: 11px;
+      color: #C6CCD9;
+    }
+
+    .remix-link-row .punto-search-btn {
+      padding: 0 12px;
+      font-size: 11.5px;
+    }
+
+    .remix-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .remix-actions .punto-action-btn {
+      width: 100%;
+    }
+
+    .remix-ready {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid #262B36;
+      background: #12141A;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .remix-ready-title {
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8FE4BA;
+    }
+
+    .remix-ready-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .remix-ready-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #2B3140;
+      background: #161A22;
+      color: #F5F6F8;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .remix-ready-item:hover {
+      border-color: rgba(244, 180, 106, 0.55);
+    }
+
+    .remix-ready-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #222732;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .remix-ready-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .remix-ready-name {
+      font-size: 12px;
+      font-weight: 850;
+      color: #F5F6F8;
+    }
+
+    .remix-ready-desc {
+      margin-top: 2px;
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: #A7AEBD;
+    }
+
+    .remix-ready-arrow {
+      font-size: 14px;
+      color: #F4BC82;
+      flex-shrink: 0;
+    }
+
+    .remix-policy {
+      margin: 0;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #8FE4BA;
+      font-weight: 650;
+    }
+
+    @media (max-width: 430px) {
+      .remix-link-row {
+        flex-direction: column;
+      }
+
+      .remix-link-row .punto-search-btn {
+        width: 100%;
+        min-height: 40px;
+      }
+    }
+
     .fab-badge {
       position: absolute;
       top: -3px;
@@ -5200,6 +5374,7 @@
     <div class="hud-themes" id="themeBar" role="toolbar" aria-label="Muri tematici e stato catalogo">
       <button id="discoverHudBtn" class="motion-pill search-hud-btn discover-hud-btn" type="button" aria-label="Scopri: una card alla volta" title="Scopri: una card alla volta, mi piace / non mi piace"><span aria-hidden="true">✦</span><span>Scopri</span></button>
       <button id="puntoHudBtn" class="motion-pill search-hud-btn punto-hud-btn" type="button" aria-label="Il Punto: un solo prodotto scelto per te" title="Il Punto: dimmi cosa cerchi, MIRA sceglie un solo prodotto"><span aria-hidden="true">◎</span><span>Punto</span></button>
+      <button id="remixHudBtn" class="motion-pill search-hud-btn remix-hud-btn" type="button" aria-label="MIRA Remix: condividi e remixa il muro" title="MIRA Remix: condividi il muro o remixa quello degli altri"><span aria-hidden="true">↗</span><span>Remix</span></button>
       <button id="statusPillBtn" class="status-pill" type="button" aria-expanded="false" aria-controls="catalogInfoBox" title="Info catalogo">
         <span class="status-dot" aria-hidden="true">●</span>
         <span id="statusPillText">60/60 attivi</span>
@@ -5620,6 +5795,38 @@
         </div>
         <div id="puntoAlternatives" class="punto-alternatives" hidden></div>
       </div>
+    </div>
+  </section>
+
+  <!-- MIRA Remix: condividi il muro e remixalo -->
+  <section id="remixPanel" class="punto-panel remix-panel" hidden aria-label="MIRA Remix: condividi e remixa il muro">
+    <div class="punto-inner">
+      <div class="compare-head">
+        <div>
+          <div class="compare-title">MIRA Remix</div>
+          <div class="compare-sub">Condividi il tuo muro o remixa quello degli altri</div>
+        </div>
+        <button id="remixCloseBtn" class="compare-close" type="button" aria-label="Chiudi MIRA Remix">✕</button>
+      </div>
+      <div class="remix-card">
+        <div class="remix-label">Muro attuale</div>
+        <div id="remixSummary" class="remix-summary">Tutto il muro</div>
+        <div id="remixChips" class="remix-chips"></div>
+        <label class="brief-label" for="remixLinkInput">Link condivisibile</label>
+        <div class="remix-link-row">
+          <input id="remixLinkInput" class="brief-input remix-link-input" type="text" readonly aria-label="Link condivisibile del muro" />
+          <button id="remixCopyBtn" class="punto-search-btn" type="button">Copia link</button>
+        </div>
+        <div class="remix-actions">
+          <button id="remixDownloadBtn" class="punto-action-btn is-secondary" type="button">Scarica card social</button>
+          <button id="remixEditBtn" class="punto-action-btn is-secondary" type="button">Remixa questo muro</button>
+        </div>
+      </div>
+      <div class="remix-ready">
+        <div class="remix-ready-title">Muri pronti da remixare</div>
+        <div id="remixReadyList" class="remix-ready-list"></div>
+      </div>
+      <p class="remix-policy">MIRA Remix condivide solo ricerca, store e tema: nessun confronto prezzi tra store diversi; ogni muro resta separato per store. Dati demo simulati.</p>
     </div>
   </section>
 
@@ -10092,6 +10299,7 @@
         briefOpen: false,
         discoverOpen: false,
         puntoOpen: false,
+        remixOpen: false,
         lastTime: performance.now()
       };
 
@@ -11223,6 +11431,7 @@
             !state.briefOpen &&
             !state.discoverOpen &&
             !state.puntoOpen &&
+            !state.remixOpen &&
             state.mode === "IDLE" &&
             !state.sheetOpen &&
             !state.listViewOpen &&
@@ -13196,6 +13405,7 @@
         if (state.compareOpen) closeComparePanel();
         if (briefPanel && !briefPanel.hidden) closeBriefPanel();
         if (state.puntoOpen) closePuntoMode();
+        if (state.remixOpen) closeRemixMode();
         if (state.selectMode) setSelectMode(false);
         if (profilePanel && !profilePanel.hidden) closeProfilePanel();
         if (legalPanel && !legalPanel.hidden) closeLegalPanel();
@@ -13757,6 +13967,7 @@
         if (state.compareOpen) closeComparePanel();
         if (briefPanel && !briefPanel.hidden) closeBriefPanel();
         if (state.discoverOpen) closeDiscoverMode();
+        if (state.remixOpen) closeRemixMode();
         if (state.selectMode) setSelectMode(false);
         if (profilePanel && !profilePanel.hidden) closeProfilePanel();
         if (legalPanel && !legalPanel.hidden) closeLegalPanel();
@@ -13861,6 +14072,384 @@
         const targetStore = isOtherStore(winner) ? "amazon" : "other";
         closePuntoMode();
         applyPuntoStoreSearch(query, targetStore);
+      });
+
+      /* =========================================================================
+         MIRA REMIX: MURO CONDIVISIBILE, CARD SOCIAL E MURI PRONTI DA REMIXARE
+         ========================================================================= */
+      const REMIX_READY_WALLS = [
+        { icon: "💻", name: "Scrivania minimal", desc: "Lampade e accessori sotto 40€ · Solo Amazon", q: "lampada per scrivania sotto 40€", store: "amazon", theme: "all" },
+        { icon: "☕", name: "Caffè in ufficio", desc: "Idee caffè · Solo Amazon", q: "caffè", store: "amazon", theme: "all" },
+        { icon: "🎧", name: "Tech sotto 30€", desc: "Accessori tech economici · Solo Amazon", q: "tech sotto 30€", store: "amazon", theme: "all" },
+        { icon: "🎒", name: "Viaggio leggero", desc: "Zaini e accessori da viaggio · Solo Amazon", q: "zaino per viaggio", store: "amazon", theme: "all" },
+        { icon: "🛒", name: "Altri negozi: tech", desc: "Tech sotto 30€ · Altri negozi demo", q: "tech sotto 30€", store: "other", theme: "all" }
+      ];
+      const remixPanel = document.getElementById("remixPanel");
+      const remixHudBtn = document.getElementById("remixHudBtn");
+      const remixCloseBtn = document.getElementById("remixCloseBtn");
+      const remixSummary = document.getElementById("remixSummary");
+      const remixChips = document.getElementById("remixChips");
+      const remixLinkInput = document.getElementById("remixLinkInput");
+      const remixCopyBtn = document.getElementById("remixCopyBtn");
+      const remixDownloadBtn = document.getElementById("remixDownloadBtn");
+      const remixEditBtn = document.getElementById("remixEditBtn");
+      const remixReadyList = document.getElementById("remixReadyList");
+      let remixReadyBuilt = false;
+
+      function encodeRemixPayload(payload) {
+        try {
+          const json = JSON.stringify({
+            q: String(payload.q || "").slice(0, 160),
+            store: payload.store === "other" ? "other" : (payload.store === "amazon" ? "amazon" : "all"),
+            theme: String(payload.theme || "all").slice(0, 40),
+            v: 1
+          });
+          const bytes = new TextEncoder().encode(json);
+          let bin = "";
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function decodeRemixPayload(token) {
+        if (!token) return null;
+        try {
+          let b64 = String(token).replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const json = new TextDecoder().decode(bytes);
+          const obj = JSON.parse(json);
+          if (!obj || typeof obj !== "object") return null;
+          return {
+            q: typeof obj.q === "string" ? obj.q.slice(0, 160) : "",
+            store: obj.store === "other" ? "other" : (obj.store === "amazon" ? "amazon" : "all"),
+            theme: typeof obj.theme === "string" ? obj.theme.slice(0, 40) : "all"
+          };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function getRemixTokenFromUrl() {
+        try {
+          return new URLSearchParams(location.search || "").get("muro") || "";
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function hasRemixParamInUrl() {
+        return Boolean(getRemixTokenFromUrl());
+      }
+
+      function readRemixPayloadFromUrl() {
+        const token = getRemixTokenFromUrl();
+        return token ? decodeRemixPayload(token) : null;
+      }
+
+      function getCurrentRemixPayload() {
+        const q = wallHeroInput ? wallHeroInput.value.trim() : "";
+        let store = "all";
+        if (heroSearchActive) {
+          const parsed = parseNaturalQuery(q);
+          store = parsed.storeIntent || heroStoreFilter || "all";
+        }
+        return {
+          q: q,
+          store: store === "other" ? "other" : (store === "amazon" ? "amazon" : "all"),
+          theme: activeThemeKey && activeThemeKey !== "all" ? activeThemeKey : "all"
+        };
+      }
+
+      function remixSummaryFor(payload) {
+        if (payload.q) return "Muro: «" + payload.q + "»";
+        if (payload.theme && payload.theme !== "all") {
+          const theme = WALL_THEMES.filter(function (t) { return t.key === payload.theme; })[0];
+          return theme ? ("Muro tematico: " + formatThemeLabel(theme, getThemeProducts(theme).length)) : "Muro tematico";
+        }
+        return "Tutto il muro";
+      }
+
+      function getRemixStoreLabel(store) {
+        if (store === "other") return "Altri negozi demo";
+        if (store === "amazon") return "Solo Amazon";
+        return "Tutti gli store";
+      }
+
+      function buildRemixUrl(payload) {
+        const token = encodeRemixPayload(payload);
+        try {
+          const u = new URL(location.href);
+          u.search = "?muro=" + token;
+          u.hash = "";
+          return u.toString();
+        } catch (_) {
+          return location.pathname + "?muro=" + token;
+        }
+      }
+
+      function updateRemixUrl(payload) {
+        const token = encodeRemixPayload(payload);
+        if (!token) return;
+        try {
+          history.replaceState(null, "", location.pathname + "?muro=" + token + (location.hash || ""));
+        } catch (_) {}
+      }
+
+      function applyRemixPayload(payload, options) {
+        if (!payload) return;
+        options = options || {};
+        const q = String(payload.q || "").trim();
+        const store = payload.store === "other" ? "other" : (payload.store === "amazon" ? "amazon" : "all");
+        const themeKey = (payload.theme && WALL_THEMES.some(function (t) { return t.key === payload.theme; })) ? payload.theme : "all";
+        if (state.sheetOpen) closeProductSheet(false);
+        if (state.listViewOpen) setListViewOpen(false);
+        if (state.compareOpen) closeComparePanel();
+        if (briefPanel && !briefPanel.hidden) closeBriefPanel();
+        if (state.discoverOpen) closeDiscoverMode();
+        if (state.puntoOpen) closePuntoMode();
+        if (state.remixOpen) closeRemixMode();
+        if (state.selectMode) setSelectMode(false);
+        if (profilePanel && !profilePanel.hidden) closeProfilePanel();
+        if (legalPanel && !legalPanel.hidden) closeLegalPanel();
+        if (themeKey !== activeThemeKey) applyTheme(themeKey, true);
+        if (wallHeroInput) wallHeroInput.value = q;
+        heroStoreFilter = store;
+        updateWallHeroFilterChipsUI();
+        if (wallHeroClear) wallHeroClear.hidden = !q;
+        performWallHeroSearch();
+        if (q) {
+          const matches = getWallHeroMatches();
+          if (matches.length > 0) {
+            collapseWallHeroSearch();
+          } else {
+            openWallHeroSearch(true);
+          }
+        } else if (store !== "all") {
+          collapseWallHeroSearch();
+        } else {
+          if (heroSearchOpen) closeWallHeroSearch(false);
+          if (heroSearchCollapsed) closeWallHeroSearch(false);
+        }
+        if (options.updateUrl) updateRemixUrl(payload);
+        if (options.toast) showSimToast(options.toast);
+        needsRedraw = true;
+      }
+
+      function renderRemixPanel() {
+        if (!remixPanel) return;
+        const payload = getCurrentRemixPayload();
+        const url = buildRemixUrl(payload);
+        if (remixLinkInput) remixLinkInput.value = url;
+        if (remixSummary) remixSummary.textContent = remixSummaryFor(payload);
+        if (remixChips) {
+          remixChips.innerHTML = "";
+          const chips = [
+            payload.q ? ("Ricerca: " + payload.q) : "Nessuna ricerca attiva",
+            getRemixStoreLabel(payload.store)
+          ];
+          if (payload.theme && payload.theme !== "all") {
+            const theme = WALL_THEMES.filter(function (t) { return t.key === payload.theme; })[0];
+            chips.push(theme ? ("Tema: " + theme.label) : "Tema attivo");
+          }
+          chips.push("Dati demo");
+          chips.forEach(function (text) {
+            const chip = document.createElement("span");
+            chip.className = "remix-chip";
+            chip.textContent = text;
+            remixChips.appendChild(chip);
+          });
+        }
+      }
+
+      function renderRemixReadyList() {
+        if (!remixReadyList || remixReadyBuilt) return;
+        remixReadyBuilt = true;
+        REMIX_READY_WALLS.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "remix-ready-item";
+          const icon = document.createElement("span");
+          icon.className = "remix-ready-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = item.icon;
+          btn.appendChild(icon);
+          const info = document.createElement("span");
+          info.className = "remix-ready-info";
+          const name = document.createElement("span");
+          name.className = "remix-ready-name";
+          name.style.display = "block";
+          name.textContent = item.name;
+          info.appendChild(name);
+          const desc = document.createElement("span");
+          desc.className = "remix-ready-desc";
+          desc.style.display = "block";
+          desc.textContent = item.desc;
+          info.appendChild(desc);
+          btn.appendChild(info);
+          const arrow = document.createElement("span");
+          arrow.className = "remix-ready-arrow";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "→";
+          btn.appendChild(arrow);
+          btn.addEventListener("click", function () {
+            const payload = { q: item.q, store: item.store, theme: item.theme };
+            closeRemixMode();
+            applyRemixPayload(payload, { updateUrl: true, toast: "Muro pronto caricato: " + item.name + " · modificalo e condividilo" });
+            safeVibrate(8);
+            soundEngine.tick(0.5);
+          });
+          remixReadyList.appendChild(btn);
+        });
+      }
+
+      function openRemixMode() {
+        if (!remixPanel) return;
+        if (state.sheetOpen) closeProductSheet(false);
+        if (state.listViewOpen) setListViewOpen(false);
+        if (state.compareOpen) closeComparePanel();
+        if (briefPanel && !briefPanel.hidden) closeBriefPanel();
+        if (state.discoverOpen) closeDiscoverMode();
+        if (state.puntoOpen) closePuntoMode();
+        if (state.selectMode) setSelectMode(false);
+        if (profilePanel && !profilePanel.hidden) closeProfilePanel();
+        if (legalPanel && !legalPanel.hidden) closeLegalPanel();
+        if (simToast) simToast.classList.remove("is-visible");
+        state.remixOpen = true;
+        remixPanel.hidden = false;
+        remixPanel.scrollTop = 0;
+        renderRemixPanel();
+        renderRemixReadyList();
+        safeVibrate(8);
+        soundEngine.tick(0.5);
+      }
+
+      function closeRemixMode() {
+        if (!remixPanel || remixPanel.hidden) {
+          state.remixOpen = false;
+          return;
+        }
+        remixPanel.hidden = true;
+        state.remixOpen = false;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 1200);
+        needsRedraw = true;
+        safeVibrate(6);
+        soundEngine.tick(0.4);
+      }
+
+      function copyRemixLink() {
+        const url = remixLinkInput ? remixLinkInput.value : "";
+        if (!url) return;
+        const done = function () { showSimToast("Link MIRA Remix copiato · aprilo per remixare il muro"); };
+        const fallback = function () {
+          if (remixLinkInput) {
+            try { remixLinkInput.focus(); remixLinkInput.select(); } catch (_) {}
+          }
+          if (copyWithExecCommand(url)) done();
+          else showSimToast("Seleziona il link e copialo manualmente.");
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function downloadRemixCard() {
+        const payload = getCurrentRemixPayload();
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1080;
+          canvas.height = 1080;
+          const ctx = canvas.getContext("2d");
+          const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+          grad.addColorStop(0, "#121722");
+          grad.addColorStop(0.55, "#0D1016");
+          grad.addColorStop(1, "#0A0C10");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 1080, 1080);
+          ctx.fillStyle = "#F4B46A";
+          ctx.beginPath();
+          ctx.arc(92, 98, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#F5F6F8";
+          ctx.font = "800 36px Arial, sans-serif";
+          ctx.fillText("MIRA", 130, 110);
+          ctx.fillStyle = "#A7AEBD";
+          ctx.font = "600 22px Arial, sans-serif";
+          ctx.fillText("Trova il punto. Il muro vivo.", 132, 144);
+
+          const title = remixSummaryFor(payload);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "900 68px Arial, sans-serif";
+          const words = title.split(/\s+/);
+          let lines = [];
+          let line = "";
+          for (let i = 0; i < words.length; i++) {
+            const test = line ? (line + " " + words[i]) : words[i];
+            if (ctx.measureText(test).width > 920 && line) {
+              lines.push(line);
+              line = words[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          lines = lines.slice(0, 4);
+          let y = 300;
+          lines.forEach(function (ln) { ctx.fillText(ln, 80, y); y += 78; });
+
+          ctx.fillStyle = "#F4BC82";
+          ctx.font = "800 26px Arial, sans-serif";
+          ctx.fillText(payload.q ? ("Ricerca: " + payload.q) : "Muro tematico", 80, Math.max(y + 34, 560));
+          ctx.fillStyle = "#C6CCD9";
+          ctx.font = "700 24px Arial, sans-serif";
+          ctx.fillText("Store: " + getRemixStoreLabel(payload.store), 80, Math.max(y + 78, 604));
+          ctx.fillStyle = "#8FE4BA";
+          ctx.font = "700 24px Arial, sans-serif";
+          ctx.fillText("Muro Remix condiviso · dati demo simulati", 80, 950);
+          ctx.fillStyle = "#C6CCD9";
+          ctx.font = "600 20px Arial, sans-serif";
+          ctx.fillText("guid0pas0lin0.github.io/kx7-wall-2f9q", 80, 992);
+
+          const link = document.createElement("a");
+          link.download = "mira-remix.png";
+          link.href = canvas.toDataURL("image/png");
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          showSimToast("Card MIRA Remix scaricata");
+        } catch (_) {
+          showSimToast("Impossibile generare la card su questo browser.");
+        }
+      }
+
+      function applyRemixFromUrl() {
+        const payload = readRemixPayloadFromUrl();
+        if (!payload) return false;
+        applyRemixPayload(payload, { toast: "Muro Remix caricato · modificalo e condividilo" });
+        return true;
+      }
+
+      if (remixHudBtn) remixHudBtn.addEventListener("click", openRemixMode);
+      if (remixCloseBtn) remixCloseBtn.addEventListener("click", closeRemixMode);
+      if (remixPanel) remixPanel.addEventListener("click", function (e) {
+        if (e.target === remixPanel) closeRemixMode();
+      });
+      if (remixCopyBtn) remixCopyBtn.addEventListener("click", copyRemixLink);
+      if (remixDownloadBtn) remixDownloadBtn.addEventListener("click", downloadRemixCard);
+      if (remixEditBtn) remixEditBtn.addEventListener("click", function () {
+        closeRemixMode();
+        openWallHeroSearch(true);
+        if (wallHeroInput) {
+          requestAnimationFrame(function () {
+            try { wallHeroInput.focus({ preventScroll: true }); wallHeroInput.select(); } catch (_) {}
+          });
+        }
       });
 
       // Gesto verticale nel Confronto (vista Tensore): su/giù cambia criterio con rotazione 3D
@@ -14269,6 +14858,7 @@
           '<li><strong>Ricerca sul muro:</strong> scrivi nel campo in alto (o tasto <kbd>/</kbd>): il muro si muove tra i risultati. Premi <kbd>Invio</kbd> per nascondere la barra e vedere il muro libero; fai <strong>doppio tap</strong> sul muro per riaprirla. <strong>☰ Elenco</strong> apre l’elenco completo con filtri Tema, Categoria e Ordinamento.</li>' +
           '<li><strong>Scopri:</strong> tocca <strong>Scopri</strong> nell’HUD per vedere una card alla volta. Scorri a destra (o <kbd>→</kbd>) per <strong>Mi piace</strong> — il prodotto viene salvato nei Preferiti — e a sinistra (o <kbd>←</kbd>) per <strong>Non mi interessa</strong>. <kbd>Z</kbd> annulla l’ultima scelta.</li>' +
           '<li><strong>Punto:</strong> tocca <strong>Punto</strong> nell’HUD e scrivi un bisogno (es. «lampada per scrivania sotto 40€»): MIRA sceglie <strong>un solo prodotto</strong> con store, prezzo, motivo e lato B. Puoi cambiare priorità, vedere alternative dello stesso store o cercare lo stesso bisogno in un altro store.</li>' +
+          '<li><strong>Remix:</strong> tocca <strong>Remix</strong> nell’HUD per copiare il link del muro, scaricare una card social o aprire i muri pronti. Chi apre il link può modificare ricerca e store e condividere il proprio remix.</li>' +
           '<li><strong>Confronto:</strong> attiva <strong>Seleziona</strong> e scegli due o più card. Stesso store: confronto diretto. Store diversi: si apre <strong>Porta il bisogno</strong>, per cercare la stessa esigenza separatamente su Amazon o negli altri negozi demo, senza confronto prezzi tra store.</li>' +
           '<li><strong>Community demo:</strong> ✅ utile, 👍 lo consiglio, ⚠️ non fa per me; i feedback restano solo su questo dispositivo.</li>' +
           '</ul>';
@@ -14792,6 +15382,7 @@
         if (briefPanel && !briefPanel.hidden) closeBriefPanel();
         if (state.discoverOpen) closeDiscoverMode();
         if (state.puntoOpen) closePuntoMode();
+        if (state.remixOpen) closeRemixMode();
         if (profilePanel && !profilePanel.hidden) closeProfilePanel();
         if (legalPanel && !legalPanel.hidden) closeLegalPanel();
         cancelCollapsedTap(true);
@@ -14912,7 +15503,7 @@
         });
 
         const hs = parseHashState();
-        const hasRoute = Boolean(hs.productId) || hs.themeKey !== "all";
+        const hasRoute = Boolean(hs.productId) || hs.themeKey !== "all" || hasRemixParamInUrl();
         if (!hasRoute) {
           wallHero.hidden = false;
           heroSearchOpen = true;
@@ -15652,6 +16243,7 @@
         if (open && briefPanel && !briefPanel.hidden) closeBriefPanel();
         if (open && state.discoverOpen) closeDiscoverMode();
         if (open && state.puntoOpen) closePuntoMode();
+        if (open && state.remixOpen) closeRemixMode();
         if (open) {
           ensureProductListBuilt();
           if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
@@ -16286,6 +16878,14 @@
           }
           return;
         }
+        if (state.remixOpen && !state.sheetOpen) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeRemixMode();
+            return;
+          }
+          return;
+        }
         if (heroSearchCollapsed && e.key === "Escape") {
           e.preventDefault();
           closeWallHeroSearch(true);
@@ -16662,8 +17262,9 @@
       updateProfileUI();
       updateAxisIndicatorUI();
       applyInitialRoute();
+      const remixRouteLoaded = applyRemixFromUrl();
       drawFrame();
-      initFirstVisitToast();
+      if (!remixRouteLoaded) initFirstVisitToast();
 
       function isCameraSettled() {
         return state.mode === "IDLE" &&
