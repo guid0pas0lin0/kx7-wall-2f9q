@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIRA Search — Demo motore di ricerca visuale</title>
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --panel: #141821;
+      --panel-2: #1A1F2A;
+      --line: #2C3342;
+      --text: #F5F6F8;
+      --muted: #A7AEBD;
+      --dim: #7F8798;
+      --orange: #F4B46A;
+      --orange-2: #FFD09B;
+      --mint: #8FE4BA;
+      --red: #FF9E9E;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 50% -10%, rgba(244, 180, 106, 0.13), transparent 60%),
+        radial-gradient(800px 500px at 85% 15%, rgba(143, 228, 186, 0.07), transparent 55%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    .demo-ribbon {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 7px 14px;
+      background: rgba(244, 180, 106, 0.12);
+      border-bottom: 1px solid rgba(244, 180, 106, 0.25);
+      color: #F4D2AD;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 22px rgba(244, 180, 106, 0.7);
+    }
+    .brand-name { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 650; margin-top: 1px; }
+    .ghost-btn {
+      min-height: 38px; padding: 8px 12px;
+      border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(20, 24, 33, 0.85); color: #D6DCE8;
+      font-size: 11.5px; font-weight: 750;
+    }
+    .ghost-btn:hover { border-color: rgba(244, 180, 106, 0.55); color: var(--orange-2); }
+    main { max-width: 1180px; margin: 0 auto; padding: 0 18px 60px; }
+
+    /* Home motore di ricerca */
+    .home { padding: 54px 0 20px; text-align: center; animation: fadeUp 0.45s ease both; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(244, 180, 106, 0.32);
+      background: rgba(244, 180, 106, 0.08);
+      color: var(--orange-2); font-size: 10px; font-weight: 850;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .home h1 {
+      margin: 20px auto 12px;
+      font-size: clamp(34px, 6.2vw, 72px);
+      line-height: 1.02; letter-spacing: -0.045em;
+      max-width: 900px;
+    }
+    .home h1 span {
+      background: linear-gradient(90deg, var(--orange), var(--mint));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { margin: 0 auto; max-width: 620px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      max-width: 720px; margin: 26px auto 12px;
+      padding: 7px 8px 7px 16px;
+      border-radius: 18px;
+      border: 1px solid #3A4254;
+      background: rgba(22, 26, 35, 0.96);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-box:focus-within {
+      border-color: rgba(244, 180, 106, 0.75);
+      box-shadow: 0 0 0 3px rgba(244, 180, 106, 0.12), 0 18px 50px rgba(0, 0, 0, 0.5);
+    }
+    .search-icon { color: #9EA6B7; font-size: 22px; line-height: 1; flex-shrink: 0; }
+    .search-box input {
+      flex: 1; min-width: 0; height: 44px; border: none; outline: none;
+      background: transparent; color: var(--text); font-size: 16px; font-weight: 600;
+    }
+    .search-box input::placeholder { color: #8C95A8; font-weight: 500; }
+    .search-box button {
+      min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--orange);
+      background: var(--orange); color: #111215; font-size: 12.5px; font-weight: 850;
+      flex-shrink: 0;
+    }
+    .search-box button:hover { background: var(--orange-2); }
+    .search-box.compact { max-width: none; margin: 0 0 14px; box-shadow: none; }
+    .suggested { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 760px; margin: 0 auto; }
+    .suggestion {
+      padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(20, 24, 33, 0.8); color: #C6CCD9;
+      font-size: 11px; font-weight: 700;
+    }
+    .suggestion:hover { border-color: rgba(244, 180, 106, 0.55); color: var(--orange-2); }
+    .home-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; max-width: 820px; margin: 42px auto 0; text-align: left;
+    }
+    .home-card {
+      padding: 14px; border-radius: 15px; border: 1px solid var(--line);
+      background: rgba(20, 24, 33, 0.72);
+    }
+    .home-card strong { display: block; font-size: 12px; margin-bottom: 4px; color: var(--text); }
+    .home-card span { font-size: 10.8px; line-height: 1.45; color: var(--muted); }
+    .note { margin: 26px auto 0; max-width: 620px; font-size: 10.8px; line-height: 1.45; color: var(--dim); }
+
+    /* Risultati */
+    .results { padding-top: 14px; animation: fadeUp 0.35s ease both; }
+    .results-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .results-kicker { font-size: 10px; font-weight: 850; letter-spacing: 0.09em; text-transform: uppercase; color: var(--orange-2); }
+    .results-head h2 { margin: 4px 0 4px; font-size: clamp(22px, 3.4vw, 36px); letter-spacing: -0.03em; line-height: 1.08; }
+    .result-meta { color: var(--muted); font-size: 12px; }
+    .mode-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .primary-btn, .secondary-btn {
+      min-height: 42px; padding: 9px 14px; border-radius: 12px;
+      font-size: 11.5px; font-weight: 850;
+    }
+    .primary-btn { background: var(--orange); border: 1px solid var(--orange); color: #111215; }
+    .secondary-btn { background: #1B202B; border: 1px solid #3A4254; color: #F5F6F8; }
+    .secondary-btn:hover { border-color: rgba(244, 180, 106, 0.55); }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .store-tabs {
+      display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px;
+      background: #12151D; border: 1px solid var(--line);
+    }
+    .store-tab {
+      border: none; background: transparent; color: #C6CCD9;
+      border-radius: 999px; padding: 7px 11px; font-size: 11px; font-weight: 800;
+      white-space: nowrap;
+    }
+    .store-tab span { opacity: 0.75; font-weight: 700; }
+    .store-tab.is-active { background: var(--mint); color: #111215; }
+    .store-tab.is-active span { opacity: 0.8; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line);
+      background: #171B24; color: #C6CCD9; font-size: 10.5px; font-weight: 750;
+    }
+    .chip.is-budget { color: var(--mint); border-color: rgba(143, 228, 186, 0.3); }
+
+    /* Muro */
+    .wall {
+      columns: 3 260px;
+      column-gap: 13px;
+    }
+    .card {
+      break-inside: avoid;
+      margin: 0 0 13px;
+      border: 1px solid #2A3140;
+      border-radius: 17px;
+      overflow: hidden;
+      background: #141821;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      animation: cardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(244, 180, 106, 0.55); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42); }
+    .card:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .card-media { position: relative; background: #0C1016; }
+    .card-media img { display: block; width: 100%; height: 190px; object-fit: cover; }
+    .card.size-tall .card-media img { height: 270px; }
+    .card.size-short .card-media img { height: 145px; }
+    .card-badge, .card-cat {
+      position: absolute; top: 10px;
+      padding: 4px 8px; border-radius: 8px;
+      font-size: 9px; font-weight: 850; letter-spacing: 0.04em;
+      background: rgba(9, 11, 16, 0.84); backdrop-filter: blur(5px);
+    }
+    .card-badge { left: 10px; color: #F5F6F8; border: 1px solid rgba(255,255,255,0.14); }
+    .card-badge.other { color: var(--mint); border-color: rgba(143,228,186,0.35); }
+    .card-cat { right: 10px; color: var(--orange-2); border: 1px solid rgba(244,180,106,0.28); }
+    .card-body { padding: 12px 12px 13px; }
+    .card h3 { margin: 0 0 5px; font-size: 13.5px; line-height: 1.25; letter-spacing: -0.01em; }
+    .card-desc { margin: 0 0 10px; font-size: 10.8px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-bottom { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .price { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+    .old-price { font-size: 10.5px; color: var(--dim); text-decoration: line-through; margin-left: 5px; font-weight: 600; }
+    .rating { color: #C6CCD9; font-size: 10.5px; font-weight: 750; white-space: nowrap; }
+    .card-foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; }
+    .lato { font-size: 9.6px; color: #F0B2B2; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-open { font-size: 10px; font-weight: 850; color: var(--orange-2); white-space: nowrap; }
+    .empty-wall {
+      padding: 26px 18px; border-radius: 16px; border: 1px dashed var(--line);
+      background: #12151D; color: var(--muted); font-size: 12.5px; line-height: 1.5; text-align: center;
+    }
+    .policy-note { margin: 18px auto 0; max-width: 700px; text-align: center; color: var(--dim); font-size: 10.5px; line-height: 1.45; }
+
+    /* Il Punto */
+    .punto-result { max-width: 640px; margin: 0 auto; animation: fadeUp 0.35s ease both; }
+    .punto-card { border: 1px solid #334055; border-radius: 22px; overflow: hidden; background: #141821; box-shadow: 0 22px 54px rgba(0,0,0,0.48); }
+    .punto-media { position: relative; height: 260px; background: #0C1016; }
+    .punto-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .punto-body { padding: 16px; }
+    .punto-title { margin: 0 0 6px; font-size: 23px; line-height: 1.16; letter-spacing: -0.02em; }
+    .punto-desc { margin: 0 0 12px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .punto-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .punto-block { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 11px; margin-top: 11px; }
+    .punto-block-title { font-size: 10px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange-2); margin-bottom: 5px; }
+    .punto-block p { margin: 0; font-size: 12px; line-height: 1.5; color: #E3E7F0; }
+    .punto-cta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .punto-cta-row .primary-btn { flex: 1; min-width: 180px; min-height: 48px; font-size: 13px; }
+    .punto-cta-row .secondary-btn { flex: 1; min-width: 140px; min-height: 48px; }
+
+    /* Sheet */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(4, 6, 10, 0.72); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 12px;
+    }
+    .sheet-backdrop[hidden] { display: none; }
+    .sheet {
+      position: relative; width: min(100%, 620px); max-height: 88vh; overflow-y: auto;
+      background: #141821; border: 1px solid #354055; border-radius: 22px;
+      box-shadow: 0 26px 70px rgba(0,0,0,0.6); animation: sheetIn 0.22s ease both;
+    }
+    .sheet-close {
+      position: absolute; top: 10px; right: 10px; z-index: 2;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(10,12,17,0.8);
+      color: #F5F6F8; font-size: 14px;
+    }
+    .sheet-media { position: relative; height: 240px; background: #0C1016; }
+    .sheet-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sheet-content { padding: 16px; }
+    .sheet-title { margin: 0 0 5px; font-size: 24px; line-height: 1.15; letter-spacing: -0.025em; padding-right: 34px; }
+    .sheet-store-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .sheet-desc { margin: 0 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .sheet-block { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 11px; margin-top: 11px; }
+    .sheet-block-title { font-size: 10px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange-2); margin-bottom: 5px; }
+    .sheet-block p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #E3E7F0; }
+    .sheet-note { margin: 12px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--dim); }
+    .sheet-cta { width: 100%; min-height: 50px; border-radius: 13px; border: 1px solid var(--orange); background: var(--orange); color: #111215; font-size: 13.5px; font-weight: 900; margin-top: 14px; }
+    .sheet-cta:hover { background: var(--orange-2); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; z-index: 80;
+      transform: translate(-50%, 14px); max-width: min(92vw, 480px);
+      padding: 11px 14px; border-radius: 13px;
+      border: 1px solid rgba(244, 180, 106, 0.42); background: #1D222C;
+      color: var(--text); font-size: 11.5px; line-height: 1.45; text-align: center;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+    @keyframes sheetIn { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 760px) {
+      .topbar { padding: 12px 12px 6px; }
+      main { padding: 0 12px 44px; }
+      .home { padding-top: 34px; }
+      .home-grid { grid-template-columns: 1fr; max-width: 420px; }
+      .wall { columns: 2 150px; column-gap: 10px; }
+      .card { margin-bottom: 10px; border-radius: 14px; }
+      .card-media img { height: 140px; }
+      .card.size-tall .card-media img { height: 190px; }
+      .card.size-short .card-media img { height: 112px; }
+      .card-body { padding: 9px 9px 10px; }
+      .card h3 { font-size: 11.5px; }
+      .card-desc { font-size: 9.5px; -webkit-line-clamp: 2; }
+      .price { font-size: 14px; }
+      .rating { font-size: 9px; }
+      .card-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .lato { max-width: 100%; font-size: 8.8px; }
+      .card-open { display: none; }
+      .card-badge, .card-cat { font-size: 8px; padding: 3px 5px; top: 6px; }
+      .card-badge { left: 6px; }
+      .card-cat { right: 6px; }
+      .search-box { padding-left: 12px; }
+      .search-box input { font-size: 16px; height: 40px; }
+      .search-box button { padding: 0 12px; font-size: 11.5px; }
+      .store-tabs { width: 100%; }
+      .store-tab { flex: 1; padding: 8px 8px; font-size: 10.5px; }
+      .toolbar { align-items: stretch; }
+      .chips { width: 100%; }
+    }
+    @media (max-width: 370px) {
+      .wall { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">Demo interattiva · dati simulati · nessun link affiliato attivo</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">MIRA</div>
+        <div class="brand-sub">Search · il motore di ricerca che ti dà un muro</div>
+      </div>
+    </div>
+    <button id="backHomeBtn" class="ghost-btn" type="button" hidden>Nuova ricerca</button>
+  </header>
+
+  <main>
+    <section id="homeView" class="home" aria-label="Home del motore di ricerca MIRA">
+      <div class="kicker">MIRA Search · motore di ricerca visuale</div>
+      <h1>Scrivi come parli.<br><span>Il muro risponde.</span></h1>
+      <p class="lead">Non una lista di link: un muro di prodotti da esplorare. Cerca un bisogno, guarda i risultati e apri solo quelli che ti convincono.</p>
+
+      <form id="searchForm" class="search-box" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="qInput" type="search" placeholder="Es. lampada per scrivania sotto 40€" aria-label="Cerca prodotti" enterkeyhint="search" />
+        <button type="submit">Cerca</button>
+      </form>
+
+      <div id="homeSuggestions" class="suggested" aria-label="Ricerche di esempio">
+        <button class="suggestion" data-q="lampada per scrivania sotto 40€" type="button">lampada scrivania sotto 40€</button>
+        <button class="suggestion" data-q="regalo caffè sotto 25€" type="button">regalo caffè sotto 25€</button>
+        <button class="suggestion" data-q="tech sotto 30€" type="button">tech sotto 30€</button>
+        <button class="suggestion" data-q="zaino per viaggio" type="button">zaino per viaggio</button>
+        <button class="suggestion" data-q="cuffie per lavorare" type="button">cuffie per lavorare</button>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-card">
+          <strong>1. Cerca un bisogno</strong>
+          <span>“Lampada per scrivania sotto 40€”, “regalo caffè sotto 25€”, “zaino per viaggio”.</span>
+        </div>
+        <div class="home-card">
+          <strong>2. Esplora il muro</strong>
+          <span>I risultati si organizzano in un muro visivo, con prodotti separati per store.</span>
+        </div>
+        <div class="home-card">
+          <strong>3. Apri il punto</strong>
+          <span>Se vuoi una sola scelta, tocca “Mostrami Il Punto”: MIRA seleziona un prodotto.</span>
+        </div>
+      </div>
+
+      <p class="note">Questa è una demo del formato “motore di ricerca visuale”: prezzi, rating e prodotti sono inventati. Nessun link affiliato attivo. Amazon e gli altri negozi sono mostrati in muri separati, senza confronto prezzi tra store.</p>
+    </section>
+
+    <section id="resultsView" class="results" aria-label="Risultati della ricerca" hidden>
+      <form id="resultsForm" class="search-box compact" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="qInput2" type="search" placeholder="Cerca come parli…" aria-label="Modifica la ricerca" enterkeyhint="search" />
+        <button type="submit">Cerca</button>
+      </form>
+
+      <div class="results-head">
+        <div>
+          <div class="results-kicker">Muro dei risultati</div>
+          <h2 id="resultsTitle">Risultati</h2>
+          <div id="resultMeta" class="result-meta"></div>
+        </div>
+        <div class="mode-actions">
+          <button id="puntoBtn" class="secondary-btn" type="button">◎ Mostrami Il Punto</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div id="storeTabs" class="store-tabs" role="tablist" aria-label="Scegli lo store">
+          <button class="store-tab is-active" data-store="amazon" type="button" role="tab" aria-selected="true">Solo Amazon <span id="countAmazon">0</span></button>
+          <button class="store-tab" data-store="other" type="button" role="tab" aria-selected="false">Altri negozi demo <span id="countOther">0</span></button>
+        </div>
+        <div id="constraintChips" class="chips" aria-label="Criteri interpretati"></div>
+      </div>
+
+      <div id="wall" class="wall"></div>
+      <div id="puntoResult" class="punto-result" hidden></div>
+
+      <p class="policy-note">Muri separati per store: i prezzi di Amazon non vengono confrontati con quelli degli altri negozi. Dati demo simulati, nessun link attivo.</p>
+    </section>
+  </main>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden>
+    <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="Dettaglio prodotto demo">
+      <button id="sheetClose" class="sheet-close" type="button" aria-label="Chiudi dettaglio">✕</button>
+      <div id="sheetContent"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PRODUCTS = [
+        {
+          id: "a1", store: "amazon", title: "Lume Desk 01", cat: "Scrivania", img: "images/cat-scrivania.jpg",
+          price: 32.90, old: 41.90, rating: 4.7, reviews: "12.480", desc: "Lampada LED da scrivania con luce calda regolabile e braccio snodato.",
+          why: "Entro il budget di 40€, luce regolabile e ingombro ridotto: pensata per chi studia o lavora al computer.",
+          con: "Il cavo è più corto del previsto: verifica la distanza dalla presa.", ideal: "Chi vuole una luce calda e orientabile senza occupare tutto il piano.",
+          tags: ["lampada", "luce", "led", "scrivania", "studio", "lavoro", "desk"]
+        },
+        {
+          id: "a2", store: "amazon", title: "Lampada Monitor 40 cm", cat: "Scrivania", img: "images/cat-scrivania.jpg",
+          price: 39.90, old: 47.90, rating: 4.8, reviews: "24.657", desc: "Barra luminosa per monitor con temperatura da 3000K a 6500K e telecomando.",
+          why: "La più votata tra i risultati: illumina il piano senza riflessi sullo schermo.",
+          con: "Ingombra sopra il bordo del monitor: controlla lo spazio se hai una webcam.", ideal: "Chi passa molte ore davanti allo schermo e vuole meno affaticamento visivo.",
+          tags: ["lampada", "luce", "led", "scrivania", "monitor", "studio", "lavoro", "desk"]
+        },
+        {
+          id: "a3", store: "amazon", title: "Lume Air", cat: "Scrivania", img: "images/cat-casa.jpg",
+          price: 24.90, old: 29.90, rating: 4.5, reviews: "8.140", desc: "Lampada compatta a batteria con tre livelli di luminosità e base pieghevole.",
+          why: "Il prezzo più basso tra le lampade da scrivania trovate e si ricarica via USB-C.",
+          con: "La batteria dura circa 4 ore alla luminosità massima.", ideal: "Chi vuole una luce d'appoggio da spostare facilmente.",
+          tags: ["lampada", "luce", "led", "scrivania", "compatta", "studio", "desk"]
+        },
+        {
+          id: "a4", store: "amazon", title: "Lampada da tavolo in vetro", cat: "Casa", img: "images/cat-casa.jpg",
+          price: 54.90, old: 59.90, rating: 4.6, reviews: "3.210", desc: "Lampada decorativa in vetro opalino con luce morbida e dimmer a sfioramento.",
+          why: "Buona valutazione e luce diffusa, ma sopra il budget di 40€.",
+          con: "Prezzo sopra il budget e base delicata: da maneggiare con cura.", ideal: "Chi cerca una luce d'atmosfera più che da lavoro.",
+          tags: ["lampada", "luce", "tavolo", "casa", "vetro", "scrivania"]
+        },
+        {
+          id: "a5", store: "amazon", title: "Organizer da scrivania in bambù", cat: "Scrivania", img: "images/cat-scrivania.jpg",
+          price: 21.50, old: 25.00, rating: 4.6, reviews: "5.402", desc: "Portapenne, porta telefono e cassettino in un unico blocco compatto.",
+          why: "Costa poco e libera il piano: complemento utile per una scrivania ordinata.",
+          con: "Gli scomparti sono piccoli: non entra un tablet.", ideal: "Chi accumula penne, cavi e note sul piano.",
+          tags: ["scrivania", "organizer", "bambu", "ordine", "studio", "ufficio"]
+        },
+        {
+          id: "a6", store: "amazon", title: "Cavo USB-C a 100W 2 metri", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 12.90, old: 17.90, rating: 4.7, reviews: "31.200", desc: "Cavo intrecciato per ricarica rapida e trasferimento dati, connettori rinforzati.",
+          why: "Prezzo contenuto, buona valutazione e ricarica fino a 100W: tra i più recensiti.",
+          con: "Non include il caricatore: serve un alimentatore compatibile.", ideal: "Chi vuole un cavo di ricambio lungo e resistente.",
+          tags: ["cavo", "usb", "tech", "ricarica", "scrivania", "lavoro"]
+        },
+        {
+          id: "a7", store: "amazon", title: "Power bank 10.000 mAh USB-C", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 27.90, old: 34.90, rating: 4.6, reviews: "18.930", desc: "Batteria portatile sottile con ricarica rapida e doppia uscita.",
+          why: "Entro i 30€, compatta e con buone recensioni: utile in borsa o in valigia.",
+          con: "Il display indica la carica in modo approssimativo.", ideal: "Chi viaggia e non vuole restare senza batteria.",
+          tags: ["powerbank", "batteria", "tech", "usb", "viaggio", "under30"]
+        },
+        {
+          id: "a8", store: "amazon", title: "Mouse wireless silenzioso", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 19.90, old: 24.90, rating: 4.5, reviews: "9.840", desc: "Mouse ergonomico con click silenziosi e connessione a 2,4 GHz.",
+          why: "Costa meno di 20€ ed è silenzioso: adatto a chi condivide spazi.",
+          con: "Richiede una piccola chiavetta USB per il collegamento.", ideal: "Chi lavora in biblioteca o in un ufficio condiviso.",
+          tags: ["mouse", "tech", "wireless", "lavoro", "scrivania", "under30"]
+        },
+        {
+          id: "a9", store: "amazon", title: "Cuffie over-ear con microfono", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 49.90, old: 62.90, rating: 4.6, reviews: "14.220", desc: "Cuffie chiuse con cancellazione leggera e microfono orientabile per chiamate.",
+          why: "Il microfono è pensato per chi parla spesso in videochiamata.",
+          con: "Dopo tre ore stringono un po' sulle orecchie.", ideal: "Chi lavora da casa e passa molte ore in call.",
+          tags: ["cuffie", "microfono", "tech", "lavoro", "smartworking", "call"]
+        },
+        {
+          id: "a10", store: "amazon", title: "Headset leggero per ufficio", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 29.90, old: 36.00, rating: 4.4, reviews: "6.730", desc: "Auricolari con padiglioni morbidi e filo, jack da 3,5 mm.",
+          why: "Sotto i 30€ e poco ingombrante: opzione semplice per chiamate e musica.",
+          con: "Ha il filo: non è adatto a chi si muove molto.", ideal: "Chi vuole un paio di cuffie leggere da tenere sempre sul tavolo.",
+          tags: ["cuffie", "headset", "tech", "lavoro", "ufficio", "call", "under30"]
+        },
+        {
+          id: "a11", store: "amazon", title: "Speaker Bluetooth compatto", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 23.90, old: 29.90, rating: 4.5, reviews: "11.680", desc: "Cassa portatile con 10 ore di autonomia e gommini antiscivolo.",
+          why: "Prezzo basso e buona autonomia: si porta facilmente in giro.",
+          con: "I bassi sono modesti se ascolti a volume alto.", ideal: "Chi vuole musica d'appoggio in cucina o in viaggio.",
+          tags: ["speaker", "bluetooth", "tech", "musica", "under30"]
+        },
+        {
+          id: "a12", store: "amazon", title: "Macchina espresso portatile", cat: "Caffè", img: "images/cat-caffe.jpg",
+          price: 74.90, old: 89.90, rating: 4.4, reviews: "2.480", desc: "Macchina manuale da viaggio: scalda e spinge l'acqua a mano.",
+          why: "Compatta e senza corrente: idea per chi non vuole rinunciare al caffè fuori casa.",
+          con: "Serve acqua calda a parte e la pressione dipende dal gesto.", ideal: "Chi campeggia o viaggia spesso.",
+          tags: ["caffe", "espresso", "macchina", "cucina", "viaggio"]
+        },
+        {
+          id: "a13", store: "amazon", title: "Moka classica 2 tazze", cat: "Cucina", img: "images/cat-cucina.jpg",
+          price: 16.90, old: 21.90, rating: 4.7, reviews: "22.610", desc: "Moka in alluminio per due tazze, manico ergonomico e valvola di sicurezza.",
+          why: "Sotto 25€, semplice e con ottime recensioni: un classico da regalo.",
+          con: "Non funziona su piano a induzione.", ideal: "Chi vuole un regalo pratico per chi ama il caffè.",
+          tags: ["caffe", "moka", "cucina", "regalo", "under25"]
+        },
+        {
+          id: "a14", store: "amazon", title: "Set 2 tazze caffè in ceramica", cat: "Cucina", img: "images/cat-caffe.jpg",
+          price: 18.50, old: 24.00, rating: 4.6, reviews: "4.310", desc: "Coppia di tazze da cappuccino con piattini, smalto opaco.",
+          why: "Sotto i 25€ e facile da regalare: set completo con piattini.",
+          con: "Sono solo due: per una famiglia numerosa serve un set più grande.", ideal: "Chi cerca un piccolo pensiero per un amante del caffè.",
+          tags: ["caffe", "tazze", "ceramica", "cucina", "regalo", "under25"]
+        },
+        {
+          id: "a15", store: "amazon", title: "Macinino manuale in acciaio", cat: "Caffè", img: "images/cat-caffe.jpg",
+          price: 22.90, old: 27.90, rating: 4.7, reviews: "7.950", desc: "Macinacaffè portatile con macine in ceramica e ghiera regolabile.",
+          why: "Meno di 25€ e ottima valutazione: buon regalo per chi macina il caffè a casa.",
+          con: "Macinare a mano richiede un po' di pazienza.", ideal: "Chi prepara caffè filtro o french press.",
+          tags: ["caffe", "macinino", "cucina", "regalo", "under25"]
+        },
+        {
+          id: "a16", store: "amazon", title: "Vassoio per angolo caffè", cat: "Casa", img: "images/cat-casa.jpg",
+          price: 24.90, old: 29.90, rating: 4.5, reviews: "2.210", desc: "Vassoio rettangolare in legno con bordo rialzato per tazze e accessori.",
+          why: "Sotto 25€ e tiene in ordine l'angolo caffè senza ingombrare.",
+          con: "Il legno va asciugato subito se si bagna.", ideal: "Chi vuole raccogliere tazze e macinino in un unico posto.",
+          tags: ["caffe", "vassoio", "casa", "cucina", "organizer", "regalo", "under25"]
+        },
+        {
+          id: "a17", store: "amazon", title: "Zaino 22L anti-pioggia", cat: "Viaggio", img: "images/cat-viaggio.jpg",
+          price: 44.90, old: 56.90, rating: 4.6, reviews: "9.320", desc: "Zaino con tasca laptop 14\", porta bottiglia e tessuto idrorepellente.",
+          why: "Buone recensioni e scomparti ordinati: adatto a viaggi brevi.",
+          con: "Non è impermeabile in caso di pioggia forte.", ideal: "Chi viaggia 2–3 giorni con un solo bagaglio.",
+          tags: ["zaino", "viaggio", "bagaglio", "laptop", "edc"]
+        },
+        {
+          id: "a18", store: "amazon", title: "Set organizer da valigia (4 pezzi)", cat: "Viaggio", img: "images/cat-edc.jpg",
+          price: 18.90, old: 24.90, rating: 4.5, reviews: "13.500", desc: "Quattro custodie traspiranti per vestiti, scarpe e cavi.",
+          why: "Costa poco e aiuta a trovare subito le cose in valigia.",
+          con: "Le cerniere sono leggere: non riempirle troppo.", ideal: "Chi prepara la valigia con metodo e vuole risparmiare spazio.",
+          tags: ["valigia", "viaggio", "organizer", "edc"]
+        },
+        {
+          id: "a19", store: "amazon", title: "Borraccia termica 600 ml", cat: "Sport", img: "images/cat-sport.jpg",
+          price: 21.90, old: 26.90, rating: 4.7, reviews: "17.420", desc: "Acciaio inox, chiusura a prova di goccia, mantiene freddo 24 ore.",
+          why: "Sotto 25€, ottima tenuta e tappo sicuro: comoda in viaggio.",
+          con: "Non è adatta a bevande gassate.", ideal: "Chi vuole acqua fresca in palestra o in giornata.",
+          tags: ["borraccia", "sport", "viaggio", "zaino", "edc"]
+        },
+        {
+          id: "a20", store: "amazon", title: "Trousse impermeabile per cavi", cat: "Tech", img: "images/cat-edc.jpg",
+          price: 14.90, old: 19.90, rating: 4.6, reviews: "5.210", desc: "Custodia rigida con rete interna per caricabatterie, cavi e adattatori.",
+          why: "Bassa spesa e molto pratica per tenere in ordine i cavi.",
+          con: "È piccola: non entra un caricatore grande da laptop.", ideal: "Chi ha sempre caricabatterie e cavi sparsi nello zaino.",
+          tags: ["cavi", "organizer", "tech", "viaggio", "edc", "under30"]
+        },
+        {
+          id: "a21", store: "amazon", title: "Lettino da scrivania compatto", cat: "Scrivania", img: "images/cat-scrivania.jpg",
+          price: 39.00, old: 44.00, rating: 4.4, reviews: "1.870", desc: "Supporto inclinato per tablet e libri, base antiscivolo, pieghevole.",
+          why: "Entro 40€: può migliorare la postura durante studio e videocall.",
+          con: "Piegato non è sottilissimo da riporre.", ideal: "Chi usa tablet o libri per lunghi periodi alla scrivania.",
+          tags: ["scrivania", "supporto", "tablet", "studio", "lavoro", "desk"]
+        },
+        {
+          id: "a22", store: "amazon", title: "Presa multipla con USB", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 24.90, old: 29.90, rating: 4.5, reviews: "4.670", desc: "Ciabatta da scrivania con 4 prese e 2 porte USB, interruttore illuminato.",
+          why: "Meno di 30€ e risolve il problema delle prese insufficienti.",
+          con: "Il cavo è di 1,5 metri: misura prima la distanza.", ideal: "Chi collega laptop, monitor e caricatori in un unico punto.",
+          tags: ["presa", "ciabatta", "tech", "scrivania", "lavoro", "under30", "desk"]
+        },
+        {
+          id: "a23", store: "amazon", title: "Tappetino da scrivania in feltro", cat: "Scrivania", img: "images/cat-scrivania.jpg",
+          price: 16.90, old: 21.90, rating: 4.6, reviews: "8.910", desc: "Tappetino morbido 80×40 cm con base antiscivolo.",
+          why: "Costa poco e rende il piano più ordinato e confortevole.",
+          con: "Il feltro può trattenere polvere: va scosso ogni tanto.", ideal: "Chi vuole proteggere il piano e ridurre il rumore della tastiera.",
+          tags: ["scrivania", "tappetino", "desk", "studio", "lavoro", "under30"]
+        },
+        {
+          id: "a24", store: "amazon", title: "Freddo Desk 2000", cat: "Scrivania", img: "images/cat-tech.jpg",
+          price: 189.00, old: 219.00, rating: 4.7, reviews: "3.100", desc: "Mini frigo da scrivania silenzioso con porta lattine e sportello a vetro.",
+          why: "Ottima valutazione, ma è un capriccio fuori budget.",
+          con: "Costoso e occupa spazio: non è un acquisto essenziale.", ideal: "Chi vuole una comodità da scrivania senza badare al budget.",
+          tags: ["scrivania", "frigo", "tech", "lavoro", "desk", "strano"]
+        },
+        {
+          id: "o1", store: "other", title: "Luce Go 4", cat: "Scrivania", img: "images/cat-casa.jpg",
+          price: 28.50, old: 34.00, rating: 4.4, reviews: "1.240", desc: "Lampada LED a clip con luce calda e braccio flessibile.",
+          why: "Entro 40€ e si attacca al bordo del monitor o della scrivania.",
+          con: "La clip è robusta ma il braccio è corto.", ideal: "Chi ha poco spazio sul piano di lavoro.",
+          tags: ["lampada", "luce", "led", "scrivania", "studio", "desk"]
+        },
+        {
+          id: "o2", store: "other", title: "Lume Mag", cat: "Scrivania", img: "images/cat-scrivania.jpg",
+          price: 34.00, old: 42.00, rating: 4.5, reviews: "890", desc: "Lampada da tavolo con base magnetica e tre temperature di colore.",
+          why: "Entro 40€ e si stacca dalla base per illuminare dove serve.",
+          con: "La batteria dura circa 5 ore alla massima luminosità.", ideal: "Chi vuole una luce da spostare tra scrivania e letto.",
+          tags: ["lampada", "luce", "led", "scrivania", "studio", "desk"]
+        },
+        {
+          id: "o3", store: "other", title: "Set tazze caffè Artigiana", cat: "Cucina", img: "images/cat-caffe.jpg",
+          price: 19.90, old: 24.00, rating: 4.5, reviews: "610", desc: "Due tazze in gres fatto a mano con piattini spaiati.",
+          why: "Sotto 25€ e con un aspetto diverso dalle solite tazze.",
+          con: "Sono pezzi unici: potrebbero arrivare con piccole differenze di colore.", ideal: "Chi cerca un regalo per chi ama il caffè.",
+          tags: ["caffe", "tazze", "regalo", "cucina", "under25"]
+        },
+        {
+          id: "o4", store: "other", title: "Macinino da viaggio a manovella", cat: "Caffè", img: "images/cat-cucina.jpg",
+          price: 22.50, old: 27.00, rating: 4.3, reviews: "420", desc: "Macinacaffè compatto in acciaio spazzolato con ghiera a scatti.",
+          why: "Sotto 25€ e sta in valigia: alternativa semplice per il caffè fuori casa.",
+          con: "La ghiera a scatti rende meno preciso l'aggiustamento.", ideal: "Chi viaggia e vuole macinare il caffè sul posto.",
+          tags: ["caffe", "macinino", "regalo", "cucina", "under25", "viaggio"]
+        },
+        {
+          id: "o5", store: "other", title: "Power mini 5000 mAh", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 17.50, old: 21.00, rating: 4.2, reviews: "760", desc: "Batteria tascabile con cavo integrato e indicatore a 4 LED.",
+          why: "Sotto i 30€ e sta nel taschino: utile per una ricarica d'emergenza.",
+          con: "Capacità ridotta: ricarica uno smartphone una volta sola.", ideal: "Chi vuole una batteria di scorta leggerissima.",
+          tags: ["powerbank", "batteria", "tech", "viaggio", "under30"]
+        },
+        {
+          id: "o6", store: "other", title: "Custodia per zaino impermeabile", cat: "Viaggio", img: "images/cat-viaggio.jpg",
+          price: 12.90, old: 16.00, rating: 4.3, reviews: "530", desc: "Cover elastica con chiusura a cordino, si adatta a zaini fino a 25 litri.",
+          why: "Costa poco e protegge lo zaino dalle piogge improvvise.",
+          con: "Non ha tasche esterne: va tolta per prendere gli oggetti.", ideal: "Chi usa lo zaino tutti i giorni anche con il maltempo.",
+          tags: ["zaino", "viaggio", "pioggia", "edc", "under30"]
+        },
+        {
+          id: "o7", store: "other", title: "Speaker tascabile Wave", cat: "Tech", img: "images/cat-tech.jpg",
+          price: 26.90, old: 31.90, rating: 4.2, reviews: "980", desc: "Cassa bluetooth con moschettone e 8 ore di autonomia.",
+          why: "Sotto i 30€ e si aggancia allo zaino.",
+          con: "Il volume massimo è modesto all'aperto.", ideal: "Chi cerca una cassa da portare in campeggio o in spiaggia.",
+          tags: ["speaker", "bluetooth", "tech", "musica", "under30", "viaggio"]
+        },
+        {
+          id: "o8", store: "other", title: "Organizer scrivania in sughero", cat: "Scrivania", img: "images/cat-scrivania.jpg",
+          price: 23.90, old: 28.90, rating: 4.4, reviews: "310", desc: "Portapenne e porta appunti in sughero naturale, due scomparti.",
+          why: "Sotto 30€ e un materiale diverso dal solito.",
+          con: "Il sughero può macchiarsi se entra in contatto con liquidi.", ideal: "Chi vuole un piccolo organizer dal look naturale.",
+          tags: ["scrivania", "organizer", "desk", "studio", "under30"]
+        }
+      ];
+
+      const STOP_WORDS = new Set([
+        "per", "sotto", "sopra", "con", "senza", "da", "di", "del", "della", "dei", "degli", "delle",
+        "il", "lo", "la", "i", "gli", "le", "un", "uno", "una", "e", "o", "a", "in", "su", "tra", "fra",
+        "che", "cosa", "come", "voglio", "vorrei", "cerco", "cercare", "qualcosa", "buono", "buona",
+        "max", "massimo", "entro", "meno", "piu", "euro", "regalo", "solo", "amazon", "altro", "altri",
+        "negozio", "negozi", "demo", "the", "for", "and"
+      ]);
+
+      function norm(value) {
+        return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function parseQuery(raw) {
+        const original = String(raw || "").trim();
+        const n = norm(original);
+        let maxPrice = null;
+        const budgetMatch = n.match(/(?:sotto|entro|max|massimo|meno di)\s+(?:i\s+|il\s+|la\s+)?(\d+(?:[.,]\d+)?)/);
+        if (budgetMatch) maxPrice = parseFloat(budgetMatch[1].replace(",", "."));
+        const storeIntent = /(?:solo\s+amazon|amazon)/.test(n) ? "amazon" : (/(?:altri\s+negozi|altro\s+negozio)/.test(n) ? "other" : null);
+        const tokens = n
+          .replace(/[^a-z0-9àèéìòù\s]/g, " ")
+          .split(/\s+/)
+          .map(function (t) { return t.trim(); })
+          .filter(function (t) { return t.length >= 2 && !STOP_WORDS.has(t) && !/^\d+$/.test(t); });
+        return { original: original, normalized: n, tokens: tokens, maxPrice: maxPrice, storeIntent: storeIntent };
+      }
+
+      function productHaystack(p) {
+        return norm([p.title, p.cat, p.desc, (p.tags || []).join(" "), p.why, p.con].join(" "));
+      }
+
+      function findMatches(parsed) {
+        return PRODUCTS.map(function (p) {
+          if (parsed.maxPrice !== null && p.price > parsed.maxPrice) return null;
+          let score = 0;
+          if (parsed.tokens.length) {
+            const hay = productHaystack(p);
+            let hits = 0;
+            parsed.tokens.forEach(function (tok) {
+              if (hay.indexOf(tok) !== -1) hits++;
+            });
+            if (!hits) return null;
+            score = hits * 10 + (hits === parsed.tokens.length ? 5 : 0);
+          } else if (parsed.maxPrice !== null) {
+            score = 1;
+          } else {
+            score = 1;
+          }
+          score += (parseFloat(p.rating) || 0) * 0.5;
+          return { p: p, score: score };
+        }).filter(Boolean).sort(function (a, b) {
+          return b.score - a.score || String(a.p.id).localeCompare(String(b.p.id));
+        }).map(function (x) { return x.p; });
+      }
+
+      const state = {
+        query: "",
+        parsed: null,
+        matches: [],
+        store: "amazon",
+        mode: "wall",
+        puntoProduct: null
+      };
+
+      const homeView = document.getElementById("homeView");
+      const resultsView = document.getElementById("resultsView");
+      const backHomeBtn = document.getElementById("backHomeBtn");
+      const searchForm = document.getElementById("searchForm");
+      const qInput = document.getElementById("qInput");
+      const resultsForm = document.getElementById("resultsForm");
+      const qInput2 = document.getElementById("qInput2");
+      const resultsTitle = document.getElementById("resultsTitle");
+      const resultMeta = document.getElementById("resultMeta");
+      const countAmazon = document.getElementById("countAmazon");
+      const countOther = document.getElementById("countOther");
+      const storeTabs = document.getElementById("storeTabs");
+      const constraintChips = document.getElementById("constraintChips");
+      const wall = document.getElementById("wall");
+      const puntoResult = document.getElementById("puntoResult");
+      const puntoBtn = document.getElementById("puntoBtn");
+      const sheetBackdrop = document.getElementById("sheetBackdrop");
+      const sheetContent = document.getElementById("sheetContent");
+      const sheetClose = document.getElementById("sheetClose");
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("is-visible"); }, 3200);
+      }
+
+      function storeLabel(p) {
+        return p.store === "other" ? "Altro negozio demo" : "Amazon.it";
+      }
+
+      function formatEuro(value) {
+        return Number(value).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "€";
+      }
+
+      function openSheet(p) {
+        if (!p) return;
+        sheetContent.innerHTML = "";
+        const media = document.createElement("div");
+        media.className = "sheet-media";
+        const img = document.createElement("img");
+        img.src = p.img;
+        img.alt = "";
+        media.appendChild(img);
+        const badge = document.createElement("span");
+        badge.className = "card-badge" + (p.store === "other" ? " other" : "");
+        badge.textContent = storeLabel(p);
+        media.appendChild(badge);
+        const cat = document.createElement("span");
+        cat.className = "card-cat";
+        cat.textContent = p.cat;
+        media.appendChild(cat);
+        sheetContent.appendChild(media);
+
+        const body = document.createElement("div");
+        body.className = "sheet-content";
+        const title = document.createElement("h3");
+        title.className = "sheet-title";
+        title.textContent = p.title;
+        body.appendChild(title);
+
+        const desc = document.createElement("p");
+        desc.className = "sheet-desc";
+        desc.textContent = p.desc;
+        body.appendChild(desc);
+
+        const priceRow = document.createElement("div");
+        priceRow.className = "punto-price-row";
+        const priceWrap = document.createElement("div");
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = formatEuro(p.price);
+        priceWrap.appendChild(price);
+        if (p.old && p.old > p.price) {
+          const old = document.createElement("span");
+          old.className = "old-price";
+          old.textContent = formatEuro(p.old);
+          priceWrap.appendChild(old);
+        }
+        priceRow.appendChild(priceWrap);
+        const rating = document.createElement("span");
+        rating.className = "rating";
+        rating.textContent = "★ " + p.rating.toFixed(1) + " (" + p.reviews + " recensioni demo)";
+        priceRow.appendChild(rating);
+        body.appendChild(priceRow);
+
+        const whyBlock = document.createElement("div");
+        whyBlock.className = "sheet-block";
+        const whyTitle = document.createElement("div");
+        whyTitle.className = "sheet-block-title";
+        whyTitle.textContent = "Perché questo";
+        whyBlock.appendChild(whyTitle);
+        const whyP = document.createElement("p");
+        whyP.textContent = p.why;
+        whyBlock.appendChild(whyP);
+        body.appendChild(whyBlock);
+
+        const flawBlock = document.createElement("div");
+        flawBlock.className = "sheet-block";
+        const flawTitle = document.createElement("div");
+        flawTitle.className = "sheet-block-title";
+        flawTitle.textContent = "Il lato B";
+        flawBlock.appendChild(flawTitle);
+        const flawP = document.createElement("p");
+        flawP.textContent = p.con;
+        flawBlock.appendChild(flawP);
+        const idealP = document.createElement("p");
+        idealP.style.marginTop = "6px";
+        idealP.style.color = "#C6CCD9";
+        idealP.textContent = "Per chi è: " + p.ideal;
+        flawBlock.appendChild(idealP);
+        body.appendChild(flawBlock);
+
+        const note = document.createElement("p");
+        note.className = "sheet-note";
+        note.textContent = "Scheda demo · prezzi e dati simulati · nessun link affiliato attivo";
+        body.appendChild(note);
+
+        const cta = document.createElement("button");
+        cta.type = "button";
+        cta.className = "sheet-cta";
+        cta.textContent = p.store === "other" ? "Vai allo store demo (simulazione)" : "Vai su Amazon (simulazione)";
+        cta.addEventListener("click", function () {
+          showToast("Simulazione: con le API reali questo pulsante aprirebbe la scheda " + storeLabel(p) + " con il link affiliato ufficiale.");
+        });
+        body.appendChild(cta);
+
+        sheetContent.appendChild(body);
+        sheetBackdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeSheet() {
+        sheetBackdrop.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      function makeCard(p, index) {
+        const card = document.createElement("article");
+        card.className = "card" + (index % 5 === 1 ? " size-tall" : (index % 5 === 3 ? " size-short" : ""));
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", p.title + " · " + storeLabel(p) + " · " + formatEuro(p.price));
+        card.style.animationDelay = Math.min(index * 35, 360) + "ms";
+        const media = document.createElement("div");
+        media.className = "card-media";
+        const img = document.createElement("img");
+        img.src = p.img;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        media.appendChild(img);
+        const badge = document.createElement("span");
+        badge.className = "card-badge" + (p.store === "other" ? " other" : "");
+        badge.textContent = storeLabel(p);
+        media.appendChild(badge);
+        const cat = document.createElement("span");
+        cat.className = "card-cat";
+        cat.textContent = p.cat;
+        media.appendChild(cat);
+        card.appendChild(media);
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const h3 = document.createElement("h3");
+        h3.textContent = p.title;
+        body.appendChild(h3);
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = p.desc;
+        body.appendChild(desc);
+        const bottom = document.createElement("div");
+        bottom.className = "card-bottom";
+        const priceWrap = document.createElement("div");
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = formatEuro(p.price);
+        priceWrap.appendChild(price);
+        if (p.old && p.old > p.price) {
+          const old = document.createElement("span");
+          old.className = "old-price";
+          old.textContent = formatEuro(p.old);
+          priceWrap.appendChild(old);
+        }
+        bottom.appendChild(priceWrap);
+        const rating = document.createElement("span");
+        rating.className = "rating";
+        rating.textContent = "★ " + p.rating.toFixed(1);
+        bottom.appendChild(rating);
+        body.appendChild(bottom);
+        const foot = document.createElement("div");
+        foot.className = "card-foot";
+        const lato = document.createElement("span");
+        lato.className = "lato";
+        lato.textContent = "Lato B: " + p.con;
+        foot.appendChild(lato);
+        const open = document.createElement("span");
+        open.className = "card-open";
+        open.textContent = "Apri →";
+        foot.appendChild(open);
+        body.appendChild(foot);
+        card.appendChild(body);
+        card.addEventListener("click", function () { openSheet(p); });
+        card.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openSheet(p);
+          }
+        });
+        return card;
+      }
+
+      function renderChips() {
+        constraintChips.innerHTML = "";
+        const parsed = state.parsed;
+        const chips = [];
+        chips.push(state.store === "other" ? "Store: Altri negozi demo" : "Store: Solo Amazon");
+        if (parsed.maxPrice !== null) chips.push("Max " + formatEuro(parsed.maxPrice));
+        if (parsed.tokens && parsed.tokens.length) chips.push("Parole: " + parsed.tokens.slice(0, 4).join(" · "));
+        chips.forEach(function (text, i) {
+          const chip = document.createElement("span");
+          chip.className = "chip" + (i === 1 && parsed.maxPrice !== null ? " is-budget" : "");
+          chip.textContent = text;
+          constraintChips.appendChild(chip);
+        });
+      }
+
+      function getStoreMatches() {
+        return state.matches.filter(function (p) { return p.store === state.store; });
+      }
+
+      function renderWall() {
+        wall.innerHTML = "";
+        const list = getStoreMatches();
+        if (!list.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-wall";
+          empty.textContent = "Nessun risultato in questo store per «" + state.query + "». Prova l'altro store o cambia ricerca.";
+          wall.appendChild(empty);
+          return;
+        }
+        list.forEach(function (p, index) { wall.appendChild(makeCard(p, index)); });
+      }
+
+      function renderPunto() {
+        const list = getStoreMatches();
+        puntoResult.innerHTML = "";
+        if (!list.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-wall";
+          empty.textContent = "Nessun prodotto da scegliere in questo store per questa ricerca.";
+          puntoResult.appendChild(empty);
+          return;
+        }
+        const p = list[0];
+        state.puntoProduct = p;
+        const card = document.createElement("article");
+        card.className = "punto-card";
+        const media = document.createElement("div");
+        media.className = "punto-media";
+        const img = document.createElement("img");
+        img.src = p.img;
+        img.alt = "";
+        media.appendChild(img);
+        const badge = document.createElement("span");
+        badge.className = "card-badge" + (p.store === "other" ? " other" : "");
+        badge.textContent = storeLabel(p);
+        media.appendChild(badge);
+        const cat = document.createElement("span");
+        cat.className = "card-cat";
+        cat.textContent = p.cat;
+        media.appendChild(cat);
+        card.appendChild(media);
+        const body = document.createElement("div");
+        body.className = "punto-body";
+        const h3 = document.createElement("h3");
+        h3.className = "punto-title";
+        h3.textContent = p.title;
+        body.appendChild(h3);
+        const desc = document.createElement("p");
+        desc.className = "punto-desc";
+        desc.textContent = p.desc;
+        body.appendChild(desc);
+        const priceRow = document.createElement("div");
+        priceRow.className = "punto-price-row";
+        const priceWrap = document.createElement("div");
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = formatEuro(p.price);
+        priceWrap.appendChild(price);
+        if (p.old && p.old > p.price) {
+          const old = document.createElement("span");
+          old.className = "old-price";
+          old.textContent = formatEuro(p.old);
+          priceWrap.appendChild(old);
+        }
+        priceRow.appendChild(priceWrap);
+        const rating = document.createElement("span");
+        rating.className = "rating";
+        rating.textContent = "★ " + p.rating.toFixed(1) + " (" + p.reviews + " recensioni demo)";
+        priceRow.appendChild(rating);
+        body.appendChild(priceRow);
+        const block1 = document.createElement("div");
+        block1.className = "punto-block";
+        const bt1 = document.createElement("div");
+        bt1.className = "punto-block-title";
+        bt1.textContent = "Perché questo";
+        block1.appendChild(bt1);
+        const bp1 = document.createElement("p");
+        bp1.textContent = p.why;
+        block1.appendChild(bp1);
+        body.appendChild(block1);
+        const block2 = document.createElement("div");
+        block2.className = "punto-block";
+        const bt2 = document.createElement("div");
+        bt2.className = "punto-block-title";
+        bt2.textContent = "Il lato B";
+        block2.appendChild(bt2);
+        const bp2 = document.createElement("p");
+        bp2.textContent = p.con;
+        block2.appendChild(bp2);
+        const ideal = document.createElement("p");
+        ideal.style.marginTop = "6px";
+        ideal.style.color = "#C6CCD9";
+        ideal.textContent = "Per chi è: " + p.ideal;
+        block2.appendChild(ideal);
+        body.appendChild(block2);
+        const note = document.createElement("p");
+        note.className = "sheet-note";
+        note.textContent = "Scelta demo tra " + list.length + (list.length === 1 ? " risultato" : " risultati") + " · dati simulati · nessun link attivo";
+        body.appendChild(note);
+        const actions = document.createElement("div");
+        actions.className = "punto-cta-row";
+        const cta = document.createElement("button");
+        cta.type = "button";
+        cta.className = "primary-btn";
+        cta.textContent = p.store === "other" ? "Vai allo store demo (simulazione)" : "Vai su Amazon (simulazione)";
+        cta.addEventListener("click", function () {
+          showToast("Simulazione: con le API reali questo pulsante aprirebbe la scheda " + storeLabel(p) + " con il link affiliato ufficiale.");
+        });
+        actions.appendChild(cta);
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "secondary-btn";
+        back.textContent = "Torna al muro";
+        back.addEventListener("click", function () {
+          state.mode = "wall";
+          puntoResult.hidden = true;
+          wall.hidden = false;
+          puntoBtn.textContent = "◎ Mostrami Il Punto";
+          puntoBtn.className = "secondary-btn";
+        });
+        actions.appendChild(back);
+        body.appendChild(actions);
+        card.appendChild(body);
+        puntoResult.appendChild(card);
+      }
+
+      function renderResults() {
+        resultsTitle.textContent = "Muro per «" + state.query + "»";
+        const all = state.matches;
+        countAmazon.textContent = all.filter(function (p) { return p.store === "amazon"; }).length;
+        countOther.textContent = all.filter(function (p) { return p.store === "other"; }).length;
+        const activeList = getStoreMatches();
+        resultMeta.textContent = activeList.length + (activeList.length === 1 ? " prodotto" : " prodotti") +
+          " · " + (state.store === "other" ? "Altri negozi demo" : "Solo Amazon") +
+          " · dati simulati";
+        Array.prototype.forEach.call(storeTabs.querySelectorAll(".store-tab"), function (tab) {
+          const active = tab.getAttribute("data-store") === state.store;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderChips();
+        if (state.mode === "punto") {
+          wall.hidden = true;
+          puntoResult.hidden = false;
+          renderPunto();
+          puntoBtn.textContent = "▦ Torna al muro";
+          puntoBtn.className = "primary-btn";
+        } else {
+          puntoResult.hidden = true;
+          wall.hidden = false;
+          renderWall();
+          puntoBtn.textContent = "◎ Mostrami Il Punto";
+          puntoBtn.className = "secondary-btn";
+        }
+      }
+
+      function runSearch(rawQuery) {
+        const query = String(rawQuery || "").trim();
+        if (!query) {
+          qInput.focus();
+          return;
+        }
+        const parsed = parseQuery(query);
+        state.query = parsed.original;
+        state.parsed = parsed;
+        state.matches = findMatches(parsed);
+        state.mode = "wall";
+        if (parsed.storeIntent === "other" || parsed.storeIntent === "amazon") {
+          state.store = parsed.storeIntent;
+        } else if (state.store !== "amazon" && state.store !== "other") {
+          state.store = "amazon";
+        }
+        qInput.value = parsed.original;
+        qInput2.value = parsed.original;
+        homeView.hidden = true;
+        resultsView.hidden = false;
+        backHomeBtn.hidden = false;
+        renderResults();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function goHome() {
+        resultsView.hidden = true;
+        homeView.hidden = false;
+        backHomeBtn.hidden = true;
+        closeSheet();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        runSearch(qInput.value);
+      });
+      resultsForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        runSearch(qInput2.value);
+      });
+      backHomeBtn.addEventListener("click", goHome);
+
+      Array.prototype.forEach.call(document.querySelectorAll(".suggestion"), function (btn) {
+        btn.addEventListener("click", function () {
+          const q = btn.getAttribute("data-q") || "";
+          qInput.value = q;
+          runSearch(q);
+        });
+      });
+
+      storeTabs.addEventListener("click", function (event) {
+        const tab = event.target.closest(".store-tab");
+        if (!tab) return;
+        const nextStore = tab.getAttribute("data-store") === "other" ? "other" : "amazon";
+        if (nextStore === state.store) return;
+        state.store = nextStore;
+        state.mode = "wall";
+        renderResults();
+      });
+
+      puntoBtn.addEventListener("click", function () {
+        state.mode = state.mode === "punto" ? "wall" : "punto";
+        renderResults();
+      });
+
+      sheetClose.addEventListener("click", closeSheet);
+      sheetBackdrop.addEventListener("click", function (event) {
+        if (event.target === sheetBackdrop) closeSheet();
+      });
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeSheet();
+      });
+
+      // Apre una ricerca dimostrativa se arriva ?q=...
+      try {
+        const initialQ = new URLSearchParams(location.search).get("q");
+        if (initialQ) {
+          qInput.value = initialQ;
+          runSearch(initialQ);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
