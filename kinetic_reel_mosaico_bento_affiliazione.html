@@ -3668,6 +3668,497 @@
       font-weight: 650;
     }
 
+    .discover-hud-btn {
+      border-color: rgba(244, 180, 106, 0.55);
+      color: #F4BC82;
+      font-weight: 850;
+    }
+
+    /* Modalità Scopri: una card alla volta, mi piace / non mi piace */
+    .discover-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 38;
+      background: rgba(9, 10, 14, 0.985);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .discover-panel[hidden] {
+      display: none;
+    }
+
+    .discover-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: calc(100vh - 32px);
+      min-height: calc(100dvh - 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .discover-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .discover-title {
+      font-size: 22px;
+      font-weight: 850;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .discover-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #A7AEBD;
+    }
+
+    .discover-head-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .discover-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #2F3542;
+      background: #1C1F27;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .discover-icon-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .discover-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .discover-progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #1E222B;
+      overflow: hidden;
+    }
+
+    .discover-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F4B46A, #8FE4BA);
+      transition: width 0.22s ease;
+    }
+
+    .discover-progress-text {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #C6CCD9;
+      white-space: nowrap;
+    }
+
+    .discover-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .discover-stage[hidden] {
+      display: none;
+    }
+
+    .discover-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #15181F;
+      border: 1px solid #2F3542;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+      will-change: transform;
+    }
+
+    .discover-card:active {
+      cursor: grabbing;
+    }
+
+    .discover-media {
+      position: relative;
+      height: clamp(190px, 35vh, 310px);
+      background: #0D1016;
+      flex-shrink: 0;
+    }
+
+    .discover-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .discover-media-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+
+    .discover-store-badge,
+    .discover-cat-badge,
+    .discover-demo-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 9.8px;
+      font-weight: 850;
+      letter-spacing: 0.03em;
+    }
+
+    .discover-store-badge {
+      background: rgba(11, 13, 18, 0.84);
+      color: #F5F6F8;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-transform: uppercase;
+    }
+
+    .discover-store-badge.is-other {
+      color: #9AF3C5;
+      border-color: rgba(143, 228, 186, 0.35);
+    }
+
+    .discover-cat-badge {
+      background: rgba(11, 13, 18, 0.84);
+      color: #F4BC82;
+      border: 1px solid rgba(244, 180, 106, 0.3);
+    }
+
+    .discover-demo-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(11, 13, 18, 0.8);
+      color: #C6CCD9;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 9.2px;
+      pointer-events: none;
+    }
+
+    .discover-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .discover-card-title {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.22;
+      font-weight: 850;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .discover-card-desc {
+      margin: 0;
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: #B8C0CF;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .discover-card-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .discover-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .discover-price {
+      font-size: 22px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .discover-old-price {
+      font-size: 12px;
+      color: #8C95A8;
+      text-decoration: line-through;
+    }
+
+    .discover-rating {
+      font-size: 11px;
+      font-weight: 750;
+      color: #C6CCD9;
+      white-space: nowrap;
+    }
+
+    .discover-card-note {
+      margin: 2px 0 0;
+      font-size: 9.8px;
+      line-height: 1.35;
+      color: #8C95A8;
+    }
+
+    .discover-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .discover-actions[hidden],
+    .discover-footer[hidden],
+    .discover-summary[hidden] {
+      display: none;
+    }
+
+    .discover-action-btn {
+      min-height: 54px;
+      border-radius: 16px;
+      border: 1px solid #3A4254;
+      background: #1E222B;
+      color: #F5F6F8;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 850;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .discover-action-btn.is-like {
+      background: #F4B46A;
+      border-color: #F4B46A;
+      color: #111215;
+    }
+
+    .discover-action-btn:active {
+      transform: scale(0.985);
+    }
+
+    .discover-action-btn:focus-visible,
+    .discover-icon-btn:focus-visible,
+    .discover-link-btn:focus-visible,
+    .discover-summary-open:focus-visible {
+      outline: 2px solid #8FE4BA;
+      outline-offset: 2px;
+    }
+
+    .discover-action-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .discover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .discover-link-btn {
+      min-height: 38px;
+      padding: 8px 11px;
+      border: 1px solid #353C4B;
+      border-radius: 10px;
+      background: #161A22;
+      color: #D6DCE8;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .discover-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .discover-summary-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 850;
+      color: #FFFFFF;
+    }
+
+    .discover-summary-sub {
+      margin: 0 0 2px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #A7AEBD;
+    }
+
+    .discover-summary-empty {
+      margin: 0;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px dashed #353C4B;
+      background: #12141A;
+      color: #C6CCD9;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .discover-summary-group {
+      padding: 10px;
+      border: 1px solid #262B36;
+      border-radius: 14px;
+      background: #12141A;
+    }
+
+    .discover-summary-group-title {
+      margin-bottom: 8px;
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #F4BC82;
+    }
+
+    .discover-summary-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .discover-summary-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .discover-summary-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #1B1F27;
+      flex-shrink: 0;
+    }
+
+    .discover-summary-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .discover-summary-name {
+      font-size: 11.5px;
+      font-weight: 750;
+      color: #F5F6F8;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .discover-summary-meta {
+      margin-top: 2px;
+      font-size: 10px;
+      color: #8C95A8;
+    }
+
+    .discover-summary-open {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid #3A4254;
+      background: #1E222B;
+      color: #F5F6F8;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .discover-summary-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .discover-summary-actions .discover-link-btn {
+      flex: 1;
+      min-width: 120px;
+      min-height: 44px;
+      font-size: 11.5px;
+    }
+
+    @media (max-width: 420px) {
+      .discover-card-title {
+        font-size: 15.5px;
+      }
+
+      .discover-price {
+        font-size: 20px;
+      }
+
+      .discover-action-btn {
+        min-height: 50px;
+        font-size: 11.5px;
+      }
+
+      .discover-inner {
+        gap: 8px;
+      }
+    }
+
     .fab-badge {
       position: absolute;
       top: -3px;
@@ -4283,6 +4774,7 @@
 
     <!-- Barra Muri Tematici + pillola stato catalogo -->
     <div class="hud-themes" id="themeBar" role="toolbar" aria-label="Muri tematici e stato catalogo">
+      <button id="discoverHudBtn" class="motion-pill search-hud-btn discover-hud-btn" type="button" aria-label="Scopri: una card alla volta" title="Scopri: una card alla volta, mi piace / non mi piace"><span aria-hidden="true">✦</span><span>Scopri</span></button>
       <button id="statusPillBtn" class="status-pill" type="button" aria-expanded="false" aria-controls="catalogInfoBox" title="Info catalogo">
         <span class="status-dot" aria-hidden="true">●</span>
         <span id="statusPillText">60/60 attivi</span>
@@ -4626,6 +5118,38 @@
         </div>
         <p class="brief-policy">Campi separati: i risultati Amazon restano nel muro Amazon, gli altri nel loro muro. Nessun prezzo affiancato o confrontato tra store.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Modalità Scopri: una card alla volta, mi piace / non mi piace -->
+  <section id="discoverPanel" class="discover-panel" hidden aria-label="Modalità Scopri: una card alla volta">
+    <div class="discover-inner">
+      <div class="discover-head">
+        <div>
+          <div class="discover-title">Scopri</div>
+          <div id="discoverSub" class="discover-sub">Una card alla volta · il muro impara i tuoi gusti</div>
+        </div>
+        <div class="discover-head-actions">
+          <button id="discoverUndoBtn" class="discover-icon-btn" type="button" aria-label="Annulla ultima scelta" title="Annulla ultima scelta" disabled>↶</button>
+          <button id="discoverCloseBtn" class="discover-icon-btn" type="button" aria-label="Chiudi Scopri" title="Chiudi Scopri">✕</button>
+        </div>
+      </div>
+      <div class="discover-progress-row">
+        <div class="discover-progress-track" aria-hidden="true"><div id="discoverProgressBar" class="discover-progress-fill"></div></div>
+        <div id="discoverProgressText" class="discover-progress-text" role="status" aria-live="polite">0 di 0</div>
+      </div>
+      <div id="discoverStage" class="discover-stage">
+        <article id="discoverCard" class="discover-card" tabindex="0" aria-label="Card prodotto"></article>
+      </div>
+      <div id="discoverActions" class="discover-actions">
+        <button id="discoverDislikeBtn" class="discover-action-btn is-dislike" type="button" aria-label="Non mi interessa"><span class="discover-action-icon" aria-hidden="true">✕</span><span>Non mi interessa</span></button>
+        <button id="discoverLikeBtn" class="discover-action-btn is-like" type="button" aria-label="Mi piace"><span class="discover-action-icon" aria-hidden="true">♥</span><span>Mi piace</span></button>
+      </div>
+      <div id="discoverFooter" class="discover-footer">
+        <button id="discoverOpenSheetBtn" class="discover-link-btn" type="button">Apri scheda completa</button>
+        <button id="discoverFinishBtn" class="discover-link-btn" type="button">Vedi i preferiti</button>
+      </div>
+      <div id="discoverSummary" class="discover-summary" hidden></div>
     </div>
   </section>
 
@@ -9096,6 +9620,7 @@
         selectedIds: [],
         compareOpen: false,
         briefOpen: false,
+        discoverOpen: false,
         lastTime: performance.now()
       };
 
@@ -10225,6 +10750,7 @@
             !state.selectMode &&
             !state.compareOpen &&
             !state.briefOpen &&
+            !state.discoverOpen &&
             state.mode === "IDLE" &&
             !state.sheetOpen &&
             !state.listViewOpen &&
@@ -11811,6 +12337,488 @@
       if (briefAmazonBtn) briefAmazonBtn.addEventListener("click", function () { runBriefSearch("amazon"); });
       if (briefOtherBtn) briefOtherBtn.addEventListener("click", function () { runBriefSearch("other"); });
 
+      /* =========================================================================
+         MODALITÀ SCOPRI: UNA CARD ALLA VOLTA, MI PIACE / NON MI PIACE
+         ========================================================================= */
+      const DISCOVER_PREFS_KEY = "kinetic_reel_discover_v1";
+      const discoverPanel = document.getElementById("discoverPanel");
+      const discoverHudBtn = document.getElementById("discoverHudBtn");
+      const discoverSub = document.getElementById("discoverSub");
+      const discoverUndoBtn = document.getElementById("discoverUndoBtn");
+      const discoverCloseBtn = document.getElementById("discoverCloseBtn");
+      const discoverProgressBar = document.getElementById("discoverProgressBar");
+      const discoverProgressText = document.getElementById("discoverProgressText");
+      const discoverStage = document.getElementById("discoverStage");
+      const discoverCard = document.getElementById("discoverCard");
+      const discoverActions = document.getElementById("discoverActions");
+      const discoverDislikeBtn = document.getElementById("discoverDislikeBtn");
+      const discoverLikeBtn = document.getElementById("discoverLikeBtn");
+      const discoverFooter = document.getElementById("discoverFooter");
+      const discoverOpenSheetBtn = document.getElementById("discoverOpenSheetBtn");
+      const discoverFinishBtn = document.getElementById("discoverFinishBtn");
+      const discoverSummary = document.getElementById("discoverSummary");
+      let discoverPrefs = { likedIds: [], dislikedIds: [], categoryScores: {} };
+      try {
+        const rawDiscoverPrefs = localStorage.getItem(DISCOVER_PREFS_KEY);
+        const parsedDiscoverPrefs = rawDiscoverPrefs ? JSON.parse(rawDiscoverPrefs) : null;
+        if (parsedDiscoverPrefs && typeof parsedDiscoverPrefs === "object") {
+          discoverPrefs.likedIds = Array.isArray(parsedDiscoverPrefs.likedIds) ? parsedDiscoverPrefs.likedIds.slice(-400) : [];
+          discoverPrefs.dislikedIds = Array.isArray(parsedDiscoverPrefs.dislikedIds) ? parsedDiscoverPrefs.dislikedIds.slice(-800) : [];
+          discoverPrefs.categoryScores = parsedDiscoverPrefs.categoryScores && typeof parsedDiscoverPrefs.categoryScores === "object" ? parsedDiscoverPrefs.categoryScores : {};
+        }
+      } catch (_) {}
+      const discoverState = { open: false, queue: [], index: 0, history: [], animating: false, sourceLabel: "" };
+      let discoverDrag = null;
+
+      function saveDiscoverPrefs() {
+        try { localStorage.setItem(DISCOVER_PREFS_KEY, JSON.stringify(discoverPrefs)); } catch (_) {}
+      }
+
+      function getDiscoverCategoryScore(category) {
+        return Number(discoverPrefs.categoryScores[category]) || 0;
+      }
+
+      function getDiscoverCandidates() {
+        let base = null;
+        let sourceLabel = "Tutto il muro";
+        if (heroSearchActive) {
+          const matches = getWallHeroMatches();
+          if (matches.length) {
+            base = matches.slice();
+            const q = wallHeroInput ? wallHeroInput.value.trim() : "";
+            sourceLabel = q ? "Dalla ricerca «" + q + "»" : "Dalla ricerca attiva";
+          }
+        }
+        if (!base) {
+          const theme = WALL_THEMES.filter(function (t) { return t.key === activeThemeKey; })[0] || WALL_THEMES[0];
+          const list = getThemeProducts(theme);
+          base = list.length ? list.slice() : PRODUCTS.slice();
+          sourceLabel = theme.key === "all" ? "Tutto il muro" : formatThemeLabel(theme, base.length);
+        }
+        const order = new Map();
+        base.forEach(function (p, i) { order.set(p.id, i); });
+        let pool = base.filter(function (p) {
+          return discoverPrefs.dislikedIds.indexOf(p.id) === -1 && discoverPrefs.likedIds.indexOf(p.id) === -1;
+        });
+        if (!pool.length) {
+          pool = base.filter(function (p) { return discoverPrefs.dislikedIds.indexOf(p.id) === -1; });
+        }
+        if (!pool.length) pool = base.slice();
+        pool.sort(function (a, b) {
+          const diff = getDiscoverCategoryScore(b.category) - getDiscoverCategoryScore(a.category);
+          if (diff !== 0) return diff;
+          return (order.get(a.id) || 0) - (order.get(b.id) || 0);
+        });
+        return { list: pool, sourceLabel: sourceLabel };
+      }
+
+      function updateDiscoverProgress() {
+        const total = discoverState.queue.length;
+        const done = Math.min(discoverState.index, total);
+        if (discoverProgressBar) discoverProgressBar.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+        if (discoverProgressText) {
+          discoverProgressText.textContent = total
+            ? (done >= total ? "Preferiti" : ((done + 1) + " di " + total))
+            : "Nessuna card";
+        }
+        if (discoverUndoBtn) discoverUndoBtn.disabled = discoverState.history.length === 0 || discoverState.animating;
+      }
+
+      function renderDiscoverCard() {
+        if (!discoverPanel || !discoverCard) return;
+        if (discoverState.index >= discoverState.queue.length) {
+          showDiscoverSummary();
+          return;
+        }
+        const p = discoverState.queue[discoverState.index];
+        if (!p) {
+          showDiscoverSummary();
+          return;
+        }
+        discoverState.animating = false;
+        if (discoverSummary) {
+          discoverSummary.hidden = true;
+          discoverSummary.innerHTML = "";
+        }
+        if (discoverStage) discoverStage.hidden = false;
+        if (discoverActions) discoverActions.hidden = false;
+        if (discoverFooter) discoverFooter.hidden = false;
+        discoverCard.style.transition = "";
+        discoverCard.style.transform = "";
+        discoverCard.style.opacity = "1";
+        discoverCard.innerHTML = "";
+        discoverCard.setAttribute("aria-label", p.shortTitle + " · " + getStoreLabel(p));
+
+        const api = getApiData(p);
+        const media = document.createElement("div");
+        media.className = "discover-media";
+        const img = document.createElement("img");
+        img.src = p.image;
+        img.alt = "";
+        img.loading = "eager";
+        img.decoding = "async";
+        media.appendChild(img);
+        const top = document.createElement("div");
+        top.className = "discover-media-top";
+        const storeBadge = document.createElement("span");
+        storeBadge.className = "discover-store-badge" + (isOtherStore(p) ? " is-other" : "");
+        storeBadge.textContent = getStoreLabel(p);
+        top.appendChild(storeBadge);
+        const catBadge = document.createElement("span");
+        catBadge.className = "discover-cat-badge";
+        catBadge.textContent = p.category;
+        top.appendChild(catBadge);
+        media.appendChild(top);
+        const demo = document.createElement("span");
+        demo.className = "discover-demo-badge";
+        demo.textContent = "FOTO DEMO · DATI SIMULATI";
+        media.appendChild(demo);
+
+        const body = document.createElement("div");
+        body.className = "discover-body";
+        const title = document.createElement("h2");
+        title.className = "discover-card-title";
+        title.textContent = p.shortTitle;
+        body.appendChild(title);
+        const desc = document.createElement("p");
+        desc.className = "discover-card-desc";
+        desc.textContent = p.description || p.quote || p.hook || "";
+        body.appendChild(desc);
+        const meta = document.createElement("div");
+        meta.className = "discover-card-meta";
+        const priceWrap = document.createElement("div");
+        priceWrap.className = "discover-price-wrap";
+        const price = document.createElement("span");
+        price.className = "discover-price";
+        price.textContent = api ? formatEuro(api.price) : "—";
+        priceWrap.appendChild(price);
+        if (api && api.oldPrice && api.oldPrice > api.price) {
+          const old = document.createElement("span");
+          old.className = "discover-old-price";
+          old.textContent = formatEuro(api.oldPrice);
+          priceWrap.appendChild(old);
+        }
+        const disc = getDiscountBadge(p);
+        if (disc) {
+          const discTag = document.createElement("span");
+          discTag.className = "compare-tag is-disc";
+          discTag.textContent = disc;
+          priceWrap.appendChild(discTag);
+        }
+        meta.appendChild(priceWrap);
+        if (api) {
+          const rating = document.createElement("span");
+          rating.className = "discover-rating";
+          rating.textContent = "★ " + api.rating + " (" + api.reviews + ")";
+          meta.appendChild(rating);
+        }
+        body.appendChild(meta);
+        const note = document.createElement("p");
+        note.className = "discover-card-note";
+        note.textContent = "Scheda demo · dati simulati · nessun link affiliato attivo";
+        body.appendChild(note);
+
+        discoverCard.appendChild(media);
+        discoverCard.appendChild(body);
+        updateDiscoverProgress();
+      }
+
+      function sortDiscoverQueueFromCurrent() {
+        const start = discoverState.index + 1;
+        if (start >= discoverState.queue.length) return;
+        const tail = discoverState.queue.slice(start);
+        const order = new Map();
+        tail.forEach(function (p, i) { order.set(p.id, i); });
+        tail.sort(function (a, b) {
+          const diff = getDiscoverCategoryScore(b.category) - getDiscoverCategoryScore(a.category);
+          if (diff !== 0) return diff;
+          return (order.get(a.id) || 0) - (order.get(b.id) || 0);
+        });
+        discoverState.queue = discoverState.queue.slice(0, start).concat(tail);
+      }
+
+      function chooseDiscover(liked) {
+        if (!state.discoverOpen || discoverState.animating) return;
+        if (!discoverPanel || discoverPanel.hidden) return;
+        const p = discoverState.queue[discoverState.index];
+        if (!p) return;
+        discoverState.animating = true;
+        const prevScore = getDiscoverCategoryScore(p.category);
+        let addedWatch = false;
+        if (liked) {
+          if (discoverPrefs.likedIds.indexOf(p.id) === -1) discoverPrefs.likedIds.push(p.id);
+          const didx = discoverPrefs.dislikedIds.indexOf(p.id);
+          if (didx !== -1) discoverPrefs.dislikedIds.splice(didx, 1);
+          discoverPrefs.categoryScores[p.category] = prevScore + 1;
+          if (!isProductWatched(p)) {
+            watchlistData[p.id] = {};
+            saveWatchlistData();
+            afterWatchlistChange();
+            addedWatch = true;
+          }
+        } else {
+          if (discoverPrefs.dislikedIds.indexOf(p.id) === -1) discoverPrefs.dislikedIds.push(p.id);
+          const lidx = discoverPrefs.likedIds.indexOf(p.id);
+          if (lidx !== -1) discoverPrefs.likedIds.splice(lidx, 1);
+          discoverPrefs.categoryScores[p.category] = prevScore - 0.35;
+        }
+        if (discoverPrefs.likedIds.length > 400) discoverPrefs.likedIds = discoverPrefs.likedIds.slice(-400);
+        if (discoverPrefs.dislikedIds.length > 800) discoverPrefs.dislikedIds = discoverPrefs.dislikedIds.slice(-800);
+        discoverState.history.push({ index: discoverState.index, id: p.id, liked: liked, category: p.category, prevScore: prevScore, addedWatch: addedWatch });
+        saveDiscoverPrefs();
+        if (liked) sortDiscoverQueueFromCurrent();
+        if (discoverUndoBtn) discoverUndoBtn.disabled = true;
+        safeVibrate(liked ? 10 : 6);
+        if (liked) soundEngine.tick(0.55);
+        else soundEngine.clack(0.5, false);
+        if (discoverCard) {
+          const dir = liked ? 1 : -1;
+          discoverCard.style.transition = "transform 0.18s ease, opacity 0.18s ease";
+          discoverCard.style.transform = "translateX(" + (dir * 140) + "px) rotate(" + (dir * 5) + "deg)";
+          discoverCard.style.opacity = "0";
+        }
+        setTimeout(function () {
+          if (!discoverState.open) return;
+          discoverState.animating = false;
+          discoverState.index++;
+          if (discoverState.index >= discoverState.queue.length) showDiscoverSummary();
+          else renderDiscoverCard();
+        }, 180);
+      }
+
+      function undoDiscoverChoice() {
+        if (!state.discoverOpen || discoverState.animating) return;
+        const last = discoverState.history.pop();
+        if (!last) return;
+        if (last.liked) {
+          const lidx = discoverPrefs.likedIds.indexOf(last.id);
+          if (lidx !== -1) discoverPrefs.likedIds.splice(lidx, 1);
+          if (last.addedWatch && watchlistData[last.id]) {
+            delete watchlistData[last.id];
+            saveWatchlistData();
+            afterWatchlistChange();
+          }
+        } else {
+          const didx = discoverPrefs.dislikedIds.indexOf(last.id);
+          if (didx !== -1) discoverPrefs.dislikedIds.splice(didx, 1);
+        }
+        discoverPrefs.categoryScores[last.category] = last.prevScore;
+        saveDiscoverPrefs();
+        discoverState.index = last.index;
+        discoverState.animating = false;
+        renderDiscoverCard();
+        safeVibrate(6);
+        soundEngine.tick(0.4);
+      }
+
+      function showDiscoverSummary() {
+        if (!discoverSummary || !discoverPanel) return;
+        discoverState.animating = false;
+        if (discoverStage) discoverStage.hidden = true;
+        if (discoverActions) discoverActions.hidden = true;
+        if (discoverFooter) discoverFooter.hidden = true;
+        if (discoverProgressBar) discoverProgressBar.style.width = "100%";
+        if (discoverProgressText) discoverProgressText.textContent = "Preferiti";
+        if (discoverUndoBtn) discoverUndoBtn.disabled = discoverState.history.length === 0;
+        discoverSummary.hidden = false;
+        discoverSummary.innerHTML = "";
+
+        const title = document.createElement("h2");
+        title.className = "discover-summary-title";
+        title.textContent = "I tuoi preferiti";
+        discoverSummary.appendChild(title);
+        const sub = document.createElement("p");
+        sub.className = "discover-summary-sub";
+        sub.textContent = "Salvati solo su questo dispositivo, separati per store. Nessun confronto prezzi tra store.";
+        discoverSummary.appendChild(sub);
+
+        const liked = discoverPrefs.likedIds.map(function (id) { return PROD_BY_ID[id]; }).filter(Boolean).slice().reverse();
+        if (!liked.length) {
+          const empty = document.createElement("p");
+          empty.className = "discover-summary-empty";
+          empty.textContent = "Nessun mi piace per ora. Torna alle card e tocca ♥ Mi piace per salvare i prodotti qui.";
+          discoverSummary.appendChild(empty);
+        } else {
+          const groups = [
+            { label: "Amazon", items: liked.filter(function (p) { return !isOtherStore(p); }) },
+            { label: "Altri negozi demo", items: liked.filter(function (p) { return isOtherStore(p); }) }
+          ];
+          groups.forEach(function (group) {
+            if (!group.items.length) return;
+            const groupEl = document.createElement("div");
+            groupEl.className = "discover-summary-group";
+            const groupTitle = document.createElement("div");
+            groupTitle.className = "discover-summary-group-title";
+            groupTitle.textContent = group.label;
+            groupEl.appendChild(groupTitle);
+            group.items.slice(0, 30).forEach(function (p) {
+              const row = document.createElement("div");
+              row.className = "discover-summary-item";
+              const im = document.createElement("img");
+              im.className = "discover-summary-thumb";
+              im.src = p.image;
+              im.alt = "";
+              im.loading = "lazy";
+              row.appendChild(im);
+              const info = document.createElement("div");
+              info.className = "discover-summary-info";
+              const nm = document.createElement("div");
+              nm.className = "discover-summary-name";
+              nm.textContent = p.shortTitle;
+              info.appendChild(nm);
+              const api = getApiData(p);
+              const meta = document.createElement("div");
+              meta.className = "discover-summary-meta";
+              meta.textContent = p.category + (api ? " · " + formatEuro(api.price) : "");
+              info.appendChild(meta);
+              row.appendChild(info);
+              const openBtn = document.createElement("button");
+              openBtn.type = "button";
+              openBtn.className = "discover-summary-open";
+              openBtn.textContent = "Apri";
+              openBtn.addEventListener("click", function () { openProductSheet(p); });
+              row.appendChild(openBtn);
+              groupEl.appendChild(row);
+            });
+            discoverSummary.appendChild(groupEl);
+          });
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "discover-summary-actions";
+        if (discoverState.index < discoverState.queue.length) {
+          const cont = document.createElement("button");
+          cont.type = "button";
+          cont.className = "discover-link-btn";
+          cont.textContent = "Continua a scoprire";
+          cont.addEventListener("click", function () {
+            if (discoverSummary) { discoverSummary.hidden = true; discoverSummary.innerHTML = ""; }
+            if (discoverStage) discoverStage.hidden = false;
+            if (discoverActions) discoverActions.hidden = false;
+            if (discoverFooter) discoverFooter.hidden = false;
+            renderDiscoverCard();
+          });
+          actions.appendChild(cont);
+        }
+        const restart = document.createElement("button");
+        restart.type = "button";
+        restart.className = "discover-link-btn";
+        restart.textContent = "Ricomincia";
+        restart.addEventListener("click", function () { openDiscoverMode(); });
+        actions.appendChild(restart);
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "discover-link-btn";
+        back.textContent = "Torna al muro";
+        back.addEventListener("click", closeDiscoverMode);
+        actions.appendChild(back);
+        discoverSummary.appendChild(actions);
+        discoverPanel.scrollTop = 0;
+      }
+
+      function openDiscoverMode() {
+        if (!discoverPanel) return;
+        const candidates = getDiscoverCandidates();
+        if (state.sheetOpen) closeProductSheet(false);
+        if (state.listViewOpen) setListViewOpen(false);
+        if (state.compareOpen) closeComparePanel();
+        if (briefPanel && !briefPanel.hidden) closeBriefPanel();
+        if (state.selectMode) setSelectMode(false);
+        if (profilePanel && !profilePanel.hidden) closeProfilePanel();
+        if (legalPanel && !legalPanel.hidden) closeLegalPanel();
+        if (heroSearchOpen) {
+          if (heroSearchActive) collapseWallHeroSearch();
+          else closeWallHeroSearch(false);
+        }
+        discoverState.queue = candidates.list;
+        discoverState.index = 0;
+        discoverState.history = [];
+        discoverState.animating = false;
+        discoverState.open = true;
+        discoverState.sourceLabel = candidates.sourceLabel;
+        if (discoverSub) discoverSub.textContent = candidates.sourceLabel + " · una card alla volta";
+        state.discoverOpen = true;
+        discoverPanel.hidden = false;
+        discoverPanel.scrollTop = 0;
+        renderDiscoverCard();
+        updateDiscoverProgress();
+        safeVibrate(8);
+        soundEngine.tick(0.5);
+      }
+
+      function closeDiscoverMode() {
+        if (!discoverPanel || discoverPanel.hidden) {
+          state.discoverOpen = false;
+          discoverState.open = false;
+          return;
+        }
+        discoverPanel.hidden = true;
+        state.discoverOpen = false;
+        discoverState.open = false;
+        discoverState.animating = false;
+        discoverDrag = null;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 1200);
+        needsRedraw = true;
+        safeVibrate(6);
+        soundEngine.tick(0.4);
+      }
+
+      function setupDiscoverGestures() {
+        if (!discoverCard) return;
+        discoverCard.addEventListener("pointerdown", function (e) {
+          if (!state.discoverOpen || discoverState.animating || state.sheetOpen) return;
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          discoverDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+          try { discoverCard.setPointerCapture(e.pointerId); } catch (_) {}
+          discoverCard.style.transition = "none";
+        });
+        discoverCard.addEventListener("pointermove", function (e) {
+          if (!discoverDrag || e.pointerId !== discoverDrag.id) return;
+          const dx = e.clientX - discoverDrag.x;
+          const dy = e.clientY - discoverDrag.y;
+          discoverDrag.dx = dx;
+          discoverDrag.dy = dy;
+          if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+            if (e.cancelable) e.preventDefault();
+            const rot = Math.max(-8, Math.min(8, dx * 0.04));
+            discoverCard.style.transform = "translateX(" + dx + "px) rotate(" + rot + "deg)";
+            discoverCard.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 420));
+          }
+        });
+        function finishDiscoverDrag(e) {
+          if (!discoverDrag || (e && e.pointerId !== undefined && e.pointerId !== discoverDrag.id)) return;
+          const dx = discoverDrag.dx || 0;
+          const pointerId = discoverDrag.id;
+          discoverDrag = null;
+          try { discoverCard.releasePointerCapture(pointerId); } catch (_) {}
+          if (!discoverCard) return;
+          discoverCard.style.transition = "transform 0.2s ease, opacity 0.2s ease";
+          if (Math.abs(dx) > 70) {
+            chooseDiscover(dx > 0);
+          } else {
+            discoverCard.style.transform = "";
+            discoverCard.style.opacity = "1";
+            setTimeout(function () {
+              if (discoverCard && !discoverState.animating) discoverCard.style.transition = "";
+            }, 220);
+          }
+        }
+        discoverCard.addEventListener("pointerup", finishDiscoverDrag);
+        discoverCard.addEventListener("pointercancel", finishDiscoverDrag);
+      }
+
+      if (discoverHudBtn) discoverHudBtn.addEventListener("click", function () { openDiscoverMode(); });
+      if (discoverCloseBtn) discoverCloseBtn.addEventListener("click", closeDiscoverMode);
+      if (discoverUndoBtn) discoverUndoBtn.addEventListener("click", undoDiscoverChoice);
+      if (discoverDislikeBtn) discoverDislikeBtn.addEventListener("click", function () { chooseDiscover(false); });
+      if (discoverLikeBtn) discoverLikeBtn.addEventListener("click", function () { chooseDiscover(true); });
+      if (discoverFinishBtn) discoverFinishBtn.addEventListener("click", function () { showDiscoverSummary(); });
+      if (discoverOpenSheetBtn) discoverOpenSheetBtn.addEventListener("click", function () {
+        const p = discoverState.queue[discoverState.index];
+        if (p) openProductSheet(p);
+      });
+      setupDiscoverGestures();
+
       // Gesto verticale nel Confronto (vista Tensore): su/giù cambia criterio con rotazione 3D
       if (comparePanel) {
         comparePanel.addEventListener("pointerdown", function (e) {
@@ -12215,6 +13223,7 @@
           '<li><strong>Zoom:</strong> pizzica con due dita, <kbd>Ctrl</kbd>+rotella, pulsanti <kbd>+</kbd>/<kbd>−</kbd> o tasti <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd>.</li>' +
           '<li><strong>Scheda prodotto:</strong> tocca una card; scorri a sinistra/destra (o frecce <kbd>←</kbd> <kbd>→</kbd>) per cambiare prodotto; giù dall\'header, <kbd>Esc</kbd> o tocco fuori per chiudere.</li>' +
           '<li><strong>Ricerca sul muro:</strong> scrivi nel campo in alto (o tasto <kbd>/</kbd>): il muro si muove tra i risultati. Premi <kbd>Invio</kbd> per nascondere la barra e vedere il muro libero; fai <strong>doppio tap</strong> sul muro per riaprirla. <strong>☰ Elenco</strong> apre l’elenco completo con filtri Tema, Categoria e Ordinamento.</li>' +
+          '<li><strong>Scopri:</strong> tocca <strong>Scopri</strong> nell’HUD per vedere una card alla volta. Scorri a destra (o <kbd>→</kbd>) per <strong>Mi piace</strong> — il prodotto viene salvato nei Preferiti — e a sinistra (o <kbd>←</kbd>) per <strong>Non mi interessa</strong>. <kbd>Z</kbd> annulla l’ultima scelta.</li>' +
           '<li><strong>Confronto:</strong> attiva <strong>Seleziona</strong> e scegli due o più card. Stesso store: confronto diretto. Store diversi: si apre <strong>Porta il bisogno</strong>, per cercare la stessa esigenza separatamente su Amazon o negli altri negozi demo, senza confronto prezzi tra store.</li>' +
           '<li><strong>Community demo:</strong> ✅ utile, 👍 lo consiglio, ⚠️ non fa per me; i feedback restano solo su questo dispositivo.</li>' +
           '</ul>';
@@ -12736,6 +13745,7 @@
         if (state.listViewOpen) setListViewOpen(false);
         if (state.compareOpen) closeComparePanel();
         if (briefPanel && !briefPanel.hidden) closeBriefPanel();
+        if (state.discoverOpen) closeDiscoverMode();
         if (profilePanel && !profilePanel.hidden) closeProfilePanel();
         if (legalPanel && !legalPanel.hidden) closeLegalPanel();
         cancelCollapsedTap(true);
@@ -13594,6 +14604,7 @@
         if (state.listViewOpen === open) return;
         if (open && (heroSearchOpen || heroSearchCollapsed)) closeWallHeroSearch(true);
         if (open && briefPanel && !briefPanel.hidden) closeBriefPanel();
+        if (open && state.discoverOpen) closeDiscoverMode();
         if (open) {
           ensureProductListBuilt();
           if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
@@ -14195,6 +15206,29 @@
         if (e.key === "Escape" && state.briefOpen) {
           e.preventDefault();
           closeBriefPanel();
+          return;
+        }
+        if (state.discoverOpen && !state.sheetOpen) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeDiscoverMode();
+            return;
+          }
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            chooseDiscover(false);
+            return;
+          }
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            chooseDiscover(true);
+            return;
+          }
+          if (e.key === "Backspace" || e.key === "z" || e.key === "Z") {
+            e.preventDefault();
+            undoDiscoverChoice();
+            return;
+          }
           return;
         }
         if (heroSearchCollapsed && e.key === "Escape") {
