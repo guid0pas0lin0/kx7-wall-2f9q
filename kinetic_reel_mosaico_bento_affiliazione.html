@@ -9330,6 +9330,10 @@
       function beginOneFinger(x, y) {
         if (soundEngine.enabled) soundEngine.ensure();
         needsRedraw = true;
+        if (pendingCollapsedTapTimer) {
+          clearTimeout(pendingCollapsedTapTimer);
+          pendingCollapsedTapTimer = null;
+        }
         const now = performance.now();
 
         state.downX = x;
@@ -9409,6 +9413,7 @@
         // Soglia booleana di soli 7px per distinguere Tap da Drag senza salti di coordinate
         if (!state.hasMoved && (Math.hypot(state.netDx, state.netDy) >= 7 || state.dragDist >= 7)) {
           state.hasMoved = true;
+          cancelCollapsedTap(true);
           if (state.caughtInFlight) {
             // Se dopo il freno al volo l'utente continua a trascinare, passa subito in DRAG 1:1 fluido
             state.caughtInFlight = false;
@@ -9556,6 +9561,7 @@
         if (soundEngine.enabled) soundEngine.ensure();
 
         if (e.touches.length >= 2) {
+          cancelCollapsedTap(true);
           if (state.mode === "SLOT_RUN") {
             consolidateSlotReelsToWall(true);
           }
@@ -9852,7 +9858,45 @@
         openProductSheet(product);
       }
 
+      let pendingCollapsedTapTimer = null;
+      let pendingCollapsedTapAt = 0;
+      let pendingCollapsedTapX = 0;
+      let pendingCollapsedTapY = 0;
+
+      function cancelCollapsedTap(resetLast) {
+        if (pendingCollapsedTapTimer) {
+          clearTimeout(pendingCollapsedTapTimer);
+          pendingCollapsedTapTimer = null;
+        }
+        if (resetLast) pendingCollapsedTapAt = 0;
+      }
+
       function handleTapOnCanvas(clientX, clientY) {
+        // Dopo Invio la barra di ricerca sparisce: un doppio tap sul muro la riapre.
+        // Il singolo tap viene ritardato di poco per distinguerlo dal doppio tap.
+        if (heroSearchCollapsed) {
+          const now = performance.now();
+          if (pendingCollapsedTapAt && now - pendingCollapsedTapAt < 300 &&
+              Math.hypot(clientX - pendingCollapsedTapX, clientY - pendingCollapsedTapY) < 48) {
+            cancelCollapsedTap(true);
+            revealCollapsedWallHeroSearch();
+            return;
+          }
+          cancelCollapsedTap(true);
+          pendingCollapsedTapAt = now;
+          pendingCollapsedTapX = clientX;
+          pendingCollapsedTapY = clientY;
+          pendingCollapsedTapTimer = setTimeout(function () {
+            pendingCollapsedTapTimer = null;
+            pendingCollapsedTapAt = 0;
+            performCanvasTap(clientX, clientY);
+          }, 300);
+          return;
+        }
+        performCanvasTap(clientX, clientY);
+      }
+
+      function performCanvasTap(clientX, clientY) {
         const z = Math.max(0.3, state.zoom);
         const worldX = state.camX + (clientX - viewW * 0.5) / z;
         const worldY = state.camY + (clientY - viewH * 0.5) / z;
@@ -11841,7 +11885,7 @@
           if (idx === -1) idx = 0;
           wallSortKey = WALL_SORT_OPTIONS[(idx + 1) % WALL_SORT_OPTIONS.length].key;
           updateAxisIndicatorUI();
-          if (heroSearchOpen) closeWallHeroSearch(true);
+          if (heroSearchOpen || heroSearchCollapsed) closeWallHeroSearch(true);
           if (activeThemeKey && WALL_THEMES.some(function (t) { return t.key === activeThemeKey; })) {
             applyTheme(activeThemeKey, true);
           }
@@ -11870,6 +11914,7 @@
       const topHudEl = document.getElementById("topHud");
       let heroSearchOpen = false;
       let heroSearchActive = false;
+      let heroSearchCollapsed = false;
       let heroStoreFilter = "all";
       let heroWallFiltered = false;
       let heroLastMatchesKey = "";
@@ -11906,7 +11951,7 @@
           '<li><strong>Muro:</strong> trascina su/giù sul binario; di lato o in diagonale per muoverti in 2D. Lo scorrimento automatico si mette in pausa con <strong>⏸ Pausa auto</strong>.</li>' +
           '<li><strong>Zoom:</strong> pizzica con due dita, <kbd>Ctrl</kbd>+rotella, pulsanti <kbd>+</kbd>/<kbd>−</kbd> o tasti <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd>.</li>' +
           '<li><strong>Scheda prodotto:</strong> tocca una card; scorri a sinistra/destra (o frecce <kbd>←</kbd> <kbd>→</kbd>) per cambiare prodotto; giù dall\'header, <kbd>Esc</kbd> o tocco fuori per chiudere.</li>' +
-          '<li><strong>Ricerca sul muro:</strong> scrivi nel campo in alto (o tasto <kbd>/</kbd>): il muro si muove tra i risultati. <strong>☰ Elenco</strong> apre l’elenco completo con filtri Tema, Categoria e Ordinamento.</li>' +
+          '<li><strong>Ricerca sul muro:</strong> scrivi nel campo in alto (o tasto <kbd>/</kbd>): il muro si muove tra i risultati. Premi <kbd>Invio</kbd> per nascondere la barra e vedere il muro libero; fai <strong>doppio tap</strong> sul muro per riaprirla. <strong>☰ Elenco</strong> apre l’elenco completo con filtri Tema, Categoria e Ordinamento.</li>' +
           '<li><strong>Community demo:</strong> ✅ utile, 👍 lo consiglio, ⚠️ non fa per me; i feedback restano solo su questo dispositivo.</li>' +
           '</ul>';
         const closeBtn = document.createElement("button");
@@ -12083,7 +12128,7 @@
           btn.setAttribute("aria-pressed", theme.key === activeThemeKey ? "true" : "false");
           btn.textContent = formatThemeLabel(theme, list.length);
           btn.addEventListener("click", function () {
-            if (heroSearchOpen) closeWallHeroSearch(true);
+            if (heroSearchOpen || heroSearchCollapsed) closeWallHeroSearch(true);
             applyTheme(theme.key);
           });
           themePillsHost.appendChild(btn);
@@ -12428,6 +12473,8 @@
         if (state.compareOpen) closeComparePanel();
         if (profilePanel && !profilePanel.hidden) closeProfilePanel();
         if (legalPanel && !legalPanel.hidden) closeLegalPanel();
+        cancelCollapsedTap(true);
+        heroSearchCollapsed = false;
         wallHero.hidden = false;
         heroSearchOpen = true;
         updateHudBottomVar();
@@ -12439,8 +12486,37 @@
         needsRedraw = true;
       }
 
+      // Invio nel campo di ricerca: la barra sparisce, il muro resta filtrato sui risultati.
+      function collapseWallHeroSearch() {
+        if (!wallHero) return;
+        cancelCollapsedTap(true);
+        if (wallHeroSkip) wallHeroSkip.blur();
+        if (wallHeroInput) wallHeroInput.blur();
+        heroSearchOpen = false;
+        heroSearchCollapsed = true;
+        wallHero.hidden = true;
+        needsRedraw = true;
+        if (heroSearchActive) {
+          showSimToast("Ricerca applicata · doppio tap sul muro per riaprire la barra");
+        }
+      }
+
+      // Doppio tap sul muro mentre la ricerca è nascosta: riapre la barra con la query attuale.
+      function revealCollapsedWallHeroSearch() {
+        if (!heroSearchCollapsed) return;
+        openWallHeroSearch(true);
+        if (wallHeroInput) {
+          requestAnimationFrame(function () {
+            try { wallHeroInput.select(); } catch (_) {}
+          });
+        }
+        safeVibrate(8);
+        soundEngine.tick(0.5);
+      }
+
       function closeWallHeroSearch(clearInput) {
         if (!wallHero) return;
+        cancelCollapsedTap(true);
         if (clearInput && wallHeroInput) wallHeroInput.value = "";
         if (wallHeroSkip) wallHeroSkip.blur();
         if (wallHeroInput) wallHeroInput.blur();
@@ -12449,6 +12525,7 @@
         if (wallHeroClear) wallHeroClear.hidden = true;
         if (wallHeroStatus) wallHeroStatus.textContent = "";
         heroSearchActive = false;
+        heroSearchCollapsed = false;
         heroSearchOpen = false;
         wallHero.classList.remove("is-active");
         wallHero.hidden = true;
@@ -12472,6 +12549,7 @@
             } else if (e.key === "Enter") {
               e.preventDefault();
               performWallHeroSearch();
+              collapseWallHeroSearch();
             }
           });
         }
@@ -13249,7 +13327,7 @@
 
       function setListViewOpen(open) {
         if (state.listViewOpen === open) return;
-        if (open && heroSearchOpen) closeWallHeroSearch(true);
+        if (open && (heroSearchOpen || heroSearchCollapsed)) closeWallHeroSearch(true);
         if (open) {
           ensureProductListBuilt();
           if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
@@ -13846,6 +13924,11 @@
         if (e.key === "Escape" && legalPanel && !legalPanel.hidden) {
           e.preventDefault();
           closeLegalPanel();
+          return;
+        }
+        if (heroSearchCollapsed && e.key === "Escape") {
+          e.preventDefault();
+          closeWallHeroSearch(true);
           return;
         }
         if (heroSearchOpen) {
