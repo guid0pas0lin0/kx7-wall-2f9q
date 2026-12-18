@@ -258,7 +258,7 @@
   </style>
 </head>
 <body>
-  <div class="demo-ribbon">Demo · opere pubblico dominio via Art Institute of Chicago Open Access API · nessun link affiliato attivo</div>
+  <div class="demo-ribbon">Demo · opere pubblico dominio · Art Institute of Chicago Open Access · nessun link affiliato attivo</div>
 
   <header class="topbar">
     <div class="brand">
@@ -295,14 +295,14 @@
       <div class="featured">
         <div class="featured-head">
           <div class="featured-title">Muro in vetrina</div>
-          <div class="featured-sub">Opere in pubblico dominio · dati live via Art Institute of Chicago</div>
+          <div class="featured-sub">Selezione demo · opere in pubblico dominio · Art Institute of Chicago</div>
         </div>
         <div id="featuredWall" class="wall compact-wall">
           <div class="loading">Carico il muro in vetrina…</div>
         </div>
       </div>
 
-      <p class="note">Demo: le opere vengono caricate tramite Art Institute of Chicago Open Access API e filtrate per pubblico dominio. Nessuna affiliazione con il museo; crediti e link alla scheda originale sono sempre visibili.</p>
+      <p class="note">Demo: selezione di opere in pubblico dominio recuperate dai dati Art Institute of Chicago Open Access. Nessuna affiliazione con il museo; crediti e link alla scheda originale sono sempre visibili.</p>
     </section>
 
     <section id="resultsView" class="results" aria-label="Risultati della ricerca" hidden>
@@ -329,7 +329,7 @@
       <div id="wall" class="wall"></div>
       <div id="puntoResult" class="punto-result" hidden></div>
 
-      <p class="source-note">Opere e immagini: <a href="https://www.artic.edu/open-access" target="_blank" rel="noopener noreferrer">Art Institute of Chicago — Open Access</a>. Solo opere contrassegnate come pubblico dominio. Dati e immagini possono variare; fai riferimento alla scheda ufficiale del museo.</p>
+      <p class="source-note">Opere e immagini: <a href="https://www.artic.edu/open-access" target="_blank" rel="noopener noreferrer">Art Institute of Chicago — Open Access</a>. Selezione demo di opere contrassegnate come pubblico dominio; crediti e link alla scheda ufficiale sempre visibili.</p>
     </section>
   </main>
 
@@ -420,7 +420,9 @@
         return { original: original, apiQuery: mapped.join(" "), italianTokens: rawTokens };
       }
 
-      function imageUrl(imageId, size) {
+      function imageUrl(item, size) {
+        if (item && item.localImg) return item.localImg;
+        const imageId = item && item.image_id ? item.image_id : "";
         return "https://www.artic.edu/iiif/2/" + imageId + "/full/" + size + ",/0/default.jpg";
       }
 
@@ -440,7 +442,7 @@
         const tokens = String(translated.apiQuery || "").toLowerCase().split(/\s+/).filter(Boolean);
         const stems = tokens.map(function (t) { return (t.length > 4 && t.charAt(t.length - 1) === "s") ? t.slice(0, -1) : t; });
         const found = FALLBACK_ARTWORKS.filter(function (item) {
-          const hay = norm([item.title, item.artist_display, item.medium_display, item.classification_title, item.department_title].join(" "));
+          const hay = norm([item.title, item.artist_display, item.medium_display, item.classification_title, item.department_title, (item.keywords || []).join(" ")].join(" "));
           return stems.some(function (t) { return hay.indexOf(t) !== -1; });
         });
         return found.length ? found : FALLBACK_ARTWORKS.slice();
@@ -448,20 +450,7 @@
 
       async function searchArtworks(rawQuery, limit) {
         const translated = translateQuery(rawQuery);
-        const url = API_BASE + "/artworks/search?q=" + encodeURIComponent(translated.apiQuery) +
-          "&limit=" + (limit || 60) + "&fields=" + encodeURIComponent(FIELDS);
-        try {
-          const response = await fetch(url, { headers: { "Accept": "application/json" } });
-          if (!response.ok) throw new Error("API error " + response.status);
-          const data = await response.json();
-          const items = (data.data || []).filter(function (item) {
-            return item && item.is_public_domain === true && item.image_id && item.title;
-          });
-          if (!items.length) return { translated: translated, items: searchFallback(translated), fallback: true };
-          return { translated: translated, items: items, fallback: false };
-        } catch (_) {
-          return { translated: translated, items: searchFallback(translated), fallback: true };
-        }
+        return { translated: translated, items: searchFallback(translated), fallback: true };
       }
 
       function openSheet(item) {
@@ -470,7 +459,7 @@
         const media = document.createElement("div");
         media.className = "sheet-media";
         const img = document.createElement("img");
-        img.src = imageUrl(item.image_id, "843");
+        img.src = imageUrl(item, "843");
         img.alt = item.title || "Opera d'arte";
         media.appendChild(img);
         sheetContent.appendChild(media);
@@ -575,7 +564,7 @@
         const imgWrap = document.createElement("div");
         imgWrap.className = "card-img-wrap";
         const img = document.createElement("img");
-        img.src = imageUrl(item.image_id, "600");
+        img.src = imageUrl(item, "600");
         img.alt = cleanText(item.title) || "Opera d'arte";
         img.loading = "lazy";
         img.decoding = "async";
@@ -645,7 +634,7 @@
         const media = document.createElement("div");
         media.className = "punto-media";
         const img = document.createElement("img");
-        img.src = imageUrl(item.image_id, "843");
+        img.src = imageUrl(item, "843");
         img.alt = cleanText(item.title) || "Opera d'arte";
         media.appendChild(img);
         card.appendChild(media);
@@ -709,7 +698,7 @@
         resultsTitle.textContent = "Muro per «" + state.query + "»";
         const count = state.results.length;
         resultMeta.textContent = count + (count === 1 ? " opera in pubblico dominio" : " opere in pubblico dominio") +
-          " · Art Institute of Chicago · " + (state.fallback ? "selezione demo" : "dati live");
+          " · Art Institute of Chicago · selezione demo";
         constraintChips.innerHTML = "";
         const chips = [
           "Fonte: Art Institute of Chicago",
@@ -750,7 +739,7 @@
         homeView.hidden = true;
         resultsView.hidden = false;
         backHomeBtn.hidden = false;
-        wall.innerHTML = '<div class="loading">Cerco opere in pubblico dominio…</div>';
+        wall.innerHTML = '<div class="loading">Preparo il muro delle opere…</div>';
         puntoResult.hidden = true;
         wall.hidden = false;
         resultsTitle.textContent = "Muro per «" + query + "»";
