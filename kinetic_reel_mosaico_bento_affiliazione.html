@@ -3552,35 +3552,85 @@
       border-bottom: none;
     }
 
-    /* Confronto a specchio: quando la selezione contiene store diversi si vede uno store alla volta */
-    .compare-mirror-bar {
+    /* Porta il bisogno: selezione mista tra store diversi, ricerca separata per store */
+    .brief-panel .compare-inner {
+      max-width: 620px;
+    }
+
+    .brief-card {
+      background: #12141A;
+      border: 1px solid #262B36;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .brief-note,
+    .brief-policy {
+      margin: 0 0 12px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #C6CCD9;
+    }
+
+    .brief-label {
+      display: block;
+      margin: 10px 0 5px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8C95A8;
+    }
+
+    .brief-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #353C4B;
+      background: #1B1F27;
+      color: #F5F6F8;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .brief-input:focus {
+      border-color: rgba(244, 180, 106, 0.78);
+      box-shadow: 0 0 0 2px rgba(244, 180, 106, 0.14);
+    }
+
+    .brief-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .brief-chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #353C4B;
+      background: #222732;
+      color: #C6CCD9;
+      font-size: 10.5px;
+      font-weight: 750;
+    }
+
+    .brief-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 12px;
-      padding: 10px;
-      border-radius: 14px;
-      border: 1px solid rgba(244, 180, 106, 0.35);
-      background: linear-gradient(180deg, rgba(244, 180, 106, 0.12), rgba(244, 180, 106, 0.04));
+      margin-top: 14px;
     }
 
-    .compare-mirror-bar[hidden] {
-      display: none;
-    }
-
-    .compare-mirror-top {
+    .brief-store-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .compare-swap-btn {
-      flex: 1;
-      min-width: 170px;
-      min-height: 44px;
-      padding: 9px 14px;
+      min-height: 48px;
+      padding: 10px 14px;
       border-radius: 12px;
       border: 1px solid #F4B46A;
       background: #F4B46A;
@@ -3588,57 +3638,34 @@
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 850;
+      text-align: left;
       cursor: pointer;
-      transition: background 0.16s ease, transform 0.12s ease;
     }
 
-    .compare-swap-btn:hover {
-      background: #FFC987;
+    .brief-store-btn.is-secondary {
+      background: #1E222B;
+      border-color: #3A4254;
+      color: #F5F6F8;
     }
 
-    .compare-swap-btn:active {
-      transform: scale(0.985);
+    .brief-store-btn span {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.8;
+      white-space: nowrap;
     }
 
-    .compare-swap-btn:focus-visible {
+    .brief-store-btn:focus-visible,
+    .brief-input:focus-visible {
       outline: 2px solid #8FE4BA;
       outline-offset: 2px;
     }
 
-    .compare-swap-btn span {
-      font-weight: 750;
-    }
-
-    .compare-mirror-meta {
-      font-size: 11px;
-      font-weight: 750;
-      color: #F5F6F8;
-      line-height: 1.35;
-    }
-
-    .compare-mirror-note {
-      margin: 0;
-      font-size: 10.8px;
-      line-height: 1.45;
-      color: #C6CCD9;
-    }
-
-    .compare-panel.is-mirror .compare-sort-label,
-    .compare-panel.is-mirror #compareSortSelect,
-    .compare-panel.is-mirror #tensorAxisIndicator {
-      display: none;
-    }
-
-    .compare-panel.is-mirror .compare-tiles {
-      justify-content: center;
-    }
-
-    .compare-panel.is-mirror .compare-tile {
-      width: min(100%, 260px);
-    }
-
-    .compare-panel.is-mirror .compare-tile-img {
-      height: 150px;
+    .brief-policy {
+      margin: 12px 0 0;
+      color: #8FE4BA;
+      font-size: 10.5px;
+      font-weight: 650;
     }
 
     .fab-badge {
@@ -4551,13 +4578,6 @@
         </div>
         <button id="compareCloseBtn" class="compare-close" type="button" aria-label="Chiudi confronto">✕</button>
       </div>
-      <div id="compareMirrorBar" class="compare-mirror-bar" hidden>
-        <div class="compare-mirror-top">
-          <button id="compareSwapBtn" class="compare-swap-btn" type="button">Swap ⇄ <span id="compareSwapTarget"></span></button>
-          <div id="compareMirrorMeta" class="compare-mirror-meta"></div>
-        </div>
-        <p class="compare-mirror-note">Confronto a specchio: vedi uno store alla volta, con gli stessi criteri. I prezzi restano nel rispettivo store e non vengono affiancati.</p>
-      </div>
       <div class="compare-controls">
         <label class="compare-sort-label" for="compareSortSelect">Ordina per</label>
         <select id="compareSortSelect" class="list-select">
@@ -4579,6 +4599,32 @@
       <div id="compareTiles" class="compare-tiles"></div>
       <div class="compare-table-wrap">
         <table id="compareTable" class="compare-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Porta il bisogno: selezione mista tra store diversi, ricerca separata per store -->
+  <section id="briefPanel" class="compare-panel brief-panel" hidden aria-label="Porta il bisogno su uno store">
+    <div class="compare-inner">
+      <div class="compare-head">
+        <div>
+          <div class="compare-title">Porta il bisogno</div>
+          <div id="briefSub" class="compare-sub">Selezione mista: cerca la stessa esigenza in uno store alla volta</div>
+        </div>
+        <button id="briefCloseBtn" class="compare-close" type="button" aria-label="Chiudi porta il bisogno">✕</button>
+      </div>
+      <div class="brief-card">
+        <p class="brief-note">MIRA estrae solo criteri editoriali (categoria, uso, budget) e cerca separatamente in ogni store. Nessun confronto prezzi tra store diversi.</p>
+        <label class="brief-label" for="briefQueryInput">Cosa cerchi</label>
+        <input id="briefQueryInput" class="brief-input" type="text" placeholder="Es. lampada da scrivania" aria-label="Cosa cerchi" autocomplete="off" />
+        <label class="brief-label" for="briefBudgetInput">Budget massimo (€, facoltativo)</label>
+        <input id="briefBudgetInput" class="brief-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Es. 40" aria-label="Budget massimo in euro" />
+        <div id="briefChips" class="brief-chips"></div>
+        <div class="brief-actions">
+          <button id="briefAmazonBtn" class="brief-store-btn" type="button">Cerca su Amazon <span>Apri muro filtrato →</span></button>
+          <button id="briefOtherBtn" class="brief-store-btn is-secondary" type="button">Cerca negli altri negozi demo <span>Apri muro filtrato →</span></button>
+        </div>
+        <p class="brief-policy">Campi separati: i risultati Amazon restano nel muro Amazon, gli altri nel loro muro. Nessun prezzo affiancato o confrontato tra store.</p>
       </div>
     </div>
   </section>
@@ -9048,7 +9094,8 @@
         selectMode: false,
         marquee: null,
         selectedIds: [],
-        compareOpen: false,
+        compareOpen: false,
+        briefOpen: false,
         lastTime: performance.now()
       };
 
@@ -10177,6 +10224,7 @@
             state.autoScrollEnabled &&
             !state.selectMode &&
             !state.compareOpen &&
+            !state.briefOpen &&
             state.mode === "IDLE" &&
             !state.sheetOpen &&
             !state.listViewOpen &&
@@ -11231,16 +11279,19 @@
       const compareSortSelect = document.getElementById("compareSortSelect");
       const compareTiles = document.getElementById("compareTiles");
       const compareTable = document.getElementById("compareTable");
-      const compareMirrorBar = document.getElementById("compareMirrorBar");
-      const compareSwapBtn = document.getElementById("compareSwapBtn");
-      const compareSwapTarget = document.getElementById("compareSwapTarget");
-      const compareMirrorMeta = document.getElementById("compareMirrorMeta");
       const tensorAxisText = document.getElementById("tensorAxisText");
       const tensorAxisIndicator = document.getElementById("tensorAxisIndicator");
       const selectionPill = document.getElementById("selectionPill");
       const selectFab = document.getElementById("selectFab");
-      let compareMirrorIndex = 0;
-      let compareMirrorToastShown = false;
+      const briefPanel = document.getElementById("briefPanel");
+      const briefCloseBtn = document.getElementById("briefCloseBtn");
+      const briefSub = document.getElementById("briefSub");
+      const briefQueryInput = document.getElementById("briefQueryInput");
+      const briefBudgetInput = document.getElementById("briefBudgetInput");
+      const briefChips = document.getElementById("briefChips");
+      const briefAmazonBtn = document.getElementById("briefAmazonBtn");
+      const briefOtherBtn = document.getElementById("briefOtherBtn");
+      let briefBaseQuery = "";
 
       function getCompareSelectionProducts() {
         return state.selectedIds.map(function (id) { return PROD_BY_ID[id]; }).filter(Boolean);
@@ -11263,12 +11314,122 @@
       function updateSelectionPill() {
         if (!selectionPill) return;
         const n = state.selectedIds.length;
-        const show = n > 0 && comparePanel && comparePanel.hidden && !state.sheetOpen && !state.listViewOpen;
+        const briefVisible = briefPanel && !briefPanel.hidden;
+        const show = n > 0 && comparePanel && comparePanel.hidden && !briefVisible && !state.sheetOpen && !state.listViewOpen;
         selectionPill.hidden = !show;
         if (!show) return;
         const mixed = isMixedStoreSelection(getCompareSelectionProducts());
-        selectionPill.textContent = (mixed ? "Confronto a specchio · " : "Confronta ") + n +
+        selectionPill.textContent = (mixed ? "Porta il bisogno · " : "Confronta ") + n +
           (n === 1 ? " selezionato" : " selezionati") + " →";
+      }
+
+      function updateBriefChips(products) {
+        if (!briefChips) return;
+        briefChips.innerHTML = "";
+        const counts = { amazon: 0, other: 0 };
+        const cats = [];
+        products.forEach(function (p) {
+          if (isOtherStore(p)) counts.other++;
+          else counts.amazon++;
+          if (p.category && cats.indexOf(p.category) === -1) cats.push(p.category);
+        });
+        const labels = [products.length + (products.length === 1 ? " selezionato" : " selezionati")];
+        if (counts.amazon) labels.push(counts.amazon + " Amazon");
+        if (counts.other) labels.push(counts.other + " Altro negozio demo");
+        cats.slice(0, 3).forEach(function (c) { labels.push(c); });
+        labels.forEach(function (text) {
+          const chip = document.createElement("span");
+          chip.className = "brief-chip";
+          chip.textContent = text;
+          briefChips.appendChild(chip);
+        });
+      }
+
+      function getDominantBriefCategory(products) {
+        const counts = {};
+        products.forEach(function (p) {
+          const c = p.category || "";
+          if (!c) return;
+          counts[c] = (counts[c] || 0) + 1;
+        });
+        let best = "";
+        let bestCount = 0;
+        Object.keys(counts).forEach(function (c) {
+          if (counts[c] > bestCount) { best = c; bestCount = counts[c]; }
+        });
+        return best;
+      }
+
+      function openBriefPanel() {
+        if (!briefPanel) return;
+        const products = getCompareSelectionProducts();
+        if (!products.length || !isMixedStoreSelection(products)) return;
+        if (state.sheetOpen) closeProductSheet(false);
+        if (state.listViewOpen) setListViewOpen(false);
+        if (comparePanel && !comparePanel.hidden) closeComparePanel();
+        if (profilePanel && !profilePanel.hidden) closeProfilePanel();
+        if (legalPanel && !legalPanel.hidden) closeLegalPanel();
+        briefBaseQuery = getDominantBriefCategory(products).toLowerCase();
+        if (briefQueryInput) briefQueryInput.value = briefBaseQuery;
+        if (briefBudgetInput) briefBudgetInput.value = "";
+        updateBriefChips(products);
+        if (briefSub) {
+          briefSub.textContent = products.length + (products.length === 1 ? " prodotto selezionato" : " prodotti selezionati") +
+            " · scegli lo store, la ricerca resta separata";
+        }
+        if (simToast) simToast.classList.remove("is-visible");
+        briefPanel.hidden = false;
+        state.briefOpen = true;
+        updateSelectionPill();
+        needsRedraw = true;
+        if (briefQueryInput) {
+          requestAnimationFrame(function () {
+            try { briefQueryInput.focus({ preventScroll: true }); } catch (_) {}
+          });
+        }
+      }
+
+      function closeBriefPanel() {
+        if (!briefPanel || briefPanel.hidden) {
+          state.briefOpen = false;
+          return;
+        }
+        briefPanel.hidden = true;
+        state.briefOpen = false;
+        state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 1000);
+        updateSelectionPill();
+        needsRedraw = true;
+      }
+
+      function runBriefSearch(store) {
+        if (!briefPanel) return;
+        const rawBase = briefQueryInput ? briefQueryInput.value.trim() : "";
+        const baseQuery = rawBase || briefBaseQuery || "prodotti";
+        const budgetRaw = briefBudgetInput ? parseFloat(String(briefBudgetInput.value).replace(",", ".")) : NaN;
+        let fullQuery = baseQuery;
+        if (isFinite(budgetRaw) && budgetRaw > 0) {
+          const rounded = Math.round(budgetRaw * 100) / 100;
+          const budgetText = Math.abs(rounded - Math.round(rounded)) < 0.001 ? String(Math.round(rounded)) : String(rounded).replace(".", ",");
+          fullQuery += " sotto " + budgetText + "€";
+        }
+        closeBriefPanel();
+        if (state.selectMode) setSelectMode(false);
+        if (state.compareOpen) closeComparePanel();
+        if (wallHeroInput) wallHeroInput.value = fullQuery;
+        heroStoreFilter = store === "other" ? "other" : "amazon";
+        updateWallHeroFilterChipsUI();
+        if (wallHeroClear) wallHeroClear.hidden = !fullQuery;
+        performWallHeroSearch();
+        const matches = getWallHeroMatches();
+        if (matches.length > 0) {
+          collapseWallHeroSearch();
+          showSimToast("Ricerca portata su " + (store === "other" ? "Altri negozi demo" : "Amazon") + " · " +
+            matches.length + (matches.length === 1 ? " risultato" : " risultati") + ". Doppio tap sul muro per modificarla.");
+        } else {
+          openWallHeroSearch(true);
+        }
+        safeVibrate(8);
+        soundEngine.tick(0.5);
       }
 
       function setSelectMode(on) {
@@ -11278,6 +11439,7 @@
           if (state.sheetOpen) closeProductSheet(false);
           if (state.listViewOpen) setListViewOpen(false);
           if (comparePanel && !comparePanel.hidden) closeComparePanel();
+          if (briefPanel && !briefPanel.hidden) closeBriefPanel();
           state.selectedIds = [];
           state.marquee = null;
           state.selectMode = true;
@@ -11293,6 +11455,7 @@
           state.selectedIds = [];
           state.mode = "IDLE";
           if (comparePanel && !comparePanel.hidden) closeComparePanel();
+          if (briefPanel && !briefPanel.hidden) closeBriefPanel();
         }
         updateSelectFabUI();
         updateSelectionPill();
@@ -11490,7 +11653,6 @@
         removeBtn.textContent = "✕";
         removeBtn.addEventListener("click", function () {
           state.selectedIds = state.selectedIds.filter(function (id) { return id !== p.id; });
-          if (compareMirrorIndex >= state.selectedIds.length) compareMirrorIndex = 0;
           needsRedraw = true;
           updateSelectionPill();
           if (state.selectedIds.length > 0) {
@@ -11511,44 +11673,6 @@
       function truncateForCompare(text, maxLen) {
         const s = String(text || "—");
         return s.length > maxLen ? (s.slice(0, maxLen - 1) + "…") : s;
-      }
-
-      function renderMirrorCompareTable(p) {
-        if (!compareTable) return;
-        compareTable.innerHTML = "";
-        const api = getApiData(p);
-        const rows = [
-          ["Categoria", p.category || "—"],
-          ["Prezzo oggi (in questo store)", api ? formatEuro(api.price) : "—"],
-          ["Riferimento", (api && api.oldPrice && api.oldPrice > api.price) ? formatEuro(api.oldPrice) : "—"],
-          ["Sconto", (function () { const d = getDiscountBadge(p); return d ? (d + " sul riferimento") : "—"; })()],
-          ["Valutazione", api ? ("★ " + api.rating + " (" + api.reviews + ")") : "—"],
-          ["Punto di forza", truncateForCompare((p.pros && p.pros[0]) ? p.pros[0] : "—", 220)],
-          ["Difetto onesto", truncateForCompare(p.con || "—", 220)],
-          ["Descrizione", truncateForCompare(p.description || p.quote || p.hook || "—", 220)]
-        ];
-        const thead = document.createElement("thead");
-        const headTr = document.createElement("tr");
-        const corner = document.createElement("th");
-        corner.textContent = "Criterio";
-        headTr.appendChild(corner);
-        const storeTh = document.createElement("th");
-        storeTh.textContent = getStoreLabel(p);
-        headTr.appendChild(storeTh);
-        thead.appendChild(headTr);
-        compareTable.appendChild(thead);
-        const tbody = document.createElement("tbody");
-        rows.forEach(function (row) {
-          const tr = document.createElement("tr");
-          const th = document.createElement("th");
-          th.textContent = row[0];
-          tr.appendChild(th);
-          const td = document.createElement("td");
-          td.textContent = row[1];
-          tr.appendChild(td);
-          tbody.appendChild(tr);
-        });
-        compareTable.appendChild(tbody);
       }
 
       function renderCompareTable(products) {
@@ -11593,28 +11717,13 @@
 
       function renderComparePanel(animateFromOld) {
         if (!comparePanel || !compareTiles) return;
-        const allProducts = getCompareSelectionProducts();
-        if (!allProducts.length) {
+        const products = getSortedCompareProducts();
+        if (!products.length) {
           closeComparePanel();
           return;
         }
-        const mirror = isMixedStoreSelection(allProducts);
-        comparePanel.classList.toggle("is-mirror", mirror);
-        if (compareMirrorBar) compareMirrorBar.hidden = !mirror;
-
-        let products;
-        let mirrorProduct = null;
-        if (mirror) {
-          if (compareMirrorIndex < 0 || compareMirrorIndex >= allProducts.length) compareMirrorIndex = 0;
-          mirrorProduct = allProducts[compareMirrorIndex];
-          products = [mirrorProduct];
-        } else {
-          compareMirrorIndex = 0;
-          products = getSortedCompareProducts();
-        }
-
         const oldRects = {};
-        if (animateFromOld && !mirror) {
+        if (animateFromOld) {
           Array.prototype.forEach.call(compareTiles.children, function (el) {
             oldRects[el.getAttribute("data-id")] = el.getBoundingClientRect();
           });
@@ -11627,7 +11736,7 @@
         compareTiles.appendChild(frag);
 
         // Riordino animato FLIP: le tile esistenti scivolano nella nuova posizione ordinata
-        if (animateFromOld && !mirror) {
+        if (animateFromOld) {
           Array.prototype.forEach.call(compareTiles.children, function (el) {
             const old = oldRects[el.getAttribute("data-id")];
             if (!old) return;
@@ -11645,27 +11754,12 @@
           });
         }
 
-        if (mirror && mirrorProduct) {
-          renderMirrorCompareTable(mirrorProduct);
-          const nextProduct = allProducts[(compareMirrorIndex + 1) % allProducts.length];
-          if (compareSwapTarget) {
-            compareSwapTarget.textContent = "· passa a " + getStoreLabel(nextProduct);
-          }
-          if (compareMirrorMeta) {
-            compareMirrorMeta.textContent = (compareMirrorIndex + 1) + " di " + allProducts.length + " · " + getStoreLabel(mirrorProduct);
-          }
-        } else {
-          renderCompareTable(products);
-        }
+        renderCompareTable(products);
         updateTensorAxisLabel();
         if (compareCount) {
-          if (mirror && mirrorProduct) {
-            compareCount.textContent = "Confronto a specchio · " + getStoreLabel(mirrorProduct) + " · " + (compareMirrorIndex + 1) + "/" + allProducts.length;
-          } else {
-            const sortText = (compareSortSelect && compareSortSelect.options[compareSortSelect.selectedIndex])
-              ? compareSortSelect.options[compareSortSelect.selectedIndex].textContent : "";
-            compareCount.textContent = products.length + (products.length === 1 ? " prodotto selezionato" : " prodotti selezionati") + (sortText ? " · " + sortText : "");
-          }
+          const sortText = (compareSortSelect && compareSortSelect.options[compareSortSelect.selectedIndex])
+            ? compareSortSelect.options[compareSortSelect.selectedIndex].textContent : "";
+          compareCount.textContent = products.length + (products.length === 1 ? " prodotto selezionato" : " prodotti selezionati") + (sortText ? " · " + sortText : "");
         }
       }
 
@@ -11673,11 +11767,10 @@
         if (!comparePanel || !state.selectedIds.length) return;
         const products = getCompareSelectionProducts();
         if (!products.length) return;
-        const mixed = isMixedStoreSelection(products);
-        compareMirrorIndex = 0;
-        if (mixed && !compareMirrorToastShown) {
-          compareMirrorToastShown = true;
-          showSimToast("Confronto a specchio: uno store alla volta. Usa Swap per alternare i prodotti.");
+        // Selezione mista tra store diversi: niente confronto prezzi incrociato, si apre il brief separato per store.
+        if (isMixedStoreSelection(products)) {
+          openBriefPanel();
+          return;
         }
         state.compareOpen = true;
         comparePanel.hidden = false;
@@ -11691,38 +11784,17 @@
       function closeComparePanel() {
         if (!comparePanel || comparePanel.hidden) return;
         comparePanel.hidden = true;
-        comparePanel.classList.remove("is-mirror");
-        if (compareMirrorBar) compareMirrorBar.hidden = true;
-        compareMirrorIndex = 0;
         state.compareOpen = false;
         state.autoResumeAt = Math.max(state.autoResumeAt, performance.now() + 1200);
         updateSelectionPill();
         needsRedraw = true;
       }
 
-      if (compareSwapBtn) compareSwapBtn.addEventListener("click", function () {
-        const products = getCompareSelectionProducts();
-        if (!isMixedStoreSelection(products)) return;
-        compareMirrorIndex = (compareMirrorIndex + 1) % products.length;
-        renderComparePanel(false);
-        if (compareTiles) {
-          compareTiles.classList.remove("tensor-flip-up", "tensor-flip-down");
-          void compareTiles.offsetWidth;
-          compareTiles.classList.add("tensor-flip-up");
-          setTimeout(function () {
-            if (compareTiles) compareTiles.classList.remove("tensor-flip-up", "tensor-flip-down");
-          }, 440);
-        }
-        safeVibrate(8);
-        soundEngine.clack(0.8, false);
-      });
-
       if (selectFab) selectFab.addEventListener("click", function () { setSelectMode(!state.selectMode); });
       if (selectionPill) selectionPill.addEventListener("click", function () { openComparePanel(); });
       if (compareCloseBtn) compareCloseBtn.addEventListener("click", function () { closeComparePanel(); });
       if (compareClearBtn) compareClearBtn.addEventListener("click", function () {
         state.selectedIds = [];
-        compareMirrorIndex = 0;
         closeComparePanel();
         updateSelectionPill();
         needsRedraw = true;
@@ -11732,11 +11804,17 @@
         renderComparePanel(true);
       });
 
+      if (briefCloseBtn) briefCloseBtn.addEventListener("click", function () { closeBriefPanel(); });
+      if (briefPanel) briefPanel.addEventListener("click", function (e) {
+        if (e.target === briefPanel) closeBriefPanel();
+      });
+      if (briefAmazonBtn) briefAmazonBtn.addEventListener("click", function () { runBriefSearch("amazon"); });
+      if (briefOtherBtn) briefOtherBtn.addEventListener("click", function () { runBriefSearch("other"); });
+
       // Gesto verticale nel Confronto (vista Tensore): su/giù cambia criterio con rotazione 3D
       if (comparePanel) {
         comparePanel.addEventListener("pointerdown", function (e) {
           if (!state.compareOpen) return;
-          if (comparePanel.classList.contains("is-mirror")) return;
           if (e.pointerType === "mouse" && e.button !== 0) return;
           const t = e.target;
           if (!t || !t.closest) return;
@@ -12137,7 +12215,7 @@
           '<li><strong>Zoom:</strong> pizzica con due dita, <kbd>Ctrl</kbd>+rotella, pulsanti <kbd>+</kbd>/<kbd>−</kbd> o tasti <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd>.</li>' +
           '<li><strong>Scheda prodotto:</strong> tocca una card; scorri a sinistra/destra (o frecce <kbd>←</kbd> <kbd>→</kbd>) per cambiare prodotto; giù dall\'header, <kbd>Esc</kbd> o tocco fuori per chiudere.</li>' +
           '<li><strong>Ricerca sul muro:</strong> scrivi nel campo in alto (o tasto <kbd>/</kbd>): il muro si muove tra i risultati. Premi <kbd>Invio</kbd> per nascondere la barra e vedere il muro libero; fai <strong>doppio tap</strong> sul muro per riaprirla. <strong>☰ Elenco</strong> apre l’elenco completo con filtri Tema, Categoria e Ordinamento.</li>' +
-          '<li><strong>Confronto:</strong> attiva <strong>Seleziona</strong> e scegli due o più card. Se sono dello stesso store si confrontano insieme; se sono di store diversi si apre il <strong>confronto a specchio</strong>: vedi uno store alla volta e usi <strong>Swap ⇄</strong> per alternarli.</li>' +
+          '<li><strong>Confronto:</strong> attiva <strong>Seleziona</strong> e scegli due o più card. Stesso store: confronto diretto. Store diversi: si apre <strong>Porta il bisogno</strong>, per cercare la stessa esigenza separatamente su Amazon o negli altri negozi demo, senza confronto prezzi tra store.</li>' +
           '<li><strong>Community demo:</strong> ✅ utile, 👍 lo consiglio, ⚠️ non fa per me; i feedback restano solo su questo dispositivo.</li>' +
           '</ul>';
         const closeBtn = document.createElement("button");
@@ -12657,6 +12735,7 @@
         if (state.sheetOpen) closeProductSheet(false);
         if (state.listViewOpen) setListViewOpen(false);
         if (state.compareOpen) closeComparePanel();
+        if (briefPanel && !briefPanel.hidden) closeBriefPanel();
         if (profilePanel && !profilePanel.hidden) closeProfilePanel();
         if (legalPanel && !legalPanel.hidden) closeLegalPanel();
         cancelCollapsedTap(true);
@@ -13514,6 +13593,7 @@
       function setListViewOpen(open) {
         if (state.listViewOpen === open) return;
         if (open && (heroSearchOpen || heroSearchCollapsed)) closeWallHeroSearch(true);
+        if (open && briefPanel && !briefPanel.hidden) closeBriefPanel();
         if (open) {
           ensureProductListBuilt();
           if (state.mode === "SLOT_RUN") consolidateSlotReelsToWall(true);
@@ -14110,6 +14190,11 @@
         if (e.key === "Escape" && legalPanel && !legalPanel.hidden) {
           e.preventDefault();
           closeLegalPanel();
+          return;
+        }
+        if (e.key === "Escape" && state.briefOpen) {
+          e.preventDefault();
+          closeBriefPanel();
           return;
         }
         if (heroSearchCollapsed && e.key === "Escape") {
