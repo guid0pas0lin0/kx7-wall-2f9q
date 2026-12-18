@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIRA Galleria — Il muro dell'arte che non hai ancora visto</title>
+  <style>
+    :root {
+      --bg: #0D0B09;
+      --bg-2: #14110E;
+      --panel: #17130F;
+      --panel-2: #1E1914;
+      --line: #352C23;
+      --text: #F5EFE4;
+      --muted: #B9AD9B;
+      --dim: #8A7E6E;
+      --gold: #D9B36C;
+      --gold-2: #F0D29D;
+      --green: #A9D6AC;
+      --red: #E4A49A;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 50% -10%, rgba(217, 179, 108, 0.14), transparent 62%),
+        radial-gradient(700px 420px at 88% 14%, rgba(169, 214, 172, 0.06), transparent 58%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+
+    .demo-ribbon {
+      position: sticky; top: 0; z-index: 30;
+      padding: 7px 14px;
+      background: rgba(217, 179, 108, 0.12);
+      border-bottom: 1px solid rgba(217, 179, 108, 0.25);
+      color: #EBD9B8; font-size: 10.5px; font-weight: 800;
+      letter-spacing: 0.06em; text-align: center; text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .topbar {
+      max-width: 1220px; margin: 0 auto; padding: 18px 18px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--gold-2), var(--gold));
+      box-shadow: 0 0 22px rgba(217, 179, 108, 0.55);
+    }
+    .brand-name { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 650; margin-top: 1px; }
+    .ghost-btn {
+      min-height: 38px; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(20, 17, 14, 0.85);
+      color: #E5DBC9; font-size: 11.5px; font-weight: 750;
+    }
+    .ghost-btn:hover { border-color: rgba(217, 179, 108, 0.6); color: var(--gold-2); }
+    main { max-width: 1220px; margin: 0 auto; padding: 0 18px 60px; }
+
+    .home { padding: 44px 0 20px; text-align: center; animation: fadeUp 0.45s ease both; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(217, 179, 108, 0.35);
+      background: rgba(217, 179, 108, 0.08);
+      color: var(--gold-2); font-size: 10px; font-weight: 850;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .home h1 {
+      margin: 18px auto 12px;
+      font-size: clamp(34px, 6vw, 68px);
+      line-height: 1.02; letter-spacing: -0.035em; max-width: 920px;
+      font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+    }
+    .home h1 span {
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { margin: 0 auto; max-width: 670px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      max-width: 740px; margin: 24px auto 12px;
+      padding: 7px 8px 7px 16px; border-radius: 16px;
+      border: 1px solid #40362B; background: rgba(24, 20, 16, 0.96);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-box:focus-within {
+      border-color: rgba(217, 179, 108, 0.75);
+      box-shadow: 0 0 0 3px rgba(217, 179, 108, 0.12), 0 18px 50px rgba(0, 0, 0, 0.5);
+    }
+    .search-icon { color: #A79883; font-size: 22px; line-height: 1; flex-shrink: 0; }
+    .search-box input {
+      flex: 1; min-width: 0; height: 44px; border: none; outline: none;
+      background: transparent; color: var(--text); font-size: 16px; font-weight: 600;
+    }
+    .search-box input::placeholder { color: #948675; font-weight: 500; }
+    .search-box button {
+      min-height: 44px; padding: 0 18px; border-radius: 11px; border: 1px solid var(--gold);
+      background: var(--gold); color: #17130F; font-size: 12.5px; font-weight: 850; flex-shrink: 0;
+    }
+    .search-box button:hover { background: var(--gold-2); }
+    .search-box.compact { max-width: none; margin: 0 0 14px; box-shadow: none; }
+    .suggested { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 820px; margin: 0 auto; }
+    .suggestion {
+      padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(24, 20, 16, 0.8); color: #D6CBB8; font-size: 11px; font-weight: 700;
+    }
+    .suggestion:hover { border-color: rgba(217, 179, 108, 0.6); color: var(--gold-2); }
+    .note { margin: 22px auto 0; max-width: 680px; font-size: 10.8px; line-height: 1.5; color: var(--dim); }
+
+    .featured { margin-top: 34px; text-align: left; }
+    .featured-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .featured-title { font-size: 17px; font-weight: 750; letter-spacing: -0.01em; font-family: Georgia, "Times New Roman", serif; }
+    .featured-sub { font-size: 10.5px; color: var(--dim); }
+
+    /* Risultati */
+    .results { padding-top: 14px; animation: fadeUp 0.35s ease both; }
+    .results-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .results-kicker { font-size: 10px; font-weight: 850; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold-2); }
+    .results-head h2 { margin: 4px 0 4px; font-size: clamp(22px, 3.4vw, 36px); letter-spacing: -0.02em; line-height: 1.08; font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+    .result-meta { color: var(--muted); font-size: 12px; }
+    .mode-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .primary-btn, .secondary-btn {
+      min-height: 42px; padding: 9px 14px; border-radius: 11px; font-size: 11.5px; font-weight: 850;
+    }
+    .primary-btn { background: var(--gold); border: 1px solid var(--gold); color: #17130F; }
+    .secondary-btn { background: #1D1813; border: 1px solid #40362B; color: #F5EFE4; }
+    .secondary-btn:hover { border-color: rgba(217, 179, 108, 0.65); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip {
+      padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line);
+      background: #17130F; color: #D6CBB8; font-size: 10.5px; font-weight: 750;
+    }
+    .chip.is-source { color: var(--green); border-color: rgba(169, 214, 172, 0.3); }
+
+    /* Muro */
+    .wall { columns: 4 250px; column-gap: 14px; }
+    .wall.compact-wall { columns: 4 220px; }
+    .card {
+      break-inside: avoid; margin: 0 0 14px; border: 1px solid #30281F; border-radius: 14px;
+      overflow: hidden; background: #15110D; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      cursor: pointer; animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(217, 179, 108, 0.55); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42); }
+    .card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .card-img-wrap { position: relative; background: #0C0A08; }
+    .card-img-wrap img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; }
+    .card-pd {
+      position: absolute; left: 9px; bottom: 9px;
+      padding: 3px 7px; border-radius: 7px; font-size: 8.5px; font-weight: 850;
+      background: rgba(10, 8, 6, 0.82); color: var(--green); border: 1px solid rgba(169, 214, 172, 0.3);
+      backdrop-filter: blur(5px); pointer-events: none;
+    }
+    .card-body { padding: 10px 11px 12px; }
+    .card h3 { margin: 0 0 4px; font-size: 13px; line-height: 1.25; font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+    .card-artist { margin: 0 0 5px; font-size: 10.5px; line-height: 1.35; color: var(--muted); }
+    .card-meta { font-size: 9.8px; color: var(--dim); line-height: 1.35; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 9.8px; font-weight: 750; color: var(--gold-2); }
+    .card-foot span:last-child { color: var(--muted); font-weight: 650; }
+    .loading { padding: 26px; text-align: center; color: var(--muted); font-size: 12px; border: 1px dashed var(--line); border-radius: 14px; grid-column: 1 / -1; column-span: all; }
+    .empty-wall { padding: 26px 18px; border-radius: 16px; border: 1px dashed var(--line); background: #15110D; color: var(--muted); font-size: 12.5px; line-height: 1.5; text-align: center; }
+    .source-note { margin: 18px auto 0; max-width: 760px; text-align: center; color: var(--dim); font-size: 10.5px; line-height: 1.5; }
+    .source-note a { color: var(--gold-2); }
+
+    /* Il Punto */
+    .punto-result { max-width: 660px; margin: 0 auto; animation: fadeUp 0.35s ease both; }
+    .punto-card { border: 1px solid #40362B; border-radius: 18px; overflow: hidden; background: #15110D; box-shadow: 0 22px 54px rgba(0,0,0,0.48); }
+    .punto-media { background: #0C0A08; }
+    .punto-media img { display: block; width: 100%; max-height: 440px; object-fit: contain; margin: 0 auto; }
+    .punto-body { padding: 18px; }
+    .punto-kicker { font-size: 10px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 6px; }
+    .punto-title { margin: 0 0 4px; font-size: 26px; line-height: 1.12; letter-spacing: -0.015em; font-family: Georgia, "Times New Roman", serif; }
+    .punto-artist { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .punto-block { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 11px; margin-top: 11px; }
+    .punto-block-title { font-size: 10px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 5px; }
+    .punto-block p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #E8DFD0; }
+    .punto-cta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .punto-cta-row .primary-btn { flex: 1; min-width: 190px; min-height: 48px; font-size: 12.5px; }
+    .punto-cta-row .secondary-btn { flex: 1; min-width: 140px; min-height: 48px; }
+
+    /* Sheet */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(4, 3, 2, 0.78); backdrop-filter: blur(5px);
+      display: flex; align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    .sheet {
+      position: relative; width: min(100%, 720px); max-height: 90vh; overflow-y: auto;
+      background: #15110D; border: 1px solid #40362B; border-radius: 20px;
+      box-shadow: 0 26px 70px rgba(0,0,0,0.65); animation: sheetIn 0.22s ease both;
+    }
+    .sheet-close {
+      position: absolute; top: 12px; right: 12px; z-index: 2;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(10,8,6,0.82);
+      color: #F5EFE4; font-size: 14px;
+    }
+    .sheet-media { background: #0C0A08; display: flex; justify-content: center; }
+    .sheet-media img { display: block; width: 100%; max-height: 420px; object-fit: contain; }
+    .sheet-content { padding: 18px; }
+    .sheet-kicker { font-size: 10px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 5px; }
+    .sheet-title { margin: 0 0 4px; font-size: 25px; line-height: 1.14; letter-spacing: -0.015em; font-family: Georgia, "Times New Roman", serif; font-weight: 700; padding-right: 36px; }
+    .sheet-artist { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .sheet-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sheet-block { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 11px; margin-top: 11px; }
+    .sheet-block-title { font-size: 10px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 5px; }
+    .sheet-block p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #E8DFD0; }
+    .sheet-note { margin: 13px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--dim); }
+    .sheet-cta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .sheet-cta-row .primary-btn { flex: 1; min-width: 220px; min-height: 48px; font-size: 12.5px; }
+    .sheet-cta-row .secondary-btn { flex: 1; min-width: 150px; min-height: 48px; }
+    .sheet-cta-row a { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; z-index: 80;
+      transform: translate(-50%, 14px); max-width: min(92vw, 480px);
+      padding: 11px 14px; border-radius: 13px;
+      border: 1px solid rgba(217, 179, 108, 0.42); background: #1E1914;
+      color: var(--text); font-size: 11.5px; line-height: 1.45; text-align: center;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+    @keyframes sheetIn { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 760px) {
+      .topbar { padding: 12px 12px 6px; }
+      main { padding: 0 12px 44px; }
+      .home { padding-top: 30px; }
+      .wall, .wall.compact-wall { columns: 2 150px; column-gap: 10px; }
+      .card { margin-bottom: 10px; border-radius: 12px; }
+      .card-body { padding: 8px 9px 10px; }
+      .card h3 { font-size: 11.5px; }
+      .card-artist { font-size: 9.4px; }
+      .card-meta { font-size: 8.8px; }
+      .card-foot { font-size: 8.8px; }
+      .card-pd { font-size: 7.8px; padding: 2px 5px; }
+      .search-box { padding-left: 12px; }
+      .search-box input { font-size: 16px; height: 40px; }
+      .search-box button { padding: 0 12px; font-size: 11.5px; }
+      .chips { width: 100%; }
+    }
+    @media (max-width: 370px) {
+      .wall, .wall.compact-wall { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">Demo · opere pubblico dominio via Art Institute of Chicago Open Access API · nessun link affiliato attivo</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name serif">MIRA Galleria</div>
+        <div class="brand-sub">Il muro dell’arte che non hai ancora visto</div>
+      </div>
+    </div>
+    <button id="backHomeBtn" class="ghost-btn" type="button" hidden>Nuova ricerca</button>
+  </header>
+
+  <main>
+    <section id="homeView" class="home" aria-label="Home di MIRA Galleria">
+      <div class="kicker">MIRA Galleria · muro d’arte open access</div>
+      <h1>L’arte che non cercavi.<br><span>Su un muro che non finisce.</span></h1>
+      <p class="lead">Esplora opere d’arte in pubblico dominio provenienti da un museo open access. Cerca per soggetto, colore o sensazione: il muro si riorganizza.</p>
+
+      <form id="searchForm" class="search-box" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="qInput" type="search" placeholder="Es. paesaggi, ritratti, fiori, mare, notte…" aria-label="Cerca opere d'arte" enterkeyhint="search" />
+        <button type="submit">Cerca</button>
+      </form>
+
+      <div class="suggested" aria-label="Esempi di ricerca">
+        <button class="suggestion" data-q="paesaggi" type="button">paesaggi</button>
+        <button class="suggestion" data-q="ritratti" type="button">ritratti</button>
+        <button class="suggestion" data-q="fiori" type="button">fiori</button>
+        <button class="suggestion" data-q="mare" type="button">mare</button>
+        <button class="suggestion" data-q="notte" type="button">notte</button>
+        <button class="suggestion" data-q="natura morta" type="button">natura morta</button>
+      </div>
+
+      <div class="featured">
+        <div class="featured-head">
+          <div class="featured-title">Muro in vetrina</div>
+          <div class="featured-sub">Opere in pubblico dominio · dati live via Art Institute of Chicago</div>
+        </div>
+        <div id="featuredWall" class="wall compact-wall">
+          <div class="loading">Carico il muro in vetrina…</div>
+        </div>
+      </div>
+
+      <p class="note">Demo: le opere vengono caricate tramite Art Institute of Chicago Open Access API e filtrate per pubblico dominio. Nessuna affiliazione con il museo; crediti e link alla scheda originale sono sempre visibili.</p>
+    </section>
+
+    <section id="resultsView" class="results" aria-label="Risultati della ricerca" hidden>
+      <form id="resultsForm" class="search-box compact" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="qInput2" type="search" placeholder="Cerca un soggetto, un colore, una sensazione…" aria-label="Modifica la ricerca" enterkeyhint="search" />
+        <button type="submit">Cerca</button>
+      </form>
+
+      <div class="results-head">
+        <div>
+          <div class="results-kicker">Muro delle opere</div>
+          <h2 id="resultsTitle">Opere</h2>
+          <div id="resultMeta" class="result-meta"></div>
+        </div>
+        <div class="mode-actions">
+          <button id="puntoBtn" class="secondary-btn" type="button">◎ Mostrami Il Punto</button>
+          <button id="shareBtn" class="secondary-btn" type="button">Condividi muro</button>
+        </div>
+      </div>
+
+      <div id="constraintChips" class="chips" aria-label="Criteri interpretati"></div>
+
+      <div id="wall" class="wall"></div>
+      <div id="puntoResult" class="punto-result" hidden></div>
+
+      <p class="source-note">Opere e immagini: <a href="https://www.artic.edu/open-access" target="_blank" rel="noopener noreferrer">Art Institute of Chicago — Open Access</a>. Solo opere contrassegnate come pubblico dominio. Dati e immagini possono variare; fai riferimento alla scheda ufficiale del museo.</p>
+    </section>
+  </main>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden>
+    <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="Dettaglio opera">
+      <button id="sheetClose" class="sheet-close" type="button" aria-label="Chiudi dettaglio">✕</button>
+      <div id="sheetContent"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="galleria-fallback.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const API_BASE = "https://api.artic.edu/api/v1";
+      const FALLBACK_ARTWORKS = Array.isArray(window.MIRA_GALLERIA_FALLBACK) ? window.MIRA_GALLERIA_FALLBACK : [];
+      const FIELDS = "id,title,image_id,artist_display,date_display,medium_display,dimensions,is_public_domain,credit_line,classification_title,department_title";
+      const TERM_MAP = {
+        "paesaggi": "landscape", "paesaggio": "landscape", "ritratti": "portrait", "ritratto": "portrait",
+        "fiori": "flowers", "fiore": "flowers", "mare": "sea", "marina": "seascape", "notte": "night",
+        "natura morta": "still life", "donna": "woman", "uomo": "man", "bambini": "children",
+        "cavalli": "horse", "cani": "dog", "gatto": "cat", "montagna": "mountain",
+        "inverno": "winter", "autunno": "autumn", "primavera": "spring", "estate": "summer",
+        "astratto": "abstract", "moderno": "modern", "antico": "ancient", "rinascimento": "renaissance",
+        "impressionismo": "impressionism", "impressionista": "impressionist", "città": "city", "citta": "city",
+        "albero": "tree", "alberi": "trees", "acqua": "water", "cielo": "sky", "sole": "sun",
+        "luna": "moon", "barche": "boats", "barca": "boat", "volto": "face", "volti": "faces",
+        "rosso": "red", "blu": "blue", "giallo": "yellow", "verde": "green", "bianco": "white", "nero": "black"
+      };
+      const STOP = new Set(["per", "con", "senza", "da", "di", "del", "della", "dei", "il", "lo", "la", "i", "gli", "le", "un", "uno", "una", "e", "o", "a", "in", "su", "che", "cosa", "come", "voglio", "cerco", "quadri", "quadro", "opere", "opera", "arte"]);
+
+      const state = {
+        query: "",
+        results: [],
+        puntoMode: false
+      };
+
+      const homeView = document.getElementById("homeView");
+      const resultsView = document.getElementById("resultsView");
+      const backHomeBtn = document.getElementById("backHomeBtn");
+      const searchForm = document.getElementById("searchForm");
+      const qInput = document.getElementById("qInput");
+      const resultsForm = document.getElementById("resultsForm");
+      const qInput2 = document.getElementById("qInput2");
+      const resultsTitle = document.getElementById("resultsTitle");
+      const resultMeta = document.getElementById("resultMeta");
+      const constraintChips = document.getElementById("constraintChips");
+      const wall = document.getElementById("wall");
+      const featuredWall = document.getElementById("featuredWall");
+      const puntoResult = document.getElementById("puntoResult");
+      const puntoBtn = document.getElementById("puntoBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const sheetBackdrop = document.getElementById("sheetBackdrop");
+      const sheetContent = document.getElementById("sheetContent");
+      const sheetClose = document.getElementById("sheetClose");
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("is-visible"); }, 3200);
+      }
+
+      function norm(value) {
+        return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function translateQuery(raw) {
+        const original = String(raw || "").trim();
+        const n = norm(original).replace(/[^a-z0-9\s]/g, " ");
+        const rawTokens = n.split(/\s+/).filter(Boolean);
+        const mapped = [];
+        rawTokens.forEach(function (tok) {
+          if (STOP.has(tok)) return;
+          if (TERM_MAP[tok]) {
+            TERM_MAP[tok].split(" ").forEach(function (m) { if (mapped.indexOf(m) === -1) mapped.push(m); });
+          } else if (tok.length >= 2) {
+            if (mapped.indexOf(tok) === -1) mapped.push(tok);
+          }
+        });
+        if (!mapped.length) mapped.push(original);
+        return { original: original, apiQuery: mapped.join(" "), italianTokens: rawTokens };
+      }
+
+      function imageUrl(imageId, size) {
+        return "https://www.artic.edu/iiif/2/" + imageId + "/full/" + size + ",/0/default.jpg";
+      }
+
+      function artworkUrl(id) {
+        return "https://www.artic.edu/artworks/" + id;
+      }
+
+      function cleanArtist(value) {
+        return String(value || "Artista sconosciuto").replace(/\r?\n+/g, " · ").replace(/\s+/g, " ").trim();
+      }
+
+      function cleanText(value) {
+        return String(value || "").replace(/\s+/g, " ").trim();
+      }
+
+      function searchFallback(translated) {
+        const tokens = String(translated.apiQuery || "").toLowerCase().split(/\s+/).filter(Boolean);
+        const stems = tokens.map(function (t) { return (t.length > 4 && t.charAt(t.length - 1) === "s") ? t.slice(0, -1) : t; });
+        const found = FALLBACK_ARTWORKS.filter(function (item) {
+          const hay = norm([item.title, item.artist_display, item.medium_display, item.classification_title, item.department_title].join(" "));
+          return stems.some(function (t) { return hay.indexOf(t) !== -1; });
+        });
+        return found.length ? found : FALLBACK_ARTWORKS.slice();
+      }
+
+      async function searchArtworks(rawQuery, limit) {
+        const translated = translateQuery(rawQuery);
+        const url = API_BASE + "/artworks/search?q=" + encodeURIComponent(translated.apiQuery) +
+          "&limit=" + (limit || 60) + "&fields=" + encodeURIComponent(FIELDS);
+        try {
+          const response = await fetch(url, { headers: { "Accept": "application/json" } });
+          if (!response.ok) throw new Error("API error " + response.status);
+          const data = await response.json();
+          const items = (data.data || []).filter(function (item) {
+            return item && item.is_public_domain === true && item.image_id && item.title;
+          });
+          if (!items.length) return { translated: translated, items: searchFallback(translated), fallback: true };
+          return { translated: translated, items: items, fallback: false };
+        } catch (_) {
+          return { translated: translated, items: searchFallback(translated), fallback: true };
+        }
+      }
+
+      function openSheet(item) {
+        if (!item) return;
+        sheetContent.innerHTML = "";
+        const media = document.createElement("div");
+        media.className = "sheet-media";
+        const img = document.createElement("img");
+        img.src = imageUrl(item.image_id, "843");
+        img.alt = item.title || "Opera d'arte";
+        media.appendChild(img);
+        sheetContent.appendChild(media);
+
+        const body = document.createElement("div");
+        body.className = "sheet-content";
+        const kicker = document.createElement("div");
+        kicker.className = "sheet-kicker";
+        kicker.textContent = "Pubblico dominio · Art Institute of Chicago";
+        body.appendChild(kicker);
+        const title = document.createElement("h3");
+        title.className = "sheet-title";
+        title.textContent = cleanText(item.title) || "Senza titolo";
+        body.appendChild(title);
+        const artist = document.createElement("p");
+        artist.className = "sheet-artist";
+        artist.textContent = cleanArtist(item.artist_display) + (item.date_display ? " · " + cleanText(item.date_display) : "");
+        body.appendChild(artist);
+
+        const tags = document.createElement("div");
+        tags.className = "sheet-tags";
+        const tag1 = document.createElement("span");
+        tag1.className = "chip is-source";
+        tag1.textContent = "Pubblico dominio";
+        tags.appendChild(tag1);
+        if (item.department_title) {
+          const tag2 = document.createElement("span");
+          tag2.className = "chip";
+          tag2.textContent = cleanText(item.department_title);
+          tags.appendChild(tag2);
+        }
+        if (item.classification_title) {
+          const tag3 = document.createElement("span");
+          tag3.className = "chip";
+          tag3.textContent = cleanText(item.classification_title);
+          tags.appendChild(tag3);
+        }
+        body.appendChild(tags);
+
+        const blocks = [];
+        if (item.medium_display) blocks.push(["Tecnica", cleanText(item.medium_display)]);
+        if (item.dimensions) blocks.push(["Dimensioni", cleanText(item.dimensions)]);
+        if (item.credit_line) blocks.push(["Crediti", cleanText(item.credit_line)]);
+        blocks.push(["Fonte", "Art Institute of Chicago · Open Access API · opera n. " + item.id]);
+        blocks.forEach(function (row) {
+          const block = document.createElement("div");
+          block.className = "sheet-block";
+          const bt = document.createElement("div");
+          bt.className = "sheet-block-title";
+          bt.textContent = row[0];
+          block.appendChild(bt);
+          const p = document.createElement("p");
+          p.textContent = row[1];
+          block.appendChild(p);
+          body.appendChild(block);
+        });
+
+        const note = document.createElement("p");
+        note.className = "sheet-note";
+        note.textContent = "Demo: dati e immagine caricati dalla fonte open access. Verifica sempre licenza e crediti sulla scheda ufficiale del museo.";
+        body.appendChild(note);
+
+        const actions = document.createElement("div");
+        actions.className = "sheet-cta-row";
+        const link = document.createElement("a");
+        link.className = "primary-btn";
+        link.href = artworkUrl(item.id);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Apri la scheda sul sito del museo ↗";
+        actions.appendChild(link);
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "secondary-btn";
+        copy.textContent = "Copia link opera";
+        copy.addEventListener("click", function () {
+          const url = artworkUrl(item.id);
+          const done = function () { showToast("Link dell'opera copiato."); };
+          if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done).catch(function () { showToast(url); });
+          else showToast(url);
+        });
+        actions.appendChild(copy);
+        body.appendChild(actions);
+
+        sheetContent.appendChild(body);
+        sheetBackdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeSheet() {
+        sheetBackdrop.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      function makeCard(item, index) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", cleanText(item.title) + " · " + cleanArtist(item.artist_display));
+        card.style.animationDelay = Math.min(index * 38, 420) + "ms";
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "card-img-wrap";
+        const img = document.createElement("img");
+        img.src = imageUrl(item.image_id, "600");
+        img.alt = cleanText(item.title) || "Opera d'arte";
+        img.loading = "lazy";
+        img.decoding = "async";
+        imgWrap.appendChild(img);
+        const pd = document.createElement("span");
+        pd.className = "card-pd";
+        pd.textContent = "PUBBLICO DOMINIO";
+        imgWrap.appendChild(pd);
+        card.appendChild(imgWrap);
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const h3 = document.createElement("h3");
+        h3.textContent = cleanText(item.title) || "Senza titolo";
+        body.appendChild(h3);
+        const artist = document.createElement("p");
+        artist.className = "card-artist";
+        artist.textContent = cleanArtist(item.artist_display);
+        body.appendChild(artist);
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        meta.textContent = [item.date_display, item.classification_title].filter(Boolean).map(cleanText).join(" · ");
+        body.appendChild(meta);
+        const foot = document.createElement("div");
+        foot.className = "card-foot";
+        const left = document.createElement("span");
+        left.textContent = "Apri opera →";
+        foot.appendChild(left);
+        const right = document.createElement("span");
+        right.textContent = "Art Institute of Chicago";
+        foot.appendChild(right);
+        body.appendChild(foot);
+        card.appendChild(body);
+        card.addEventListener("click", function () { openSheet(item); });
+        card.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openSheet(item);
+          }
+        });
+        return card;
+      }
+
+      function renderItems(container, items) {
+        container.innerHTML = "";
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-wall";
+          empty.textContent = "Nessuna opera in pubblico dominio trovata per questa ricerca. Prova un altro soggetto o una parola più semplice.";
+          container.appendChild(empty);
+          return;
+        }
+        items.forEach(function (item, index) { container.appendChild(makeCard(item, index)); });
+      }
+
+      function renderPunto() {
+        puntoResult.innerHTML = "";
+        if (!state.results.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-wall";
+          empty.textContent = "Nessuna opera da scegliere.";
+          puntoResult.appendChild(empty);
+          return;
+        }
+        const item = state.results[0];
+        const card = document.createElement("article");
+        card.className = "punto-card";
+        const media = document.createElement("div");
+        media.className = "punto-media";
+        const img = document.createElement("img");
+        img.src = imageUrl(item.image_id, "843");
+        img.alt = cleanText(item.title) || "Opera d'arte";
+        media.appendChild(img);
+        card.appendChild(media);
+        const body = document.createElement("div");
+        body.className = "punto-body";
+        const kicker = document.createElement("div");
+        kicker.className = "punto-kicker";
+        kicker.textContent = "Il Punto · opera scelta tra " + state.results.length;
+        body.appendChild(kicker);
+        const title = document.createElement("h3");
+        title.className = "punto-title";
+        title.textContent = cleanText(item.title) || "Senza titolo";
+        body.appendChild(title);
+        const artist = document.createElement("p");
+        artist.className = "punto-artist";
+        artist.textContent = cleanArtist(item.artist_display) + (item.date_display ? " · " + cleanText(item.date_display) : "");
+        body.appendChild(artist);
+        const blocks = [
+          ["Perché questa", "Prima opera in pubblico dominio pertinente alla ricerca «" + state.query + "»."],
+          ["Tecnica", cleanText(item.medium_display) || "—"],
+          ["Fonte", "Art Institute of Chicago · Open Access · pubblico dominio"]
+        ];
+        blocks.forEach(function (row) {
+          const block = document.createElement("div");
+          block.className = "punto-block";
+          const bt = document.createElement("div");
+          bt.className = "punto-block-title";
+          bt.textContent = row[0];
+          block.appendChild(bt);
+          const p = document.createElement("p");
+          p.textContent = row[1];
+          block.appendChild(p);
+          body.appendChild(block);
+        });
+        const actions = document.createElement("div");
+        actions.className = "punto-cta-row";
+        const open = document.createElement("button");
+        open.type = "button";
+        open.className = "primary-btn";
+        open.textContent = "Apri la scheda dell'opera";
+        open.addEventListener("click", function () { openSheet(item); });
+        actions.appendChild(open);
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "secondary-btn";
+        back.textContent = "Torna al muro";
+        back.addEventListener("click", function () {
+          state.puntoMode = false;
+          puntoResult.hidden = true;
+          wall.hidden = false;
+          puntoBtn.textContent = "◎ Mostrami Il Punto";
+          puntoBtn.className = "secondary-btn";
+        });
+        actions.appendChild(back);
+        body.appendChild(actions);
+        card.appendChild(body);
+        puntoResult.appendChild(card);
+      }
+
+      function renderResults() {
+        resultsTitle.textContent = "Muro per «" + state.query + "»";
+        const count = state.results.length;
+        resultMeta.textContent = count + (count === 1 ? " opera in pubblico dominio" : " opere in pubblico dominio") +
+          " · Art Institute of Chicago · " + (state.fallback ? "selezione demo" : "dati live");
+        constraintChips.innerHTML = "";
+        const chips = [
+          "Fonte: Art Institute of Chicago",
+          "Licenza: pubblico dominio",
+          "Ricerca: " + state.query
+        ];
+        chips.forEach(function (text, i) {
+          const chip = document.createElement("span");
+          chip.className = "chip" + (i === 1 ? " is-source" : "");
+          chip.textContent = text;
+          constraintChips.appendChild(chip);
+        });
+        if (state.puntoMode) {
+          wall.hidden = true;
+          puntoResult.hidden = false;
+          renderPunto();
+          puntoBtn.textContent = "▦ Torna al muro";
+          puntoBtn.className = "primary-btn";
+        } else {
+          puntoResult.hidden = true;
+          wall.hidden = false;
+          renderItems(wall, state.results);
+          puntoBtn.textContent = "◎ Mostrami Il Punto";
+          puntoBtn.className = "secondary-btn";
+        }
+      }
+
+      async function runSearch(rawQuery) {
+        const query = String(rawQuery || "").trim();
+        if (!query) {
+          qInput.focus();
+          return;
+        }
+        state.query = query;
+        state.puntoMode = false;
+        qInput.value = query;
+        qInput2.value = query;
+        homeView.hidden = true;
+        resultsView.hidden = false;
+        backHomeBtn.hidden = false;
+        wall.innerHTML = '<div class="loading">Cerco opere in pubblico dominio…</div>';
+        puntoResult.hidden = true;
+        wall.hidden = false;
+        resultsTitle.textContent = "Muro per «" + query + "»";
+        resultMeta.textContent = "Caricamento…";
+        constraintChips.innerHTML = "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        try {
+          const response = await searchArtworks(query, 60);
+          state.results = response.items;
+          state.fallback = Boolean(response.fallback);
+          renderResults();
+        } catch (err) {
+          state.results = searchFallback(translateQuery(query));
+          state.fallback = true;
+          renderResults();
+        }
+      }
+
+      function goHome() {
+        resultsView.hidden = true;
+        homeView.hidden = false;
+        backHomeBtn.hidden = true;
+        closeSheet();
+        try {
+          const u = new URL(location.href);
+          u.search = "";
+          history.replaceState(null, "", u.toString());
+        } catch (_) {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function buildShareUrl(query) {
+        try {
+          const u = new URL(location.href);
+          u.search = "?q=" + encodeURIComponent(query);
+          u.hash = "";
+          return u.toString();
+        } catch (_) {
+          return location.pathname + "?q=" + encodeURIComponent(query);
+        }
+      }
+
+      function copyShareLink() {
+        if (!state.query) return;
+        const url = buildShareUrl(state.query);
+        const done = function () { showToast("Link del muro copiato · aprilo per condividere questa ricerca."); };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done).catch(function () { showToast(url); });
+        } else {
+          showToast(url);
+        }
+      }
+
+      async function loadFeaturedWall() {
+        if (!featuredWall) return;
+        try {
+          const response = await searchArtworks("paesaggi", 12);
+          renderItems(featuredWall, response.fallback ? FALLBACK_ARTWORKS.slice(0, 12) : response.items.slice(0, 12));
+        } catch (_) {
+          renderItems(featuredWall, FALLBACK_ARTWORKS.slice(0, 12));
+        }
+      }
+
+      searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        runSearch(qInput.value);
+      });
+      resultsForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        runSearch(qInput2.value);
+      });
+      backHomeBtn.addEventListener("click", goHome);
+      Array.prototype.forEach.call(document.querySelectorAll(".suggestion"), function (btn) {
+        btn.addEventListener("click", function () {
+          const q = btn.getAttribute("data-q") || "";
+          qInput.value = q;
+          runSearch(q);
+        });
+      });
+      puntoBtn.addEventListener("click", function () {
+        state.puntoMode = !state.puntoMode;
+        renderResults();
+      });
+      shareBtn.addEventListener("click", copyShareLink);
+      sheetClose.addEventListener("click", closeSheet);
+      sheetBackdrop.addEventListener("click", function (event) {
+        if (event.target === sheetBackdrop) closeSheet();
+      });
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeSheet();
+      });
+
+      loadFeaturedWall();
+      try {
+        const initialQ = new URLSearchParams(location.search).get("q");
+        if (initialQ) {
+          qInput.value = initialQ;
+          runSearch(initialQ);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
