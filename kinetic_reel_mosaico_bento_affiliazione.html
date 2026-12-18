@@ -322,7 +322,17 @@
 
     .wall-hero.is-active .wall-hero-filters {
       justify-content: flex-start;
-      margin-top: 8px;
+      flex-wrap: nowrap;
+      margin-top: 7px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 1px;
+    }
+
+    .wall-hero.is-active .wall-hero-filters::-webkit-scrollbar {
+      display: none;
     }
 
     .wall-hero-chip {
@@ -352,6 +362,8 @@
     .wall-hero.is-active .wall-hero-chip {
       padding: 5px 10px;
       font-size: 10.5px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .wall-hero-status {
@@ -368,8 +380,12 @@
     }
 
     .wall-hero.is-active .wall-hero-status {
-      margin-top: 7px;
+      margin-top: 6px;
       padding: 0 2px 1px;
+      font-size: 10.8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .wall-hero-suggestions {
@@ -4163,7 +4179,7 @@
     </div>
 
     <div class="affiliate-disclosure-bar is-sim" role="note" aria-label="Informativa simulazione API multi-store">
-      <span><strong>SIMULAZIONE API · DATI FINTI</strong> — 1000 schede demo: 900 Amazon + 100 altro negozio demo. Dati inventati, contenuti separati, nessun confronto prezzi tra store e nessun link affiliato attivo.</span>
+      <span><strong>SIMULAZIONE API · DATI FINTI</strong> — 1000 schede demo (900 Amazon + 100 altro negozio), dati inventati, nessun link affiliato attivo.</span>
       <button id="legalInfoBtn" class="legal-link-btn" type="button" aria-label="Apri informativa privacy e cookie">Privacy e cookie</button>
     </div>
 
@@ -4179,7 +4195,7 @@
       <p class="wall-hero-sub">MIRA è il muro vivo dove cercare tra prodotti e negozi diversi. Scrivi come parli: «lampada per scrivania sotto 40€», «cuffie tech», «solo Amazon». Il muro si sposta sulle schede trovate.</p>
       <div class="wall-hero-search">
         <span class="wall-hero-search-icon" aria-hidden="true">⌕</span>
-        <input id="wallHeroInput" class="wall-hero-input" type="search" placeholder="Scrivi come parli: lampada sotto 40€, cuffie tech…" aria-label="Cerca sul muro" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+        <input id="wallHeroInput" class="wall-hero-input" type="search" placeholder="Cerca come parli: lampada sotto 40€…" aria-label="Cerca sul muro" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
         <button id="wallHeroClear" class="wall-hero-clear" type="button" aria-label="Cancella ricerca" hidden>✕</button>
       </div>
       <div class="wall-hero-filters" role="group" aria-label="Filtra per negozio">
@@ -12376,6 +12392,8 @@
         if (!heroSearchActive) {
           heroSearchActive = true;
           wallHero.classList.add("is-active");
+          if (gestureHint) gestureHint.classList.add("is-hidden");
+          state.hintDismissed = true;
         }
 
         const matches = getWallHeroMatches();
@@ -12394,7 +12412,7 @@
 
         const idsKey = matches.map(function (p) { return p.id; }).join(",");
         if (wallHeroStatus) {
-          wallHeroStatus.textContent = matches.length + (matches.length === 1 ? " risultato sul muro" : " risultati sul muro") + storeSuffix + constraintSuffix + " · il muro si muove tra i risultati";
+          wallHeroStatus.textContent = matches.length + (matches.length === 1 ? " risultato" : " risultati") + storeSuffix + constraintSuffix + " · muro in movimento";
         }
         if (idsKey !== heroLastMatchesKey) {
           heroLastMatchesKey = idsKey;
@@ -12514,7 +12532,7 @@
         setTimeout(function () { firstVisitToast.hidden = true; }, 380);
       }
       function initFirstVisitToast() {
-        if (!firstVisitToast || state.sheetOpen) return;
+        if (!firstVisitToast || state.sheetOpen || heroSearchOpen) return;
         let alreadySeen = false;
         try { alreadySeen = localStorage.getItem(FIRST_VISIT_KEY) === "1"; } catch (_) {}
         if (alreadySeen) return;
